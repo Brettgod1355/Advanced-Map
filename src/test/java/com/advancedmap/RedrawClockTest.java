@@ -27,9 +27,14 @@ public class RedrawClockTest
 		clock.painted(0, 0, 250 * MS);
 		assertTrue("input", clock.due(1, 0, null, 260 * MS));
 		clock.painted(1, 0, 260 * MS);
-		assertTrue("a picture arrived", clock.due(1, 1, null, 270 * MS));
-		clock.painted(1, 1, 270 * MS);
-		assertFalse(clock.due(1, 1, null, 300 * MS));
+		// a picture that arrives is painted at the pointer's rate, 50 ms after the last paint, not at once: while
+		// regions are first drawn they arrive faster than the game's frames, and each one was a whole paint
+		assertFalse("a picture arrived, 10 ms after a paint", clock.due(1, 1, null, 270 * MS));
+		assertTrue("and is painted 50 ms after it", clock.due(1, 1, null, 310 * MS));
+		clock.painted(1, 1, 310 * MS);
+		assertFalse(clock.due(1, 1, null, 340 * MS));
+		// input is still painted at once, with pictures arriving or not
+		assertTrue(clock.due(2, 2, null, 341 * MS));
 	}
 
 	@Test

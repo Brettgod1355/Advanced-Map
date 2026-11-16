@@ -53,4 +53,15 @@ public class PlayerMarkerTest
 		Rectangle dot = drawn(PlayerMarker.DOT, 1);
 		assertTrue(Math.abs(dot.getCenterY() - 100) <= 1.5);
 	}
+
+	@Test
+	public void aLineStyleIsMadeOnceForItsWidth()
+	{
+		// the PR audit, 2026-11-15, twice: a new BasicStroke on each of three draws a paint
+		java.awt.Stroke wide = PlayerMarker.stroke(5f);
+		assertTrue(wide == PlayerMarker.stroke(5f));
+		assertTrue(wide != PlayerMarker.stroke(2.5f));
+		assertTrue(((java.awt.BasicStroke) wide).getLineWidth() == 5f
+			&& ((java.awt.BasicStroke) wide).getEndCap() == java.awt.BasicStroke.CAP_ROUND);
+	}
 }

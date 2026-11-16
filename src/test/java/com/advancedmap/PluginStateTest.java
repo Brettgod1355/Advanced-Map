@@ -238,4 +238,64 @@ public class PluginStateTest
 		plugin.rightClick(lines.x + 4, lines.y + 4, 1200, 800);
 		assertNull(plugin.selection());
 	}
+
+	@Test
+	public void aRightPressOnAListTheSearchOrTheFiltersOpensNoMenuUnderneath()
+	{
+		// the stress test, 2026-11-15: a right-click on a shop's list opened the menu of the tile hidden under it
+		AdvancedMapPlugin plugin = new AdvancedMapPlugin();
+		java.util.Map<MapPainter.Button, java.awt.Rectangle> buttons = MapPainter.buttons(1200, 800, false);
+		plugin.sideList().open("General store", java.util.Collections.singletonList(
+			new SideList.Row("Pot", "1 gp", null, null, null, null)), new Object());
+		java.awt.Rectangle list = plugin.sideList().layout(buttons).getPanel();
+		plugin.rightClick(list.x + 10, list.y + 10, 1200, 800);
+		assertNull("the list is over the map there", plugin.selection());
+		plugin.sideList().close();
+		plugin.filters().setOpen(true);
+		java.awt.Rectangle kinds = MapFilters.layout(buttons.get(MapPainter.Button.FILTERS), 800).getPanel();
+		plugin.rightClick(kinds.x + 10, kinds.y + 10, 1200, 800);
+		assertNull(plugin.selection());
+		plugin.filters().setOpen(false);
+		java.awt.Rectangle box = plugin.search().layout(buttons, 1200).getBox();
+		plugin.rightClick(box.x + 5, box.y + 5, 1200, 800);
+		assertNull("the search box", plugin.selection());
+	}
+
+	@Test
+	public void aHopAReconnectAndALoginCountAsInTheGame()
+	{
+		// the stress test, 2026-11-15: the hotkey pressed during a world hop opened the map in its own window (and
+		// every later opening went there); docked on the login screen, the map was open with nothing drawn
+		for (net.runelite.api.GameState state : new net.runelite.api.GameState[]{
+			net.runelite.api.GameState.LOGGED_IN, net.runelite.api.GameState.LOADING,
+			net.runelite.api.GameState.HOPPING, net.runelite.api.GameState.CONNECTION_LOST,
+			net.runelite.api.GameState.LOGGING_IN})
+		{
+			assertTrue(state.name(), AdvancedMapPlugin.inGame(state));
+			assertFalse(state.name(), AdvancedMapPlugin.opensInWindow(false, false, AdvancedMapPlugin.inGame(state)));
+		}
+		for (net.runelite.api.GameState state : new net.runelite.api.GameState[]{
+			net.runelite.api.GameState.LOGIN_SCREEN, net.runelite.api.GameState.LOGIN_SCREEN_AUTHENTICATOR,
+			net.runelite.api.GameState.STARTING})
+		{
+			assertFalse(state.name(), AdvancedMapPlugin.inGame(state));
+		}
+	}
+
+	@Test
+	public void theStartReadsWhatThePaintUsedToAndAProfileBringsItsOwnBox() throws Exception
+	{
+		// wiring the stress test of 2026-11-15 asked for, which needs a client to run: read from the source
+		String source = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(
+			"src/main/java/com/advancedmap/AdvancedMapPlugin.java")), java.nio.charset.StandardCharsets.UTF_8)
+			.replace("\r", "");
+		String tables = source.substring(source.indexOf("private void loadTables()"));
+		assertTrue("the teleports' pictures are read with the tables, off the paint",
+			tables.substring(0, tables.indexOf("\n\t}\n")).contains("Teleport.values().forEach(Teleport::picture);"));
+		String profile = source.substring(source.indexOf("public void onProfileChanged("));
+		assertTrue("another profile's box is read", profile.substring(0, profile.indexOf("\n\t}\n")).contains("readBox();"));
+		String dock = source.substring(source.indexOf("\tvoid dock()"));
+		assertTrue("docking keeps the window on the login screen",
+			dock.substring(0, dock.indexOf("\n\t}\n")).contains("if (!inGame(client.getGameState()))"));
+	}
 }

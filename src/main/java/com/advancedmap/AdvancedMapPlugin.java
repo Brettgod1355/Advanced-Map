@@ -306,8 +306,7 @@ public class AdvancedMapPlugin extends Plugin
 		painter.setToPrepare(this::leftToPrepare, () -> mapBuilt && !deleted);
 		painter.setLinks(this::leadsTo);
 		overlay = new MapOverlay(client::getCanvasWidth, client::getCanvasHeight, this, painter);
-		gameBox = new GameBox(config.gameBounds(), config.gameMaximized());
-		painter.setGameMaximized(gameBox.isMaximized());
+		readBox();
 		input = new MapInput(this, client::getCanvasWidth, client::getCanvasHeight,
 			at -> client.isStretchedEnabled() ? MapInput.unstretched(at, client.getStretchedDimensions(),
 				client.getRealDimensions()) : at);
@@ -357,7 +356,7 @@ public class AdvancedMapPlugin extends Plugin
 			}
 		};
 		// a tab in the sidebar: a button with no panel would go in the client's title bar instead
-		panel = new AdvancedMapPanel(this, config.toggleKey().toString());
+		panel = new AdvancedMapPanel(this);
 		button = NavigationButton.builder()
 			.tooltip("Advanced Map")
 			.icon(MapIcon.draw(16))
@@ -443,6 +442,8 @@ public class AdvancedMapPlugin extends Plugin
 		Farming.load();
 		SlayerTask.load();
 		DungeonPreview.load();
+		// their pictures too: the first paint read all of them (the stress test, 2026-11-15)
+		Teleport.values().forEach(Teleport::picture);
 		search.load();
 	}
 
@@ -1275,6 +1276,22 @@ public class AdvancedMapPlugin extends Plugin
 	public void onProfileChanged(net.runelite.client.events.ProfileChanged event)
 	{
 		closeMenuLists();
+		// and its own box: the last profile's stayed, and the next drag saved it into this one (the stress test,
+		// 2026-11-15). The settings that changed have been said one by one before this
+		readBox();
+	}
+
+	/** The box over the game as the settings have it: its place, size and whether it fills the view. */
+	private void readBox()
+	{
+		gameBox = new GameBox(config.gameBounds(), config.gameMaximized());
+		painter.setGameMaximized(gameBox.isMaximized());
+	}
+
+	/** The hotkey that opens and closes the map, as its setting names it now. */
+	String toggleKey()
+	{
+		return config.toggleKey().toString();
 	}
 
 	@Subscribe
@@ -1348,12 +1365,14 @@ public class AdvancedMapPlugin extends Plugin
 
 	/**
 	 * Logged in, or loading a scene (a region's edge, a teleport, often while sailing): the box over the game stays the
-	 * map's. Only the login screen and the like count as out of the game.
+	 * map's. So it is through a world hop, a lost connection and a login under way: the hotkey pressed in one opened
+	 * the map in its own window, where every later opening then went (the stress test, 2026-11-15). Only the
+	 * login screen and the like count as out of the game.
 	 */
-	private boolean inGame()
+	static boolean inGame(GameState state)
 	{
-		GameState state = client.getGameState();
-		return state == GameState.LOGGED_IN || state == GameState.LOADING;
+		return state == GameState.LOGGED_IN || state == GameState.LOADING || state == GameState.HOPPING
+			|| state == GameState.CONNECTION_LOST || state == GameState.LOGGING_IN;
 	}
 
 	/** True while the game's own right-click menu is open. */
@@ -2262,11 +2281,18 @@ public class AdvancedMapPlugin extends Plugin
 	 */
 	void rightClick(int x, int y, int width, int height)
 	{
+		Map<MapPainter.Button, java.awt.Rectangle> buttons = MapPainter.buttons(width, height, windowOpen);
+		MapSearch.Layout bar = search.layout(buttons, width);
 		if (MapPainter.buttonAt(x, y, width, height, windowOpen) != null || menu.isOpen()
-			&& menu.hitAt(x, y, menu.layout(MapPainter.buttons(width, height, windowOpen), width, height)).getPart()
-			!= MapMenu.Part.OUTSIDE)
+			&& menu.hitAt(x, y, menu.layout(buttons, width, height)).getPart() != MapMenu.Part.OUTSIDE
+			|| filters.isOpen()
+			&& MapFilters.layout(buttons.get(MapPainter.Button.FILTERS), height).getPanel().contains(x, y)
+			|| (editor.isOpen() ? MarkerEditor.layout(buttons).getPanel().contains(x, y)
+			: sideList.isOpen() && sideList.layout(buttons).getPanel().contains(x, y))
+			|| bar.getBox().contains(x, y) || bar.getResults().contains(x, y))
 		{
-			// a button, the menu or its page is over the map there: no tile or icon menu opens underneath it
+			// a button, the menu or its page, a list, the search or the marker box is over the map there: no tile
+			// or icon menu opens underneath it (the lists and boxes: the stress test, 2026-11-15)
 			return;
 		}
 		pins.select(null);
@@ -3532,7 +3558,7 @@ public class AdvancedMapPlugin extends Plugin
 				viewport.setZoom(zoom);
 			}
 			boolean wasOpen = mapOpen || windowOpen;
-			boolean inWindow = opensInWindow(windowOpen, config.popOut(), inGame());
+			boolean inWindow = opensInWindow(windowOpen, config.popOut(), inGame(client.getGameState()));
 			showIn(inWindow);
 			if (inWindow)
 			{
@@ -3750,6 +3776,12 @@ public class AdvancedMapPlugin extends Plugin
 	void dock()
 	{
 		configManager.setConfiguration(AdvancedMapConfig.GROUP, "popOut", false);
+		if (!inGame(client.getGameState()))
+		{
+			// on the login screen nothing is drawn over the game: the window stays, and the next opening in the game
+			// is over it. Docked there, the map was open and unseen until the login (the stress test, 2026-11-15)
+			return;
+		}
 		MapWindow open = window;
 		window = null;
 		windowOpen = false;

@@ -183,6 +183,7 @@ final class MapPainter
 	/** The monster area last hovered and its spawns' dots, made once per area; painter thread. */
 	private SpawnMarks.Mark spawnHovered;
 	private MapLayer spawnDots;
+	private String spawnLabel;
 	/** Each farming site's patches as Time Tracking last saved them; null while farming status is off. */
 	private volatile Map<Farming.Site, List<Farming.Reading>> farming;
 	/** The pin a right-click menu is for, or null. */
@@ -568,6 +569,7 @@ final class MapPainter
 			{
 				spawnHovered = spawn.getMark();
 				spawnDots = SearchSpots.layer("spawns", spawnHovered.getTiles());
+				spawnLabel = SpawnMarks.label(spawnHovered);
 			}
 			drawLayer(g, view, area, spawnDots, -1);
 		}
@@ -647,7 +649,7 @@ final class MapPainter
 		{
 			SpawnMarks.Mark mark = spawn.getMark();
 			drawClickPreview(g, view, window, mark, () -> SpawnMarks.label(mark), () -> SpawnMarks.rows(mark));
-			drawTag(g, view, spawn.getBounds(), SpawnMarks.label(mark));
+			drawTag(g, view, spawn.getBounds(), spawnLabel);
 		}
 		if (box && !menuOpen)
 		{

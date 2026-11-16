@@ -12,6 +12,8 @@ import java.awt.Stroke;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Line2D;
 import java.awt.geom.Path2D;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import lombok.RequiredArgsConstructor;
 
 /**
@@ -26,12 +28,20 @@ public enum PlayerMarker
 	PIN("Pin"),
 	X("X");
 
+	/** The line styles by width: a handful, drawn with on every paint of the map and of its window. */
+	private static final Map<Float, Stroke> STROKES = new ConcurrentHashMap<>();
+
 	private final String label;
 
 	@Override
 	public String toString()
 	{
 		return label;
+	}
+
+	static Stroke stroke(float width)
+	{
+		return STROKES.computeIfAbsent(width, w -> new BasicStroke(w, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 	}
 
 	/**
@@ -41,7 +51,7 @@ public enum PlayerMarker
 	void draw(Graphics2D g, double cx, double cy, double scale, Color color, float width)
 	{
 		Stroke stroke = g.getStroke();
-		g.setStroke(new BasicStroke(width, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+		g.setStroke(stroke(width));
 		g.setColor(color);
 		// the dot in the middle grows with the line, so the dark edge pass rims it too
 		double dot = 3.5 * scale + (width - 2.5) / 2;
@@ -68,7 +78,7 @@ public enum PlayerMarker
 			case X:
 				// two thick crossed bars, their middle on the spot
 				double arm = 7 * scale;
-				g.setStroke(new BasicStroke(width + 2.5f * (float) scale, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+				g.setStroke(stroke(width + 2.5f * (float) scale));
 				g.draw(new Line2D.Double(cx - arm, cy - arm, cx + arm, cy + arm));
 				g.draw(new Line2D.Double(cx - arm, cy + arm, cx + arm, cy - arm));
 				break;

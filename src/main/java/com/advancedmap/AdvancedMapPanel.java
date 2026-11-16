@@ -51,9 +51,11 @@ class AdvancedMapPanel extends PluginPanel
 	private final AdvancedMapPlugin plugin;
 	private final JButton open = new JButton();
 	private final JLabel saved = new JLabel();
+	/** Names the hotkey as it is set now: it kept the key of when the plugin started (the stress test, 2026-11-15). */
+	private final JLabel keys = text("");
 	private final Timer refresh;
 
-	AdvancedMapPanel(AdvancedMapPlugin plugin, String keyName)
+	AdvancedMapPanel(AdvancedMapPlugin plugin)
 	{
 		this.plugin = plugin;
 		setLayout(new BorderLayout());
@@ -88,7 +90,7 @@ class AdvancedMapPanel extends PluginPanel
 		});
 		content.add(left(open));
 		content.add(Box.createVerticalStrut(8));
-		content.add(left(text(keyName + " also opens and closes it, and Escape closes it.")));
+		content.add(left(keys));
 		content.add(Box.createVerticalStrut(8));
 		content.add(left(text("The three lines at the map's top left open its menu: how the map works, your markers"
 			+ " and hidden icons, settings, what's new and building the map again.")));
@@ -186,6 +188,7 @@ class AdvancedMapPanel extends PluginPanel
 	private void update()
 	{
 		open.setText(plugin.isOpen() ? "Close the map" : "Open the map");
+		keys.setText(wrap(plugin.toggleKey() + " also opens and closes it, and Escape closes it."));
 		saved.setText(wrap(plugin.savedMapStatus()));
 	}
 

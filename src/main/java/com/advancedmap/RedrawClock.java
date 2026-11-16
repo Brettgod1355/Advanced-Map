@@ -36,7 +36,7 @@ final class RedrawClock
 	 */
 	boolean due(int touches, int changes, Point mouse, long now)
 	{
-		if (touches != this.touches || changes != this.changes)
+		if (touches != this.touches)
 		{
 			return true;
 		}
@@ -45,7 +45,9 @@ final class RedrawClock
 			this.mouse = mouse == null ? null : new Point(mouse);
 			movedAt = now;
 		}
-		long rate = now - movedAt < SETTLE_NANOS ? FAST_NANOS : SLOW_NANOS;
+		// pictures arrive faster than the game draws frames while regions are first drawn: painted at the pointer's
+		// rate, where each one at once meant a whole paint on every frame (the stress test, 2026-11-15)
+		long rate = changes != this.changes || now - movedAt < SETTLE_NANOS ? FAST_NANOS : SLOW_NANOS;
 		return now - paintedAt >= rate;
 	}
 
