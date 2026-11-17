@@ -323,13 +323,13 @@ public class MapPainterTest
 		assertTrue(url, url.contains("&body=Where%3A+3222") && url.contains("Advanced+Map+" + WhatsNew.VERSION));
 		// a marker's own menu has none: it is the player's
 		MapPins.Pin pin = new MapPins.Pin(new WorldPoint(3222, 3218, 0), null, new MapPins.Marker("m", new WorldPoint(
-			3222, 3218, 0), MarkerIcons.Design.values()[0], 0, "", ""), "", "", null, false);
+			3222, 3218, 0), MarkerIcons.Design.values()[0], 0, "", ""), "", "", null, false, null);
 		assertTrue(MapPainter.menuEntries(tile, settings(RoutingPlugin.NONE), pin).stream()
 			.noneMatch(e -> e.getAction() == MapPainter.Action.REPORT));
 		// another plugin's pin (Sailing's charting spot) is a spot like any other: the owner found it offered only the
 		// route (2026-11-07)
 		MapPins.Pin other = new MapPins.Pin(new WorldPoint(3222, 3218, 0), new BufferedImage(8, 8,
-			BufferedImage.TYPE_INT_ARGB), null, "Charting spot", "Current duck", null, false);
+			BufferedImage.TYPE_INT_ARGB), null, "Charting spot", "Current duck", null, false, null);
 		List<MapPainter.MenuEntry> onOther = MapPainter.menuEntries(tile, settings(RoutingPlugin.SHORTEST_PATH), other);
 		assertTrue(onOther.stream().anyMatch(e -> e.getAction() == MapPainter.Action.REPORT));
 		assertTrue(onOther.stream().anyMatch(e -> e.getAction() == MapPainter.Action.ADD_MARKER));

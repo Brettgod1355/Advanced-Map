@@ -86,8 +86,8 @@ public class MapPinsTest
 		// the Sailing plugin marks hundreds of charting spots: zoomed out to the whole world they would cover it
 		MapPins pins = new MapPins();
 		BufferedImage picture = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
-		MapPins.Pin chart = new MapPins.Pin(new WorldPoint(3222, 3218, 0), picture, null, "Charting spot", "", null, false);
-		MapPins.Pin clue = new MapPins.Pin(new WorldPoint(3222, 3218, 0), picture, null, "Clue", "", null, true);
+		MapPins.Pin chart = new MapPins.Pin(new WorldPoint(3222, 3218, 0), picture, null, "Charting spot", "", null, false, null);
+		MapPins.Pin clue = new MapPins.Pin(new WorldPoint(3222, 3218, 0), picture, null, "Clue", "", null, true, null);
 		pins.setOthers(Arrays.asList(chart, clue));
 		MapViewport.View far = new MapViewport.View(3222.5, 3218.5, MapIcons.ICON_ZOOM / 2, 800, 600);
 		List<MapPins.Shown> shown = pins.visible(far, MapArea.SURFACE, 0, 100, false);
@@ -102,8 +102,8 @@ public class MapPinsTest
 	{
 		MapPins pins = new MapPins();
 		BufferedImage arrow = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
-		MapPins.Pin clue = new MapPins.Pin(new WorldPoint(3300, 3218, 0), arrow, null, "Clue", "Dig here", null, true);
-		MapPins.Pin other = new MapPins.Pin(new WorldPoint(3300, 3218, 0), arrow, null, "Far", "", null, false);
+		MapPins.Pin clue = new MapPins.Pin(new WorldPoint(3300, 3218, 0), arrow, null, "Clue", "Dig here", null, true, null);
+		MapPins.Pin other = new MapPins.Pin(new WorldPoint(3300, 3218, 0), arrow, null, "Far", "", null, false, null);
 		pins.setOthers(Arrays.asList(clue, other));
 		MapViewport.View view = new MapViewport.View(3222.5, 3218.5, 4, 200, 200);
 		List<MapPins.Shown> shown = pins.visible(view, MapArea.SURFACE, 0, 100, false);
@@ -130,7 +130,7 @@ public class MapPinsTest
 			{
 				WorldPoint far = new WorldPoint(3222 + (int) (Math.cos(Math.toRadians(angle)) * 300),
 					3218 + (int) (Math.sin(Math.toRadians(angle)) * 300), 0);
-				pins.setOthers(Collections.singletonList(new MapPins.Pin(far, picture, null, "Clue", "", far, true)));
+				pins.setOthers(Collections.singletonList(new MapPins.Pin(far, picture, null, "Clue", "", far, true, null)));
 				MapPins.Shown shown = pins.visible(view, MapArea.SURFACE, 0, 100, window).get(0);
 				Rectangle at = shown.getBounds();
 				assertTrue(shown.isAtEdge());
@@ -144,12 +144,12 @@ public class MapPinsTest
 		}
 		// straight above: right under the top row, not further in
 		WorldPoint north = new WorldPoint(3222, 3800, 0);
-		pins.setOthers(Collections.singletonList(new MapPins.Pin(north, picture, null, "Clue", "", north, true)));
+		pins.setOthers(Collections.singletonList(new MapPins.Pin(north, picture, null, "Clue", "", north, true, null)));
 		assertEquals(MapPainter.buttons(800, 600, false).get(MapPainter.Button.MENU).y + MapPainter.BUTTON_HEIGHT + 2,
 			pins.visible(view, MapArea.SURFACE, 0, 100, false).get(0).getBounds().y);
 		// a pin in view under a button is where its tile is: only one kept at the edge is moved
 		WorldPoint inView = new WorldPoint((int) view.worldX(400), (int) view.worldY(20), 0);
-		pins.setOthers(Collections.singletonList(new MapPins.Pin(inView, picture, null, "Clue", "", inView, true)));
+		pins.setOthers(Collections.singletonList(new MapPins.Pin(inView, picture, null, "Clue", "", inView, true, null)));
 		MapPins.Shown under = pins.visible(view, MapArea.SURFACE, 0, 100, false).get(0);
 		assertFalse(under.isAtEdge());
 		assertTrue(under.getBounds().y < 36);
@@ -166,9 +166,9 @@ public class MapPinsTest
 		WorldPoint far = new WorldPoint(3000, 3500, 0);
 		// nearest first, as the plugin sorts them; a clue with two spots, and Quest Helper's step
 		List<MapPins.Pin> spots = Arrays.asList(
-			new MapPins.Pin(near, picture, null, "Clue Scroll", "", near, true),
-			new MapPins.Pin(further, picture, null, "Quest Helper", "", further, true),
-			new MapPins.Pin(far, picture, null, "Clue Scroll", "", far, true));
+			new MapPins.Pin(near, picture, null, "Clue Scroll", "", near, true, null),
+			new MapPins.Pin(further, picture, null, "Quest Helper", "", further, true, null),
+			new MapPins.Pin(far, picture, null, "Clue Scroll", "", far, true, null));
 		// the map closed, or nothing shown yet: the nearest
 		assertEquals(0, AdvancedMapPlugin.nextTarget(spots, false, spots.get(1)));
 		assertEquals(0, AdvancedMapPlugin.nextTarget(spots, true, null));
@@ -181,13 +181,13 @@ public class MapPinsTest
 		// the spot shown last is gone (the clue moved on): the nearest
 		WorldPoint gone = new WorldPoint(2000, 3000, 0);
 		assertEquals(0, AdvancedMapPlugin.nextTarget(spots, true,
-			new MapPins.Pin(gone, picture, null, "Clue Scroll", "", gone, true)));
+			new MapPins.Pin(gone, picture, null, "Clue Scroll", "", gone, true, null)));
 		// the same spot read again is a new pin with another picture (Quest Helper turns its arrow): still it
 		assertEquals(2, AdvancedMapPlugin.nextTarget(spots, true, new MapPins.Pin(further,
-			new BufferedImage(5, 5, BufferedImage.TYPE_INT_ARGB), null, "Quest Helper", "", further, true)));
+			new BufferedImage(5, 5, BufferedImage.TYPE_INT_ARGB), null, "Quest Helper", "", further, true, null)));
 		// two plugins' spots on one tile and floor, and a third: the round reaches all three
 		List<MapPins.Pin> stacked = Arrays.asList(spots.get(0),
-			new MapPins.Pin(near, picture, null, "Quest Helper", "", near, true), spots.get(2));
+			new MapPins.Pin(near, picture, null, "Quest Helper", "", near, true, null), spots.get(2));
 		assertEquals(1, AdvancedMapPlugin.nextTarget(stacked, true, stacked.get(0)));
 		assertEquals(2, AdvancedMapPlugin.nextTarget(stacked, true, stacked.get(1)));
 		assertEquals(0, AdvancedMapPlugin.nextTarget(stacked, true, stacked.get(2)));
@@ -205,6 +205,13 @@ public class MapPinsTest
 		assertTrue(AdvancedMapPlugin.apart(sewers, varrock) < AdvancedMapPlugin.apart(falador, varrock));
 		assertEquals(248, AdvancedMapPlugin.apart(falador, varrock));
 		assertEquals(0, AdvancedMapPlugin.apart(varrock, varrock));
+	}
+
+	private static Rectangle centered(WorldPoint spot, BufferedImage picture, MapViewport.View view)
+	{
+		MapPins pins = new MapPins();
+		pins.setOthers(Collections.singletonList(AdvancedMapPlugin.pinOf(new WorldMapPoint(spot, picture))));
+		return pins.visible(view, MapArea.SURFACE, 0, 100, false).get(0).getBounds();
 	}
 
 	@Test
@@ -249,6 +256,24 @@ public class MapPinsTest
 				assertEquals(name, spot.getY(), (int) after.centerY);
 			}
 		}
+		// the clue's arrow stands with its tip on the spot (its image point, the bottom middle), as on RuneLite's map,
+		// not with its middle on it; kept at the edge it is centered there as before
+		WorldMapPoint arrow = new WorldMapPoint(spot, new BufferedImage(32, 39, BufferedImage.TYPE_INT_ARGB));
+		arrow.setSnapToEdge(true);
+		arrow.setJumpOnClick(true);
+		arrow.setImagePoint(new net.runelite.api.Point(16, 39));
+		MapPins tip = new MapPins();
+		tip.setOthers(Collections.singletonList(AdvancedMapPlugin.pinOf(arrow)));
+		MapViewport.View around = new MapViewport.View(spot.getX() + 0.5, spot.getY() + 0.5, 4, 800, 600);
+		Rectangle onSpot = tip.visible(around, MapArea.SURFACE, 0, 100, false).get(0).getBounds();
+		assertEquals(new Rectangle(400 - 16, 300 - 39, 32, 39), onSpot);
+		MapViewport.View away = new MapViewport.View(spot.getX() + 400.5, spot.getY() + 0.5, 4, 800, 600);
+		MapPins.Shown atEdge = tip.visible(away, MapArea.SURFACE, 0, 100, false).get(0);
+		assertTrue(atEdge.isAtEdge());
+		assertEquals(300, (int) atEdge.getBounds().getCenterY());
+		// a picture with no image point is centered on its tile
+		assertEquals(new Rectangle(400 - 13, 300 - 13, 26, 26), centered(spot, picture, around));
+
 		// a marker that asks for no jump has none
 		assertNull(AdvancedMapPlugin.pinOf(new WorldMapPoint(spot, picture)).getJump());
 	}
@@ -311,26 +336,26 @@ public class MapPinsTest
 		MapViewport.View wide = new MapViewport.View(2412.5, 3420.5, MapViewport.MIN_ZOOM, 800, 600);
 		assertTrue(wide.screenY(zanaris.getY()) > 0);
 		MapPins far = new MapPins();
-		far.setOthers(Collections.singletonList(new MapPins.Pin(zanaris, picture, null, "Clue", "", zanaris, true)));
+		far.setOthers(Collections.singletonList(new MapPins.Pin(zanaris, picture, null, "Clue", "", zanaris, true, null)));
 		MapPins.Shown top = far.visible(wide, MapArea.SURFACE, 0, 100, false).get(0);
 		assertTrue(top.isAtEdge());
 		assertEquals(38, top.getBounds().y);
 		// and from the underground map a surface spot is at the bottom edge
-		far.setOthers(Collections.singletonList(new MapPins.Pin(upstairs, picture, null, "Clue", "", upstairs, true)));
+		far.setOthers(Collections.singletonList(new MapPins.Pin(upstairs, picture, null, "Clue", "", upstairs, true, null)));
 		MapPins.Shown bottom = far.visible(new MapViewport.View(2900.5, 9800.5, 4, 800, 600), MapArea.UNDERGROUND, 0,
 			100, false).get(0);
 		assertEquals(600 - MapPainter.BAR_ROOM, bottom.getBounds().y + bottom.getBounds().height);
 
 		// one kept at the edge that a click does not jump to stays on its own floor and map: nothing would take
 		// the player there
-		far.setOthers(Collections.singletonList(new MapPins.Pin(upstairs, picture, null, "Far", "", null, true)));
+		far.setOthers(Collections.singletonList(new MapPins.Pin(upstairs, picture, null, "Far", "", null, true, null)));
 		assertTrue(far.visible(new MapViewport.View(3222.5, 3218.5, 4, 800, 600), MapArea.SURFACE, 0, 100, false)
 			.isEmpty());
 
 		// a pin that is not kept at the edge stays on its own floor and map
 		MapPins pins = new MapPins();
-		pins.setOthers(Arrays.asList(new MapPins.Pin(upstairs, picture, null, "Far", "", null, false),
-			new MapPins.Pin(underground, picture, null, "Far", "", null, false)));
+		pins.setOthers(Arrays.asList(new MapPins.Pin(upstairs, picture, null, "Far", "", null, false, null),
+			new MapPins.Pin(underground, picture, null, "Far", "", null, false, null)));
 		assertTrue(pins.visible(new MapViewport.View(2900.5, 3500.5, 4, 800, 600), MapArea.SURFACE, 0, 100, false)
 			.isEmpty());
 	}
@@ -361,7 +386,7 @@ public class MapPinsTest
 						WorldPoint far = new WorldPoint(3222 + (int) (Math.cos(Math.toRadians(angle)) * 400),
 							3218 + (int) (Math.sin(Math.toRadians(angle)) * 400), 0);
 						pins.setOthers(Collections.singletonList(new MapPins.Pin(far, picture, null, "Clue", "", far,
-							true)));
+							true, null)));
 						List<Rectangle> drawn = new java.util.ArrayList<>();
 						for (MapPins.Shown each : pins.visible(view, MapArea.SURFACE, 0, 100, window))
 						{

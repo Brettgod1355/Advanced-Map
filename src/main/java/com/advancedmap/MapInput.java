@@ -558,7 +558,7 @@ class MapInput implements MouseListener, MouseWheelListener, KeyListener
 	 * Keys held with Ctrl, Alt or Meta stay shortcuts (Ctrl+M closes the map) even while typing a search. AltGr, which
 	 * Windows reports as Ctrl and Alt together, types "@" and accented letters on many keyboards: that is typing.
 	 */
-	private static boolean hasShortcutKey(KeyEvent e)
+	static boolean hasShortcutKey(KeyEvent e)
 	{
 		boolean altGraph = e.isAltGraphDown() || e.isControlDown() && e.isAltDown();
 		return !altGraph && (e.isControlDown() || e.isAltDown()) || e.isMetaDown();

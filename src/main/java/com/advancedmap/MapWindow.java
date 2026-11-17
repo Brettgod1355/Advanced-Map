@@ -392,22 +392,30 @@ final class MapWindow extends JFrame
 				@Override
 				public void keyPressed(KeyEvent e)
 				{
-					if (plugin.typing() && e.getKeyCode() != KeyEvent.VK_ESCAPE)
+					// a key with Ctrl or Alt is a shortcut, not typed into the box, as over the game
+					if (plugin.typing() && e.getKeyCode() != KeyEvent.VK_ESCAPE && !MapInput.hasShortcutKey(e))
 					{
 						plugin.typingKey(e.getKeyCode());
 						repaint();
 					}
 					else
 					{
-						// the clue and quest key: RuneLite's key listeners hear the game's keys only
-						plugin.targetKey.keyPressed(e);
+						plugin.windowKey(e);
 					}
 				}
 
 				@Override
 				public void keyReleased(KeyEvent e)
 				{
-					plugin.targetKey.keyReleased(e);
+					plugin.windowKey(e);
+				}
+			});
+			addFocusListener(new java.awt.event.FocusAdapter()
+			{
+				@Override
+				public void focusLost(java.awt.event.FocusEvent e)
+				{
+					plugin.windowKey(null);
 				}
 			});
 		}

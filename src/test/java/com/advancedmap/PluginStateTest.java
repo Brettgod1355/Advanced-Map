@@ -85,7 +85,7 @@ public class PluginStateTest
 		plugin.sideList().open("Fairy ring", java.util.Collections.singletonList(
 			new SideList.Row("AIQ", null, null, null, new WorldPoint(2996, 3114, 0), null)), "ring");
 		plugin.pins().select(new MapPins.Pin(new WorldPoint(3222, 3218, 0), null, null, "Home", "Your marker", null,
-			false));
+			false, null));
 		plugin.search().type('v', java.util.Collections.emptyList(), null);
 		assertTrue(plugin.sideListOpen());
 		assertEquals("v", plugin.search().query());

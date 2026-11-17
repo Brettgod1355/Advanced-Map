@@ -128,7 +128,7 @@ final class YourPlaces
 		House house = HOUSES.get(client.getVarbitValue(VarbitID.POH_HOUSE_LOCATION));
 		if (house != null)
 		{
-			out.add(new MapPins.Pin(house.portal, HOUSE, null, "Your house", "House portal, " + house.town, null, false));
+			out.add(new MapPins.Pin(house.portal, HOUSE, null, "Your house", "House portal, " + house.town, null, false, null));
 		}
 		List<int[]> docks = new ArrayList<>();
 		for (List<int[]> region : SAILING_ICONS.values())
@@ -156,7 +156,7 @@ final class YourPlaces
 				String type = text(client, DBTableID.SailingBoat.ID, DBTableID.SailingBoat.COL_TYPE_ID,
 					client.getVarbitValue(boat[1]), DBTableID.SailingBoat.COL_NAME);
 				out.add(new MapPins.Pin(at, BOAT, null, "Your boat", (type == null ? "" : type + ", ")
-					+ "moored at " + dock, null, false));
+					+ "moored at " + dock, null, false, null));
 			}
 		}
 		return out;

@@ -188,8 +188,7 @@ public class AdvancedMapPlugin extends Plugin
 	private MapOverlay overlay;
 	private MapInput input;
 	private HotkeyListener hotkey;
-	/** The clue and quest key; the map's own window passes its keys on, which RuneLite's listeners do not hear. */
-	HotkeyListener targetKey;
+	private HotkeyListener targetKey;
 	private NavigationButton button;
 	/** Open over the game view. */
 	private volatile boolean mapOpen;
@@ -670,7 +669,7 @@ public class AdvancedMapPlugin extends Plugin
 		// as on RuneLite's world map
 		WorldPoint jump = point.getTarget() != null ? point.getTarget() : point.getWorldPoint();
 		return new MapPins.Pin(point.getWorldPoint(), point.getImage(), null, name, point.getTooltip(),
-			point.isJumpOnClick() ? jump : null, point.isSnapToEdge());
+			point.isJumpOnClick() ? jump : null, point.isSnapToEdge(), point.getImagePoint());
 	}
 
 	/** Each farming site's patches as Time Tracking saved them for this account. */
@@ -871,6 +870,31 @@ public class AdvancedMapPlugin extends Plugin
 	static boolean isSpot(boolean jumps, String markerClass)
 	{
 		return jumps && !markerClass.startsWith("net.runelite.client.plugins.party.");
+	}
+
+	/**
+	 * A key of the map's own window, which RuneLite's key listeners do not hear, for the clue and quest key; null
+	 * when the window loses the keyboard (a key held then is not owed a release). Nothing once the plugin stopped.
+	 */
+	void windowKey(KeyEvent e)
+	{
+		HotkeyListener key = targetKey;
+		if (key == null)
+		{
+			return;
+		}
+		if (e == null)
+		{
+			key.focusLost();
+		}
+		else if (e.getID() == KeyEvent.KEY_PRESSED)
+		{
+			key.keyPressed(e);
+		}
+		else
+		{
+			key.keyReleased(e);
+		}
 	}
 
 	/** The spot the menu or the key showed last: the key goes on from it. Client thread. */

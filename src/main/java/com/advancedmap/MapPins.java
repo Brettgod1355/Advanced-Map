@@ -61,6 +61,8 @@ final class MapPins
 		WorldPoint jump;
 		/** Kept at the screen's edge when its tile is off screen. */
 		boolean snap;
+		/** The point of another plugin's picture that stands on the tile (an arrow's tip); null for its middle. */
+		net.runelite.api.Point anchor;
 	}
 
 	@Value
@@ -182,7 +184,7 @@ final class MapPins
 		List<Pin> out = new ArrayList<>();
 		for (Marker marker : shown())
 		{
-			out.add(new Pin(marker.getPoint(), null, marker, marker.getName(), "Your marker", null, false));
+			out.add(new Pin(marker.getPoint(), null, marker, marker.getName(), "Your marker", null, false, null));
 		}
 		out.addAll(others);
 		return out;
@@ -318,6 +320,12 @@ final class MapPins
 			// a marker's tip (a pin's point, a flag's pole) stands on the tile; another plugin's picture is centered
 			int x = (int) Math.round(sx - width / 2.0);
 			int y = (int) Math.round(pin.getMarker() != null ? sy - height : sy - height / 2.0);
+			if (pin.getAnchor() != null && !(off && pin.isSnap()))
+			{
+				// as RuneLite's world map draws it: a clue's arrow with its tip on the spot, not its middle
+				x = (int) Math.round(sx) - pin.getAnchor().getX();
+				y = (int) Math.round(sy) - pin.getAnchor().getY();
+			}
 			Rectangle bounds = new Rectangle(x, y, width, height);
 			if (off && pin.isSnap())
 			{

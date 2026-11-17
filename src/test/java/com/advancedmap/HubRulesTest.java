@@ -54,10 +54,12 @@ public class HubRulesTest
 		{"\\bToolkit\\b(?!\\.getDefaultToolkit\\(\\)\\.getSystemClipboard\\(\\))",
 			"no JVM-wide hooks through the Toolkit (shared rules); only its system clipboard"},
 		{"java\\.awt\\.Robot|\\.dispatchEvent\\(", "no injected input (Jagex rules, Hub wiki)"},
-		// ClientUI only for requestFocus(), which a reviewer accepted for giving the game the keyboard back
-		// (plugin-hub#17431; owner 2026-11-17); anything else of it still fails
-		{"\\b[cC]lientUI\\.(?!requestFocus\\(\\))|forceFocus\\(|setExtendedState\\(|toFront\\(|setAlwaysOnTop\\(",
-			"no manipulation of the client window (Hub wiki); only ClientUI.requestFocus()"},
+		// ClientUI only as the one injected field and its one call, requestFocus(), which a reviewer accepted for
+		// giving the game the keyboard back (plugin-hub#17431; owner 2026-11-17): any other mention of the type or use
+		// of the field fails, on one line or wrapped
+		{"\\bClientUI\\b(?! clientUI;)|forceFocus\\(|setExtendedState\\(|toFront\\(|setAlwaysOnTop\\(",
+			"no manipulation of the client window (Hub wiki)"},
+		{"\\bclientUI\\b(?!;|\\.requestFocus\\(\\);)", "ClientUI only for requestFocus() (reviewer, plugin-hub#17431)"},
 		{"KeyboardFocusManager", "KeyboardFocusManager is not allowed (reviewer, plugin-hub#17279)"},
 		{"addAWTEventListener", "JVM-wide input hooks are not allowed; use KeyManager (shared rules)"},
 		{"System\\.(out|err)\\.", "system i/o, use a logger instead (review bot, plugin-hub#17265)"},
