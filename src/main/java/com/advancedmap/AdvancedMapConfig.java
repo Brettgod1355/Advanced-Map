@@ -123,11 +123,23 @@ public interface AdvancedMapConfig extends Config
 		name = "Open or close the map",
 		description = "The key that opens the map, and closes it again. Escape closes it too. Ctrl+M takes the place"
 			+ " of the game's own world map hotkey; pick another key here to keep the game's.",
-		position = 0
+		position = -1
 	)
 	default Keybind toggleKey()
 	{
 		return new Keybind(KeyEvent.VK_M, InputEvent.CTRL_DOWN_MASK);
+	}
+
+	@ConfigItem(
+		keyName = "targetKey",
+		name = "Show clue or quest spot",
+		description = "Opens the map on your clue scroll's spot or Quest Helper's next step: the nearest first, press"
+			+ " again for the next. Also in the minimap's and the world map orb's right-click menu.",
+		position = 0
+	)
+	default Keybind targetKey()
+	{
+		return Keybind.NOT_SET;
 	}
 
 	@ConfigItem(
@@ -136,7 +148,7 @@ public interface AdvancedMapConfig extends Config
 		description = "Add \"Open Advanced Map\" to the right-click menu of the world map orb by the minimap, right"
 			+ " under the game's own world map. Only matters with \"World map orb opens Advanced Map\" off: with that"
 			+ " on, the entry is the orb's left click.",
-		position = -2
+		position = -3
 	)
 	default boolean orbMenu()
 	{
@@ -148,7 +160,7 @@ public interface AdvancedMapConfig extends Config
 		name = "World map orb opens Advanced Map",
 		description = "Left-click the world map orb to open Advanced Map. The game's own world map stays in the orb's"
 			+ " right-click menu. Turn this off to have the orb open the game's map again.",
-		position = -1
+		position = -2
 	)
 	default boolean orbLeftClick()
 	{

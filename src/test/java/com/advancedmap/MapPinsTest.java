@@ -156,6 +156,31 @@ public class MapPinsTest
 	}
 
 	@Test
+	public void theKeyGoesRoundTheSpotsOtherPluginsPointTo()
+	{
+		// the owner, 2026-11-17: one key shows the clue's and Quest Helper's spots, "the nearest one and then
+		// clicking again it would go to the other one"
+		BufferedImage picture = new BufferedImage(10, 10, BufferedImage.TYPE_INT_ARGB);
+		WorldPoint near = new WorldPoint(3200, 3200, 0);
+		WorldPoint further = new WorldPoint(3300, 3200, 0);
+		WorldPoint far = new WorldPoint(3000, 3500, 0);
+		// nearest first, as the plugin sorts them; a clue with two spots, and Quest Helper's step
+		List<MapPins.Pin> spots = Arrays.asList(
+			new MapPins.Pin(near, picture, null, "Clue Scroll", "", near, true),
+			new MapPins.Pin(further, picture, null, "Quest Helper", "", further, true),
+			new MapPins.Pin(far, picture, null, "Clue Scroll", "", far, true));
+		// the map closed, or open somewhere else: the nearest
+		assertEquals(0, AdvancedMapPlugin.nextTarget(spots, false, 3200, 3200));
+		assertEquals(0, AdvancedMapPlugin.nextTarget(spots, true, 3100, 3100));
+		// open on one of them: the next, and round to the first again
+		assertEquals(1, AdvancedMapPlugin.nextTarget(spots, true, 3200, 3200));
+		assertEquals(2, AdvancedMapPlugin.nextTarget(spots, true, 3300, 3200));
+		assertEquals(0, AdvancedMapPlugin.nextTarget(spots, true, 3000, 3500));
+		// one spot: it again
+		assertEquals(0, AdvancedMapPlugin.nextTarget(spots.subList(0, 1), true, 3200, 3200));
+	}
+
+	@Test
 	public void anotherPluginsWorldMapPointBecomesAPin()
 	{
 		BufferedImage image = new BufferedImage(10, 10, BufferedImage.TYPE_INT_ARGB);
