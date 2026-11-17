@@ -155,6 +155,11 @@ public class MapPinsTest
 		assertTrue(under.getBounds().y < 36);
 	}
 
+	private static JumpHistory.Place looking(int x, int y, int plane)
+	{
+		return new JumpHistory.Place(MapArea.of(y), plane, x, y, 4);
+	}
+
 	@Test
 	public void theKeyGoesRoundTheSpotsOtherPluginsPointTo()
 	{
@@ -170,14 +175,27 @@ public class MapPinsTest
 			new MapPins.Pin(further, picture, null, "Quest Helper", "", further, true),
 			new MapPins.Pin(far, picture, null, "Clue Scroll", "", far, true));
 		// the map closed, or open somewhere else: the nearest
-		assertEquals(0, AdvancedMapPlugin.nextTarget(spots, false, 3200, 3200));
-		assertEquals(0, AdvancedMapPlugin.nextTarget(spots, true, 3100, 3100));
+		assertEquals(0, AdvancedMapPlugin.nextTarget(spots, false, looking(3200, 3200, 0)));
+		assertEquals(0, AdvancedMapPlugin.nextTarget(spots, true, looking(3100, 3100, 0)));
 		// open on one of them: the next, and round to the first again
-		assertEquals(1, AdvancedMapPlugin.nextTarget(spots, true, 3200, 3200));
-		assertEquals(2, AdvancedMapPlugin.nextTarget(spots, true, 3300, 3200));
-		assertEquals(0, AdvancedMapPlugin.nextTarget(spots, true, 3000, 3500));
+		assertEquals(1, AdvancedMapPlugin.nextTarget(spots, true, looking(3200, 3200, 0)));
+		assertEquals(2, AdvancedMapPlugin.nextTarget(spots, true, looking(3300, 3200, 0)));
+		assertEquals(0, AdvancedMapPlugin.nextTarget(spots, true, looking(3000, 3500, 0)));
 		// one spot: it again
-		assertEquals(0, AdvancedMapPlugin.nextTarget(spots.subList(0, 1), true, 3200, 3200));
+		assertEquals(0, AdvancedMapPlugin.nextTarget(spots.subList(0, 1), true, looking(3200, 3200, 0)));
+		// two spots on one tile, a floor apart, and a third: the round reaches all three
+		WorldPoint above = new WorldPoint(3200, 3200, 1);
+		List<MapPins.Pin> stacked = Arrays.asList(spots.get(0),
+			new MapPins.Pin(above, picture, null, "Quest Helper", "", above, true), spots.get(2));
+		assertEquals(1, AdvancedMapPlugin.nextTarget(stacked, true, looking(3200, 3200, 0)));
+		assertEquals(2, AdvancedMapPlugin.nextTarget(stacked, true, looking(3200, 3200, 1)));
+
+		// a party member's marker jumps on a click too (RuneLite's Party plugin): not a spot a plugin sends you to
+		assertTrue(AdvancedMapPlugin.isSpot(spots.get(0),
+			"net.runelite.client.plugins.cluescrolls.ClueScrollWorldMapPoint"));
+		assertTrue(AdvancedMapPlugin.isSpot(spots.get(1), "com.questhelper.tools.QuestHelperWorldMapPoint"));
+		assertFalse(AdvancedMapPlugin.isSpot(spots.get(0), "net.runelite.client.plugins.party.PartyWorldMapPoint"));
+		assertFalse(AdvancedMapPlugin.isSpot(new MapPins.Pin(near, picture, null, "Farm", "", null, false), "x.Y"));
 	}
 
 	@Test

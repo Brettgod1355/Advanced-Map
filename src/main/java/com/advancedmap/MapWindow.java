@@ -397,6 +397,17 @@ final class MapWindow extends JFrame
 						plugin.typingKey(e.getKeyCode());
 						repaint();
 					}
+					else
+					{
+						// the clue and quest key: RuneLite's key listeners hear the game's keys only
+						plugin.targetKey.keyPressed(e);
+					}
+				}
+
+				@Override
+				public void keyReleased(KeyEvent e)
+				{
+					plugin.targetKey.keyReleased(e);
 				}
 			});
 		}

@@ -187,7 +187,8 @@ public class AdvancedMapPlugin extends Plugin
 	private MapOverlay overlay;
 	private MapInput input;
 	private HotkeyListener hotkey;
-	private HotkeyListener targetKey;
+	/** The clue and quest key; the map's own window passes its keys on, which RuneLite's listeners do not hear. */
+	HotkeyListener targetKey;
 	private NavigationButton button;
 	/** Open over the game view. */
 	private volatile boolean mapOpen;
@@ -324,8 +325,7 @@ public class AdvancedMapPlugin extends Plugin
 					List<MapPins.Pin> spots = targets();
 					if (!spots.isEmpty())
 					{
-						JumpHistory.Place at = lookingAt();
-						openMap(spot(spots.get(nextTarget(spots, isOpen(), (int) at.centerX, (int) at.centerY))), null);
+						show(spots.get(nextTarget(spots, isOpen(), lookingAt())));
 					}
 				});
 			}
@@ -520,6 +520,7 @@ public class AdvancedMapPlugin extends Plugin
 		overlay = null;
 		input = null;
 		hotkey = null;
+		targetKey = null;
 		button = null;
 	}
 
@@ -587,8 +588,11 @@ public class AdvancedMapPlugin extends Plugin
 		return yourPlaces;
 	}
 
-	/** Other plugins' world map markers as pins, read afresh; none with the setting off. Client thread. */
-	private List<MapPins.Pin> pluginPins()
+	/**
+	 * Other plugins' world map markers as pins, read afresh; none with the setting off. With {@code spots}, only
+	 * those a plugin sends the player to ({@link #isSpot}). Client thread.
+	 */
+	private List<MapPins.Pin> pluginPins(boolean spots)
 	{
 		List<MapPins.Pin> out = new ArrayList<>();
 		if (config.pluginMarkers())
@@ -597,7 +601,7 @@ public class AdvancedMapPlugin extends Plugin
 			worldMapPointManager.removeIf(point ->
 			{
 				MapPins.Pin pin = pinOf(point);
-				if (pin != null)
+				if (pin != null && (!spots || isSpot(pin, point.getClass().getName())))
 				{
 					out.add(pin);
 				}
@@ -613,7 +617,7 @@ public class AdvancedMapPlugin extends Plugin
 	 */
 	private void readExtras(long now)
 	{
-		List<MapPins.Pin> others = pluginPins();
+		List<MapPins.Pin> others = pluginPins(false);
 		if (config.yourPlaces())
 		{
 			others.addAll(yourPlaces());
@@ -758,6 +762,7 @@ public class AdvancedMapPlugin extends Plugin
 		Menu menu = client.getMenu();
 		MenuEntry[] entries = menu.getMenuEntries();
 		boolean orb = false;
+		boolean listed = false;
 		for (int i = 0; i < entries.length; i++)
 		{
 			if (ORB_TARGET.equals(entries[i].getTarget()))
@@ -768,13 +773,11 @@ public class AdvancedMapPlugin extends Plugin
 				}
 				return;
 			}
-			if (TARGET_OPTION.equals(entries[i].getOption()))
-			{
-				return;
-			}
+			// ours listed already: not twice, and the orb's own entry is still looked for
+			listed |= TARGET_OPTION.equals(entries[i].getOption());
 			orb |= ORB.contains(entries[i].getParam1());
 		}
-		if (orb || onMinimap())
+		if (!listed && (orb || onMinimap()))
 		{
 			// never the menu's top entry, which a left click takes (on the minimap that is "Cancel", as the click
 			// walks): under the orb's own entries, and under "Cancel" on the minimap, as Shortest Path's "Clear Path" is
@@ -788,7 +791,7 @@ public class AdvancedMapPlugin extends Plugin
 						.setOption(TARGET_OPTION)
 						.setTarget(ColorUtil.wrapWithColorTag(spot.getName(), JagexColors.MENU_TARGET))
 						.setType(MenuAction.RUNELITE)
-						.onClick(entry -> openMap(spot(spot), null));
+						.onClick(entry -> show(spot));
 				}
 			}
 		}
@@ -823,19 +826,49 @@ public class AdvancedMapPlugin extends Plugin
 
 	/**
 	 * Where other plugins point the player now (a clue scroll's spot, Quest Helper's next step): their world map
-	 * markers a click jumps to, read afresh (the map may be closed), the nearest first. None with "other plugins'
-	 * markers" off.
+	 * markers a click jumps to, the nearest first. Read afresh (the map may be closed), once a game tick: the menu
+	 * asks every frame the mouse is on the minimap. None with "other plugins' markers" off.
 	 */
 	private List<MapPins.Pin> targets()
 	{
-		List<MapPins.Pin> out = pluginPins();
-		out.removeIf(pin -> pin.getJump() == null);
-		WorldPoint here = lastSeen;
-		if (here != null)
+		int tick = client.getTickCount();
+		if (tick != spotsTick)
 		{
-			out.sort(java.util.Comparator.comparingInt(pin -> spot(pin).distanceTo2D(here)));
+			spotsTick = tick;
+			List<MapPins.Pin> out = pluginPins(true);
+			WorldPoint here = lastSeen;
+			if (here != null)
+			{
+				out.sort(java.util.Comparator.comparingInt(pin -> spot(pin).distanceTo2D(here)));
+			}
+			spots = out;
 		}
-		return out;
+		return spots;
+	}
+
+	private List<MapPins.Pin> spots = Collections.emptyList();
+	private int spotsTick = -1;
+
+	/**
+	 * True for a marker a plugin sends the player to: one a click jumps to. A party member's jumps too (RuneLite's
+	 * Party plugin) and is no such place.
+	 */
+	static boolean isSpot(MapPins.Pin pin, String markerClass)
+	{
+		return pin.getJump() != null && !markerClass.startsWith("net.runelite.client.plugins.party.");
+	}
+
+	/**
+	 * Shows a spot from the menu or the key: the map opened on it, or moved to it with a step back to where it was
+	 * (as a click on the icon leaves one).
+	 */
+	private void show(MapPins.Pin spot)
+	{
+		if (isOpen())
+		{
+			goTo(spot(spot));
+		}
+		openMap(spot(spot), null);
 	}
 
 	private static WorldPoint spot(MapPins.Pin pin)
@@ -844,12 +877,14 @@ public class AdvancedMapPlugin extends Plugin
 	}
 
 	/** Which spot the key shows: the one after the spot the open map is on, else the first (the nearest). */
-	static int nextTarget(List<MapPins.Pin> spots, boolean open, int centerX, int centerY)
+	static int nextTarget(List<MapPins.Pin> spots, boolean open, JumpHistory.Place looking)
 	{
 		for (int i = 0; open && i < spots.size(); i++)
 		{
 			WorldPoint at = spot(spots.get(i));
-			if (at.getX() == centerX && at.getY() == centerY)
+			// the floor too: two spots on one tile, a floor apart, are two steps of the round
+			if (at.getX() == (int) looking.centerX && at.getY() == (int) looking.centerY
+				&& at.getPlane() == looking.plane)
 			{
 				return (i + 1) % spots.size();
 			}
@@ -3359,6 +3394,8 @@ public class AdvancedMapPlugin extends Plugin
 				postState(true);
 				popUp();
 			}
+			// an open map moved to a spot: shown now, not at the next timed paint
+			touched();
 		});
 	}
 
