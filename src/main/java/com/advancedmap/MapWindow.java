@@ -382,7 +382,7 @@ final class MapWindow extends JFrame
 				@Override
 				public void keyTyped(KeyEvent e)
 				{
-					if (plugin.typing())
+					if (plugin.typing() && !MapInput.hasShortcutKey(e))
 					{
 						plugin.type(e.getKeyChar());
 						repaint();

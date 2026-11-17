@@ -320,14 +320,31 @@ public class AdvancedMapPlugin extends Plugin
 			@Override
 			public void hotkeyPressed()
 			{
+				targetDown = true;
 				clientThread.invokeLater(() ->
 				{
 					List<MapPins.Pin> spots = targets();
 					if (!spots.isEmpty())
 					{
-						show(spots.get(nextTarget(spots, isOpen(), shown)));
+						show(spots.get(nextTarget(spots, isOpen(), shown, lookingAt())));
 					}
 				});
+			}
+
+			@Override
+			public void hotkeyReleased()
+			{
+				targetDown = false;
+			}
+
+			@Override
+			public void focusLost()
+			{
+				// the game lost the keyboard, often to the map's own window the key just opened: the key is still
+				// down there, and its repeats in the window are not a second press
+				boolean down = targetDown;
+				super.focusLost();
+				targetDown = down;
 			}
 		};
 		// a tab in the sidebar: a button with no panel would go in the client's title bar instead
@@ -521,6 +538,7 @@ public class AdvancedMapPlugin extends Plugin
 		input = null;
 		hotkey = null;
 		targetKey = null;
+		shown = null;
 		button = null;
 	}
 
@@ -860,7 +878,8 @@ public class AdvancedMapPlugin extends Plugin
 	 */
 	static int apart(WorldPoint a, WorldPoint b)
 	{
-		return Math.max(Math.abs(a.getX() - b.getX()), Math.abs(a.getY() % 6400 - b.getY() % 6400));
+		return Math.max(Math.abs(a.getX() - b.getX()),
+			Math.abs(a.getY() % MapArea.UNDERGROUND_SHIFT - b.getY() % MapArea.UNDERGROUND_SHIFT));
 	}
 
 	/**
@@ -872,9 +891,13 @@ public class AdvancedMapPlugin extends Plugin
 		return jumps && !markerClass.startsWith("net.runelite.client.plugins.party.");
 	}
 
+	/** The clue and quest key is down, as far as its presses and releases tell. Swing thread. */
+	private boolean targetDown;
+
 	/**
 	 * A key of the map's own window, which RuneLite's key listeners do not hear, for the clue and quest key; null
-	 * when the window loses the keyboard (a key held then is not owed a release). Nothing once the plugin stopped.
+	 * when the window loses the keyboard (a key held then is not owed a release). A press while the key is still
+	 * down from the game (it opened this window, and repeats here) is not a new one. Nothing once the plugin stopped.
 	 */
 	void windowKey(KeyEvent e)
 	{
@@ -885,19 +908,24 @@ public class AdvancedMapPlugin extends Plugin
 		}
 		if (e == null)
 		{
+			targetDown = false;
 			key.focusLost();
 		}
-		else if (e.getID() == KeyEvent.KEY_PRESSED)
+		else if (e.getID() != KeyEvent.KEY_PRESSED)
+		{
+			if (config.targetKey().matches(e))
+			{
+				targetDown = false;
+			}
+			key.keyReleased(e);
+		}
+		else if (!targetDown)
 		{
 			key.keyPressed(e);
 		}
-		else
-		{
-			key.keyReleased(e);
-		}
 	}
 
-	/** The spot the menu or the key showed last: the key goes on from it. Client thread. */
+	/** The spot the menu or the key showed last: it tells two spots on one tile apart. Client thread. */
 	private MapPins.Pin shown;
 
 	/**
@@ -927,21 +955,25 @@ public class AdvancedMapPlugin extends Plugin
 	}
 
 	/**
-	 * Which spot the key shows: the first (the nearest), or with the map open the one after the spot shown last, if
-	 * that is still one. Told by the spot, not by where the map looks: two spots on one tile, or a spot the map
-	 * cannot center on, are steps of the round like any other.
+	 * Which spot the key shows: the first (the nearest), or with the map open on a spot the one after it. The spot
+	 * the map is on is told by where it looks, so a click on an icon, the locate button or a drag count; of several
+	 * on that tile it is the one named as the spot shown {@code last}, so each is a step of the round.
 	 */
-	static int nextTarget(List<MapPins.Pin> spots, boolean open, MapPins.Pin last)
+	static int nextTarget(List<MapPins.Pin> spots, boolean open, MapPins.Pin last, JumpHistory.Place looking)
 	{
-		for (int i = 0; open && last != null && i < spots.size(); i++)
+		int on = -1;
+		for (int i = 0; open && i < spots.size(); i++)
 		{
 			MapPins.Pin spot = spots.get(i);
-			if (spot.getJump().equals(last.getJump()) && spot.getName().equals(last.getName()))
+			WorldPoint at = spot(spot);
+			if (at.getX() == (int) looking.centerX && at.getY() == (int) looking.centerY
+				&& at.getPlane() == looking.plane
+				&& (on < 0 || last != null && spot.getName().equals(last.getName())))
 			{
-				return (i + 1) % spots.size();
+				on = i;
 			}
 		}
-		return 0;
+		return on < 0 ? 0 : (on + 1) % spots.size();
 	}
 
 	/** A menu with one entry moved to the top (the last one, which a left click takes); the others keep their order. */
