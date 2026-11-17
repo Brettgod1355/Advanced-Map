@@ -332,22 +332,25 @@ public class MapPinsTest
 		// the owner, 2026-11-17: "Can we fix the very small map overlap?" A view some 100 pixels high (a small window
 		// under Stretched Mode) has no room between the top row, the search box under it, the locate button and the
 		// bar: the icon and the arrow to the player are left out there, never drawn under or over a control
-		BufferedImage picture = new BufferedImage(26, 26, BufferedImage.TYPE_INT_ARGB);
 		MapPins pins = new MapPins();
 		int shown = 0;
 		int hidden = 0;
+		// a small square stand-in, and the Clue Scroll plugin's arrow as it is (32 by 39): taller than twice the 16
+		// pixels an edge icon is kept in, so its top is past the map's until it is moved
+		for (BufferedImage picture : new BufferedImage[]{new BufferedImage(26, 26, BufferedImage.TYPE_INT_ARGB),
+			new BufferedImage(32, 39, BufferedImage.TYPE_INT_ARGB)})
 		for (boolean window : new boolean[]{false, true})
 		{
-			for (int width = 100; width <= 420; width += 20)
+			for (int width : new int[]{100, 120, 160, 200, 260, 320, 420, 800, 1280})
 			{
-				for (int height = 60; height <= 300; height += 20)
+				for (int height : new int[]{60, 80, 100, 120, 140, 160, 200, 300, 600, 800})
 				{
 					MapViewport.View view = new MapViewport.View(3222.5, 3218.5, 4, width, height);
 					List<Rectangle> controls = MapPainter.controls(view, window);
-					for (int angle = 0; angle < 360; angle += 3)
+					for (int angle = 0; angle < 360; angle++)
 					{
-						WorldPoint far = new WorldPoint(3222 + (int) (Math.cos(Math.toRadians(angle)) * 300),
-							3218 + (int) (Math.sin(Math.toRadians(angle)) * 300), 0);
+						WorldPoint far = new WorldPoint(3222 + (int) (Math.cos(Math.toRadians(angle)) * 400),
+							3218 + (int) (Math.sin(Math.toRadians(angle)) * 400), 0);
 						pins.setOthers(Collections.singletonList(new MapPins.Pin(far, picture, null, "Clue", "", far,
 							true)));
 						List<Rectangle> drawn = new java.util.ArrayList<>();
@@ -371,8 +374,8 @@ public class MapPinsTest
 						}
 						shown += drawn.size();
 						hidden += 2 - drawn.size();
-						// from 140 high there is always room: both are shown
-						assertTrue(width + "x" + height + " " + angle, height < 140 || drawn.size() == 2);
+						// from 160 high there is always room, for the tall picture too: both are shown
+						assertTrue(width + "x" + height + " " + angle, height < 160 || drawn.size() == 2);
 					}
 				}
 			}

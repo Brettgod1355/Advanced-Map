@@ -1849,11 +1849,12 @@ final class MapPainter
 	 * Moves what is kept at the view's edge (another plugin's icon, the arrow to the player) off the map's own
 	 * {@link #controls}, so it is seen and a click finds it: up from the bar and the locate button, down from under
 	 * the top row and from a search box under that (a narrow map). False when the view is too small to hold it clear
-	 * of them all (under some 140 pixels high): it is then not shown, rather than under or over one of them.
+	 * of them all (under some 160 pixels high): it is then not shown, rather than under or over one of them.
 	 */
 	static boolean clear(Rectangle at, int height, List<Rectangle> controls)
 	{
-		at.y = Math.min(at.y, height - BAR_ROOM - at.height);
+		// a tall picture (a clue's arrow is 39 high) kept 16 in from the top reaches past it: on the map from the top
+		at.y = Math.max(0, Math.min(at.y, height - BAR_ROOM - at.height));
 		for (Rectangle each : controls)
 		{
 			if (each.intersects(at))
