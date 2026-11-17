@@ -278,7 +278,9 @@ final class MapPins
 				continue;
 			}
 			WorldPoint at = Prifddinas.toSurface(pin.getPoint());
-			if (MapArea.of(at.getY()) != area || at.getPlane() != plane && !allFloors)
+			// one kept at the edge (a clue's, Quest Helper's) shows from the other map and from other floors too: a
+			// click goes to its map and floor. From the other map its tile is always out of view, so it is at an edge
+			if ((MapArea.of(at.getY()) != area || at.getPlane() != plane && !allFloors) && !pin.isSnap())
 			{
 				continue;
 			}

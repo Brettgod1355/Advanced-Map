@@ -227,6 +227,65 @@ public class MapPinsTest
 	}
 
 	@Test
+	public void anIconKeptAtTheEdgeShowsFromOtherFloorsAndTheOtherMapAndAClickGoesThere()
+	{
+		// the owner, 2026-11-17: "show the icon at the edge for other floors too and just jump to the proper floor
+		// when clicked"
+		BufferedImage picture = new BufferedImage(26, 26, BufferedImage.TYPE_INT_ARGB);
+		WorldPoint upstairs = new WorldPoint(2900, 3500, 2);
+		WorldPoint underground = new WorldPoint(3097, 9868, 0);
+		for (WorldPoint spot : new WorldPoint[]{upstairs, underground})
+		{
+			WorldMapPoint point = new WorldMapPoint(spot, picture);
+			point.setSnapToEdge(true);
+			point.setJumpOnClick(true);
+			point.setName("Clue Scroll");
+			AdvancedMapPlugin plugin = new AdvancedMapPlugin();
+			plugin.newViews();
+			plugin.settings = MapPainterTest.settings(RoutingPlugin.NONE);
+			plugin.pins().setOthers(Collections.singletonList(AdvancedMapPlugin.pinOf(point)));
+			// the ground floor of the surface, zoomed in to where floors are apart
+			plugin.viewport().setZoom(4);
+			assertEquals(MapArea.SURFACE, plugin.area());
+			assertEquals(0, plugin.plane());
+			MapViewport.View view = plugin.viewport().view(800, 600);
+			assertTrue(view.zoom >= MapIcons.OWN_FLOOR_ZOOM);
+			List<MapPins.Shown> shown = plugin.pins().visible(view, plugin.area(), plugin.plane(), 100, false);
+			assertEquals(spot.toString(), 1, shown.size());
+			assertTrue(shown.get(0).isAtEdge());
+			Rectangle at = shown.get(0).getBounds();
+			assertTrue(new Rectangle(0, 36, 800, 600 - 36 - MapPainter.BAR_ROOM).contains(at));
+			plugin.leftClick((int) at.getCenterX(), (int) at.getCenterY(), 800, 600);
+			assertEquals(MapArea.of(spot.getY()), plugin.area());
+			assertEquals(spot.getPlane(), plugin.plane());
+			MapViewport.View after = plugin.viewport().view(800, 600);
+			assertEquals(spot.getX(), (int) after.centerX);
+			assertEquals(spot.getY(), (int) after.centerY);
+		}
+		// its tile in view, on a floor above the one looked at: where the tile is, and a click changes the floor
+		WorldMapPoint above = new WorldMapPoint(upstairs, picture);
+		above.setSnapToEdge(true);
+		above.setJumpOnClick(true);
+		AdvancedMapPlugin near = new AdvancedMapPlugin();
+		near.newViews();
+		near.settings = MapPainterTest.settings(RoutingPlugin.NONE);
+		near.pins().setOthers(Collections.singletonList(AdvancedMapPlugin.pinOf(above)));
+		near.viewport().setZoom(4);
+		near.goTo(new WorldPoint(upstairs.getX() - 20, upstairs.getY() - 10, 0));
+		MapPins.Shown inView = near.pins().visible(near.viewport().view(800, 600), near.area(), 0, 100, false).get(0);
+		assertFalse(inView.isAtEdge());
+		near.leftClick((int) inView.getBounds().getCenterX(), (int) inView.getBounds().getCenterY(), 800, 600);
+		assertEquals(2, near.plane());
+
+		// a pin that is not kept at the edge stays on its own floor and map
+		MapPins pins = new MapPins();
+		pins.setOthers(Arrays.asList(new MapPins.Pin(upstairs, picture, null, "Far", "", null, false),
+			new MapPins.Pin(underground, picture, null, "Far", "", null, false)));
+		assertTrue(pins.visible(new MapViewport.View(2900.5, 3500.5, 4, 800, 600), MapArea.SURFACE, 0, 100, false)
+			.isEmpty());
+	}
+
+	@Test
 	public void anotherPluginsWorldMapPointBecomesAPin()
 	{
 		BufferedImage image = new BufferedImage(10, 10, BufferedImage.TYPE_INT_ARGB);
