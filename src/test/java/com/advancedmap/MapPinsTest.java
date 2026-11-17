@@ -327,6 +327,60 @@ public class MapPinsTest
 	}
 
 	@Test
+	public void onAMapTooSmallToHoldItClearAnEdgeIconIsNotShown()
+	{
+		// the owner, 2026-11-17: "Can we fix the very small map overlap?" A view some 100 pixels high (a small window
+		// under Stretched Mode) has no room between the top row, the search box under it, the locate button and the
+		// bar: the icon and the arrow to the player are left out there, never drawn under or over a control
+		BufferedImage picture = new BufferedImage(26, 26, BufferedImage.TYPE_INT_ARGB);
+		MapPins pins = new MapPins();
+		int shown = 0;
+		int hidden = 0;
+		for (boolean window : new boolean[]{false, true})
+		{
+			for (int width = 100; width <= 420; width += 20)
+			{
+				for (int height = 60; height <= 300; height += 20)
+				{
+					MapViewport.View view = new MapViewport.View(3222.5, 3218.5, 4, width, height);
+					List<Rectangle> controls = MapPainter.controls(view, window);
+					for (int angle = 0; angle < 360; angle += 3)
+					{
+						WorldPoint far = new WorldPoint(3222 + (int) (Math.cos(Math.toRadians(angle)) * 300),
+							3218 + (int) (Math.sin(Math.toRadians(angle)) * 300), 0);
+						pins.setOthers(Collections.singletonList(new MapPins.Pin(far, picture, null, "Clue", "", far,
+							true)));
+						List<Rectangle> drawn = new java.util.ArrayList<>();
+						for (MapPins.Shown each : pins.visible(view, MapArea.SURFACE, 0, 100, window))
+						{
+							drawn.add(each.getBounds());
+						}
+						Rectangle arrow = MapPainter.playerArrow(view, MapArea.SURFACE, far, true, window);
+						if (arrow != null)
+						{
+							drawn.add(arrow);
+						}
+						for (Rectangle at : drawn)
+						{
+							String where = width + "x" + height + " " + angle + " " + at;
+							for (Rectangle control : controls)
+							{
+								assertFalse(where + " on " + control, control.intersects(at));
+							}
+							assertTrue(where, at.y >= 0 && at.y + at.height <= height - MapPainter.BAR_ROOM);
+						}
+						shown += drawn.size();
+						hidden += 2 - drawn.size();
+						// from 140 high there is always room: both are shown
+						assertTrue(width + "x" + height + " " + angle, height < 140 || drawn.size() == 2);
+					}
+				}
+			}
+		}
+		assertTrue(shown > 0 && hidden > 0);
+	}
+
+	@Test
 	public void anotherPluginsWorldMapPointBecomesAPin()
 	{
 		BufferedImage image = new BufferedImage(10, 10, BufferedImage.TYPE_INT_ARGB);

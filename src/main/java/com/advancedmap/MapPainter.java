@@ -1805,7 +1805,7 @@ final class MapPainter
 
 	/**
 	 * Where the arrow to the player is drawn (a box around its tip, which a click takes to them), or null: not on,
-	 * the player not known, on the other map, or in view.
+	 * the player not known, on the other map, in view, or no room for it clear of the map's controls.
 	 */
 	static Rectangle playerArrow(MapViewport.View view, MapArea area, WorldPoint player, boolean on, boolean window)
 	{
@@ -1833,8 +1833,7 @@ final class MapPainter
 		int x = (int) Math.round(cx + dx * t);
 		int y = (int) Math.round(cy + dy * t);
 		Rectangle at = new Rectangle(x - ARROW_SIZE - 2, y - ARROW_SIZE - 2, ARROW_SIZE * 2 + 4, ARROW_SIZE * 2 + 4);
-		clear(at, view.height, controls(view, window));
-		return at;
+		return clear(at, view.height, controls(view, window)) ? at : null;
 	}
 
 	/** The map's own controls along its top and bottom: the buttons and the search box. */
@@ -1849,9 +1848,10 @@ final class MapPainter
 	/**
 	 * Moves what is kept at the view's edge (another plugin's icon, the arrow to the player) off the map's own
 	 * {@link #controls}, so it is seen and a click finds it: up from the bar and the locate button, down from under
-	 * the top row and from a search box under that (a narrow map).
+	 * the top row and from a search box under that (a narrow map). False when the view is too small to hold it clear
+	 * of them all (under some 140 pixels high): it is then not shown, rather than under or over one of them.
 	 */
-	static void clear(Rectangle at, int height, List<Rectangle> controls)
+	static boolean clear(Rectangle at, int height, List<Rectangle> controls)
 	{
 		at.y = Math.min(at.y, height - BAR_ROOM - at.height);
 		for (Rectangle each : controls)
@@ -1861,6 +1861,14 @@ final class MapPainter
 				at.y = each.y < height / 2 ? each.y + each.height + 2 : each.y - at.height - 2;
 			}
 		}
+		for (Rectangle each : controls)
+		{
+			if (each.intersects(at))
+			{
+				return false;
+			}
+		}
+		return at.y >= 0 && at.y + at.height <= height - BAR_ROOM;
 	}
 
 	/** The arrow at the edge pointing to the player when they are off the view, with how many tiles away. */

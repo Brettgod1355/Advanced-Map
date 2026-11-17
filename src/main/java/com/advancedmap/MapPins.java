@@ -325,7 +325,10 @@ final class MapPins
 				{
 					controls = MapPainter.controls(view, window);
 				}
-				MapPainter.clear(bounds, view.height, controls);
+				if (!MapPainter.clear(bounds, view.height, controls))
+				{
+					continue;
+				}
 			}
 			out.add(new Shown(pin, bounds, off));
 		}
