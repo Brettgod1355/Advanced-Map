@@ -519,6 +519,50 @@ public class MapPainterTest
 			new Rectangle(0, 50, 500, 250)));
 	}
 
+	/**
+	 * The marker box sits at the top right, where a hover's list is drawn too: while the box is open nothing is drawn
+	 * over it. A player adding a marker has the pointer on the map, and in 1.2, with a monster or ground item under
+	 * it nearly everywhere when zoomed in, that list covered the box and the name being typed (Discord, 2026-11-17).
+	 */
+	@Test
+	public void aHoversListIsNotDrawnOverTheOpenMarkerBox() throws InterruptedException
+	{
+		Transports.load();
+		MapIcons icons = new MapIcons();
+		icons.addSprite(0, com.advancedmap.cache.MapSprite.of(15, 15, 0, 0, 1, 1, new int[]{0xFFFFFF}));
+		MapSpot carpet = MapSpot.icon(3312, 3107, 0, 0, 1104);
+		icons.addRegion(3312 >> 6 << 8 | 3107 >> 6, Collections.singletonList(carpet));
+		MapViewport.View view = new MapViewport.View(3312 + 60, 3107, 4, 800, 600);
+		java.awt.Point on = new java.awt.Point((int) Math.round(view.screenX(3312.5)),
+			(int) Math.round(view.screenY(3107.5)));
+		java.awt.Point away = new java.awt.Point(on.x, on.y + 200);
+		MarkerEditor editor = new MarkerEditor();
+		editor.create(new WorldPoint(3300, 3100, 0));
+		editor.type('B');
+		Rectangle box = MarkerEditor.layout(MapPainter.buttons(800, 600, true)).getPanel();
+
+		MapPainter painter = blankPainter(icons);
+		painter.setInfoOnHover(true);
+		painter.setPins(new MapPins(), editor);
+		// the transport's list and its lines both reach into the box's corner of the map
+		// the transport's list and its lines both reach into the box's corner of the map. What is left to differ: the
+		// name's cursor as it blinks, and a line's end faintly through the box's fill, as the map shows through it
+		BufferedImage elsewhere = restOn(painter, view, away);
+		BufferedImage resting = restOn(painter, view, on);
+		int plain = 0;
+		for (int y = box.y; y < box.y + box.height; y++)
+		{
+			for (int x = box.x; x < box.x + box.width; x++)
+			{
+				int a = elsewhere.getRGB(x, y);
+				int b = resting.getRGB(x, y);
+				plain += Math.abs((a >> 16 & 255) - (b >> 16 & 255)) > 24 || Math.abs((a >> 8 & 255) - (b >> 8 & 255)) > 24
+					|| Math.abs((a & 255) - (b & 255)) > 24 ? 1 : 0;
+			}
+		}
+		assertTrue("the marker box is drawn over what a hover draws: " + plain, plain <= 12);
+	}
+
 	@Test
 	public void restingOnATransportShowsTheListAClickOpensAtTheTopRight() throws InterruptedException
 	{

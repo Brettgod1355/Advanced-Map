@@ -598,11 +598,13 @@ final class MapPainter
 			Rectangle button = buttons(view.width, view.height, window).get(Button.FILTERS);
 			filters.draw(g, MapFilters.layout(button, view.height), filters.entries(progress), settings, icons, mouse);
 		}
-		if (editor.isOpen())
+		// the marker box is drawn last but for the menu's page: nothing a hover draws (a transport's lines) crosses it
+		boolean box = editor.isOpen();
+		if (box && menuOpen)
 		{
 			editor.draw(g, MarkerEditor.layout(buttons(view.width, view.height, window)), mouse);
 		}
-		else if (sideList.isOpen())
+		else if (!box && sideList.isOpen())
 		{
 			sideList.draw(g, sideList.layout(buttons(view.width, view.height, window)), mouse);
 		}
@@ -621,6 +623,10 @@ final class MapPainter
 			SpawnMarks.Mark mark = spawn.getMark();
 			drawClickPreview(g, view, window, mark, () -> SpawnMarks.label(mark), () -> SpawnMarks.rows(mark));
 			drawTag(g, view, spawn.getBounds(), SpawnMarks.label(mark));
+		}
+		if (box && !menuOpen)
+		{
+			editor.draw(g, MarkerEditor.layout(buttons(view.width, view.height, window)), mouse);
 		}
 		drawButtonTip(g, view, area, plane, window, mouse, settings);
 		if (!previewShown)
@@ -1187,7 +1193,8 @@ final class MapPainter
 		java.util.function.Supplier<String> title, java.util.function.Supplier<List<SideList.Row>> rows)
 	{
 		Object open = sideList.isOpen() ? sideList.owner() : null;
-		if (open != null && (owner.equals(open)
+		// the marker box sits where this list would: the name being typed stays in view
+		if (editor.isOpen() || open != null && (owner.equals(open)
 			|| !(open instanceof Shops.Shop || open instanceof MapSpot || open instanceof SpawnMarks.Mark)))
 		{
 			return;
