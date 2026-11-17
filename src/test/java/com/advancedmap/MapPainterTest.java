@@ -564,6 +564,39 @@ public class MapPainterTest
 	}
 
 	@Test
+	public void theArrowToThePlayerStopsShortOfTheMapsButtons()
+	{
+		// the owner, 2026-11-17: the player's indicator too is not to go under a UI element of the map
+		for (int width : new int[]{800, 300})
+		{
+			// 300 wide: the search box has moved under the top row
+			MapViewport.View view = new MapViewport.View(3222.5, 3218.5, 4, width, 600);
+			for (boolean window : new boolean[]{false, true})
+			{
+				List<Rectangle> controls = MapPainter.spaceTaken(MapPainter.buttons(width, 600, window));
+				controls.add(MapSearch.layout(MapPainter.buttons(width, 600, window), width, 0).getBox());
+				for (int angle = 0; angle < 360; angle++)
+				{
+					WorldPoint far = new WorldPoint(3222 + (int) (Math.cos(Math.toRadians(angle)) * 300),
+						3218 + (int) (Math.sin(Math.toRadians(angle)) * 300), 0);
+					Rectangle at = MapPainter.playerArrow(view, MapArea.SURFACE, far, true, window);
+					for (Rectangle control : controls)
+					{
+						assertFalse(width + " " + angle + " " + at + " on " + control, control.intersects(at));
+					}
+					assertTrue(at.y + at.height <= 600 - MapPainter.BAR_ROOM);
+				}
+			}
+		}
+		// the bar of text along the bottom is no taller than the room left for it
+		BufferedImage image = new BufferedImage(10, 10, BufferedImage.TYPE_INT_RGB);
+		Graphics2D g = image.createGraphics();
+		assertTrue(MapPainter.barBounds(g, new MapViewport.View(3222.5, 3218.5, 4, 800, 600), "x").height
+			<= MapPainter.BAR_ROOM);
+		g.dispose();
+	}
+
+	@Test
 	public void restingOnATransportShowsTheListAClickOpensAtTheTopRight() throws InterruptedException
 	{
 		// the owner, 2026-11-07: "i want to see that box at the top right on hover, not just the lines"
@@ -591,18 +624,18 @@ public class MapPainterTest
 	{
 		MapViewport.View view = new MapViewport.View(3222, 3218, 4, 800, 600);
 		// in view: no arrow
-		assertNull(MapPainter.playerArrow(view, MapArea.SURFACE, new WorldPoint(3230, 3220, 0), true));
+		assertNull(MapPainter.playerArrow(view, MapArea.SURFACE, new WorldPoint(3230, 3220, 0), true, false));
 		// far east: on the right edge, about level with the middle
-		Rectangle east = MapPainter.playerArrow(view, MapArea.SURFACE, new WorldPoint(3500, 3218, 0), true);
+		Rectangle east = MapPainter.playerArrow(view, MapArea.SURFACE, new WorldPoint(3500, 3218, 0), true, false);
 		assertTrue(east.getCenterX() > 750 && east.getCenterX() < 800);
 		assertTrue(Math.abs(east.getCenterY() - 300) < 30);
 		// far north-west: the top-left corner, below the buttons along the top
-		Rectangle northWest = MapPainter.playerArrow(view, MapArea.SURFACE, new WorldPoint(2900, 3600, 0), true);
+		Rectangle northWest = MapPainter.playerArrow(view, MapArea.SURFACE, new WorldPoint(2900, 3600, 0), true, false);
 		assertTrue(northWest.getCenterX() < 400 && northWest.getCenterY() >= MapPainter.BUTTON_HEIGHT + 8);
 		// off, on the other map, or not logged in: none
-		assertNull(MapPainter.playerArrow(view, MapArea.SURFACE, new WorldPoint(3500, 3218, 0), false));
-		assertNull(MapPainter.playerArrow(view, MapArea.SURFACE, new WorldPoint(3500, 9800, 0), true));
-		assertNull(MapPainter.playerArrow(view, MapArea.SURFACE, null, true));
+		assertNull(MapPainter.playerArrow(view, MapArea.SURFACE, new WorldPoint(3500, 3218, 0), false, false));
+		assertNull(MapPainter.playerArrow(view, MapArea.SURFACE, new WorldPoint(3500, 9800, 0), true, false));
+		assertNull(MapPainter.playerArrow(view, MapArea.SURFACE, null, true, false));
 	}
 
 	private static MapSettings settings(RoutingPlugin routing)

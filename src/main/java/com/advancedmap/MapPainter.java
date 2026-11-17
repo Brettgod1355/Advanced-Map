@@ -538,7 +538,7 @@ final class MapPainter
 		{
 			drawLayer(g, view, layer);
 		}
-		List<MapPins.Shown> pinsShown = pins.visible(view, area, plane, settings.getIconScale());
+		List<MapPins.Shown> pinsShown = pins.visible(view, area, plane, settings.getIconScale(), window);
 		SpawnMarks.Shown spawn = spawnAt(view, window, mouse, settings, selection, shown, pinsShown, spawns);
 		if (spawn != null)
 		{
@@ -552,7 +552,7 @@ final class MapPainter
 		}
 		MapPins.draw(g, pinsShown, view.zoom);
 		drawPlayer(g, view, area, player, settings);
-		drawPlayerArrow(g, view, area, player, playerArrow, settings.getPlayerColor());
+		drawPlayerArrow(g, view, area, player, playerArrow, settings.getPlayerColor(), window);
 		MapPins.Pin pin = pins.selected();
 		if (pin != null)
 		{
@@ -1801,12 +1801,14 @@ final class MapPainter
 	private static final int ARROW_TOP = GAP + BUTTON_HEIGHT + 22;
 	private static final int ARROW_BOTTOM = 40;
 	private static final int ARROW_SIZE = 13;
+	/** How much of the view's bottom the bar of text takes, at most. */
+	static final int BAR_ROOM = 25;
 
 	/**
 	 * Where the arrow to the player is drawn (a box around its tip, which a click takes to them), or null: not on,
 	 * the player not known, on the other map, or in view.
 	 */
-	static Rectangle playerArrow(MapViewport.View view, MapArea area, WorldPoint player, boolean on)
+	static Rectangle playerArrow(MapViewport.View view, MapArea area, WorldPoint player, boolean on, boolean window)
 	{
 		if (!on || player == null || MapArea.of(player.getY()) != area)
 		{
@@ -1831,14 +1833,36 @@ final class MapPainter
 			dy == 0 ? Double.MAX_VALUE : (dy > 0 ? bottom - cy : top - cy) / dy);
 		int x = (int) Math.round(cx + dx * t);
 		int y = (int) Math.round(cy + dy * t);
-		return new Rectangle(x - ARROW_SIZE - 2, y - ARROW_SIZE - 2, ARROW_SIZE * 2 + 4, ARROW_SIZE * 2 + 4);
+		Rectangle at = new Rectangle(x - ARROW_SIZE - 2, y - ARROW_SIZE - 2, ARROW_SIZE * 2 + 4, ARROW_SIZE * 2 + 4);
+		clear(at, view, window);
+		return at;
+	}
+
+	/**
+	 * Moves what is kept at the view's edge (another plugin's icon, the arrow to the player) off the map's own
+	 * controls, so it is seen and a click finds it: up from the bar and the locate button, down from under the top row
+	 * and from a search box under that (a narrow map).
+	 */
+	static void clear(Rectangle at, MapViewport.View view, boolean window)
+	{
+		Map<Button, Rectangle> buttons = buttons(view.width, view.height, window);
+		List<Rectangle> taken = spaceTaken(buttons);
+		taken.add(MapSearch.layout(buttons, view.width, 0).getBox());
+		at.y = Math.min(at.y, view.height - BAR_ROOM - at.height);
+		for (Rectangle each : taken)
+		{
+			if (each.intersects(at))
+			{
+				at.y = each.y < view.height / 2 ? each.y + each.height + 2 : each.y - at.height - 2;
+			}
+		}
 	}
 
 	/** The arrow at the edge pointing to the player when they are off the view, with how many tiles away. */
 	private static void drawPlayerArrow(Graphics2D g, MapViewport.View view, MapArea area, WorldPoint player,
-		boolean on, Color color)
+		boolean on, Color color, boolean window)
 	{
-		Rectangle at = playerArrow(view, area, player, on);
+		Rectangle at = playerArrow(view, area, player, on, window);
 		if (at == null)
 		{
 			return;

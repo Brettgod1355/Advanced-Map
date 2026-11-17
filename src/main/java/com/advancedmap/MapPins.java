@@ -261,9 +261,9 @@ final class MapPins
 	/**
 	 * The pins to draw on a view of a floor, with where: those on this map and floor, the ground showing every floor's
 	 * while zoomed out as the icons do. A pin that keeps to the edge is drawn at the edge, pointing the way, when off
-	 * screen.
+	 * screen, short of the map's own buttons ({@link MapPainter#clear}).
 	 */
-	List<Shown> visible(MapViewport.View view, MapArea area, int plane, int iconScale)
+	List<Shown> visible(MapViewport.View view, MapArea area, int plane, int iconScale, boolean window)
 	{
 		List<Shown> out = new ArrayList<>();
 		boolean allFloors = plane == 0 && view.zoom < MapIcons.OWN_FLOOR_ZOOM;
@@ -312,7 +312,12 @@ final class MapPins
 			// a marker's tip (a pin's point, a flag's pole) stands on the tile; another plugin's picture is centered
 			int x = (int) Math.round(sx - width / 2.0);
 			int y = (int) Math.round(pin.getMarker() != null ? sy - height : sy - height / 2.0);
-			out.add(new Shown(pin, new Rectangle(x, y, width, height), off));
+			Rectangle bounds = new Rectangle(x, y, width, height);
+			if (off && pin.isSnap())
+			{
+				MapPainter.clear(bounds, view, window);
+			}
+			out.add(new Shown(pin, bounds, off));
 		}
 		return out;
 	}

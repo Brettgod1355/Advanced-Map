@@ -70,14 +70,14 @@ public class MapPinsTest
 		MapPins pins = new MapPins();
 		pins.setMarkers(Collections.singletonList(HOME));
 		MapViewport.View view = new MapViewport.View(3222.5, 3218.5, 4, 800, 600);
-		List<MapPins.Shown> shown = pins.visible(view, MapArea.SURFACE, 0, 100);
+		List<MapPins.Shown> shown = pins.visible(view, MapArea.SURFACE, 0, 100, false);
 		assertEquals(1, shown.size());
 		Rectangle at = shown.get(0).getBounds();
 		assertEquals(300, at.y + at.height);
 		assertEquals(HOME, MapPins.at(shown, at.x + 2, at.y + 2).getMarker());
 		assertNull(MapPins.at(shown, 10, 10));
 		// another floor: not shown when zoomed in
-		assertTrue(pins.visible(view, MapArea.SURFACE, 1, 100).isEmpty());
+		assertTrue(pins.visible(view, MapArea.SURFACE, 1, 100, false).isEmpty());
 	}
 
 	@Test
@@ -90,11 +90,11 @@ public class MapPinsTest
 		MapPins.Pin clue = new MapPins.Pin(new WorldPoint(3222, 3218, 0), picture, null, "Clue", "", null, true);
 		pins.setOthers(Arrays.asList(chart, clue));
 		MapViewport.View far = new MapViewport.View(3222.5, 3218.5, MapIcons.ICON_ZOOM / 2, 800, 600);
-		List<MapPins.Shown> shown = pins.visible(far, MapArea.SURFACE, 0, 100);
+		List<MapPins.Shown> shown = pins.visible(far, MapArea.SURFACE, 0, 100, false);
 		assertEquals(1, shown.size());
 		assertSame(clue, shown.get(0).getPin());
 		MapViewport.View near = new MapViewport.View(3222.5, 3218.5, MapIcons.ICON_ZOOM, 800, 600);
-		assertEquals(2, pins.visible(near, MapArea.SURFACE, 0, 100).size());
+		assertEquals(2, pins.visible(near, MapArea.SURFACE, 0, 100, false).size());
 	}
 
 	@Test
@@ -106,11 +106,53 @@ public class MapPinsTest
 		MapPins.Pin other = new MapPins.Pin(new WorldPoint(3300, 3218, 0), arrow, null, "Far", "", null, false);
 		pins.setOthers(Arrays.asList(clue, other));
 		MapViewport.View view = new MapViewport.View(3222.5, 3218.5, 4, 200, 200);
-		List<MapPins.Shown> shown = pins.visible(view, MapArea.SURFACE, 0, 100);
+		List<MapPins.Shown> shown = pins.visible(view, MapArea.SURFACE, 0, 100, false);
 		assertEquals(1, shown.size());
 		assertSame(clue, shown.get(0).getPin());
 		assertTrue(shown.get(0).isAtEdge());
 		assertTrue(shown.get(0).getBounds().x + shown.get(0).getBounds().width <= 200);
+	}
+
+	@Test
+	public void aPinKeptAtTheEdgeStopsShortOfTheMapsButtons()
+	{
+		// the owner, 2026-11-17: a clue's or Quest Helper's icon at the very edge "could be hidden underneath of the
+		// map's UI"; it is to stop "right below or above or next to the UI element without going under it or over it"
+		BufferedImage picture = new BufferedImage(26, 26, BufferedImage.TYPE_INT_ARGB);
+		MapPins pins = new MapPins();
+		MapViewport.View view = new MapViewport.View(3222.5, 3218.5, 4, 800, 600);
+		for (boolean window : new boolean[]{false, true})
+		{
+			List<Rectangle> controls = MapPainter.spaceTaken(MapPainter.buttons(800, 600, window));
+			controls.add(MapSearch.layout(MapPainter.buttons(800, 600, window), 800, 0).getBox());
+			// all round the view, far off: every spot of the edge the icon can be kept at
+			for (int angle = 0; angle < 360; angle++)
+			{
+				WorldPoint far = new WorldPoint(3222 + (int) (Math.cos(Math.toRadians(angle)) * 300),
+					3218 + (int) (Math.sin(Math.toRadians(angle)) * 300), 0);
+				pins.setOthers(Collections.singletonList(new MapPins.Pin(far, picture, null, "Clue", "", far, true)));
+				MapPins.Shown shown = pins.visible(view, MapArea.SURFACE, 0, 100, window).get(0);
+				Rectangle at = shown.getBounds();
+				assertTrue(shown.isAtEdge());
+				for (Rectangle control : controls)
+				{
+					assertFalse(angle + " " + at + " on " + control, control.intersects(at));
+				}
+				assertTrue(angle + " " + at, at.y + at.height <= 600 - MapPainter.BAR_ROOM && at.y >= 0 && at.x >= 0
+					&& at.x + at.width <= 800);
+			}
+		}
+		// straight above: right under the top row, not further in
+		WorldPoint north = new WorldPoint(3222, 3800, 0);
+		pins.setOthers(Collections.singletonList(new MapPins.Pin(north, picture, null, "Clue", "", north, true)));
+		assertEquals(MapPainter.buttons(800, 600, false).get(MapPainter.Button.MENU).y + MapPainter.BUTTON_HEIGHT + 2,
+			pins.visible(view, MapArea.SURFACE, 0, 100, false).get(0).getBounds().y);
+		// a pin in view under a button is where its tile is: only one kept at the edge is moved
+		WorldPoint inView = new WorldPoint((int) view.worldX(400), (int) view.worldY(20), 0);
+		pins.setOthers(Collections.singletonList(new MapPins.Pin(inView, picture, null, "Clue", "", inView, true)));
+		MapPins.Shown under = pins.visible(view, MapArea.SURFACE, 0, 100, false).get(0);
+		assertFalse(under.isAtEdge());
+		assertTrue(under.getBounds().y < 36);
 	}
 
 	@Test

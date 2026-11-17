@@ -1681,7 +1681,7 @@ public class AdvancedMapPlugin extends Plugin
 	{
 		MapPainter drawing = painter;
 		Rectangle arrow = MapPainter.playerArrow(viewport().view(width, height), area, player, drawing != null
-			&& drawing.isPlayerArrow());
+			&& drawing.isPlayerArrow(), windowOpen);
 		if (arrow != null && arrow.contains(x, y))
 		{
 			locate();
@@ -2298,7 +2298,7 @@ public class AdvancedMapPlugin extends Plugin
 	private MapPins.Pin pinAt(int x, int y, int width, int height)
 	{
 		MapViewport.View view = viewport().view(width, height);
-		return MapPins.at(pins.visible(view, area, plane, settings.getIconScale()), x, y);
+		return MapPins.at(pins.visible(view, area, plane, settings.getIconScale(), windowOpen), x, y);
 	}
 
 	/**
