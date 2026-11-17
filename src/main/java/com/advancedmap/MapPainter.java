@@ -511,8 +511,7 @@ final class MapPainter
 		if (settings.isPlaceNames())
 		{
 			// no name under the buttons, the search box or the bar of text along the bottom (as wide as its text)
-			List<Rectangle> taken = spaceTaken(buttons(view.width, view.height, window));
-			taken.add(search.layout(buttons(view.width, view.height, window), view.width).getBox());
+			List<Rectangle> taken = controls(view, window);
 			if (!filters.isOpen() && !bar.isEmpty())
 			{
 				taken.add(barBounds(g, view, bar));
@@ -1834,26 +1833,32 @@ final class MapPainter
 		int x = (int) Math.round(cx + dx * t);
 		int y = (int) Math.round(cy + dy * t);
 		Rectangle at = new Rectangle(x - ARROW_SIZE - 2, y - ARROW_SIZE - 2, ARROW_SIZE * 2 + 4, ARROW_SIZE * 2 + 4);
-		clear(at, view, window);
+		clear(at, view.height, controls(view, window));
 		return at;
 	}
 
-	/**
-	 * Moves what is kept at the view's edge (another plugin's icon, the arrow to the player) off the map's own
-	 * controls, so it is seen and a click finds it: up from the bar and the locate button, down from under the top row
-	 * and from a search box under that (a narrow map).
-	 */
-	static void clear(Rectangle at, MapViewport.View view, boolean window)
+	/** The map's own controls along its top and bottom: the buttons and the search box. */
+	static List<Rectangle> controls(MapViewport.View view, boolean window)
 	{
 		Map<Button, Rectangle> buttons = buttons(view.width, view.height, window);
 		List<Rectangle> taken = spaceTaken(buttons);
 		taken.add(MapSearch.layout(buttons, view.width, 0).getBox());
-		at.y = Math.min(at.y, view.height - BAR_ROOM - at.height);
-		for (Rectangle each : taken)
+		return taken;
+	}
+
+	/**
+	 * Moves what is kept at the view's edge (another plugin's icon, the arrow to the player) off the map's own
+	 * {@link #controls}, so it is seen and a click finds it: up from the bar and the locate button, down from under
+	 * the top row and from a search box under that (a narrow map).
+	 */
+	static void clear(Rectangle at, int height, List<Rectangle> controls)
+	{
+		at.y = Math.min(at.y, height - BAR_ROOM - at.height);
+		for (Rectangle each : controls)
 		{
 			if (each.intersects(at))
 			{
-				at.y = each.y < view.height / 2 ? each.y + each.height + 2 : each.y - at.height - 2;
+				at.y = each.y < height / 2 ? each.y + each.height + 2 : each.y - at.height - 2;
 			}
 		}
 	}

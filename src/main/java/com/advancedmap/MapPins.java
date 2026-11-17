@@ -268,6 +268,7 @@ final class MapPins
 		List<Shown> out = new ArrayList<>();
 		boolean allFloors = plane == 0 && view.zoom < MapIcons.OWN_FLOOR_ZOOM;
 		boolean iconsHidden = view.zoom < MapIcons.ICON_ZOOM;
+		List<Rectangle> controls = null;
 		for (Pin pin : all())
 		{
 			// another plugin's pins of places (the Sailing plugin's hundreds of charting spots) go with the game's icons
@@ -278,9 +279,10 @@ final class MapPins
 				continue;
 			}
 			WorldPoint at = Prifddinas.toSurface(pin.getPoint());
-			// one kept at the edge (a clue's, Quest Helper's) shows from the other map and from other floors too: a
-			// click goes to its map and floor. From the other map its tile is always out of view, so it is at an edge
-			if ((MapArea.of(at.getY()) != area || at.getPlane() != plane && !allFloors) && !pin.isSnap())
+			// one kept at the edge that a click jumps to (a clue's, Quest Helper's) shows from the other map and from
+			// other floors too: the click goes to its map and floor
+			boolean otherMap = MapArea.of(at.getY()) != area;
+			if ((otherMap || at.getPlane() != plane && !allFloors) && !(pin.isSnap() && pin.getJump() != null))
 			{
 				continue;
 			}
@@ -297,7 +299,9 @@ final class MapPins
 				height = width;
 			}
 			double sx = view.screenX(at.getX() + 0.5);
-			double sy = view.screenY(at.getY() + 0.5);
+			// from the other map always at the top or bottom edge, the side its map lies on: zoomed far out the view
+			// reaches past this map, and its tile would stand in the dark beside it
+			double sy = otherMap ? at.getY() > view.centerY ? -1 : view.height + 1 : view.screenY(at.getY() + 0.5);
 			boolean off = sx < 0 || sy < 0 || sx > view.width || sy > view.height;
 			if (off && !pin.isSnap())
 			{
@@ -317,7 +321,11 @@ final class MapPins
 			Rectangle bounds = new Rectangle(x, y, width, height);
 			if (off && pin.isSnap())
 			{
-				MapPainter.clear(bounds, view, window);
+				if (controls == null)
+				{
+					controls = MapPainter.controls(view, window);
+				}
+				MapPainter.clear(bounds, view.height, controls);
 			}
 			out.add(new Shown(pin, bounds, off));
 		}

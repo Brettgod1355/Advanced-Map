@@ -295,6 +295,29 @@ public class MapPinsTest
 		near.leftClick((int) inView.getBounds().getCenterX(), (int) inView.getBounds().getCenterY(), 800, 600);
 		assertEquals(2, near.plane());
 
+		// zoomed out as far as it goes the surface's view reaches past its north edge, where an underground spot
+		// (Zanaris) would stand in the dark: at the top edge instead, under the buttons
+		WorldPoint zanaris = new WorldPoint(2412, 4434, 0);
+		assertEquals(MapArea.UNDERGROUND, MapArea.of(zanaris.getY()));
+		MapViewport.View wide = new MapViewport.View(2412.5, 3420.5, MapViewport.MIN_ZOOM, 800, 600);
+		assertTrue(wide.screenY(zanaris.getY()) > 0);
+		MapPins far = new MapPins();
+		far.setOthers(Collections.singletonList(new MapPins.Pin(zanaris, picture, null, "Clue", "", zanaris, true)));
+		MapPins.Shown top = far.visible(wide, MapArea.SURFACE, 0, 100, false).get(0);
+		assertTrue(top.isAtEdge());
+		assertEquals(38, top.getBounds().y);
+		// and from the underground map a surface spot is at the bottom edge
+		far.setOthers(Collections.singletonList(new MapPins.Pin(upstairs, picture, null, "Clue", "", upstairs, true)));
+		MapPins.Shown bottom = far.visible(new MapViewport.View(2900.5, 9800.5, 4, 800, 600), MapArea.UNDERGROUND, 0,
+			100, false).get(0);
+		assertEquals(600 - MapPainter.BAR_ROOM, bottom.getBounds().y + bottom.getBounds().height);
+
+		// one kept at the edge that a click does not jump to stays on its own floor and map: nothing would take
+		// the player there
+		far.setOthers(Collections.singletonList(new MapPins.Pin(upstairs, picture, null, "Far", "", null, true)));
+		assertTrue(far.visible(new MapViewport.View(3222.5, 3218.5, 4, 800, 600), MapArea.SURFACE, 0, 100, false)
+			.isEmpty());
+
 		// a pin that is not kept at the edge stays on its own floor and map
 		MapPins pins = new MapPins();
 		pins.setOthers(Arrays.asList(new MapPins.Pin(upstairs, picture, null, "Far", "", null, false),
