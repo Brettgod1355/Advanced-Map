@@ -155,11 +155,6 @@ public class MapPinsTest
 		assertTrue(under.getBounds().y < 36);
 	}
 
-	private static JumpHistory.Place looking(int x, int y, int plane)
-	{
-		return new JumpHistory.Place(MapArea.of(y), plane, x, y, 4);
-	}
-
 	@Test
 	public void theKeyGoesRoundTheSpotsOtherPluginsPointTo()
 	{
@@ -174,28 +169,42 @@ public class MapPinsTest
 			new MapPins.Pin(near, picture, null, "Clue Scroll", "", near, true),
 			new MapPins.Pin(further, picture, null, "Quest Helper", "", further, true),
 			new MapPins.Pin(far, picture, null, "Clue Scroll", "", far, true));
-		// the map closed, or open somewhere else: the nearest
-		assertEquals(0, AdvancedMapPlugin.nextTarget(spots, false, looking(3200, 3200, 0)));
-		assertEquals(0, AdvancedMapPlugin.nextTarget(spots, true, looking(3100, 3100, 0)));
-		// open on one of them: the next, and round to the first again
-		assertEquals(1, AdvancedMapPlugin.nextTarget(spots, true, looking(3200, 3200, 0)));
-		assertEquals(2, AdvancedMapPlugin.nextTarget(spots, true, looking(3300, 3200, 0)));
-		assertEquals(0, AdvancedMapPlugin.nextTarget(spots, true, looking(3000, 3500, 0)));
+		// the map closed, or nothing shown yet: the nearest
+		assertEquals(0, AdvancedMapPlugin.nextTarget(spots, false, spots.get(1)));
+		assertEquals(0, AdvancedMapPlugin.nextTarget(spots, true, null));
+		// open: the one after the spot shown last, and round to the first again
+		assertEquals(1, AdvancedMapPlugin.nextTarget(spots, true, spots.get(0)));
+		assertEquals(2, AdvancedMapPlugin.nextTarget(spots, true, spots.get(1)));
+		assertEquals(0, AdvancedMapPlugin.nextTarget(spots, true, spots.get(2)));
 		// one spot: it again
-		assertEquals(0, AdvancedMapPlugin.nextTarget(spots.subList(0, 1), true, looking(3200, 3200, 0)));
-		// two spots on one tile, a floor apart, and a third: the round reaches all three
-		WorldPoint above = new WorldPoint(3200, 3200, 1);
+		assertEquals(0, AdvancedMapPlugin.nextTarget(spots.subList(0, 1), true, spots.get(0)));
+		// the spot shown last is gone (the clue moved on): the nearest
+		WorldPoint gone = new WorldPoint(2000, 3000, 0);
+		assertEquals(0, AdvancedMapPlugin.nextTarget(spots, true,
+			new MapPins.Pin(gone, picture, null, "Clue Scroll", "", gone, true)));
+		// the same spot read again is a new pin with another picture (Quest Helper turns its arrow): still it
+		assertEquals(2, AdvancedMapPlugin.nextTarget(spots, true, new MapPins.Pin(further,
+			new BufferedImage(5, 5, BufferedImage.TYPE_INT_ARGB), null, "Quest Helper", "", further, true)));
+		// two plugins' spots on one tile and floor, and a third: the round reaches all three
 		List<MapPins.Pin> stacked = Arrays.asList(spots.get(0),
-			new MapPins.Pin(above, picture, null, "Quest Helper", "", above, true), spots.get(2));
-		assertEquals(1, AdvancedMapPlugin.nextTarget(stacked, true, looking(3200, 3200, 0)));
-		assertEquals(2, AdvancedMapPlugin.nextTarget(stacked, true, looking(3200, 3200, 1)));
+			new MapPins.Pin(near, picture, null, "Quest Helper", "", near, true), spots.get(2));
+		assertEquals(1, AdvancedMapPlugin.nextTarget(stacked, true, stacked.get(0)));
+		assertEquals(2, AdvancedMapPlugin.nextTarget(stacked, true, stacked.get(1)));
+		assertEquals(0, AdvancedMapPlugin.nextTarget(stacked, true, stacked.get(2)));
 
 		// a party member's marker jumps on a click too (RuneLite's Party plugin): not a spot a plugin sends you to
-		assertTrue(AdvancedMapPlugin.isSpot(spots.get(0),
-			"net.runelite.client.plugins.cluescrolls.ClueScrollWorldMapPoint"));
-		assertTrue(AdvancedMapPlugin.isSpot(spots.get(1), "com.questhelper.tools.QuestHelperWorldMapPoint"));
-		assertFalse(AdvancedMapPlugin.isSpot(spots.get(0), "net.runelite.client.plugins.party.PartyWorldMapPoint"));
-		assertFalse(AdvancedMapPlugin.isSpot(new MapPins.Pin(near, picture, null, "Farm", "", null, false), "x.Y"));
+		assertTrue(AdvancedMapPlugin.isSpot(true, "net.runelite.client.plugins.cluescrolls.ClueScrollWorldMapPoint"));
+		assertTrue(AdvancedMapPlugin.isSpot(true, "com.questhelper.tools.QuestHelperWorldMapPoint"));
+		assertFalse(AdvancedMapPlugin.isSpot(true, "net.runelite.client.plugins.party.PartyWorldMapPoint"));
+		assertFalse(AdvancedMapPlugin.isSpot(false, "x.Y"));
+
+		// the nearest: the sewers under Varrock before Falador, though a dungeon is 6400 tiles north in coordinates
+		WorldPoint varrock = new WorldPoint(3213, 3424, 0);
+		WorldPoint sewers = new WorldPoint(3237, 9858, 0);
+		WorldPoint falador = new WorldPoint(2965, 3380, 0);
+		assertTrue(AdvancedMapPlugin.apart(sewers, varrock) < AdvancedMapPlugin.apart(falador, varrock));
+		assertEquals(248, AdvancedMapPlugin.apart(falador, varrock));
+		assertEquals(0, AdvancedMapPlugin.apart(varrock, varrock));
 	}
 
 	@Test

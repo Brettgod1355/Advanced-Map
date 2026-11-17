@@ -38,6 +38,7 @@ import net.runelite.api.coords.WorldPoint;
 import net.runelite.api.events.BeforeRender;
 import net.runelite.api.events.GameStateChanged;
 import net.runelite.api.events.GameTick;
+import net.runelite.api.events.MenuOpened;
 import net.runelite.api.events.PostMenuSort;
 import net.runelite.api.gameval.InterfaceID;
 import net.runelite.client.callback.ClientThread;
@@ -325,7 +326,7 @@ public class AdvancedMapPlugin extends Plugin
 					List<MapPins.Pin> spots = targets();
 					if (!spots.isEmpty())
 					{
-						show(spots.get(nextTarget(spots, isOpen(), lookingAt())));
+						show(spots.get(nextTarget(spots, isOpen(), shown)));
 					}
 				});
 			}
@@ -600,10 +601,14 @@ public class AdvancedMapPlugin extends Plugin
 			// RuneLite lists the markers only to plugins of its own; a check that keeps every marker reads them all
 			worldMapPointManager.removeIf(point ->
 			{
-				MapPins.Pin pin = pinOf(point);
-				if (pin != null && (!spots || isSpot(pin, point.getClass().getName())))
+				// asked before a pin is made: the Sailing plugin alone has hundreds of markers
+				if (!spots || isSpot(point.isJumpOnClick(), point.getClass().getName()))
 				{
-					out.add(pin);
+					MapPins.Pin pin = pinOf(point);
+					if (pin != null)
+					{
+						out.add(pin);
+					}
 				}
 				return false;
 			});
@@ -742,9 +747,7 @@ public class AdvancedMapPlugin extends Plugin
 	private static final String ORB_TARGET = ColorUtil.wrapWithColorTag("Advanced Map", JagexColors.MENU_TARGET);
 
 	/**
-	 * Adds "Open Advanced Map: Clue Scroll" (and the like, see {@link #targets}) to the right-click menu of the
-	 * minimap and of the world map orb while another plugin points somewhere, and
-	 * "Open Advanced Map" to the world map orb's menu, once the game has sorted it: second, right under the
+	 * Adds "Open Advanced Map" to the world map orb's menu, once the game has sorted it: second, right under the
 	 * game's left-click option (the menu's top entry is always the left click), or at the top when it is to be the
 	 * left click. The game's own entries stay as they are. It only opens
 	 * this plugin's map; nothing is sent to the game. After the other plugins: one that also puts its own entry on top
@@ -755,14 +758,13 @@ public class AdvancedMapPlugin extends Plugin
 	public void onPostMenuSort(PostMenuSort event)
 	{
 		boolean left = orbLeftClick;
-		if (reader == null || client.isMenuOpen())
+		if (reader == null || !left && !orbMenu || client.isMenuOpen())
 		{
 			return;
 		}
 		Menu menu = client.getMenu();
 		MenuEntry[] entries = menu.getMenuEntries();
 		boolean orb = false;
-		boolean listed = false;
 		for (int i = 0; i < entries.length; i++)
 		{
 			if (ORB_TARGET.equals(entries[i].getTarget()))
@@ -773,39 +775,52 @@ public class AdvancedMapPlugin extends Plugin
 				}
 				return;
 			}
-			// ours listed already: not twice, and the orb's own entry is still looked for
-			listed |= TARGET_OPTION.equals(entries[i].getOption());
 			orb |= ORB.contains(entries[i].getParam1());
 		}
-		if (!listed && (orb || onMinimap()))
+		if (!orb)
 		{
-			// never the menu's top entry, which a left click takes (on the minimap that is "Cancel", as the click
-			// walks): under the orb's own entries, and under "Cancel" on the minimap, as Shortest Path's "Clear Path" is
-			// one line a name: a clue with several spots lists its nearest
-			Set<String> names = new HashSet<>();
-			for (MapPins.Pin spot : targets())
-			{
-				if (!spot.getName().isEmpty() && names.add(spot.getName()))
-				{
-					menu.createMenuEntry(orb ? 1 : 0)
-						.setOption(TARGET_OPTION)
-						.setTarget(ColorUtil.wrapWithColorTag(spot.getName(), JagexColors.MENU_TARGET))
-						.setType(MenuAction.RUNELITE)
-						.onClick(entry -> show(spot));
-				}
-			}
+			return;
 		}
-		if (orb && (left || orbMenu))
+		menu.createMenuEntry(left ? -1 : -2)
+			.setOption(ORB_OPTION)
+			.setTarget(ORB_TARGET)
+			.setType(MenuAction.RUNELITE)
+			.onClick(entry -> openMap(null, null));
+	}
+
+	/**
+	 * A right click on the game's minimap or on the world map orb while another plugin points somewhere
+	 * ({@link #targets}): "Open Advanced Map: Clue Scroll" and the like, right over "Cancel". Added as the menu
+	 * opens, not while the mouse rests there: a menu of two or more shows the game's "more options" text, and with
+	 * one mouse button a left click opens a menu of more than two instead of walking.
+	 */
+	@Subscribe
+	public void onMenuOpened(MenuOpened event)
+	{
+		boolean orb = false;
+		for (MenuEntry entry : event.getMenuEntries())
 		{
-			menu.createMenuEntry(left ? -1 : -2)
-				.setOption(ORB_OPTION)
-				.setTarget(ORB_TARGET)
-				.setType(MenuAction.RUNELITE)
-				.onClick(entry -> openMap(null, null));
+			orb |= ORB.contains(entry.getParam1());
+		}
+		if (reader == null || !orb && !onMinimap())
+		{
+			return;
+		}
+		// one line a name: a clue with several spots lists its nearest
+		Set<String> names = new HashSet<>();
+		for (MapPins.Pin spot : targets())
+		{
+			if (!spot.getName().isEmpty() && names.add(spot.getName()))
+			{
+				client.getMenu().createMenuEntry(1)
+					.setOption("Open Advanced Map:")
+					.setTarget(ColorUtil.wrapWithColorTag(spot.getName(), JagexColors.MENU_TARGET))
+					.setType(MenuAction.RUNELITE)
+					.onClick(entry -> show(spot));
+			}
 		}
 	}
 
-	private static final String TARGET_OPTION = "Open Advanced Map:";
 	/** The game's minimap, in each of its layouts. */
 	private static final int[] MINIMAP = {InterfaceID.Toplevel.MINIMAP, InterfaceID.ToplevelOsrsStretch.MINIMAP,
 		InterfaceID.ToplevelPreEoc.MINIMAP};
@@ -826,49 +841,60 @@ public class AdvancedMapPlugin extends Plugin
 
 	/**
 	 * Where other plugins point the player now (a clue scroll's spot, Quest Helper's next step): their world map
-	 * markers a click jumps to, the nearest first. Read afresh (the map may be closed), once a game tick: the menu
-	 * asks every frame the mouse is on the minimap. None with "other plugins' markers" off.
+	 * markers a click jumps to, read afresh (the map may be closed), the nearest first. None with "other plugins'
+	 * markers" off. Client thread.
 	 */
 	private List<MapPins.Pin> targets()
 	{
-		int tick = client.getTickCount();
-		if (tick != spotsTick)
+		List<MapPins.Pin> out = pluginPins(true);
+		WorldPoint here = lastSeen;
+		if (here != null)
 		{
-			spotsTick = tick;
-			List<MapPins.Pin> out = pluginPins(true);
-			WorldPoint here = lastSeen;
-			if (here != null)
-			{
-				out.sort(java.util.Comparator.comparingInt(pin -> spot(pin).distanceTo2D(here)));
-			}
-			spots = out;
+			out.sort(java.util.Comparator.comparingInt(pin -> apart(spot(pin), here)));
 		}
-		return spots;
+		return out;
 	}
 
-	private List<MapPins.Pin> spots = Collections.emptyList();
-	private int spotsTick = -1;
+	/**
+	 * How far apart two tiles are for "the nearest": a dungeon is 6400 tiles north of the ground over it in the
+	 * game's coordinates, and counts as under it, not as that far away.
+	 */
+	static int apart(WorldPoint a, WorldPoint b)
+	{
+		return Math.max(Math.abs(a.getX() - b.getX()), Math.abs(a.getY() % 6400 - b.getY() % 6400));
+	}
 
 	/**
 	 * True for a marker a plugin sends the player to: one a click jumps to. A party member's jumps too (RuneLite's
 	 * Party plugin) and is no such place.
 	 */
-	static boolean isSpot(MapPins.Pin pin, String markerClass)
+	static boolean isSpot(boolean jumps, String markerClass)
 	{
-		return pin.getJump() != null && !markerClass.startsWith("net.runelite.client.plugins.party.");
+		return jumps && !markerClass.startsWith("net.runelite.client.plugins.party.");
 	}
 
+	/** The spot the menu or the key showed last: the key goes on from it. Client thread. */
+	private MapPins.Pin shown;
+
 	/**
-	 * Shows a spot from the menu or the key: the map opened on it, or moved to it with a step back to where it was
-	 * (as a click on the icon leaves one).
+	 * Shows a spot from the menu or the key: the map opened on it, or an open one moved to it with a step back to
+	 * where it was (as a click on the icon leaves one).
 	 */
 	private void show(MapPins.Pin spot)
 	{
-		if (isOpen())
+		shown = spot;
+		if (!isOpen())
 		{
-			goTo(spot(spot));
+			openMap(spot(spot), null);
+			return;
 		}
-		openMap(spot(spot), null);
+		goTo(spot(spot));
+		touched();
+		if (windowOpen)
+		{
+			// a minimized window comes back
+			SwingUtilities.invokeLater(this::showWindow);
+		}
 	}
 
 	private static WorldPoint spot(MapPins.Pin pin)
@@ -876,15 +902,17 @@ public class AdvancedMapPlugin extends Plugin
 		return Prifddinas.toSurface(pin.getJump());
 	}
 
-	/** Which spot the key shows: the one after the spot the open map is on, else the first (the nearest). */
-	static int nextTarget(List<MapPins.Pin> spots, boolean open, JumpHistory.Place looking)
+	/**
+	 * Which spot the key shows: the first (the nearest), or with the map open the one after the spot shown last, if
+	 * that is still one. Told by the spot, not by where the map looks: two spots on one tile, or a spot the map
+	 * cannot center on, are steps of the round like any other.
+	 */
+	static int nextTarget(List<MapPins.Pin> spots, boolean open, MapPins.Pin last)
 	{
-		for (int i = 0; open && i < spots.size(); i++)
+		for (int i = 0; open && last != null && i < spots.size(); i++)
 		{
-			WorldPoint at = spot(spots.get(i));
-			// the floor too: two spots on one tile, a floor apart, are two steps of the round
-			if (at.getX() == (int) looking.centerX && at.getY() == (int) looking.centerY
-				&& at.getPlane() == looking.plane)
+			MapPins.Pin spot = spots.get(i);
+			if (spot.getJump().equals(last.getJump()) && spot.getName().equals(last.getName()))
 			{
 				return (i + 1) % spots.size();
 			}
@@ -3394,8 +3422,6 @@ public class AdvancedMapPlugin extends Plugin
 				postState(true);
 				popUp();
 			}
-			// an open map moved to a spot: shown now, not at the next timed paint
-			touched();
 		});
 	}
 
