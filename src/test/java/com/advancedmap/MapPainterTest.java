@@ -638,7 +638,7 @@ public class MapPainterTest
 		assertNull(MapPainter.playerArrow(view, MapArea.SURFACE, null, true, false));
 	}
 
-	private static MapSettings settings(RoutingPlugin routing)
+	static MapSettings settings(RoutingPlugin routing)
 	{
 		return new MapSettings(EnumSet.allOf(IconGroup.class), Collections.emptySet(), Collections.emptySet(), false,
 			true, false, false, true, true, routing, FloorNumbers.GROUND_IS_FIRST, 100, true, true, true, true, 100, 100, PlayerMarker.CROSSHAIR, java.awt.Color.BLUE, 100, false);

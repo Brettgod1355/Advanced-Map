@@ -181,6 +181,52 @@ public class MapPinsTest
 	}
 
 	@Test
+	public void aClickOnTheCluesOrQuestHelpersIconTakesTheMapToItsSpot()
+	{
+		// issue #5, 2026-11-17: "I tried clicking on the clue scroll icon but it didn't take me to it's location". The
+		// Clue Scroll plugin's marker and Quest Helper's ask for a jump on click and set no target for it: RuneLite's
+		// own world map then goes to the marker's tile. The map took the missing target for "no jump".
+		BufferedImage picture = new BufferedImage(26, 26, BufferedImage.TYPE_INT_ARGB);
+		WorldPoint spot = new WorldPoint(2900, 3500, 0);
+		for (String name : new String[]{"Clue Scroll", "Quest Helper"})
+		{
+			// as those two plugins set their marker up
+			WorldMapPoint point = new WorldMapPoint(spot, picture);
+			point.setSnapToEdge(true);
+			point.setJumpOnClick(true);
+			point.setName(name);
+			MapPins.Pin pin = AdvancedMapPlugin.pinOf(point);
+			assertEquals(name, pin.getName());
+			assertEquals(spot, pin.getJump());
+			assertTrue(pin.isSnap());
+
+			AdvancedMapPlugin plugin = new AdvancedMapPlugin();
+			plugin.newViews();
+			plugin.settings = MapPainterTest.settings(RoutingPlugin.NONE);
+			plugin.pins().setOthers(Collections.singletonList(pin));
+			for (boolean atEdge : new boolean[]{true, false})
+			{
+				if (!atEdge)
+				{
+					// the spot in view, off the middle: a click on the icon where it stands
+					plugin.goTo(new WorldPoint(spot.getX() - 20, spot.getY() - 10, 0));
+				}
+				MapViewport.View view = plugin.viewport().view(800, 600);
+				assertTrue((int) view.centerX != spot.getX());
+				MapPins.Shown shown = plugin.pins().visible(view, plugin.area(), 0, 100, false).get(0);
+				assertEquals(atEdge, shown.isAtEdge());
+				Rectangle at = shown.getBounds();
+				plugin.leftClick((int) at.getCenterX(), (int) at.getCenterY(), 800, 600);
+				MapViewport.View after = plugin.viewport().view(800, 600);
+				assertEquals(name, spot.getX(), (int) after.centerX);
+				assertEquals(name, spot.getY(), (int) after.centerY);
+			}
+		}
+		// a marker that asks for no jump has none
+		assertNull(AdvancedMapPlugin.pinOf(new WorldMapPoint(spot, picture)).getJump());
+	}
+
+	@Test
 	public void anotherPluginsWorldMapPointBecomesAPin()
 	{
 		BufferedImage image = new BufferedImage(10, 10, BufferedImage.TYPE_INT_ARGB);

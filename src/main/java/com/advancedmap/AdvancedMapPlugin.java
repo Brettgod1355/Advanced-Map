@@ -205,7 +205,7 @@ public class AdvancedMapPlugin extends Plugin
 	private static final double MAX_WINDOW_SCALE = 4;
 	/** Where the player was last seen, map open or not, for the background drawing to start near them. */
 	private volatile WorldPoint lastSeen;
-	private volatile MapSettings settings;
+	volatile MapSettings settings;
 	private volatile Progress progress = Progress.NONE;
 	private volatile MapPainter.Selection selection;
 	/** The map's box over the game: where it is, its size, maximized or not. */
@@ -654,8 +654,11 @@ public class AdvancedMapPlugin extends Plugin
 			return null;
 		}
 		String name = point.getName() != null ? point.getName() : point.getTooltip() != null ? point.getTooltip() : "";
+		// a jump on click with no target set (the Clue Scroll plugin's, Quest Helper's) goes to the marker's own tile,
+		// as on RuneLite's world map
+		WorldPoint jump = point.getTarget() != null ? point.getTarget() : point.getWorldPoint();
 		return new MapPins.Pin(point.getWorldPoint(), point.getImage(), null, name, point.getTooltip(),
-			point.isJumpOnClick() ? point.getTarget() : null, point.isSnapToEdge());
+			point.isJumpOnClick() ? jump : null, point.isSnapToEdge());
 	}
 
 	/** Each farming site's patches as Time Tracking saved them for this account. */
