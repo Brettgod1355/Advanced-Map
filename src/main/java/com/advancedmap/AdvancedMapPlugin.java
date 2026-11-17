@@ -112,6 +112,9 @@ public class AdvancedMapPlugin extends Plugin
 	private KeyManager keyManager;
 
 	@Inject
+	private net.runelite.client.ui.ClientUI clientUI;
+
+	@Inject
 	private ClientToolbar clientToolbar;
 
 	@Inject
@@ -1244,8 +1247,8 @@ public class AdvancedMapPlugin extends Plugin
 		java.awt.Canvas canvas = client.getCanvas();
 		if (canvas != null && !canvas.isFocusOwner())
 		{
-			// what Java does itself for a press it is not kept from; the window is left as it is
-			canvas.requestFocusInWindow();
+			// RuneLite's own way to give the game the keyboard, the one a Hub reviewer accepted (plugin-hub#17431)
+			clientUI.requestFocus();
 		}
 	}
 
