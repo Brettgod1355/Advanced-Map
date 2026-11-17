@@ -208,6 +208,7 @@ class MapInput implements MouseListener, MouseWheelListener, KeyListener
 		// held even for the side buttons: their release is the map's too
 		heldButtons |= 1 << e.getButton();
 		e.consume();
+		plugin.takeKeys();
 		if (plugin.historyButton(e.getButton()))
 		{
 			return e;

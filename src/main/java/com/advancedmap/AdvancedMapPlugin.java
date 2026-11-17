@@ -1126,6 +1126,22 @@ public class AdvancedMapPlugin extends Plugin
 		configManager.setConfiguration(AdvancedMapConfig.GROUP, AdvancedMapConfig.GAME_MAXIMIZED, box.isMaximized());
 	}
 
+	/**
+	 * A press on the map over the game: the keyboard comes with it. The map keeps the press from the game, and Java
+	 * gives a component the keyboard on a click only when the press is not kept. So after a click in RuneLite's side
+	 * panel (its settings, this plugin's own tab) the keys stayed there, and nothing could be typed into a marker's
+	 * name or the search until a click on the game beside the map. Swing thread.
+	 */
+	void takeKeys()
+	{
+		java.awt.Canvas canvas = client.getCanvas();
+		if (canvas != null && !canvas.isFocusOwner())
+		{
+			// what Java does itself for a press it is not kept from; the window is left as it is
+			canvas.requestFocusInWindow();
+		}
+	}
+
 	/** A press in the game outside the map's box: the search bar and the Filters list stop taking the keys. */
 	void clickedOutside()
 	{

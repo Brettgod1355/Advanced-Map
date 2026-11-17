@@ -58,6 +58,14 @@ public class MapInputTest
 			outsideClicks++;
 		}
 
+		int keysTaken;
+
+		@Override
+		void takeKeys()
+		{
+			keysTaken++;
+		}
+
 		@Override
 		void touched()
 		{
@@ -187,6 +195,29 @@ public class MapInputTest
 	static KeyEvent key(int id, int code, int modifiers)
 	{
 		return new KeyEvent(SOURCE, id, 0, modifiers, code, code == KeyEvent.VK_UNDEFINED ? 'a' : KeyEvent.CHAR_UNDEFINED);
+	}
+
+	/**
+	 * The map keeps a press on its box from the game, so Java does not hand the game the keyboard for that click:
+	 * the map asks for it itself. Otherwise, after a click in RuneLite's side panel, nothing could be typed into a
+	 * marker's name or the search (reported on Discord, 2026-11-17).
+	 */
+	@Test
+	public void aPressOnTheMapBringsTheKeyboardWithIt()
+	{
+		Stub plugin = new Stub();
+		MapInput input = new MapInput(plugin, () -> 1280, () -> 800, at -> at);
+		input.mousePressed(press(400, 300));
+		assertEquals("a press on the map", 1, plugin.keysTaken);
+		input.mousePressed(press(120, 104));
+		assertEquals("a press on the box's frame", 2, plugin.keysTaken);
+		// a press in the game beside the box is the game's: Java gives it the keyboard as always
+		input.mousePressed(press(50, 50));
+		assertEquals(2, plugin.keysTaken);
+		// and so is any press while the map is closed
+		plugin.open = false;
+		input.mousePressed(press(400, 300));
+		assertEquals(2, plugin.keysTaken);
 	}
 
 	@Test
