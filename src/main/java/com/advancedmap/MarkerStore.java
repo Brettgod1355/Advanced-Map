@@ -12,7 +12,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.client.util.Filepath;
 
@@ -65,9 +64,10 @@ final class MarkerStore
 	{
 		List<MapPins.Marker> out = new ArrayList<>();
 		List<Filepath> files;
-		try (Stream<Filepath> found = folder.walk(1))
+		try
 		{
-			files = found.filter(file -> file.getFileName().endsWith(SUFFIX)).sorted().collect(Collectors.toList());
+			files = SafeFiles.list(folder).stream().filter(file -> file.getFileName().endsWith(SUFFIX)).sorted()
+				.collect(Collectors.toList());
 		}
 		catch (IOException e)
 		{

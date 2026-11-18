@@ -8,10 +8,8 @@ package com.advancedmap;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.stream.Stream;
 import javax.imageio.ImageIO;
 import javax.imageio.stream.MemoryCacheImageInputStream;
 import javax.imageio.stream.MemoryCacheImageOutputStream;
@@ -62,10 +60,7 @@ final class MapStore
 		forgetOlderVersions(pluginFolder);
 		store.folder.createDirectories();
 		SafeFiles.cleanUp(store.folder);
-		try (Stream<Filepath> files = store.folder.walk(1))
-		{
-			files.forEach(store::remember);
-		}
+		SafeFiles.list(store.folder).forEach(store::remember);
 		store.forgetCityCopy();
 		return store;
 	}
@@ -81,14 +76,12 @@ final class MapStore
 		{
 			return;
 		}
-		List<Filepath> older = new ArrayList<>();
-		try (Stream<Filepath> files = pluginFolder.walk(1))
+		for (Filepath old : SafeFiles.list(pluginFolder))
 		{
-			files.filter(file -> file.getFileName().matches("map-v\\d+") && !file.getFileName().equals("map-v" + VERSION))
-				.forEach(older::add);
-		}
-		for (Filepath old : older)
-		{
+			if (!old.getFileName().matches("map-v\\d+") || old.getFileName().equals("map-v" + VERSION))
+			{
+				continue;
+			}
 			try
 			{
 				old.deleteRecursively();

@@ -6,6 +6,7 @@
 package com.advancedmap;
 
 import java.awt.image.BufferedImage;
+import java.util.concurrent.atomic.AtomicBoolean;
 import net.runelite.client.util.Filepath;
 import org.junit.Rule;
 import org.junit.Test;
@@ -164,6 +165,54 @@ public class MapStoreTest
 		int emptyKey = RegionImages.key(2, 12850);
 		other.saveEmpty(emptyKey, 0x1111L);
 		assertTrue(mine.isEmpty(emptyKey, 0x1111L));
+	}
+
+	@Test
+	public void theStoreOpensWhileAnotherClientSavesIntoTheFolder() throws Exception
+	{
+		MapStore other = MapStore.open(root());
+		BufferedImage full = picture(0xFF336699, 16);
+		BufferedImage small = picture(0xFF336699, 4);
+		for (int region = 0; region < 1000; region++)
+		{
+			other.save(RegionImages.key(0, 4000 + region), 1, full, small);
+		}
+		// the other client (another account) builds the map again after a game update: each save deletes the floor's
+		// old pictures and renames temporary files, which a listing of the folder may have found a moment before
+		// (Linux and macOS; on Windows a listing does not look at a file twice)
+		AtomicBoolean stop = new AtomicBoolean();
+		Thread saving = new Thread(() ->
+		{
+			for (long hash = 2; !stop.get(); hash++)
+			{
+				for (int region = 0; region < 1000 && !stop.get(); region++)
+				{
+					other.save(RegionImages.key(0, 4000 + region), hash, full, small);
+					try
+					{
+						// the pace of a build: without a pause a folder this small changes under every listing
+						Thread.sleep(20);
+					}
+					catch (InterruptedException e)
+					{
+						return;
+					}
+				}
+			}
+		});
+		saving.start();
+		try
+		{
+			for (int i = 0; i < 100; i++)
+			{
+				assertTrue("the floors are read", MapStore.open(root()).count() > 900);
+			}
+		}
+		finally
+		{
+			stop.set(true);
+			saving.join();
+		}
 	}
 
 	@Test

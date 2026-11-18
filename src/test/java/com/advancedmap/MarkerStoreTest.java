@@ -10,6 +10,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Stream;
 import net.runelite.api.coords.WorldPoint;
 import net.runelite.client.util.Filepath;
@@ -51,6 +52,41 @@ public class MarkerStoreTest
 		try (Stream<Path> files = Files.list(temp.getRoot().toPath().resolve("markers")))
 		{
 			assertTrue(files.noneMatch(file -> file.toString().endsWith(SafeFiles.TEMP_SUFFIX)));
+		}
+	}
+
+	@Test
+	public void theMarkersAreReadWhileAnotherClientSavesThem() throws Exception
+	{
+		Filepath folder = Filepath.Unchecked.getRooted(temp.getRoot().toPath());
+		MarkerStore mine = MarkerStore.open(folder);
+		MarkerStore other = MarkerStore.open(folder);
+		for (int i = 0; i < 100; i++)
+		{
+			other.save(marker("1-" + i, "Marker"));
+		}
+		// each save renames a temporary file, which a listing of the folder may have found a moment before (Linux and
+		// macOS): the read must not end in an exception, which would stop the thread that reads the markers
+		AtomicBoolean stop = new AtomicBoolean();
+		Thread saving = new Thread(() ->
+		{
+			for (int i = 0; !stop.get(); i++)
+			{
+				other.save(marker("1-" + i % 100, "Changed"));
+			}
+		});
+		saving.start();
+		try
+		{
+			for (int i = 0; i < 300; i++)
+			{
+				mine.read();
+			}
+		}
+		finally
+		{
+			stop.set(true);
+			saving.join();
 		}
 	}
 

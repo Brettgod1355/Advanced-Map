@@ -6,6 +6,8 @@
 package com.advancedmap;
 
 import java.io.IOException;
+import java.util.List;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import net.runelite.client.util.Filepath;
 
@@ -51,17 +53,39 @@ final class SafeFiles
 		}
 	}
 
+	/**
+	 * A folder and the files in it. On Linux and macOS the listing fails when a file it found is gone before it is
+	 * looked at, which another client (a second account) saving into the folder does to it: it is listed again.
+	 */
+	static List<Filepath> list(Filepath folder) throws IOException
+	{
+		for (int tries = 1; ; tries++)
+		{
+			try (Stream<Filepath> files = folder.walk(1))
+			{
+				return files.collect(Collectors.toList());
+			}
+			catch (java.io.UncheckedIOException e)
+			{
+				if (tries == 10)
+				{
+					throw e.getCause();
+				}
+			}
+		}
+	}
+
 	/** Deletes the temporary files in a folder that a stopped client left behind. */
 	static void cleanUp(Filepath folder)
 	{
 		long before = System.currentTimeMillis() - STALE_MILLIS;
-		try (Stream<Filepath> files = folder.walk(1))
+		try
 		{
-			files.filter(file -> file.getFileName().endsWith(TEMP_SUFFIX)).forEach(file ->
+			for (Filepath file : list(folder))
 			{
 				try
 				{
-					if (file.getLastModifiedTime().toMillis() < before)
+					if (file.getFileName().endsWith(TEMP_SUFFIX) && file.getLastModifiedTime().toMillis() < before)
 					{
 						file.deleteIfExists();
 					}
@@ -70,7 +94,7 @@ final class SafeFiles
 				{
 					// another client may be using it; tried again next start
 				}
-			});
+			}
 		}
 		catch (IOException e)
 		{
