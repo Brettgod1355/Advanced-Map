@@ -862,6 +862,89 @@ public class MapPainterTest
 		assertNull(MapPainter.playerArrow(view, MapArea.SURFACE, null, true, false));
 	}
 
+	/** What a layer changes in a frame of a map: how many pixels, and the first and the last row with one. */
+	private static int[] drawnBy(MapLayer layer, MapViewport.View view, MapArea area)
+	{
+		MapMessages messages = new MapMessages((at, zoom) ->
+		{
+		});
+		MapPainter painter = blankPainter(new MapIcons(), messages, new MapFilters());
+		BufferedImage[] frames = new BufferedImage[2];
+		for (int i = 0; i < 2; i++)
+		{
+			frames[i] = new BufferedImage(view.width, view.height, BufferedImage.TYPE_INT_RGB);
+			Graphics2D g = frames[i].createGraphics();
+			painter.paint(g, view, area, 0, null, null, true, settings(RoutingPlugin.NONE), Progress.NONE, null);
+			g.dispose();
+			messages.put(layer);
+		}
+		int[] drawn = {0, -1, -1};
+		for (int y = 0; y < view.height; y++)
+		{
+			for (int x = 0; x < view.width; x++)
+			{
+				if (frames[0].getRGB(x, y) != frames[1].getRGB(x, y))
+				{
+					drawn[0]++;
+					drawn[1] = drawn[1] < 0 ? y : drawn[1];
+					drawn[2] = y;
+				}
+			}
+		}
+		return drawn;
+	}
+
+	/**
+	 * A route, a search's dots, a Slayer task's marks and another plugin's lines are kept to the map their tiles are
+	 * on, as icons, markers and the player are. Zoomed far out, or at a map's edge, the view reaches past the map, and
+	 * the other map's were drawn in the dark beside it, where their coordinates fall.
+	 */
+	@Test
+	public void aLayerIsDrawnOnlyOnTheMapItsTilesAreOn()
+	{
+		// a route on the surface north of Varrock, and the underground map zoomed all the way out at its south edge:
+		// the view reaches 1,400 tiles past the edge, to where the route's tiles would be
+		List<WorldPoint> path = new java.util.ArrayList<>();
+		for (int i = 0; i <= 47; i++)
+		{
+			path.add(new WorldPoint(3212 - i, 3424 + i, 0));
+		}
+		MapViewport under = MapArea.UNDERGROUND.newViewport();
+		under.setZoom(MapViewport.MIN_ZOOM);
+		under.centerOn(3200, 4224);
+		assertEquals(0, drawnBy(ShortestPathRoute.layer(path), under.view(900, 700), MapArea.UNDERGROUND)[0]);
+
+		// a search's dots in Zanaris, and the surface zoomed all the way out as it opens: none above its north edge
+		MapViewport surface = MapArea.SURFACE.newViewport();
+		surface.setZoom(MapViewport.MIN_ZOOM);
+		MapLayer dots = SearchSpots.layer("advancedmap:search", java.util.Arrays.asList(new WorldPoint(2412, 4434, 0),
+			new WorldPoint(2420, 4440, 0)));
+		assertEquals(0, drawnBy(dots, surface.view(900, 700), MapArea.SURFACE)[0]);
+
+		// another plugin's line from the surface to a dungeon: no line running off the top of the map
+		MapViewport.View varrock = new MapViewport.View(3200.5, 3400.5, 2, 900, 700);
+		MapLayer across = new MapLayer("other:across", 0, Collections.singletonList(new MapLayer.Line(
+			java.util.Arrays.asList(new WorldPoint(3200, 3400, 0), new WorldPoint(3200, 9800, 0)), Color.RED, 3, false)),
+			Collections.emptyList());
+		assertEquals(0, drawnBy(across, varrock, MapArea.SURFACE)[0]);
+
+		// a line that leaves for the other map and comes back: its two stretches here, and nothing between or beyond
+		MapLayer back = new MapLayer("other:back", 0, Collections.singletonList(new MapLayer.Line(java.util.Arrays.asList(
+			new WorldPoint(3150, 3400, 0), new WorldPoint(3200, 3400, 0), new WorldPoint(3200, 9800, 0),
+			new WorldPoint(3250, 3400, 0), new WorldPoint(3300, 3400, 0)), Color.RED, 3, false)),
+			Collections.emptyList());
+		int[] stretches = drawnBy(back, varrock, MapArea.SURFACE);
+		assertTrue("the stretches on this map are drawn: " + stretches[0], stretches[0] > 300 && stretches[0] < 1200);
+		assertTrue("and only they: rows " + stretches[1] + " to " + stretches[2],
+			stretches[1] >= 346 && stretches[2] <= 354);
+
+		// on its own map the route is drawn as before, and so is a tile of Prifddinas, which is on the surface
+		assertTrue(drawnBy(ShortestPathRoute.layer(path), new MapViewport.View(3200.5, 3440.5, 2, 900, 700),
+			MapArea.SURFACE)[0] > 500);
+		MapLayer city = SearchSpots.layer("advancedmap:search", Collections.singletonList(new WorldPoint(3263, 6065, 0)));
+		assertTrue(drawnBy(city, new MapViewport.View(2239.5, 3313.5, 2, 900, 700), MapArea.SURFACE)[0] > 20);
+	}
+
 	static MapSettings settings(RoutingPlugin routing)
 	{
 		return new MapSettings(EnumSet.allOf(IconGroup.class), Collections.emptySet(), Collections.emptySet(), false,

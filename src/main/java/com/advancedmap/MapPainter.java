@@ -543,7 +543,7 @@ final class MapPainter
 		g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 		for (MapLayer layer : messages.layers())
 		{
-			drawLayer(g, view, layer);
+			drawLayer(g, view, area, layer);
 		}
 		List<MapPins.Shown> pinsShown = pins.visible(view, area, plane, settings.getIconScale(), window);
 		Object rested = rested(view, window, mouse, settings, selection, shown, pinsShown);
@@ -551,7 +551,7 @@ final class MapPainter
 		{
 			// a transport's lines to where it goes, where a click's are: under the buttons, the lists and the boxes
 			MapSpot spot = (MapSpot) rested;
-			drawLayer(g, view, Transports.layer(new WorldPoint(spot.getX(), spot.getY(), spot.getPlane()),
+			drawLayer(g, view, area, Transports.layer(new WorldPoint(spot.getX(), spot.getY(), spot.getPlane()),
 				Transports.from(spot)));
 		}
 		SpawnMarks.Shown spawn = spawnAt(view, window, mouse, settings, selection, shown, pinsShown, spawns);
@@ -563,7 +563,7 @@ final class MapPainter
 				spawnHovered = spawn.getMark();
 				spawnDots = SearchSpots.layer("spawns", spawnHovered.getTiles());
 			}
-			drawLayer(g, view, spawnDots);
+			drawLayer(g, view, area, spawnDots);
 		}
 		MapPins.draw(g, pinsShown, view.zoom);
 		drawPlayer(g, view, area, player, settings);
@@ -1741,7 +1741,11 @@ final class MapPainter
 		g.drawRoundRect(box.x, box.y, box.width - 1, box.height - 1, 8, 8);
 	}
 
-	private static void drawLayer(Graphics2D g, MapViewport.View view, MapLayer layer)
+	/**
+	 * A layer's lines and marks, those on the map shown only: the view reaches past a map's edge, where the other
+	 * map's tiles would fall in the dark beside it.
+	 */
+	private static void drawLayer(Graphics2D g, MapViewport.View view, MapArea area, MapLayer layer)
 	{
 		Stroke stroke = g.getStroke();
 		for (MapLayer.Line line : layer.getLines())
@@ -1752,6 +1756,12 @@ final class MapPainter
 			{
 				// another plugin's tiles in Prifddinas, on the surface where the map draws the city
 				WorldPoint point = Prifddinas.toSurface(at);
+				if (MapArea.of(point.getY()) != area)
+				{
+					// a stretch on the other map: the line is broken there, none runs across to it
+					first = true;
+					continue;
+				}
 				double sx = view.screenX(point.getX() + 0.5);
 				double sy = view.screenY(point.getY() + 0.5);
 				if (first)
@@ -1780,7 +1790,8 @@ final class MapPainter
 			WorldPoint point = Prifddinas.toSurface(marker.getPoint());
 			double sx = view.screenX(point.getX() + 0.5);
 			double sy = view.screenY(point.getY() + 0.5);
-			if (sx < -50 || sy < -50 || sx > view.width + 50 || sy > view.height + 50)
+			if (MapArea.of(point.getY()) != area || sx < -50 || sy < -50 || sx > view.width + 50
+				|| sy > view.height + 50)
 			{
 				continue;
 			}
