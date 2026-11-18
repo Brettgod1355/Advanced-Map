@@ -61,14 +61,17 @@ final class SearchSpots
 	{
 	}
 
-	/** Tiles apart along the longer axis; tiles on different maps or floors are far apart. */
+	/**
+	 * Tiles apart along the longer axis; tiles on different maps or floors are far apart. Among the other map's tiles
+	 * a dungeon counts as under the ground over it ({@link AdvancedMapPlugin#apart}).
+	 */
 	static int distance(WorldPoint a, WorldPoint b)
 	{
-		int apart = Math.max(Math.abs(a.getX() - b.getX()), Math.abs(a.getY() - b.getY()));
 		if (MapArea.of(a.getY()) != MapArea.of(b.getY()))
 		{
-			return apart + 100_000;
+			return AdvancedMapPlugin.apart(a, b) + 100_000;
 		}
+		int apart = Math.max(Math.abs(a.getX() - b.getX()), Math.abs(a.getY() - b.getY()));
 		return a.getPlane() == b.getPlane() ? apart : apart + 1_000;
 	}
 

@@ -262,6 +262,32 @@ public class MapSearchTest
 	}
 
 	@Test
+	public void theOtherMapsPlacesAreListedByTheGroundOverThem()
+	{
+		// from Falador, a monster found only in dungeons: Taverley Dungeon, under the player, before the Myths' Guild's
+		WorldPoint falador = new WorldPoint(2965, 3380, 0);
+		WorldPoint taverley = new WorldPoint(2903, 9786, 0);
+		List<SearchSpots.Area> areas = SearchSpots.areas(Arrays.asList(new WorldPoint(1928, 8973, 0), taverley), falador,
+			Collections.emptyList());
+		assertEquals(taverley, areas.get(0).getPoint());
+		// from Taverley Dungeon, banks: Keldagrim's on this map first, then the surface's by the ground over the player
+		// (Falador west, Ferox Enclave, Varrock west)
+		WorldPoint dungeon = new WorldPoint(2884, 9798, 0);
+		List<SideList.Row> rows = AdvancedMapPlugin.nearestRows(Arrays.asList(new WorldPoint(3185, 3436, 0),
+			new WorldPoint(3130, 3631, 0), new WorldPoint(2946, 3368, 0), new WorldPoint(2837, 10209, 0)), dungeon,
+			"Bank", Collections.emptyList(), Progress.NONE, Collections.emptyList());
+		assertEquals("2837, 10209", rows.get(0).getText());
+		assertEquals("411 tiles", rows.get(0).getNote());
+		assertEquals("2946, 3368", rows.get(1).getText());
+		assertEquals("far", rows.get(1).getNote());
+		assertEquals("3130, 3631", rows.get(2).getText());
+		assertEquals("3185, 3436", rows.get(3).getText());
+		// the other map still counts as far, and another floor as a thousand tiles
+		assertEquals(100_062, SearchSpots.distance(new WorldPoint(2946, 3368, 0), dungeon));
+		assertEquals(1_010, SearchSpots.distance(new WorldPoint(10, 10, 1), new WorldPoint(20, 10, 0)));
+	}
+
+	@Test
 	public void fairyRingsAreFoundByTheirCodes()
 	{
 		MapSearch.Entry cks = MapSearch.search(index, "cks").get(0);
