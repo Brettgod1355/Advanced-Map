@@ -75,6 +75,14 @@ public class SlayerTaskTest
 		assertFalse(vampyres.contains("Vampyre kraken"));
 		assertTrue(vampyres.contains("Vyrewatch"));
 		assertTrue(vampyres.contains("Feral Vampyre"));
+		// the troll named Rock is a troll; the crabs and lobsters with "Rock" in their names are not
+		List<String> trolls = names("Trolls");
+		assertTrue(trolls.contains("Rock (Troll)"));
+		assertTrue(trolls.contains("Mountain troll"));
+		assertFalse(trolls.contains("Rock Crab"));
+		assertFalse(trolls.contains("Giant Rock Crab"));
+		assertFalse(trolls.contains("Rock lobster"));
+		assertTrue(names("Crabs").contains("Rock Crab"));
 		// an entry with a dash is never a word to look for
 		assertFalse(names("Cave kraken").stream().anyMatch(name -> name.startsWith("Armoured")));
 	}
