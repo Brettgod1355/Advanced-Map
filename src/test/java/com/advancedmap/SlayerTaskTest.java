@@ -5,11 +5,13 @@
  */
 package com.advancedmap;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.junit.BeforeClass;
 import org.junit.Test;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
@@ -25,6 +27,41 @@ public class SlayerTaskTest
 	private static List<String> names(String task)
 	{
 		return SlayerTask.creatures(task).stream().map(Spawns.Creature::getName).collect(Collectors.toList());
+	}
+
+	@Test
+	public void aBossTaskCoversItsBoss()
+	{
+		// the game names a boss's task "The Kalphite Queen" or "Cerberus": the monster has no "The" and keeps its "s"
+		assertEquals(Arrays.asList("Kalphite Queen"), names("The Kalphite Queen"));
+		assertEquals(Arrays.asList("Thermonuclear smoke devil"), names("The Thermonuclear Smoke Devil"));
+		assertEquals(Arrays.asList("Cerberus"), names("Cerberus"));
+		assertEquals(Arrays.asList("Duke Sucellus"), names("Duke Sucellus"));
+		// a monster named with its "The" is still its task's
+		assertEquals(Arrays.asList("The Leviathan"), names("The Leviathan"));
+		// tasks named for several monsters, none of them by the task's words
+		assertEquals(Arrays.asList("Dagannoth Prime", "Dagannoth Rex", "Dagannoth Supreme"), names("Dagannoth Kings"));
+		assertEquals(Arrays.asList("TzHaar-Hur", "TzHaar-Ket", "TzHaar-Mej", "TzHaar-Xil"), names("Tzhaar"));
+		assertEquals(4, SlayerTask.spawns("The Abyssal Sire").size());
+	}
+
+	@Test
+	public void everyTaskNamedForAMonsterOnTheMapCoversIt()
+	{
+		StringBuilder missed = new StringBuilder();
+		for (String[] row : DataFiles.rows("slayer-tasks.tsv"))
+		{
+			String monster = row[0].startsWith("The ") ? row[0].substring(4) : row[0];
+			for (Spawns.Creature creature : Spawns.all())
+			{
+				if (creature.isMonster() && creature.getName().equalsIgnoreCase(monster)
+					&& !SlayerTask.creatures(row[0]).contains(creature))
+				{
+					missed.append(row[0]).append("\n");
+				}
+			}
+		}
+		assertEquals("", missed.toString());
 	}
 
 	@Test

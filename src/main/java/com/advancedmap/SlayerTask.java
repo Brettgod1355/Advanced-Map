@@ -23,7 +23,8 @@ import net.runelite.api.coords.WorldPoint;
  * The player's Slayer task on the map: the task RuneLite's Slayer plugin saved for the player (read only, under its
  * own setting names), and every spawn of the monsters it covers, matched as that plugin matches them: the task's name
  * without its last "s", or one of its other targets ({@code slayer-tasks.tsv}, from that plugin's task list), as whole
- * words of a monster's name.
+ * words of a monster's name. A boss's task marked nothing that way, so the name counts with its "s" too, and without
+ * a leading "The".
  */
 @Slf4j
 final class SlayerTask
@@ -71,7 +72,11 @@ final class SlayerTask
 	static List<Spawns.Creature> creatures(String task)
 	{
 		List<Pattern> wanted = new ArrayList<>();
-		wanted.add(word(task.replaceAll("s$", "")));
+		// a boss's task is named as the game names it ("The Kalphite Queen", "Cerberus"): the monster has no "The" and
+		// keeps its "s"
+		String name = task.replaceFirst("(?i)^the ", "");
+		wanted.add(word(name));
+		wanted.add(word(name.replaceAll("s$", "")));
 		for (String other : targets.getOrDefault(task.toLowerCase(Locale.ROOT), Collections.emptyList()))
 		{
 			wanted.add(word(other));

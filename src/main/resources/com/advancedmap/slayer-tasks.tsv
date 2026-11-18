@@ -1,5 +1,6 @@
 # Slayer tasks and the other monsters each covers, from RuneLite 1.13.4's Slayer plugin (Task); BSD 2-Clause,
-# see THIRD_PARTY_NOTICES.md. task name, other target names (;-separated)
+# see THIRD_PARTY_NOTICES.md. The three kings of "Dagannoth Kings" and the four TzHaar of "Tzhaar" are Advanced Map's
+# additions: no word of those tasks' names is one of their monsters'. task name, other target names (;-separated)
 Aberrant spectres	Spectre
 Abyssal demons	Abyssal Sire
 The Abyssal Sire	
@@ -41,7 +42,7 @@ Crazy Archaeologists
 Crocodiles	
 Custodian Stalkers	Ancient Custodian
 Dagannoth	
-Dagannoth Kings	
+Dagannoth Kings	Dagannoth Prime;Dagannoth Rex;Dagannoth Supreme
 Dark beasts	Night beast
 Dark warriors	Dark warrior
 Deranged Archaeologist	
@@ -135,7 +136,7 @@ The Whisperer
 The Thermonuclear Smoke Devil	
 Trolls	Dad;Arrg;Stick;Kraka;Pee Hat;Rock;Twig;Berry
 Turoth	
-Tzhaar	TzTok-Jad;TzKal-Zuk
+Tzhaar	TzTok-Jad;TzKal-Zuk;TzHaar-Hur;TzHaar-Ket;TzHaar-Mej;TzHaar-Xil
 Vampyres	Vyrewatch
 Vardorvis	
 Venators	

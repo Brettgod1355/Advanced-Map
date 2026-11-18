@@ -25,7 +25,9 @@ More data from the same RuneLite release (BSD 2-Clause), kept as tables in `src/
   Time Tracking's `FarmingTracker` (`predictPatch`, `getTickTime`), written anew.
 - `slayer-tasks.tsv`: the Slayer plugin's `Task` names and the other monsters each covers. `SlayerTask.java` matches
   monsters the way that plugin does (`targetNamePattern`: whole words, the task's name without its last "s"),
-  written anew.
+  written anew. Changes: the task's name is also matched with its last "s" and without a leading "The", for the
+  bosses' tasks, and the table's "Dagannoth Kings" and "Tzhaar" rows name the three kings and four TzHaar, which that
+  plugin's list does not.
 
 The files those four tables are transcribed from carry the license above under their own holders, whose notices
 are reproduced here: `places.tsv` from "Copyright (c) 2020, Arman S <https://github.com/Rman887>"
