@@ -274,7 +274,7 @@ final class MapStore
 		}
 		catch (IOException e)
 		{
-			log.debug("could not save region {} floor {}", region, plane, e);
+			unsaved(key, e);
 		}
 	}
 
@@ -291,7 +291,21 @@ final class MapStore
 		}
 		catch (IOException e)
 		{
-			log.debug("could not save region {}", RegionImages.region(key), e);
+			unsaved(key, e);
+		}
+	}
+
+	/** True once the log says a floor could not be saved. */
+	private volatile boolean warned;
+
+	/** Says once, where the player can find it, that a floor could not be saved: on a full disk none of them can. */
+	private void unsaved(int key, IOException e)
+	{
+		if (!warned)
+		{
+			warned = true;
+			log.warn("Advanced Map could not save region {} floor {} (a full disk?): what is not saved is built again"
+				+ " each start", RegionImages.region(key), RegionImages.plane(key), e);
 		}
 	}
 

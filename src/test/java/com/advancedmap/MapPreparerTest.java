@@ -202,6 +202,70 @@ public class MapPreparerTest
 	}
 
 	@Test
+	public void aFloorThatCouldNotBeSavedIsCountedAsNotBuilt() throws Exception
+	{
+		// a full disk, or a folder that takes no more writes: a floor drawn but not saved is listed and drawn again every
+		// start, so it is counted with those that could not be built, not passed off as part of a map that is ready
+		java.util.concurrent.ExecutorService executor = java.util.concurrent.Executors.newSingleThreadExecutor();
+		try
+		{
+			RegionImagesCacheTest.Flat flat = new RegionImagesCacheTest.Flat();
+			flat.regionIds = java.util.Arrays.asList(50 << 8 | 50, 51 << 8 | 50);
+			RegionImages images = new RegionImages(flat, executor, new MapIcons());
+			net.runelite.client.util.Filepath root = net.runelite.client.util.Filepath.Unchecked.getRooted(
+				folder.getRoot().toPath());
+			MapStore store = MapStore.open(root);
+			images.setStore(store);
+			MapPreparer preparer = new MapPreparer(images, flat, () -> true, () -> LUMBRIDGE);
+			assertTrue(preparer.stepOnce());
+			assertEquals("the first region's ground and its three empty floors", 4, store.count());
+			assertEquals(0, preparer.failed());
+			// nothing can be written any more: the folder is gone
+			root.joinSegment("map-v" + MapStore.VERSION).deleteRecursively();
+			for (int i = 0; i < 20 && preparer.remaining() != 0; i++)
+			{
+				preparer.stepOnce();
+			}
+			assertEquals(0, preparer.remaining());
+			assertEquals("the second region's four floors were drawn but not saved", 4, preparer.failed());
+			assertEquals(4, store.count());
+		}
+		finally
+		{
+			executor.shutdownNow();
+		}
+	}
+
+	@Test
+	public void aRegionTheMapLeavesOutIsNotCountedAsNotBuilt() throws Exception
+	{
+		// Prifddinas's copy: the game lists the region, the map's source gives nothing for it, and nothing is saved
+		java.util.concurrent.ExecutorService executor = java.util.concurrent.Executors.newSingleThreadExecutor();
+		try
+		{
+			RegionImagesCacheTest.Flat flat = new RegionImagesCacheTest.Flat();
+			flat.regionIds = java.util.Collections.singletonList(50 << 8 | 50);
+			flat.nothing = true;
+			RegionImages images = new RegionImages(flat, executor, new MapIcons());
+			MapStore store = MapStore.open(net.runelite.client.util.Filepath.Unchecked.getRooted(
+				folder.getRoot().toPath()));
+			images.setStore(store);
+			MapPreparer preparer = new MapPreparer(images, flat, () -> true, () -> LUMBRIDGE);
+			for (int i = 0; i < 20 && preparer.remaining() != 0; i++)
+			{
+				preparer.stepOnce();
+			}
+			assertEquals(0, preparer.remaining());
+			assertEquals(0, store.count());
+			assertEquals("the game has nothing there: not a failure", 0, preparer.failed());
+		}
+		finally
+		{
+			executor.shutdownNow();
+		}
+	}
+
+	@Test
 	public void aChangeToTheTablesEveryRegionIsDrawnFromListsEverySavedFloorAgain() throws Exception
 	{
 		java.util.concurrent.ExecutorService executor = java.util.concurrent.Executors.newSingleThreadExecutor();

@@ -409,7 +409,8 @@ class RegionImages
 	 * Draws and saves a floor of a region. Throws {@link CacheNotReadyException} when it must be tried again later, and
 	 * {@link MapDataException} when the game's data cannot be read at all (a game update changed its format): nothing
 	 * can be built until the plugin is updated, and the preparer stops rather than run through its list saving nothing.
-	 * False when the floor could not be drawn for another reason (logged): it is left out rather than tried forever.
+	 * False when the floor could not be drawn for another reason, or could not be saved (logged): it is left out rather
+	 * than tried forever.
 	 */
 	boolean prepare(int key)
 	{
@@ -425,7 +426,9 @@ class RegionImages
 			// would otherwise be read back and only queued for a check, and counted as built meanwhile
 			checked.add(key);
 			drawChecked(key, Level.SMALL);
-			return true;
+			// not saved (a full disk, say): it would be listed and drawn again every start, so it is not built. A
+			// region the game gives nothing for is saved nowhere, and is done
+			return saved.has(key) || absent.contains(key(0, region(key)));
 		}
 		catch (CancellationException e)
 		{

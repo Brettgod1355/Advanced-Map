@@ -48,6 +48,8 @@ public class RegionImagesCacheTest
 		volatile java.util.List<Integer> regionIds = java.util.Collections.emptyList();
 		/** The map-link script is missing (still downloading, or gone after a game update). */
 		volatile boolean linksMissing;
+		/** The source gives nothing for any region, as for one the map leaves out (Prifddinas's copy). */
+		volatile boolean nothing;
 
 		@Override
 		public java.util.List<Integer> regionIds()
@@ -102,6 +104,10 @@ public class RegionImagesCacheTest
 			if (notReady)
 			{
 				throw new CacheNotReadyException();
+			}
+			if (nothing)
+			{
+				return null;
 			}
 			return regions.computeIfAbsent(regionX << 8 | regionY, id ->
 			{
