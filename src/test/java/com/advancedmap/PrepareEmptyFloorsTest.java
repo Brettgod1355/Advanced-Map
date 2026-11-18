@@ -119,6 +119,45 @@ public class PrepareEmptyFloorsTest
 		}
 	}
 
+	/**
+	 * A floor the map draws nothing on is no floor: over a cellar the floors above have ground, all of it drawn a floor
+	 * lower, and each was saved as a see-through picture and counted. Floor Up from the Lumbridge cellar stepped through
+	 * two such floors before the surface. A floor with one pixel drawn on it stays a floor.
+	 */
+	@Test
+	public void aFloorTheMapDrawsNothingOnIsNoFloor() throws Exception
+	{
+		for (boolean lowered : new boolean[]{true, false})
+		{
+			RegionImagesCacheTest.Flat flat = new RegionImagesCacheTest.Flat();
+			flat.upstairs = true;
+			flat.lowered = lowered;
+			ExecutorService executor = Executors.newSingleThreadExecutor();
+			try
+			{
+				RegionImages images = new RegionImages(flat, executor, new MapIcons());
+				MapStore store = MapStore.open(Filepath.Unchecked.getRooted(folder.newFolder().toPath()));
+				images.setStore(store);
+				for (int floor = 0; floor < RegionImages.PLANES; floor++)
+				{
+					images.prepare(RegionImages.key(floor, ID));
+				}
+				assertTrue(store.has(GROUND));
+				assertEquals("drawn a floor lower: saved as empty", lowered, store.isEmpty(UPSTAIRS, flat.hash));
+				assertEquals(lowered, images.isAbsent(1, ID));
+				assertEquals("and no floor to step onto", !lowered, images.hasFloor(1, ID));
+				assertTrue("built once either way", store.isCurrent(UPSTAIRS, flat.tablesStamp()));
+				int draws = flat.draws.get();
+				images.prepare(UPSTAIRS);
+				assertEquals("not drawn again", draws, flat.draws.get());
+			}
+			finally
+			{
+				executor.shutdownNow();
+			}
+		}
+	}
+
 	@Test
 	public void theBuildAfterATablesChangeBuildsSuchAFloorOnce() throws Exception
 	{

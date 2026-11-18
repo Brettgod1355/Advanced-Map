@@ -52,6 +52,8 @@ public class RegionImagesCacheTest
 		volatile boolean nothing;
 		/** The first floor has grass too, in the regions read from now on. */
 		volatile boolean upstairs;
+		/** The first floor's grass is all flagged to be drawn a floor lower, as over a cellar: none is drawn on it. */
+		volatile boolean lowered;
 
 		@Override
 		public java.util.List<Integer> regionIds()
@@ -75,17 +77,24 @@ public class RegionImagesCacheTest
 			return hash >>> 32;
 		}
 
-		private static final byte[] TERRAIN = flatTerrain(false);
-		private static final byte[] UPSTAIRS = flatTerrain(true);
+		private static final byte[] TERRAIN = flatTerrain(false, false);
+		private static final byte[] UPSTAIRS = flatTerrain(true, false);
+		private static final byte[] LOWERED = flatTerrain(true, true);
 		private final UnderlayDefinition grass = new UnderlayLoader().load(0, new byte[]{1, 0x4C, 0x7A, 0x2B, 0});
 
-		private static byte[] flatTerrain(boolean upstairs)
+		private static byte[] flatTerrain(boolean upstairs, boolean lowered)
 		{
 			ByteArrayOutputStream out = new ByteArrayOutputStream();
 			for (int z = 0; z < Region.Z; z++)
 			{
 				for (int i = 0; i < Region.X * Region.Y; i++)
 				{
+					if (z == 1 && lowered)
+					{
+						// attribute 49 + settings: 8, drawn a floor lower
+						out.write(0);
+						out.write(49 + 8);
+					}
 					if (z == 0 || z == 1 && upstairs)
 					{
 						// attribute 82: underlay 1
@@ -115,7 +124,7 @@ public class RegionImagesCacheTest
 			return regions.computeIfAbsent(regionX << 8 | regionY, id ->
 			{
 				Region region = new Region(regionX, regionY);
-				region.loadTerrain(new MapLoader().load(regionX, regionY, upstairs ? UPSTAIRS : TERRAIN));
+				region.loadTerrain(new MapLoader().load(regionX, regionY, lowered ? LOWERED : upstairs ? UPSTAIRS : TERRAIN));
 				return region;
 			});
 		}

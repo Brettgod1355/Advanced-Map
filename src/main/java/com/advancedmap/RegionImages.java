@@ -729,6 +729,18 @@ class RegionImages
 			}
 		}
 		BufferedImage full = renderer.drawRegion(region, plane);
+		// nothing drawn: its ground is drawn a floor lower (over a cellar) or not at all, and none of its objects is one
+		// the map shows. No floor to step onto, and no see-through picture to save
+		if (plane > 0 && java.util.Arrays.stream(full.getRGB(0, 0, full.getWidth(), full.getHeight(), null, 0,
+			full.getWidth())).allMatch(argb -> argb >>> 24 == 0))
+		{
+			absent.add(key);
+			if (saved != null)
+			{
+				saved.saveEmpty(key, hash);
+			}
+			return null;
+		}
 		BufferedImage small = shrink(shrink(full, 2), 2);
 		if (saved != null)
 		{
