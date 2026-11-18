@@ -504,7 +504,6 @@ class RegionImages
 
 	private void keep(int key, Level level, Drawn drawn)
 	{
-		changes.incrementAndGet();
 		if (drawn.full != null && level == Level.FULL)
 		{
 			images.get(Level.FULL).put(key, drawn.full);
@@ -516,6 +515,8 @@ class RegionImages
 			images.get(Level.HALF).put(key, shrink(drawn.full, 2));
 		}
 		images.get(Level.SMALL).put(key, drawn.small);
+		// counted once they are there: a paint between the count and the pictures would take them as shown
+		changes.incrementAndGet();
 	}
 
 	private static Drawn loadSaved(MapStore saved, int key, long hash, Level level)

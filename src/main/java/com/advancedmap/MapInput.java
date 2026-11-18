@@ -358,7 +358,6 @@ class MapInput implements MouseListener, MouseWheelListener, KeyListener
 			// the game's own camera zoom
 			return e;
 		}
-		plugin.touched();
 		java.awt.Rectangle map = map();
 		int x = at.x - map.x;
 		int y = at.y - map.y;
@@ -368,6 +367,8 @@ class MapInput implements MouseListener, MouseWheelListener, KeyListener
 			double factor = Math.pow(WHEEL_STEP, -e.getPreciseWheelRotation());
 			plugin.viewport().zoomAt(factor, x, y, map.width, map.height);
 		}
+		// touched once it has zoomed or scrolled (see keyTyped)
+		plugin.touched();
 		e.consume();
 		return e;
 	}
@@ -382,8 +383,10 @@ class MapInput implements MouseListener, MouseWheelListener, KeyListener
 		}
 		if (plugin.mapTakesInput() && plugin.typing() && !hasShortcutKey(e))
 		{
-			plugin.touched();
+			// touched once the letter is in, as in keyPressed: a frame that fell between the two painted the last
+			// letter's results and took the touch as shown
 			plugin.type(e.getKeyChar());
+			plugin.touched();
 			e.consume();
 		}
 		else if (pressedHere.contains(lastPressed))

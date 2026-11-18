@@ -70,14 +70,15 @@ class MapMessages
 
 	void put(MapLayer layer)
 	{
-		changes.incrementAndGet();
+		// counted once it is there, here and in remove: a paint between the two would take the change as shown
 		layers.put(layer.getId(), layer);
+		changes.incrementAndGet();
 	}
 
 	void remove(String id)
 	{
-		changes.incrementAndGet();
 		layers.remove(id);
+		changes.incrementAndGet();
 	}
 
 	void clear()

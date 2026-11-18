@@ -114,11 +114,22 @@ public class MapInputTest
 
 		final StringBuilder typed = new StringBuilder();
 		final java.util.List<Integer> typingKeys = new java.util.ArrayList<>();
+		/** The count of touches when a letter was typed and when the wheel was turned: -1 before either. */
+		int touchesWhenTyped = -1;
+		int touchesWhenWheeled = -1;
 
 		@Override
 		void type(char c)
 		{
+			touchesWhenTyped = touches;
 			typed.append(c);
+		}
+
+		@Override
+		boolean wheelPanels(int x, int y, double notches, int width, int height, boolean window)
+		{
+			touchesWhenWheeled = touches;
+			return false;
 		}
 
 		@Override
@@ -306,6 +317,30 @@ public class MapInputTest
 		assertEquals(1, plugin.touches);
 		plugin.typing = true;
 		input.keyPressed(key(KeyEvent.KEY_PRESSED, KeyEvent.VK_A, 0));
+		assertEquals(2, plugin.touches);
+	}
+
+	@Test
+	public void theMapIsToldToPaintOnlyOnceTheChangeIsIn()
+	{
+		// the count of touches was raised before the letter was in the search: a frame of the game that fell between
+		// the two painted the last letter's results and took the count as shown, so they stayed until the next touch
+		Stub plugin = new Stub();
+		plugin.typing = true;
+		MapInput input = new MapInput(plugin, () -> 1280, () -> 800, at -> at);
+		KeyEvent typed = new KeyEvent(SOURCE, KeyEvent.KEY_TYPED, 0, 0, KeyEvent.VK_UNDEFINED, 'a');
+		input.keyTyped(typed);
+		assertEquals("a", plugin.typed.toString());
+		assertTrue(typed.isConsumed());
+		assertEquals("the letter is in before the count is raised", 0, plugin.touchesWhenTyped);
+		assertEquals(1, plugin.touches);
+
+		// the wheel over the map: zoomed (or a list scrolled) first, counted after
+		java.awt.event.MouseWheelEvent wheel = new java.awt.event.MouseWheelEvent(SOURCE, MouseEvent.MOUSE_WHEEL, 0, 0,
+			400, 300, 0, false, java.awt.event.MouseWheelEvent.WHEEL_UNIT_SCROLL, 3, 1);
+		input.mouseWheelMoved(wheel);
+		assertTrue(wheel.isConsumed());
+		assertEquals(1, plugin.touchesWhenWheeled);
 		assertEquals(2, plugin.touches);
 	}
 
