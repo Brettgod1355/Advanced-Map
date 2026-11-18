@@ -359,6 +359,24 @@ public class MapPainterTest
 	}
 
 	@Test
+	public void theBarGivesTheGamesTileInPrifddinas()
+	{
+		java.awt.Point middle = new java.awt.Point(400, 300);
+		// inside the walls the city's own tile, 1024 east and 2752 north of where the map draws it: the tile the
+		// right-click menu's name row, an icon's box and a report give for the same spot
+		String bar = MapPainter.barText(new MapViewport.View(2239.5, 3313.5, 4, 800, 600), middle, false, false);
+		assertEquals("3263, 6065", bar);
+		assertEquals(bar, MapPainter.menuTitle(new MapPainter.Selection(null, true, 400, 300,
+			new WorldPoint(2239, 3313, 0)), Progress.NONE, FloorNumbers.GROUND_IS_FIRST));
+		// outside the walls the tile as it is
+		assertEquals("2170, 3313", MapPainter.barText(new MapViewport.View(2170.5, 3313.5, 4, 800, 600), middle, false,
+			false));
+		// and the text keeps its form, with the zoom after it
+		assertEquals("3222, 3218    Zoom " + MapViewport.levelOf(4), MapPainter.barText(
+			new MapViewport.View(3222.5, 3218.5, 4, 800, 600), middle, false, true));
+	}
+
+	@Test
 	public void aReportSaysWhatIsThereAndWhere()
 	{
 		MapPainter.Selection tile = new MapPainter.Selection(null, true, 10, 10, new WorldPoint(3222, 3218, 1));

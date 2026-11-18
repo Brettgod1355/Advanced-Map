@@ -1962,15 +1962,17 @@ final class MapPainter
 	}
 
 	/** What the bar along the bottom says: the tile under the mouse, and whether places on screen are still loading. */
-	private static String barText(MapViewport.View view, Point mouse, boolean loading, boolean showZoom)
+	static String barText(MapViewport.View view, Point mouse, boolean loading, boolean showZoom)
 	{
 		// the tile under the mouse, and whether places on screen are still loading; how to use the map is in the
 		// help page, not along the bottom (owner, 2026-11-11)
 		StringBuilder text = new StringBuilder();
 		if (mouse != null && mouse.x >= 0 && mouse.y >= 0)
 		{
-			text.append(String.format(Locale.ROOT, "%d, %d", (int) Math.floor(view.worldX(mouse.x)),
-				(int) Math.floor(view.worldY(mouse.y))));
+			// the game's own tile, in Prifddinas the city's, as the menu and the info boxes give it
+			WorldPoint at = Prifddinas.toCity(new WorldPoint((int) Math.floor(view.worldX(mouse.x)),
+				(int) Math.floor(view.worldY(mouse.y)), 0));
+			text.append(at.getX()).append(", ").append(at.getY());
 		}
 		if (showZoom)
 		{
