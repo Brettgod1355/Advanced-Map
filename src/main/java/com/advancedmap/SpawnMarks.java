@@ -148,11 +148,6 @@ final class SpawnMarks
 		Map<Integer, List<Mark>> out = new HashMap<>();
 		for (Spawns.Creature creature : creatures)
 		{
-			if (creature.getName().endsWith("(Deadman Mode)"))
-			{
-				// in that game mode only, not on the worlds the map is for
-				continue;
-			}
 			if (creature.isMonster())
 			{
 				for (List<WorldPoint> area : SearchSpots.groups(creature.getTiles(), creature.getFloors()))

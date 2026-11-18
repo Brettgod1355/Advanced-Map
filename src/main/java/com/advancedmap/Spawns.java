@@ -105,7 +105,8 @@ final class Spawns
 					}
 				}
 			}
-			if (!tiles.isEmpty())
+			// "Guard (Deadman Mode)" is in that game mode only, not on the worlds the map is for: not marked, not found
+			if (!tiles.isEmpty() && !f[1].endsWith("(Deadman Mode)"))
 			{
 				out.add(new Creature(f[1], "M".equals(f[0]), "I".equals(f[0]), f[2].replace(",", ", "),
 					Collections.unmodifiableList(tiles), floors.isEmpty() ? Collections.emptyMap() : floors));

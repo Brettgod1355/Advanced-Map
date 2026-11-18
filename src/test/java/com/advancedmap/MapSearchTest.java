@@ -377,6 +377,20 @@ public class MapSearchTest
 	}
 
 	@Test
+	public void noMonsterOfAnotherGameModeIsFound()
+	{
+		// "Guard (Deadman Mode)", level 1337, is on Deadman worlds only: off the map's marks, so not to be found either
+		List<String> guards = MapSearch.search(index, "guard", new WorldPoint(3222, 3218, 0)).stream()
+			.map(MapSearch.Entry::getName).collect(Collectors.toList());
+		assertFalse(guards.toString(), guards.contains("Guard (Deadman Mode)"));
+		assertFalse(names("deadman").contains("Guard (Deadman Mode)"));
+		// every world's guard still is
+		assertEquals("Guard", guards.get(0));
+		// nor is it in a dungeon's list of monsters, which reads the same table
+		assertTrue(Spawns.all().stream().noneMatch(c -> c.getName().endsWith("(Deadman Mode)")));
+	}
+
+	@Test
 	public void resultsAreGroupedPlacesMonstersItemsThenTheRest()
 	{
 		List<MapSearch.Entry> found = MapSearch.search(index, "dragon");

@@ -75,7 +75,8 @@ public class SpawnsTest
 		// the moved tiles keep a floor above the one they are shown on (the generator moves them down only): 228 of the
 		// 388 monster and NPC tiles the 2026-10-29 check found over no ground (the others have ground only above, or none),
 		// and 12 of the items on the ground; two that landed on a tile of their own on the floor below are that tile. One
-		// of the NPCs placed from their pages' maps (Brother Jered, upstairs in the Monastery) is moved too
+		// of the NPCs placed from their pages' maps (Brother Jered, upstairs in the Monastery) is moved too. The Deadman
+		// Mode guard's one moved tile is not read
 		Spawns.load();
 		int moved = 0;
 		for (Spawns.Creature creature : Spawns.all())
@@ -86,7 +87,7 @@ public class SpawnsTest
 				moved++;
 			}
 		}
-		assertEquals(239, moved);
+		assertEquals(238, moved);
 	}
 
 	@Test
