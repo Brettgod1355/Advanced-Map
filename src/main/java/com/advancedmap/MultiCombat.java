@@ -22,6 +22,7 @@ import java.util.List;
 import java.util.Map;
 import lombok.Value;
 import lombok.extern.slf4j.Slf4j;
+import net.runelite.api.coords.WorldPoint;
 
 /**
  * Where combat is multi-way (many may attack one), from {@code multi-combat.tsv}: outside the Wilderness the Multi
@@ -85,8 +86,10 @@ final class MultiCombat
 		Map<String, Area> byName = new LinkedHashMap<>();
 		for (String[] f : DataFiles.rows(in))
 		{
-			byName.computeIfAbsent(f[0], k -> new Area()).add(new Area(new Rectangle(Integer.parseInt(f[1]),
-				Integer.parseInt(f[2]), Integer.parseInt(f[3]), Integer.parseInt(f[4]))));
+			// Prifddinas's areas are listed at the tiles of the city's copy; the map draws the city on the surface
+			WorldPoint at = Prifddinas.toSurface(new WorldPoint(Integer.parseInt(f[1]), Integer.parseInt(f[2]), 0));
+			byName.computeIfAbsent(f[0], k -> new Area()).add(new Area(new Rectangle(at.getX(), at.getY(),
+				Integer.parseInt(f[3]), Integer.parseInt(f[4]))));
 		}
 		List<Zone> out = new ArrayList<>();
 		byName.forEach((name, shape) -> out.add(new Zone(name, shape, shape.getBounds())));

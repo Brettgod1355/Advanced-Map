@@ -43,6 +43,20 @@ public class MultiCombatTest
 	}
 
 	@Test
+	public void prifddinassAreasAreOnTheSurfaceWhereTheMapDrawsTheCity()
+	{
+		// the city's north-east and south-west areas, listed at the tiles of the city's copy
+		assertTrue(MultiCombat.contains(2276, 3376));
+		assertFalse(MultiCombat.contains(3300, 6128));
+		assertTrue(MultiCombat.contains(2216, 3293));
+		assertFalse(MultiCombat.contains(3240, 6045));
+		for (MultiCombat.Zone zone : MultiCombat.zones())
+		{
+			assertFalse(zone.getName(), Prifddinas.COPY.intersects(zone.getBounds()));
+		}
+	}
+
+	@Test
 	public void everyAreaIsInOneGroupAndGroupsKeepApart()
 	{
 		List<MultiCombat.Zone> groups = MultiCombat.groups();
