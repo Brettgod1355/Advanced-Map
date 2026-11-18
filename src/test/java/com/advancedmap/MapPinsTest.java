@@ -439,6 +439,34 @@ public class MapPinsTest
 	}
 
 	@Test
+	public void aMarkerAddedOnAPinInPrifddinasIsSavedWhereTheMapDrawsIt()
+	{
+		AdvancedMapPlugin plugin = new AdvancedMapPlugin();
+		plugin.newViews();
+		plugin.settings = MapPainterTest.settings(RoutingPlugin.NONE);
+		// a house in the city: its portal is a tile of the city's copy, far off in the underground map's numbers, and
+		// its pin is drawn in the city on the surface
+		MapPins.Pin pin = new MapPins.Pin(YourPlaces.HOUSES.get(9).getPortal(), new BufferedImage(20, 20,
+			BufferedImage.TYPE_INT_ARGB), null, "Your house", "House portal, Prifddinas", null, false, null);
+		assertEquals(new WorldPoint(3239, 6076, 0), pin.getPoint());
+		WorldPoint drawn = new WorldPoint(2215, 3324, 0);
+		plugin.pins().setOthers(Collections.singletonList(pin));
+		plugin.goTo(drawn, 4);
+		Rectangle at = plugin.pins().visible(plugin.viewport().view(800, 600), plugin.area(), plugin.plane(), 100,
+			false).get(0).getBounds();
+		plugin.rightClick((int) at.getCenterX(), (int) at.getCenterY(), 800, 600);
+		MapPainter.Selection open = plugin.selection();
+		assertEquals("the menu's tile is where the pin is drawn", drawn, open.getPoint());
+		List<MapPainter.MenuEntry> entries = MapPainter.menuEntries(open, plugin.settings, pin);
+		assertEquals(MapPainter.Action.ADD_MARKER, entries.get(0).getAction());
+		Rectangle add = MapPainter.menuEntryBounds(MapPainter.menuBounds(open, "Your house", entries, 800, 600), 0);
+		plugin.pressMenu(add.x + 5, add.y + 5, 800, 600);
+		assertEquals("so its row and search result stay on the surface", drawn, plugin.editor().result("").getPoint());
+		assertEquals("a report still names the city's own tile", "3239, 6076, Ground floor",
+			MapPainter.spotText(open, plugin.progress(), plugin.settings.getFloorNumbers(), null));
+	}
+
+	@Test
 	public void theMarkerBoxChoosesAndSaves()
 	{
 		MarkerEditor editor = new MarkerEditor();

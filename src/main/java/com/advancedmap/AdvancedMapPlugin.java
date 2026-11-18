@@ -2222,7 +2222,8 @@ public class AdvancedMapPlugin extends Plugin
 		setMenuPin(pin);
 		if (pin != null)
 		{
-			selection = new MapPainter.Selection(null, true, x, y, pin.getPoint());
+			// the tile the pin is drawn on, in Prifddinas the surface's: a marker added here is saved there
+			selection = new MapPainter.Selection(null, true, x, y, Prifddinas.toSurface(pin.getPoint()));
 			return;
 		}
 		MapIcons.Shown icon = iconAt(x, y, width, height);
