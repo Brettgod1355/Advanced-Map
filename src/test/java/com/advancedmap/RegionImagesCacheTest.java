@@ -50,6 +50,8 @@ public class RegionImagesCacheTest
 		volatile boolean linksMissing;
 		/** The source gives nothing for any region, as for one the map leaves out (Prifddinas's copy). */
 		volatile boolean nothing;
+		/** The first floor has grass too, in the regions read from now on. */
+		volatile boolean upstairs;
 
 		@Override
 		public java.util.List<Integer> regionIds()
@@ -73,17 +75,18 @@ public class RegionImagesCacheTest
 			return hash >>> 32;
 		}
 
-		private static final byte[] TERRAIN = flatTerrain();
+		private static final byte[] TERRAIN = flatTerrain(false);
+		private static final byte[] UPSTAIRS = flatTerrain(true);
 		private final UnderlayDefinition grass = new UnderlayLoader().load(0, new byte[]{1, 0x4C, 0x7A, 0x2B, 0});
 
-		private static byte[] flatTerrain()
+		private static byte[] flatTerrain(boolean upstairs)
 		{
 			ByteArrayOutputStream out = new ByteArrayOutputStream();
 			for (int z = 0; z < Region.Z; z++)
 			{
 				for (int i = 0; i < Region.X * Region.Y; i++)
 				{
-					if (z == 0)
+					if (z == 0 || z == 1 && upstairs)
 					{
 						// attribute 82: underlay 1
 						out.write(0);
@@ -112,7 +115,7 @@ public class RegionImagesCacheTest
 			return regions.computeIfAbsent(regionX << 8 | regionY, id ->
 			{
 				Region region = new Region(regionX, regionY);
-				region.loadTerrain(new MapLoader().load(regionX, regionY, TERRAIN));
+				region.loadTerrain(new MapLoader().load(regionX, regionY, upstairs ? UPSTAIRS : TERRAIN));
 				return region;
 			});
 		}

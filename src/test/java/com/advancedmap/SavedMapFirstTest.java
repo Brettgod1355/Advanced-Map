@@ -12,7 +12,11 @@ import com.advancedmap.cache.OverlayDefinition;
 import com.advancedmap.cache.Region;
 import com.advancedmap.cache.UnderlayDefinition;
 import java.awt.image.BufferedImage;
+import java.util.ArrayDeque;
 import java.util.Collections;
+import java.util.Deque;
+import java.util.List;
+import java.util.concurrent.AbstractExecutorService;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
@@ -23,8 +27,10 @@ import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertTrue;
 
 /**
  * After a restart the saved map shows at once, before the game's data is read; a picture the data no longer matches
@@ -111,6 +117,60 @@ public class SavedMapFirstTest
 		}
 	}
 
+	/** Runs what the render threads are given only when told to, in the order it came. */
+	private static final class Manual extends AbstractExecutorService
+	{
+		final Deque<Runnable> tasks = new ArrayDeque<>();
+
+		@Override
+		public void execute(Runnable task)
+		{
+			tasks.add(task);
+		}
+
+		void runOne()
+		{
+			tasks.remove().run();
+		}
+
+		void runAll()
+		{
+			while (!tasks.isEmpty())
+			{
+				runOne();
+			}
+		}
+
+		@Override
+		public void shutdown()
+		{
+		}
+
+		@Override
+		public List<Runnable> shutdownNow()
+		{
+			return Collections.emptyList();
+		}
+
+		@Override
+		public boolean isShutdown()
+		{
+			return false;
+		}
+
+		@Override
+		public boolean isTerminated()
+		{
+			return false;
+		}
+
+		@Override
+		public boolean awaitTermination(long timeout, TimeUnit unit)
+		{
+			return true;
+		}
+	}
+
 	private RegionImages images(Source source) throws Exception
 	{
 		MapStore store = MapStore.open(Filepath.Unchecked.getRooted(folder.getRoot().toPath()));
@@ -160,6 +220,65 @@ public class SavedMapFirstTest
 		}
 		assertNotNull(now);
 		assertNotEquals("drawn again from the game's data", 0xFF336699, now.getRGB(5, 5));
+	}
+
+	@Test
+	public void aPictureTheBuildSavedAnewBeforeItsCheckIsSwappedForTheNewOne() throws Exception
+	{
+		int key = RegionImages.key(0, REGION);
+		Filepath root = Filepath.Unchecked.getRooted(folder.getRoot().toPath());
+		BufferedImage old = new BufferedImage(256, 256, BufferedImage.TYPE_INT_ARGB);
+		old.setRGB(5, 5, 0xFF336699);
+		BufferedImage oldSmall = RegionImages.shrink(RegionImages.shrink(old, 2), 2);
+		MapStore.open(root).save(key, SAVED, old, oldSmall);
+		// a game update changed the tables every region is drawn from: every saved floor is stale, and the background
+		// build draws them all again while the map shows the old pictures and checks them one by one
+		RegionImagesCacheTest.Flat game = new RegionImagesCacheTest.Flat();
+		game.hash = 7L << 32 | 1;
+		Manual render = new Manual();
+		RegionImages images = new RegionImages(game, render, new MapIcons());
+		MapStore store = MapStore.open(root);
+		images.setStore(store);
+		images.request(0, Collections.singletonList(REGION), RegionImages.Level.FULL);
+		render.runOne();
+		assertEquals("the saved picture shows", 0xFF336699, images.get(0, REGION, RegionImages.Level.FULL).getRGB(5, 5));
+		assertFalse("a waiting check does not hold the build back", images.isBusy());
+		// the build reaches the floor before its check does, and saves it from the game's data
+		assertTrue(images.prepare(key));
+		assertEquals(game.hash, (long) store.savedHash(key));
+		render.runAll();
+		assertNotEquals("the check swaps the old picture for the new one", 0xFF336699,
+			images.get(0, REGION, RegionImages.Level.FULL).getRGB(5, 5));
+		assertNotEquals("and the smallest", oldSmall.getRGB(1, 1),
+			images.get(0, REGION, RegionImages.Level.SMALL).getRGB(1, 1));
+	}
+
+	@Test
+	public void aFloorSavedAsEmptyShowsOnceTheBuildFoundSomethingOnIt() throws Exception
+	{
+		int ground = RegionImages.key(0, REGION);
+		int upstairs = RegionImages.key(1, REGION);
+		Filepath root = Filepath.Unchecked.getRooted(folder.getRoot().toPath());
+		MapStore before = MapStore.open(root);
+		BufferedImage old = new BufferedImage(256, 256, BufferedImage.TYPE_INT_ARGB);
+		before.save(ground, SAVED, old, RegionImages.shrink(RegionImages.shrink(old, 2), 2));
+		before.saveEmpty(upstairs, SAVED);
+		// a game update put something on the first floor
+		RegionImagesCacheTest.Flat game = new RegionImagesCacheTest.Flat();
+		game.hash = 7L << 32 | 1;
+		game.upstairs = true;
+		Manual render = new Manual();
+		RegionImages images = new RegionImages(game, render, new MapIcons());
+		images.setStore(MapStore.open(root));
+		images.request(1, Collections.singletonList(REGION), RegionImages.Level.SMALL);
+		// the first floor and the ground under it, both from disk; their checks wait
+		render.runOne();
+		render.runOne();
+		assertTrue("shown as empty from the old marker", images.isAbsent(1, REGION));
+		assertTrue(images.prepare(upstairs));
+		render.runAll();
+		assertFalse("no longer called empty", images.isAbsent(1, REGION));
+		assertNotNull("its picture shows", images.get(1, REGION, RegionImages.Level.SMALL));
 	}
 
 	@Test

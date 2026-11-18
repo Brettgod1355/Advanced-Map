@@ -89,6 +89,11 @@ class RegionImages
 	private final Set<Integer> checked = ConcurrentHashMap.newKeySet();
 	/** Floors waiting to be checked. */
 	private final Set<Integer> checking = ConcurrentHashMap.newKeySet();
+	/**
+	 * The hash each floor shown from disk was saved from, until it is checked: the store's may be another by then (the
+	 * preparer built the floor again meanwhile), while the picture on screen is still the old one.
+	 */
+	private final Map<Integer, Long> shownFrom = new ConcurrentHashMap<>();
 	/** True while a check is in the render threads' queue or running: one at a time ({@link #queueCheck}). */
 	private final java.util.concurrent.atomic.AtomicBoolean checkQueued = new java.util.concurrent.atomic.AtomicBoolean();
 	/** A saved floor with nothing on it, shown from disk. */
@@ -482,6 +487,8 @@ class RegionImages
 				Drawn quick = saved.isEmpty(key, savedHash) ? NOTHING : loadSaved(saved, key, savedHash, level);
 				if (quick != null)
 				{
+					// the first shown stays: another size loaded before the check may be from a newer save already
+					shownFrom.putIfAbsent(key, savedHash);
 					checkLater(key);
 					if (quick == NOTHING)
 					{
@@ -624,9 +631,9 @@ class RegionImages
 			{
 				iconsFound.add(id);
 			}
-			MapStore saved = store;
-			Long savedHash = saved == null ? null : saved.savedHash(key);
 			long hash = region == null ? 0 : source.regionHash(id >> 8, id & 0xFF);
+			// what the picture on screen was saved from, not what the store holds now
+			Long savedHash = shownFrom.remove(key);
 			checked.add(key);
 			// the cache answers now: the other floors waiting for it are checked without the one-a-second pace
 			recheckedAt = 0;
