@@ -1,6 +1,9 @@
 # Mining sites and their rocks: x, y, plane, then "count ore" pairs separated by ";".
 # Transcribed from RuneLite runelite-parent-1.13.4 (ad137ad), runelite-client/src/main/java/net/runelite/client/
 # plugins/worldmap/MiningSiteLocation.java (BSD 2-Clause, Copyright (c) 2020, dekvall). See THIRD_PARTY_NOTICES.md.
+# RuneLite's list has plane 0 for every site; four are on plane 1 here, where the game has the mine and its icon:
+# Cam Torum (1510, 9540), the Myths' Guild's basement (1936, 9020), the ogress settlement (1977, 9041) and the mine
+# under Slepe (3888, 9749).
 3322	2875	0	5 Gold
 1430	2882	0	8 Iron;5 Silver;6 Coal;5 Gold
 3298	3312	0	3 Copper;1 Tin;7 Iron;5 Silver;3 Coal;2 Mithril;2 Adamantite
@@ -26,13 +29,13 @@
 1471	3865	0	22 Hard rock
 2732	3225	0	10 Gold
 2743	3150	0	6 Gold
-1510	9540	0	5 Iron;4 Coal;16 Calcified rocks;2 Mithril;1 Adamantite
+1510	9540	1	5 Iron;4 Coal;16 Calcified rocks;2 Mithril;1 Adamantite
 2934	5811	0	8 Barronite;1 Clay;2 Tin;1 Copper
 2914	5811	0	10 Barronite;2 Copper;2 Clay;1 Tin
 2374	3850	0	7 Coal;1 Runite
 2698	8785	0	10 Coal;3 Adamantite;2 Runite
 2640	2390	0	11 Coal
-3400	3170	0	3 Iron
+3400	3170	0	3 Iron;3 Coal
 2580	3484	0	18 Coal
 2939	3283	0	6 Clay;6 Silver;7 Gold
 2860	3287	0	3 Gold
@@ -123,9 +126,9 @@
 2513	5074	0	6 Silver;7 Gold
 2499	5062	0	3 Iron;4 Coal;2 Adamantite;3 Runite
 1278	3814	0	6 Iron;5 Coal
-1936	9020	0	4 Adamantite;2 Runite
+1936	9020	1	4 Adamantite;2 Runite
 3319	2708	0	5 Sandstone;5 Granite
-1977	9041	0	5 Coal;2 Mithril;1 Adamantite
+1977	9041	1	5 Coal;2 Mithril;1 Adamantite
 2978	2254	0	8 Iron;3 Silver;6 Lead;4 Gem rock;4 Gold
 3055	9367	0	3 Copper;3 Tin;5 Iron;3 Coal;8 Lead
 3056	3945	0	1 Iron;4 Coal;4 Mithril;1 Adamantite
@@ -143,7 +146,7 @@
 1601	3645	0	3 Clay;3 Iron;4 Coal;2 Mithril;2 Adamantite
 2822	3001	0	7 Gem rock
 3371	3498	0	7 Limestone
-3888	9749	0	6 Iron;14 Coal
+3888	9749	1	6 Iron;14 Coal
 1747	2955	0	5 Clay;6 Iron;4 Silver;10 Coal;3 Gold;4 Mithril
 1169	3323	0	3 Iron;3 Coal;3 Mithril;3 Adamantite;1 Runite
 2221	9003	0	4 Coal;5 Mithril

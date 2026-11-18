@@ -25,4 +25,17 @@ public class MiningSitesTest
 		// nowhere near a mine
 		assertEquals(Collections.emptyList(), MiningSites.rocksNear(3222, 3218, 0));
 	}
+
+	@Test
+	public void citharedeAbbeyHasItsCoalAndAnUpperFloorsIconItsRocks()
+	{
+		MiningSites.load();
+		assertEquals(Arrays.asList("3 Iron", "3 Coal"), MiningSites.rocksNear(3401, 3170, 0));
+		// the game has these four mines, and so their icons, a floor up: Cam Torum, the Myths' Guild's basement, the
+		// ogress settlement and the mine under Slepe
+		assertEquals(5, MiningSites.rocksNear(1511, 9540, 1).size());
+		assertEquals(Arrays.asList("4 Adamantite", "2 Runite"), MiningSites.rocksNear(1937, 9020, 1));
+		assertEquals(3, MiningSites.rocksNear(1978, 9041, 1).size());
+		assertEquals(Arrays.asList("6 Iron", "14 Coal"), MiningSites.rocksNear(3889, 9749, 1));
+	}
 }
