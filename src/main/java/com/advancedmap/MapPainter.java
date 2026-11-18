@@ -564,6 +564,21 @@ final class MapPainter
 				}
 			}
 		}
+		MapMenu shownMenu = menu;
+		boolean menuOpen = shownMenu != null && shownMenu.isOpen();
+		if (!filters.isOpen() && !menuOpen)
+		{
+			// the Filters list and the menu take the bar's room, so a small map shows more of them
+			drawBar(g, view, bar);
+		}
+		int left = toPrepare.getAsInt();
+		if (left > 0)
+		{
+			// only while the whole map is first drawn (a saved one loading is not that); under the lists and the
+			// search, which cover it while open
+			drawNotice(g, view, buttons(view.width, view.height, window), noticeTitle(left));
+		}
+		// after the bar and the notice, which take no click: neither covers an entry a click on it would choose
 		if (selection != null)
 		{
 			MapIcons.Shown selected = find(shown, selection.getSpot());
@@ -576,22 +591,8 @@ final class MapPainter
 				drawInfo(g, view, selected, settings, progress, farmingLines(selected.getSpot(), farms));
 			}
 		}
-		MapMenu shownMenu = menu;
-		boolean menuOpen = shownMenu != null && shownMenu.isOpen();
-		if (!filters.isOpen() && !menuOpen)
-		{
-			// the Filters list and the menu take the bar's room, so a small map shows more of them
-			drawBar(g, view, bar);
-		}
 		drawButtons(g, view, area, plane, window, settings, player != null, following, gameMaximized, filters.isOpen(),
 			menuOpen);
-		int left = toPrepare.getAsInt();
-		if (left > 0)
-		{
-			// only while the whole map is first drawn (a saved one loading is not that); under the lists and the
-			// search, which cover it while open
-			drawNotice(g, view, buttons(view.width, view.height, window), noticeTitle(left));
-		}
 		if (filters.isOpen())
 		{
 			Rectangle button = buttons(view.width, view.height, window).get(Button.FILTERS);

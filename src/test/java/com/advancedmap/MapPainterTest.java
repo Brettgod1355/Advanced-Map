@@ -286,6 +286,61 @@ public class MapPainterTest
 		assertTrue(lit + " vs " + plain, lit > plain + 20);
 	}
 
+	private static BufferedImage paintMenu(MapPainter painter, java.awt.Point mouse, MapPainter.Selection menu)
+	{
+		BufferedImage image = new BufferedImage(800, 600, BufferedImage.TYPE_INT_RGB);
+		Graphics2D g = image.createGraphics();
+		painter.paint(g, new MapViewport.View(3222, 3218, 4, 800, 600), MapArea.SURFACE, 0, null, mouse, true,
+			settings(RoutingPlugin.NONE), Progress.NONE, menu);
+		g.dispose();
+		return image;
+	}
+
+	/** How many of the pixels of the menu's text in {@code alone} are not text in {@code with}, inside {@code where}. */
+	private static int textLost(BufferedImage alone, BufferedImage with, Rectangle where)
+	{
+		int text = 0;
+		int lost = 0;
+		for (int y = where.y; y < where.y + where.height; y++)
+		{
+			for (int x = where.x; x < where.x + where.width; x++)
+			{
+				if ((alone.getRGB(x, y) >> 16 & 0xFF) > 200)
+				{
+					text++;
+					lost += (with.getRGB(x, y) >> 16 & 0xFF) > 200 ? 0 : 1;
+				}
+			}
+		}
+		assertTrue("the menu's text is drawn: " + text, text > 50);
+		return lost;
+	}
+
+	@Test
+	public void theBarAndTheBuildingNoticeAreDrawnUnderTheRightClickMenu()
+	{
+		// neither takes a click, so an entry one of them covered was still chosen by a click on it, unread
+		MapPainter painter = blankPainter(new MapIcons());
+		MapSettings settings = settings(RoutingPlugin.NONE);
+		// a tile's menu opened in the bottom left corner is pushed up to fit: its last entry is on the bar's strip
+		MapPainter.Selection corner = new MapPainter.Selection(null, true, 30, 585, new WorldPoint(3134, 3145, 0));
+		List<MapPainter.MenuEntry> entries = MapPainter.menuEntries(corner, settings);
+		Rectangle last = MapPainter.menuEntryBounds(MapPainter.menuBounds(corner, MapPainter.menuTitle(corner,
+			Progress.NONE, settings.getFloorNumbers(), null), entries, 800, 600), entries.size() - 1);
+		assertEquals("the last entry reaches the bottom edge", 600, last.y + last.height);
+		// the pointer on the map beside the menu: the bar shows its tile
+		assertEquals("the bar's text over \"Report a problem here\"", 0, textLost(paintMenu(painter, null, corner),
+			paintMenu(painter, new java.awt.Point(400, 300), corner), last));
+
+		// a menu opened on the notice shown while the whole map is first built
+		MapPainter.Selection top = new MapPainter.Selection(null, true, 100, 60, new WorldPoint(3134, 3145, 0));
+		Rectangle menu = MapPainter.menuBounds(top, MapPainter.menuTitle(top, Progress.NONE,
+			settings.getFloorNumbers(), null), MapPainter.menuEntries(top, settings), 800, 600);
+		BufferedImage alone = paintMenu(painter, null, top);
+		painter.setToPrepare(() -> 1234);
+		assertEquals("the notice over the menu", 0, textLost(alone, paintMenu(painter, null, top), menu));
+	}
+
 	@Test
 	public void aTileWithNoIconRoutesAndTakesAMarker()
 	{
