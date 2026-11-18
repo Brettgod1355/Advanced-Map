@@ -364,7 +364,7 @@ class ClientMapSource implements MapSource
 		tablesLoaded = true;
 	}
 
-	/** Every file of a group, by id. Client thread. */
+	/** Every file of a group, by id; not ready while the client is still downloading one. Client thread. */
 	private static Map<Integer, byte[]> files(IndexDataBase index, int group)
 	{
 		Map<Integer, byte[]> out = new HashMap<>();
@@ -374,10 +374,12 @@ class ClientMapSource implements MapSource
 			for (int id : ids)
 			{
 				byte[] bytes = index.loadData(group, id);
-				if (bytes != null)
+				if (bytes == null)
 				{
-					out.put(id, bytes);
+					// listed, but not downloaded yet: the tables are read again later, never kept short
+					throw new CacheNotReadyException();
 				}
+				out.put(id, bytes);
 			}
 		}
 		return out;

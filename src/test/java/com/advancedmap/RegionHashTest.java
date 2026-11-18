@@ -29,6 +29,7 @@ public class RegionHashTest
 	private static final int MAPS = 5;
 	private static final int TEXTURES = 9;
 	private static final int UNDERLAYS = 1;
+	private static final int AREAS = 35;
 	private static final int OBJECTS = 6;
 	private static final int TREE = 5;
 	private static final int FAR_TREE = 7;
@@ -394,6 +395,37 @@ public class RegionHashTest
 			{
 				// every read after the first throws it at once
 			}
+		}
+	}
+
+	@Test
+	public void aTableTheClientIsStillDownloadingIsReadAgainNotKeptShort()
+	{
+		// on an update day the client lists a ground type and a map area whose bytes it does not have yet
+		Cache cache = world();
+		byte[] ground = cache.indexes.get(2).get(UNDERLAYS).put(1, null);
+		cache.put(2, AREAS, 3, null);
+		ClientMapSource source = cache.source();
+		assertNotReady(source);
+		cache.put(2, UNDERLAYS, 1, ground);
+		assertNotReady(source);
+		cache.put(2, AREAS, 3, new byte[]{1, 0, 5, 19, 0, 7, 0});
+		assertEquals("the stamp of the whole tables, so no saved floor is stale", world().source().tablesStamp(),
+			source.tablesStamp());
+		assertEquals("the icon has its category", 7, source.areaCategory(3));
+		assertEquals(3, source.categoryArea(7));
+	}
+
+	private static void assertNotReady(ClientMapSource source)
+	{
+		try
+		{
+			long stamp = source.tablesStamp();
+			org.junit.Assert.fail("a part of the tables was kept as the whole, stamp " + Long.toHexString(stamp));
+		}
+		catch (CacheNotReadyException e)
+		{
+			// asked again later
 		}
 	}
 
