@@ -38,6 +38,9 @@ public class FoundIconsTest
 	/** The game's map area with the bank icon, as in the game's data. */
 	private static final int BANK_AREA = 5;
 	private static final int DUNGEON_AREA = 13;
+	/** The game's two kinds a minigame's icon could be taken for: 1087 "Minigame", a star; 1061 "Combat training". */
+	private static final int MINIGAME_AREA = 40;
+	private static final int COMBAT_TRAINING_AREA = 11;
 	private static final int BOOTH = 100;
 	private static final int CHEST_SPACE = 400;
 	private static final int BUILT_CHEST = 401;
@@ -130,7 +133,8 @@ public class FoundIconsTest
 		@Override
 		public int categoryArea(int category)
 		{
-			return category == IconGroup.BANK ? BANK_AREA : category == IconGroup.DUNGEON ? DUNGEON_AREA : -1;
+			return category == IconGroup.BANK ? BANK_AREA : category == IconGroup.DUNGEON ? DUNGEON_AREA
+				: category == 1087 ? MINIGAME_AREA : category == 1061 ? COMBAT_TRAINING_AREA : -1;
 		}
 	};
 
@@ -210,6 +214,20 @@ public class FoundIconsTest
 		assertTrue(unlock.isOpen(5));
 		assertFalse(unlock.isOpen(6));
 		assertFalse(unlock.isOpen(-1));
+	}
+
+	@Test
+	public void aMinigameTheGamesMapLeavesOutGetsTheGamesMinigameIcon()
+	{
+		new MapSearch().load();
+		// Tempoross's boat, in a region with no icon of the game's
+		List<MapSpot> found = FoundIcons.find(new Region(3137 >> 6, 2840 >> 6), SOURCE, Collections.emptyList());
+		assertEquals(1, found.size());
+		assertEquals("Tempoross", found.get(0).getDetail());
+		assertEquals("the star, not the training dummy", MINIGAME_AREA, found.get(0).getAreaId());
+		assertEquals("of the kind the game calls Minigame, for Filters and the search", 1087,
+			found.get(0).getCategory());
+		assertEquals(IconGroup.MINIGAMES, found.get(0).getGroup());
 	}
 
 	@Test

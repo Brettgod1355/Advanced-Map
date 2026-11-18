@@ -51,8 +51,8 @@ enum IconGroup
 	static final int SLAYER_MASTER = 1099;
 	static final int QUEST = 1056;
 	static final int DUNGEON = 1062;
-	/** The game's "Minigame" icon, for a minigame its map leaves out (Tempoross). */
-	static final int MINIGAME = 1061;
+	/** The game's "Minigame" icon, for a minigame its map leaves out (Tempoross); 1061 is its "Combat training". */
+	static final int MINIGAME = 1087;
 	/** The bank tutor's icon, which the game puts on a bank with a tutor instead of (or beside) a bank icon. */
 	static final int BANK_TUTOR = 1251;
 	static final int AGILITY_SHORTCUT = 1117;

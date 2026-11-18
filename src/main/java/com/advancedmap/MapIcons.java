@@ -610,7 +610,7 @@ final class MapIcons
 			return named.getName();
 		}
 		// which minigame: the game's map calls them all "Minigame"
-		String minigame = spot.getGroup() == IconGroup.MINIGAMES
+		String minigame = spot.getCategory() == IconGroup.MINIGAME
 			? MapSearch.minigameNear(spot.getX(), spot.getY()) : null;
 		if (minigame != null)
 		{

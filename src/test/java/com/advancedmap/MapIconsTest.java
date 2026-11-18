@@ -205,6 +205,21 @@ public class MapIconsTest
 	}
 
 	@Test
+	public void onlyAMinigameIconIsNamedAfterTheMinigameNearIt()
+	{
+		new MapSearch().load();
+		// the game's names of the two kinds (1087 the star, 1061 the training dummy): Burthorpe's dummies stand four
+		// tiles from the way into the Rogues' Den
+		Map<Integer, String> names = new HashMap<>();
+		names.put(1087, "Minigame");
+		names.put(1061, "Combat training");
+		Progress progress = new Progress(false, new int[Skill.values().length], new EnumMap<>(Quest.class),
+			Collections.emptyMap(), names, Collections.emptyMap());
+		assertEquals("Rogues' Den", MapIcons.name(MapSpot.icon(2905, 3537, 0, 40, 1087), progress));
+		assertEquals("Combat training", MapIcons.name(MapSpot.icon(2901, 3533, 0, 11, 1061), progress));
+	}
+
+	@Test
 	public void aDuplicateIconTheListLeavesOutIsNeverKept()
 	{
 		// the Gnome Restaurant's minigame icon twice, the second on a copy of the Gnome Stronghold (owner, 2026-11-07)
