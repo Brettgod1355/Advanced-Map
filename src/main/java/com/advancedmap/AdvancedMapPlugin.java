@@ -2656,16 +2656,7 @@ public class AdvancedMapPlugin extends Plugin
 					Collections.singletonList(at), Collections.emptyList(), null));
 			}
 		});
-		Map<Integer, List<WorldPoint>> byCategory = new java.util.TreeMap<>();
-		for (MapSpot spot : spots)
-		{
-			if (spot.getTeleport() == null && spot.getCategory() >= 0 && spot.getCategory() != IconGroup.MAP_LINK)
-			{
-				byCategory.computeIfAbsent(spot.getCategory(), k -> new ArrayList<>())
-					.add(new WorldPoint(spot.getX(), spot.getY(), spot.getPlane()));
-			}
-		}
-		byCategory.forEach((category, points) ->
+		iconPlaces(spots, progress).forEach((category, points) ->
 		{
 			String name = progress.categoryName(category);
 			if (name != null)
@@ -2677,6 +2668,28 @@ public class AdvancedMapPlugin extends Plugin
 		extraEntries = Collections.unmodifiableList(out);
 		extraKey = key;
 		return extraEntries;
+	}
+
+	/**
+	 * Where each kind of map icon is, for the search: not the teleports, the links to other maps, or a chest of a game
+	 * event that is no bank now, which the map does not draw either ({@link MapIcons#look}).
+	 */
+	static Map<Integer, List<WorldPoint>> iconPlaces(List<MapSpot> spots, Progress progress)
+	{
+		Map<Integer, List<WorldPoint>> byCategory = new java.util.TreeMap<>();
+		for (MapSpot spot : spots)
+		{
+			Unlock unlock = spot.getUnlock();
+			boolean closed = unlock != null && spot.getUnlockable() == null
+				&& !unlock.isOpen(progress.value(unlock.getVariable()));
+			if (!closed && spot.getTeleport() == null && spot.getCategory() >= 0
+				&& spot.getCategory() != IconGroup.MAP_LINK)
+			{
+				byCategory.computeIfAbsent(spot.getCategory(), k -> new ArrayList<>())
+					.add(new WorldPoint(spot.getX(), spot.getY(), spot.getPlane()));
+			}
+		}
+		return byCategory;
 	}
 
 	/**

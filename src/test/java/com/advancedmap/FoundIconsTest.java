@@ -16,6 +16,7 @@ import com.advancedmap.cache.Position;
 import com.advancedmap.cache.Region;
 import com.advancedmap.cache.UnderlayDefinition;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.EnumSet;
@@ -25,6 +26,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import net.runelite.api.Quest;
 import net.runelite.api.Skill;
+import net.runelite.api.coords.WorldPoint;
 import org.junit.Test;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -250,6 +252,31 @@ public class FoundIconsTest
 		assertEquals(MapIcons.Look.NORMAL, MapIcons.look(chest, settings, new Progress(true,
 			new int[Skill.values().length], new EnumMap<>(Quest.class), Collections.emptyMap(), Collections.emptyMap(),
 			on)));
+	}
+
+	@Test
+	public void theSearchListsAnEventChestOnlyWhileItIsABank()
+	{
+		// the game's bank icon, an unbuilt chest space under another, and the event's chest: "Bank" in the search must
+		// not lead to a tile where the map draws nothing
+		List<MapSpot> found = FoundIcons.find(region(new int[]{600, 20, 17}, new int[]{CHARRED_ISLAND, 50, 50}), SOURCE,
+			Arrays.asList(bankIcon(40, 40), bankIcon(50, 50)));
+		WorldPoint chest = new WorldPoint(3220, 3217, 0);
+		WorldPoint gameBank = new WorldPoint(3240, 3240, 0);
+		WorldPoint unbuilt = new WorldPoint(3250, 3250, 0);
+		Map<Integer, Integer> vars = new HashMap<>();
+		vars.put(CHARRED_ISLAND_VARBIT, 0);
+		vars.put(3984, 0);
+		assertEquals("no bank now: only the game's bank and the unbuilt chest, which is drawn gray",
+			Arrays.asList(gameBank, unbuilt), AdvancedMapPlugin.iconPlaces(found, new Progress(true,
+				new int[Skill.values().length], new EnumMap<>(Quest.class), Collections.emptyMap(),
+				Collections.emptyMap(), vars)).get(IconGroup.BANK));
+		assertEquals("logged out it is not drawn, so not listed either", Arrays.asList(gameBank, unbuilt),
+			AdvancedMapPlugin.iconPlaces(found, Progress.NONE).get(IconGroup.BANK));
+		vars.put(3984, 1);
+		assertTrue("a bank now", AdvancedMapPlugin.iconPlaces(found, new Progress(true,
+			new int[Skill.values().length], new EnumMap<>(Quest.class), Collections.emptyMap(),
+			Collections.emptyMap(), vars)).get(IconGroup.BANK).contains(chest));
 	}
 
 	private static Progress progress(boolean loggedIn, int charredIsland)
