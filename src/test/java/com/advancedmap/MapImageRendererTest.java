@@ -5,17 +5,21 @@
  */
 package com.advancedmap;
 
+import com.advancedmap.cache.Location;
 import com.advancedmap.cache.MapImageRenderer;
 import com.advancedmap.cache.MapLoader;
 import com.advancedmap.cache.MapSource;
 import com.advancedmap.cache.MapSprite;
 import com.advancedmap.cache.ObjectDefinition;
 import com.advancedmap.cache.OverlayDefinition;
+import com.advancedmap.cache.Position;
 import com.advancedmap.cache.Region;
 import com.advancedmap.cache.UnderlayDefinition;
 import com.advancedmap.cache.UnderlayLoader;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
+import java.util.HashMap;
+import java.util.Map;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
@@ -24,7 +28,8 @@ import static org.junit.Assert.assertNotEquals;
 /**
  * The renderer on a made-up region. Its output on real game data was compared with RuneLite's own MapImageDumper
  * on a 5x5 region area around Lumbridge: equal apart from the inter-map link icons, which Advanced Map leaves out
- * for now.
+ * for now. Since then a scenery picture cut by a region's left or top edge is drawn from the cut on, which
+ * MapImageDumper does not do.
  */
 public class MapImageRendererTest
 {
@@ -53,19 +58,30 @@ public class MapImageRendererTest
 
 	private static final class FlatSource implements MapSource
 	{
-		final Region region = new Region(50, 50);
+		final Region region = flat(new Region(50, 50));
+		/** The flat regions around it that a test asked for, by region id. */
+		final Map<Integer, Region> beside = new HashMap<>();
+		/** The objects a test places, by id, and the picture of the map scenery. */
+		final Map<Integer, ObjectDefinition> objects = new HashMap<>();
+		MapSprite scenery;
 		final UnderlayDefinition grass = new UnderlayLoader().load(0,
 			new byte[]{1, (byte) (GRASS >> 16), (byte) (GRASS >> 8), (byte) GRASS, 0});
 
-		FlatSource()
+		private static Region flat(Region region)
 		{
-			region.loadTerrain(new MapLoader().load(50, 50, flatTerrain()));
+			region.loadTerrain(new MapLoader().load(region.getRegionX(), region.getRegionY(), flatTerrain()));
+			return region;
+		}
+
+		Region beside(int regionX, int regionY)
+		{
+			return beside.computeIfAbsent(regionX << 8 | regionY, id -> flat(new Region(regionX, regionY)));
 		}
 
 		@Override
 		public Region region(int regionX, int regionY)
 		{
-			return regionX == 50 && regionY == 50 ? region : null;
+			return regionX == 50 && regionY == 50 ? region : beside.get(regionX << 8 | regionY);
 		}
 
 		@Override
@@ -83,7 +99,12 @@ public class MapImageRendererTest
 		@Override
 		public ObjectDefinition object(int id)
 		{
-			throw new AssertionError("no objects here");
+			ObjectDefinition object = objects.get(id);
+			if (object == null)
+			{
+				throw new AssertionError("no object " + id + " here");
+			}
+			return object;
 		}
 
 		@Override
@@ -95,7 +116,7 @@ public class MapImageRendererTest
 		@Override
 		public MapSprite mapScene(int index)
 		{
-			return null;
+			return scenery;
 		}
 
 		@Override
@@ -119,6 +140,52 @@ public class MapImageRendererTest
 			for (int x = 0; x < image.getWidth(); x += 7)
 			{
 				assertEquals(color, image.getRGB(x, y));
+			}
+		}
+	}
+
+	@Test
+	public void aSceneryPictureCutByARegionsEdgeGoesOnInTheNextRegion()
+	{
+		// a tree on a region's corner tile: its picture, 8 by 8 and so two tiles wide, reaches into the regions east,
+		// south and south-east of it. Every pixel of the picture says its own column and row
+		FlatSource source = new FlatSource();
+		int[] pixels = new int[64];
+		for (int i = 0; i < 64; i++)
+		{
+			pixels[i] = (i % 8 + 1) << 16 | (i / 8 + 1) << 8 | 0x55;
+		}
+		source.scenery = new MapSprite(8, 8, pixels);
+		ObjectDefinition tree = new ObjectDefinition();
+		tree.setMapSceneID(0);
+		source.objects.put(1, tree);
+		place(source.region, 1, 10, 63, 0, 0);
+		MapImageRenderer renderer = new MapImageRenderer(source);
+		// the tree's picture starts at 252, 252 of its own region's picture and 4 pixels before the other three's:
+		// each has its own part of it
+		assertSceneryAt(renderer.drawRegion(source.region, 0), 252, 252, pixels);
+		assertSceneryAt(renderer.drawRegion(source.beside(51, 50), 0), -4, 252, pixels);
+		assertSceneryAt(renderer.drawRegion(source.beside(50, 49), 0), 252, -4, pixels);
+		assertSceneryAt(renderer.drawRegion(source.beside(51, 49), 0), -4, -4, pixels);
+	}
+
+	/** Places an object of a type (0 a straight wall, 10 scenery) on a tile of a region's floor. */
+	private static void place(Region region, int id, int type, int x, int y, int floor)
+	{
+		region.getLocations().add(new Location(id, type, 0,
+			new Position(region.getBaseX() + x, region.getBaseY() + y, floor)));
+	}
+
+	/** What of an 8 by 8 picture placed at x, y falls inside a region's picture is that part of it. */
+	private static void assertSceneryAt(BufferedImage image, int x, int y, int[] pixels)
+	{
+		for (int row = Math.max(0, -y); row < 8 && y + row < image.getHeight(); row++)
+		{
+			for (int column = Math.max(0, -x); column < 8 && x + column < image.getWidth(); column++)
+			{
+				assertEquals("the picture's column " + column + ", row " + row + " at " + (x + column) + ", " + (y + row),
+					Integer.toHexString(0xFF000000 | pixels[row * 8 + column]),
+					Integer.toHexString(image.getRGB(x + column, y + row)));
 			}
 		}
 	}

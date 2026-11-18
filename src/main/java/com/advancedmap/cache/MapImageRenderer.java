@@ -24,7 +24,8 @@
  */
 /*
  * Advanced Map: adapted from RuneLite's MapImageDumper (net.runelite.cache, runelite-parent-1.13.4). The drawing is
- * unchanged; what changed is where the data comes from (a MapSource over the running client's cache instead of a
+ * unchanged, but for a map scenery picture cut by the picture's left or top edge, which is read from the cut on;
+ * what changed is where the data comes from (a MapSource over the running client's cache instead of a
  * cache folder on disk), one region at a time, with the command-line tool, whole-world images, world map labels
  * and the inter-map link icons left out. See THIRD_PARTY_NOTICES.md.
  */
@@ -1344,10 +1345,11 @@ public class MapImageRenderer
 		int xmin = Math.max(0, -x);
 		int xmax = Math.min(displayWidth, dst.getWidth() - x);
 
-		float indexX = 0;
-		float indexY = 0;
+		// Advanced Map: a picture cut by the left or top edge is read from the cut on, not from its first pixel again
+		float indexY = ymin * stepSizeHeight;
 		for (int yo = ymin; yo < ymax; yo++)
 		{
+			float indexX = xmin * stepSizeWidth;
 			for (int xo = xmin; xo < xmax; xo++)
 			{
 				int index = (int) (indexX) + ((int) (indexY) * (sprite.getWidth()));
@@ -1359,7 +1361,6 @@ public class MapImageRenderer
 				indexX += stepSizeWidth;
 			}
 			indexY += stepSizeHeight;
-			indexX = 0;
 		}
 	}
 }
