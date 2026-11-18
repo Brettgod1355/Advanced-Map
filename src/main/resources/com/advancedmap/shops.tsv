@@ -3125,7 +3125,7 @@ I	Ghorrock teleport (tablet)	1	Points	∞
 I	Kharyrll teleport (tablet)	1	Points	∞
 I	Lassar teleport (tablet)	1	Points	∞
 I	Target teleport	1	Points	∞
-I	Animation overrides#Godswords	75	Points	∞
+I	Animation overrides (Godswords)	75	Points	∞
 S	Kaqemeex	2926	3484	0	Kaqemeex
 I	Herblore cape	99000	Coins	∞
 I	Herblore cape(t)	99000	Coins	∞
@@ -4184,10 +4184,10 @@ I	Volcanic mine teleport	200	Volcanic Mine points	∞
 I	Heat-proof vessel	10000	Volcanic Mine points	∞
 I	Ash covered tome	40000	Volcanic Mine points	∞
 I	Ore pack (Volcanic Mine)	4000	Volcanic Mine points	∞
-I	Prospector helmet#Volcanic Mine	26000	Volcanic Mine points	∞
-I	Prospector jacket#Volcanic Mine	39000	Volcanic Mine points	∞
-I	Prospector legs#Volcanic Mine	34000	Volcanic Mine points	∞
-I	Prospector boots#Volcanic Mine	21000	Volcanic Mine points	∞
+I	Prospector helmet	26000	Volcanic Mine points	∞
+I	Prospector jacket	39000	Volcanic Mine points	∞
+I	Prospector legs	34000	Volcanic Mine points	∞
+I	Prospector boots	21000	Volcanic Mine points	∞
 S	Picaria's Fishing Shop	1560	2960	0	Picaria
 I	Small fishing net	5	Coins	5
 I	Big fishing net	20	Coins	5
@@ -4450,10 +4450,10 @@ I	Proselyte tasset	10000	Coins	30
 I	Proselyte harness m	25000	Coins	30
 I	Proselyte harness f	25000	Coins	30
 S	Prospector Percy's Nugget Shop	3756	5666	0	Prospector Percy
-I	Prospector helmet#Motherlode Mine	40	Golden nugget	100
-I	Prospector jacket#Motherlode Mine	60	Golden nugget	100
-I	Prospector legs#Motherlode Mine	50	Golden nugget	100
-I	Prospector boots#Motherlode Mine	30	Golden nugget	100
+I	Prospector helmet	40	Golden nugget	100
+I	Prospector jacket	60	Golden nugget	100
+I	Prospector legs	50	Golden nugget	100
+I	Prospector boots	30	Golden nugget	100
 I	Coal bag	100	Golden nugget	1
 I	Gem bag	100	Golden nugget	1
 I	Soft clay pack	10	Golden nugget	1000
@@ -5826,9 +5826,9 @@ I	Earth rune pack	430	Coins	80
 I	Mind rune pack	330	Coins	40
 I	Chaos rune pack	9950	Coins	35
 S	Void Knights' Reward Options	2654	2664	0	Void Knight
-I	Void Knights' Reward Options#Herb pack	30	Void Knight commendation points	∞
-I	Void Knights' Reward Options#Mineral pack	15	Void Knight commendation points	∞
-I	Void Knights' Reward Options#Seed pack	15	Void Knight commendation points	∞
+I	Herb pack	30	Void Knight commendation points	∞
+I	Mineral pack	15	Void Knight commendation points	∞
+I	Seed pack	15	Void Knight commendation points	∞
 I	Void knight mace	250	Void Knight commendation points	∞
 I	Void knight top	250	Void Knight commendation points	∞
 I	Void knight robe	250	Void Knight commendation points	∞

@@ -131,6 +131,23 @@ public class MonsterInfoTest
 	}
 
 	@Test
+	public void noNameShownCarriesAWikiLinksAnchorOrPipe()
+	{
+		// the Bucket API gives a link's target, "Prospector helmet#Motherlode Mine" or "Typeless|Typeless Stab", where
+		// the wiki's page shows a name
+		for (String file : new String[]{"shops.tsv", "drops.tsv", "monsters.tsv"})
+		{
+			List<String[]> rows = DataFiles.rows(file);
+			assertFalse(file, rows.isEmpty());
+			for (String[] row : rows)
+			{
+				String line = String.join("\t", row);
+				assertFalse(file + ": " + line, line.contains("#") || line.contains("|"));
+			}
+		}
+	}
+
+	@Test
 	public void noRowCarriesTheWikiParsersStripMarkers() throws Exception
 	{
 		// a <ref> inside a wiki field comes out of the Bucket API as a marker like '"`UNIQ--ref-00000005-QINU`"'

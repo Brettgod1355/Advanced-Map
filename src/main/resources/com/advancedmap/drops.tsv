@@ -143,7 +143,7 @@ Abyssal guardian	S	Elemental talisman	1/256
 Abyssal guardian	C	Pure essence x1 (noted)	36/256
 Abyssal guardian	C	Pure essence	34/256
 Abyssal guardian	C	Giant pouch	1/8
-Abyssal guardian	C	Large pouch#New	1/8
+Abyssal guardian	C	Large pouch	1/8
 Abyssal guardian	C	Medium pouch	1/8
 Abyssal guardian	C	Small pouch	1/8
 Abyssal guardian	C	Air talisman	5/256
@@ -165,7 +165,7 @@ Abyssal leech	S	Elemental talisman	1/256
 Abyssal leech	C	Pure essence x1 (noted)	36/256
 Abyssal leech	C	Pure essence	34/256
 Abyssal leech	C	Giant pouch	1/42
-Abyssal leech	C	Large pouch#New	1/42
+Abyssal leech	C	Large pouch	1/42
 Abyssal leech	C	Medium pouch	1/42
 Abyssal leech	C	Small pouch	1/42
 Abyssal leech	C	Air talisman	5/256
@@ -185,7 +185,7 @@ Abyssal leech	C	Clue scroll (medium)	1/256
 Abyssal walker	A	Ashes	Always
 Abyssal walker	S	Elemental talisman	1/256
 Abyssal walker	C	Giant pouch	1/5
-Abyssal walker	C	Large pouch#New	1/5
+Abyssal walker	C	Large pouch	1/5
 Abyssal walker	C	Medium pouch	1/5
 Abyssal walker	C	Small pouch	1/5
 Abyssal walker	C	Pure essence x1 (noted)	36/256
@@ -321,9 +321,9 @@ Al Kharid warrior	C	Grimy cadantine	1/178.1
 Al Kharid warrior	C	Grimy dwarf weed	1/237.4
 Al Kharid warrior	C	Grimy lantadyme	1/237.4
 Albatross	A	Bones	Always
-Albatross	R	Bird nest (egg)#Blue egg	1/1,000
-Albatross	R	Bird nest (egg)#Green egg	1/1,000
-Albatross	R	Bird nest (egg)#Red egg	1/1,000
+Albatross	R	Bird nest (blue egg)	1/1,000
+Albatross	R	Bird nest (green egg)	1/1,000
+Albatross	R	Bird nest (red egg)	1/1,000
 Albatross	C	Albatross feather	1/2
 Albatross	C	Feather x500-1000	14/50
 Albatross	C	Albatross beak	1/10
@@ -494,7 +494,7 @@ Amoxliatl	C	Chaos rune x30-60	4/58
 Amoxliatl	C	Death rune x20-40	4/58
 Amoxliatl	C	Nature rune x30-60	4/58
 Amoxliatl	C	Soul rune x30-45	4/58
-Amoxliatl	C	Pendant of Ates#Inert	1/25
+Amoxliatl	C	Pendant of Ates	1/25
 Amoxliatl	C	Blessed bone shards x60-100	2/58
 Amoxliatl	C	Prayer potion(3)	2/58
 Amoxliatl	C	Rune mace	2/58
@@ -971,11 +971,11 @@ Armoured kraken	C	Torstol seed	1/1,751
 Armoured kraken	C	Whiteberry seed	1/1,831
 Armoured kraken	C	Rosewood seed	1/2,380
 Armoured zombie (Defender of Varrock)	A	Bones	Always
-Armoured zombie (Defender of Varrock)	C	Zombie bone#Unpolished	1/4
+Armoured zombie (Defender of Varrock)	C	Zombie bone	1/4
 Armoured zombie (Defender of Varrock)	C	Zombie champion scroll	1/5,000
 Armoured zombie (Zemouregal's Base)	A	Bones	Always
 Armoured zombie (Zemouregal's Base)	S	Broken zombie axe	1/800
-Armoured zombie (Zemouregal's Base)	C	Zombie bone#Unpolished	1/4
+Armoured zombie (Zemouregal's Base)	C	Zombie bone	1/4
 Armoured zombie (Zemouregal's Base)	C	Coins x50-400	31/128
 Armoured zombie (Zemouregal's Base)	C	Pure essence x20-50 (noted)	12/128
 Armoured zombie (Zemouregal's Base)	C	Adamant arrow x12	8/128
@@ -1008,7 +1008,7 @@ Armoured zombie (Zemouregal's Base)	C	Zombie champion scroll	1/5,000
 Armoured zombie (Zemouregal's Fort)	A	Bones	Always
 Armoured zombie (Zemouregal's Fort)	S	Broken zombie axe	1/600
 Armoured zombie (Zemouregal's Fort)	S	Broken zombie helmet	1/600
-Armoured zombie (Zemouregal's Fort)	C	Zombie bone#Unpolished	1/4
+Armoured zombie (Zemouregal's Fort)	C	Zombie bone	1/4
 Armoured zombie (Zemouregal's Fort)	C	Coins x200-600	30/128
 Armoured zombie (Zemouregal's Fort)	C	Pure essence x20-50 (noted)	11/128
 Armoured zombie (Zemouregal's Fort)	C	Rune arrow x12	8/128
@@ -5380,9 +5380,9 @@ Frenzied ice troll runt	A	Big bones	Always
 Frenzied ice troll runt	R	Curved bone	1/5,012.5
 Frenzied ice troll runt	R	Long bone	1/400
 Frigatebird	A	Bones	Always
-Frigatebird	R	Bird nest (egg)#Blue egg	1/1,250
-Frigatebird	R	Bird nest (egg)#Green egg	1/1,250
-Frigatebird	R	Bird nest (egg)#Red egg	1/1,250
+Frigatebird	R	Bird nest (blue egg)	1/1,250
+Frigatebird	R	Bird nest (green egg)	1/1,250
+Frigatebird	R	Bird nest (red egg)	1/1,250
 Frigatebird	C	Frigatebird feather	1/2
 Frigatebird	C	Feather x300-500	18/50
 Frigatebird	C	Frigatebird beak	1/10
@@ -5446,7 +5446,7 @@ Frost Nagua	C	Blessed bone shards x30-50	1/34
 Frost Nagua	C	Jug of water x10-30 (noted)	1/34
 Frost Nagua	C	Rune mace	1/34
 Frost Nagua	C	Water talisman	1/34
-Frost Nagua	C	Pendant of Ates#Inert	1/100
+Frost Nagua	C	Pendant of Ates	1/100
 Frost Nagua	C	Brimstone key	1/79
 Frost Nagua	C	Clue scroll (hard)	Rare
 Frost dragon	A	Frost dragon bones	Always
@@ -9693,7 +9693,7 @@ Mogre	C	Lantadyme seed	1/3,439.6
 Mogre	C	Dwarf weed seed	1/5,159.4
 Mogre	C	Torstol seed	1/10,318.8
 Mogre (sea)	A	Big bones	Always
-Mogre (sea)	S	Fishbowl#Water	1/128
+Mogre (sea)	S	Fishbowl	1/128
 Mogre (sea)	C	Mogre mace	1/3
 Mogre (sea)	C	Fishing bait x10-40	23/128
 Mogre (sea)	C	Raw swordfish	20/128
@@ -10764,9 +10764,9 @@ Ork	C	Clue scroll (easy)	1/128
 Ork	C	Clue scroll (hard)	1/128
 Oryx	A	Bones	Always
 Osprey	A	Bones	Always
-Osprey	R	Bird nest (egg)#Blue egg	1/2,500
-Osprey	R	Bird nest (egg)#Green egg	1/2,500
-Osprey	R	Bird nest (egg)#Red egg	1/2,500
+Osprey	R	Bird nest (blue egg)	1/2,500
+Osprey	R	Bird nest (green egg)	1/2,500
+Osprey	R	Bird nest (red egg)	1/2,500
 Osprey	C	Feather x200-300	25/50
 Osprey	C	Osprey feather	1/2
 Osprey	C	Osprey beak	1/10
@@ -11041,7 +11041,7 @@ Pirate	C	Looting bag	1/6
 Pirate	C	Key (medium)	Clue step
 Pirate (Thieving)	A	Bones	Always
 Pirate (Thieving)	C	Coins x4	29/128
-Pirate (Thieving)	C	Medallion fragment#3	1/6
+Pirate (Thieving)	C	Medallion fragment	1/6
 Pirate (Thieving)	C	Coins x25	13/128
 Pirate (Thieving)	C	Right eye patch	12/128
 Pirate (Thieving)	C	Iron bolts x2-12	10/128
@@ -13438,7 +13438,7 @@ Sorebones	A	Brain tongs	Always
 Sorebones	A	Cranial clamp	Always
 Sorebones	A	Skull staple x30	Always
 Sorebones	S	Braindeath 'rum'	1/128
-Sorebones	C	Zombie bone#Unpolished	1/4
+Sorebones	C	Zombie bone	1/4
 Sorebones	C	Fishing bait x10	22/128
 Sorebones	C	Coins x38	21/128
 Sorebones	C	Coins x30	10/128
@@ -14159,9 +14159,9 @@ Temple Spider	C	Lantadyme seed	1/5,822.2
 Temple Spider	C	Dwarf weed seed	1/8,733.3
 Temple Spider	C	Torstol seed	1/17,466.7
 Tern	A	Bones	Always
-Tern	R	Bird nest (egg)#Blue egg	1/5,000
-Tern	R	Bird nest (egg)#Green egg	1/5,000
-Tern	R	Bird nest (egg)#Red egg	1/5,000
+Tern	R	Bird nest (blue egg)	1/5,000
+Tern	R	Bird nest (green egg)	1/5,000
+Tern	R	Bird nest (red egg)	1/5,000
 Tern	R	Umbral frag	1/500
 Tern	C	Feather x100-200	25/50
 Tern	C	Tern feather	1/3
@@ -16524,7 +16524,7 @@ Zoja	C	Grimy lantadyme	1/10,922.7
 Zombie	A	Bones	Always
 Zombie	C	Fishing bait x5	37/128
 Zombie	C	Coins x10	36/128
-Zombie	C	Zombie bone#Unpolished	1/4
+Zombie	C	Zombie bone	1/4
 Zombie	C	Iron arrow x5	7/128
 Zombie	C	Body rune x6	5/128
 Zombie	C	Mind rune x5	5/128
@@ -16555,7 +16555,7 @@ Zombie	C	Zombie champion scroll	1/5,000
 Zombie (Entrana Dungeon)	A	Bones	Always
 Zombie (Entrana Dungeon)	C	Bronze axe	50/128
 Zombie (Entrana Dungeon)	C	Fishing bait x5	46/128
-Zombie (Entrana Dungeon)	C	Zombie bone#Unpolished	1/4
+Zombie (Entrana Dungeon)	C	Zombie bone	1/4
 Zombie (Entrana Dungeon)	C	Air rune x13	4/128
 Zombie (Entrana Dungeon)	C	Bronze arrow x8	4/128
 Zombie (Entrana Dungeon)	C	Bronze med helm	4/128
@@ -16577,7 +16577,7 @@ Zombie (Entrana Dungeon)	C	Grimy dwarf weed	1/1,365.3
 Zombie (Entrana Dungeon)	C	Grimy lantadyme	1/1,365.3
 Zombie (Entrana Dungeon)	C	Zombie champion scroll	1/5,000
 Zombie (Kourend)	A	Bones	Always
-Zombie (Kourend)	C	Zombie bone#Unpolished	1/4
+Zombie (Kourend)	C	Zombie bone	1/4
 Zombie (Kourend)	C	Fishing bait x7	26/128
 Zombie (Kourend)	C	Coins x18	21/128
 Zombie (Kourend)	C	Coins x10	10/128
@@ -16610,7 +16610,7 @@ Zombie (Kourend)	C	Grimy lantadyme	1/182
 Zombie (Kourend)	C	Zombie champion scroll	1/5,000
 Zombie (Melzar's Maze)	A	Bones	Always
 Zombie (Melzar's Maze)	A	Key (blue)	Always
-Zombie (Melzar's Maze)	C	Zombie bone#Unpolished	1/4
+Zombie (Melzar's Maze)	C	Zombie bone	1/4
 Zombie (Melzar's Maze)	C	Zombie champion scroll	1/5,000
 Zombie (Sepulchre of Death)	A	Big bones	Always
 Zombie (Sepulchre of Death)	R	Curved bone	1/5,012.5
@@ -16738,7 +16738,7 @@ Zombie (Stronghold of Security)	C	Grimy lantadyme	1/1,066.7
 Zombie (Stronghold of Security)	C	Zombie champion scroll	1/5,000
 Zombie (Tarn's Lair)	A	Bones	Always
 Zombie (Tarn's Lair)	S	Steel sq shield	1/128
-Zombie (Tarn's Lair)	C	Zombie bone#Unpolished	1/4
+Zombie (Tarn's Lair)	C	Zombie bone	1/4
 Zombie (Tarn's Lair)	C	Steel platelegs	8/128
 Zombie (Tarn's Lair)	C	Bowl of water	5/128
 Zombie (Tarn's Lair)	C	Bronze battleaxe	5/128
@@ -16788,12 +16788,12 @@ Zombie (Tarn's Lair)	C	Grimy dwarf weed	1/1,820.4
 Zombie (Tarn's Lair)	C	Grimy lantadyme	1/1,820.4
 Zombie (Tarn's Lair)	C	Zombie champion scroll	1/5,000
 Zombie (Temple Trekking)	A	Bronze axe	Always
-Zombie (Temple Trekking)	C	Zombie bone#Unpolished	1/4
+Zombie (Temple Trekking)	C	Zombie bone	1/4
 Zombie (Temple Trekking)	C	Zombie champion scroll	1/5,000
 Zombie (Wilderness)	A	Bones	Always
 Zombie (Wilderness)	C	Dark fishing bait x3	42/128
 Zombie (Wilderness)	C	Fishing bait x3	42/128
-Zombie (Wilderness)	C	Zombie bone#Unpolished	1/4
+Zombie (Wilderness)	C	Zombie bone	1/4
 Zombie (Wilderness)	C	Dark fishing bait x4	25/128
 Zombie (Wilderness)	C	Fishing bait x4	25/128
 Zombie (Wilderness)	C	Coins x10	19/128
@@ -16832,7 +16832,7 @@ Zombie pirate	A	Bones	Always
 Zombie pirate	R	Dragon dagger	1/378
 Zombie pirate	R	Dragon longsword	1/378
 Zombie pirate	R	Dragon scimitar	1/378
-Zombie pirate	C	Zombie bone#Unpolished	1/4
+Zombie pirate	C	Zombie bone	1/4
 Zombie pirate	C	Zombie pirate key	16/378
 Zombie pirate	C	Coins x1000-8000	12/378
 Zombie pirate	C	Gold ore x5-15 (noted)	12/378
@@ -16861,7 +16861,7 @@ Zombie pirate	C	Larran's key	1/1,109
 Zombie pirate	C	Zombie champion scroll	1/5,000
 Zombie pirate	C	Teleport anchoring scroll	1/20,000
 Zombie pirate (Braindeath Island)	A	Bones	Always
-Zombie pirate (Braindeath Island)	C	Zombie bone#Unpolished	1/4
+Zombie pirate (Braindeath Island)	C	Zombie bone	1/4
 Zombie pirate (Braindeath Island)	C	Coins x18	21/128
 Zombie pirate (Braindeath Island)	C	Fishing bait x7	21/128
 Zombie pirate (Braindeath Island)	C	Coins x10	10/128
@@ -16895,7 +16895,7 @@ Zombie pirate (Braindeath Island)	C	Grimy lantadyme	1/182
 Zombie pirate (Braindeath Island)	C	Zombie champion scroll	1/5,000
 Zombie pirate (Harmony Island)	A	Bones	Always
 Zombie pirate (Harmony Island)	S	Braindeath 'rum'	1/128
-Zombie pirate (Harmony Island)	C	Zombie bone#Unpolished	1/4
+Zombie pirate (Harmony Island)	C	Zombie bone	1/4
 Zombie pirate (Harmony Island)	C	Fishing bait x10	22/128
 Zombie pirate (Harmony Island)	C	Coins x38	21/128
 Zombie pirate (Harmony Island)	C	Coins x30	10/128
@@ -16930,7 +16930,7 @@ Zombie rat	A	Bones	Always
 Zombie rat	A	Giant rat bone	Always
 Zombie rat	A	Key (red)	Always
 Zombie swab	A	Bones	Always
-Zombie swab	C	Zombie bone#Unpolished	1/4
+Zombie swab	C	Zombie bone	1/4
 Zombie swab	C	Coins x18	21/128
 Zombie swab	C	Fishing bait x7	21/128
 Zombie swab	C	Coins x10	10/128
