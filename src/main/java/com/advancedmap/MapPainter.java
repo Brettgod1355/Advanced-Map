@@ -196,6 +196,7 @@ final class MapPainter
 	private volatile boolean following;
 	/** How many regions' floors the background preparing still has to draw; 0 when it is done or off. */
 	private volatile IntSupplier toPrepare = () -> 0;
+	private volatile java.util.function.BooleanSupplier rebuilding = () -> false;
 	/** A dungeon preview lists its monsters the highest level first; else the lowest. */
 	private volatile boolean highestFirst = true;
 	/** Set while a mouse button is held on the map (dragging it): nothing shows on hover meanwhile. */
@@ -249,9 +250,11 @@ final class MapPainter
 		playerArrow = on;
 	}
 
-	void setToPrepare(IntSupplier left)
+	/** How many floors are left to build, and whether a map built before is being built again. */
+	void setToPrepare(IntSupplier left, java.util.function.BooleanSupplier again)
 	{
 		toPrepare = left;
+		rebuilding = again;
 	}
 
 	boolean isPlayerArrow()
@@ -595,7 +598,7 @@ final class MapPainter
 		{
 			// only while the whole map is first drawn (a saved one loading is not that); under the lists and the
 			// search, which cover it while open
-			drawNotice(g, view, buttons(view.width, view.height, window), noticeTitle(left));
+			drawNotice(g, view, buttons(view.width, view.height, window), left, rebuilding.getAsBoolean());
 		}
 		// after the bar and the notice, which take no click: neither covers an entry a click on it would choose
 		if (selection != null)
@@ -2006,41 +2009,54 @@ final class MapPainter
 	static final List<String> NOTICE = java.util.Collections.singletonList("This is a one-time build: afterwards the"
 		+ " map opens almost instantly.");
 
+	/**
+	 * What it says instead while a map built before is built again: a game update, or a plugin update that draws the
+	 * map differently, left its saved pictures out of date. They stay on the map until each is drawn again (owner,
+	 * 2026-11-18: "rebuilding the map in the background due to a game/plugin update").
+	 */
+	static final List<String> REBUILD_NOTICE = java.util.Collections.singletonList("In the background, after a game or"
+		+ " plugin update.");
+
 	/** The notice's title, with how many regions' floors are still to build. */
-	static String noticeTitle(int left)
+	static String noticeTitle(int left, boolean again)
 	{
-		return String.format(Locale.ROOT, "Building the map... %,d to go", left);
+		return String.format(Locale.ROOT, again ? "Rebuilding the map... %,d to go" : "Building the map... %,d to go",
+			left);
 	}
 
 	/** The notice's lines as last wrapped, with the width they were wrapped to: wrapped again only when that changes. */
 	private static volatile Map.Entry<Integer, List<String>> noticeWrapped;
 
-	private static List<String> noticeLines(int width, java.awt.Font font)
+	private static List<String> noticeLines(int width, java.awt.Font font, boolean again)
 	{
 		Map.Entry<Integer, List<String>> last = noticeWrapped;
+		// the rebuild's lines are kept under the width's negative
+		width = again ? -width : width;
 		if (last != null && last.getKey() == width)
 		{
 			return last.getValue();
 		}
 		List<String> lines = new java.util.ArrayList<>();
-		for (String paragraph : NOTICE)
+		for (String paragraph : again ? REBUILD_NOTICE : NOTICE)
 		{
 			// a little short of the edge: the frame's text can come out a few pixels wider than measured
-			lines.addAll(SideList.wrap(paragraph, width - PAD * 3, font));
+			lines.addAll(SideList.wrap(paragraph, Math.abs(width) - PAD * 3, font));
 		}
 		noticeWrapped = new java.util.AbstractMap.SimpleImmutableEntry<>(width, lines);
 		return lines;
 	}
 
 	/** A box at the top left, under the buttons, saying the map is being built and why. */
-	private static void drawNotice(Graphics2D g, MapViewport.View view, Map<Button, Rectangle> buttons, String title)
+	private static void drawNotice(Graphics2D g, MapViewport.View view, Map<Button, Rectangle> buttons, int left,
+		boolean again)
 	{
+		String title = noticeTitle(left, again);
 		java.awt.Font titleFont = FontManager.getRunescapeBoldFont();
 		java.awt.Font font = FontManager.getRunescapeSmallFont();
 		FontMetrics titleMetrics = g.getFontMetrics(titleFont);
 		FontMetrics metrics = g.getFontMetrics(font);
 		int width = Math.min(NOTICE_WIDTH, view.width - GAP * 2);
-		List<String> lines = noticeLines(width, font);
+		List<String> lines = noticeLines(width, font, again);
 		Rectangle icons = buttons.get(Button.ICONS);
 		int height = PAD * 2 + titleMetrics.getHeight() + metrics.getHeight() * lines.size() + PAD / 2;
 		Rectangle box = new Rectangle(icons.x, icons.y + icons.height + GAP, width, height);

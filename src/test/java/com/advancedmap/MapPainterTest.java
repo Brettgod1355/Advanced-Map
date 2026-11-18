@@ -337,7 +337,7 @@ public class MapPainterTest
 		Rectangle menu = MapPainter.menuBounds(top, MapPainter.menuTitle(top, Progress.NONE,
 			settings.getFloorNumbers(), null), MapPainter.menuEntries(top, settings), 800, 600);
 		BufferedImage alone = paintMenu(painter, null, top);
-		painter.setToPrepare(() -> 1234);
+		painter.setToPrepare(() -> 1234, () -> false);
 		assertEquals("the notice over the menu", 0, textLost(alone, paintMenu(painter, null, top), menu));
 	}
 
@@ -1114,7 +1114,46 @@ public class MapPainterTest
 	@Test
 	public void theBuildingNoticeCountsWhatIsLeftToBuild()
 	{
-		assertEquals("Building the map... 1,234 to go", MapPainter.noticeTitle(1234));	}
+		assertEquals("Building the map... 1,234 to go", MapPainter.noticeTitle(1234, false));
+		// a map built before and built again (a game or plugin update left its pictures out of date) says so
+		assertEquals("Rebuilding the map... 1,234 to go", MapPainter.noticeTitle(1234, true));
+		assertTrue(MapPainter.NOTICE.get(0).startsWith("This is a one-time build"));
+		assertEquals("In the background, after a game or plugin update.", MapPainter.REBUILD_NOTICE.get(0));
+	}
+
+	@Test
+	public void aRebuildsNoticeIsNotTheFirstBuilds()
+	{
+		MapPainter painter = blankPainter(new MapIcons(), new MapMessages((at, zoom) ->
+		{
+		}), new MapFilters());
+		MapViewport.View view = new MapViewport.View(3200.5, 3200.5, 2, 800, 600);
+		BufferedImage[] frames = new BufferedImage[3];
+		for (int i = 0; i < 3; i++)
+		{
+			boolean again = i == 2;
+			if (i > 0)
+			{
+				painter.setToPrepare(() -> 1234, () -> again);
+			}
+			frames[i] = new BufferedImage(800, 600, BufferedImage.TYPE_INT_RGB);
+			Graphics2D g = frames[i].createGraphics();
+			painter.paint(g, view, MapArea.SURFACE, 0, null, null, true, settings(RoutingPlugin.NONE), Progress.NONE, null);
+			g.dispose();
+		}
+		int first = 0;
+		int rebuild = 0;
+		for (int y = 0; y < 600; y++)
+		{
+			for (int x = 0; x < 800; x++)
+			{
+				first += frames[0].getRGB(x, y) != frames[1].getRGB(x, y) ? 1 : 0;
+				rebuild += frames[1].getRGB(x, y) != frames[2].getRGB(x, y) ? 1 : 0;
+			}
+		}
+		assertTrue("a notice while building", first > 500);
+		assertTrue("and another text while building again: " + rebuild, rebuild > 100);
+	}
 
 	@Test
 	public void noPlaceNameIsDrawnUnderTheBottomBarOrASpaceAlreadyTaken()

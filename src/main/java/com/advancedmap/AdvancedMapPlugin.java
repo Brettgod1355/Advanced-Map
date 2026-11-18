@@ -161,6 +161,8 @@ public class AdvancedMapPlugin extends Plugin
 	private volatile boolean welcomedThisRun;
 	/** Whether the whole map has been seen built ({@link StateFile#MAP_BUILT}). */
 	private volatile boolean mapBuilt;
+	/** The player chose "Build the map again" this run: the saved map was deleted. */
+	private volatile boolean deleted;
 	/** What is remembered about this computer: versions, the Welcome, the map built. Set in startUp. */
 	private volatile StateFile state = new StateFile(null);
 	private final java.util.concurrent.atomic.AtomicInteger touches = new java.util.concurrent.atomic.AtomicInteger();
@@ -300,7 +302,8 @@ public class AdvancedMapPlugin extends Plugin
 		painter.setInfoOnHover(config.infoOnHover());
 		painter.setHighestFirst(config.monsterOrder() == MonsterOrder.HIGHEST_FIRST);
 		painter.setPlayerArrow(config.playerArrow());
-		painter.setToPrepare(this::leftToPrepare);
+		// a map built before and now built again: not when the player had it deleted, which is a first build once more
+		painter.setToPrepare(this::leftToPrepare, () -> mapBuilt && !deleted);
 		painter.setLinks(this::leadsTo);
 		overlay = new MapOverlay(client::getCanvasWidth, client::getCanvasHeight, this, painter);
 		gameBox = new GameBox(config.gameBounds(), config.gameMaximized());
@@ -1619,6 +1622,7 @@ public class AdvancedMapPlugin extends Plugin
 		{
 			// said in the log: a whole map gone is otherwise a mystery when its owner did not see it go
 			log.debug("deleting the saved map ({} regions and floors) on \"Build the map again\"", store.count());
+			deleted = true;
 			store.clear();
 			currentPreparer.restart();
 		});
