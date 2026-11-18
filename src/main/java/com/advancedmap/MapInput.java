@@ -302,6 +302,9 @@ class MapInput implements MouseListener, MouseWheelListener, KeyListener
 		boolean endsDrag = dragging && left;
 		if (endsDrag)
 		{
+			// forgotten here and for the painter together, and by no other button's release: one let go while the
+			// map takes no input (a scene loading) left the painter with a drag nothing would end
+			dragging = false;
 			plugin.setDragging(false);
 		}
 		String moved = left ? plugin.gameBox().release() : null;
@@ -312,12 +315,7 @@ class MapInput implements MouseListener, MouseWheelListener, KeyListener
 		// the press was the map's, so its release is too, even when the map closed between them (Escape with the
 		// button down, a logout): the game never gets a release without its press
 		e.consume();
-		if (!plugin.mapTakesInput())
-		{
-			dragging = false;
-			return e;
-		}
-		if (!endsDrag)
+		if (!endsDrag || !plugin.mapTakesInput())
 		{
 			return e;
 		}
@@ -328,7 +326,6 @@ class MapInput implements MouseListener, MouseWheelListener, KeyListener
 		{
 			plugin.leftClick(x, y, map.width, map.height);
 		}
-		dragging = false;
 		return e;
 	}
 

@@ -627,6 +627,39 @@ public class MapInputTest
 	}
 
 	@Test
+	public void aSecondButtonLetGoDuringASceneLoadLeavesTheDragToTheLeftButton()
+	{
+		// the map dragged with the left button, the right one down on the box too, and the game loads a scene (the
+		// map stays open but takes no input): the right release forgot the drag without telling the painter, which
+		// then showed no info box on hover and no button tips until the next click on the map
+		Stub plugin = new Stub();
+		MapInput input = new MapInput(plugin, () -> 1280, () -> 800, at -> at);
+		input.mousePressed(pressWith(400, 300, MouseEvent.BUTTON1, MouseEvent.BUTTON1_DOWN_MASK));
+		assertTrue(plugin.drag);
+		input.mousePressed(pressWith(402, 301, MouseEvent.BUTTON3, MouseEvent.BUTTON1_DOWN_MASK | MouseEvent.BUTTON3_DOWN_MASK));
+		plugin.loggedIn = false;
+		MouseEvent right = releaseWith(402, 301, MouseEvent.BUTTON3);
+		input.mouseReleased(right);
+		assertTrue("the right release is the map's", right.isConsumed());
+		assertTrue("the left button still drags", plugin.drag);
+		plugin.loggedIn = true;
+		input.mouseReleased(releaseWith(401, 300, MouseEvent.BUTTON1));
+		assertFalse("the left release ends the drag for the painter too", plugin.drag);
+		assertEquals("and, close to its press, is the click", 1, plugin.leftClicks);
+
+		// both let go during the load, the right one first
+		input.mousePressed(pressWith(400, 300, MouseEvent.BUTTON1, MouseEvent.BUTTON1_DOWN_MASK));
+		input.mousePressed(pressWith(402, 301, MouseEvent.BUTTON3, MouseEvent.BUTTON1_DOWN_MASK | MouseEvent.BUTTON3_DOWN_MASK));
+		plugin.loggedIn = false;
+		input.mouseReleased(releaseWith(402, 301, MouseEvent.BUTTON3));
+		MouseEvent left = releaseWith(401, 300, MouseEvent.BUTTON1);
+		input.mouseReleased(left);
+		assertTrue(left.isConsumed());
+		assertFalse(plugin.drag);
+		assertEquals("a release while the map takes no input clicks nothing", 1, plugin.leftClicks);
+	}
+
+	@Test
 	public void theGameSeesThePointerLeaveItsOpenMenu()
 	{
 		Stub plugin = new Stub();
