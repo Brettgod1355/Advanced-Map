@@ -218,7 +218,9 @@ class MapMessages
 
 	private static double number(Object value, double fallback)
 	{
-		return value instanceof Number ? ((Number) value).doubleValue() : fallback;
+		double number = value instanceof Number ? ((Number) value).doubleValue() : fallback;
+		// NaN passes every comparison, the limits' too: a dashed line of that width would stop every paint
+		return Double.isNaN(number) ? fallback : number;
 	}
 
 	private static double clamp(double value, double min, double max)

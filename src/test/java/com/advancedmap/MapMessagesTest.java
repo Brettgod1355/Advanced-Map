@@ -6,6 +6,8 @@
 package com.advancedmap;
 
 import java.awt.Color;
+import java.awt.Graphics2D;
+import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -105,6 +107,27 @@ public class MapMessagesTest
 			assertTrue(layer.getLines().isEmpty());
 			assertTrue(layer.getMarkers().isEmpty());
 		}
+	}
+
+	@Test
+	public void aWidthOrSizeThatIsNotANumberTakesTheDefault()
+	{
+		// a width the sender worked out as 0 / 0 passed the limits, as NaN passes every comparison, and was kept: a
+		// dashed line of that width made every paint throw, so the map was not drawn at all while the layer was there
+		messages.handle("layer", map("id", "other:route", "order", Double.NaN,
+			"lines", Collections.singletonList(map("points", Arrays.asList(new WorldPoint(3222, 3218, 0),
+				new WorldPoint(3230, 3240, 0)), "width", Double.NaN, "dashed", true)),
+			"markers", Collections.singletonList(map("point", new WorldPoint(3222, 3218, 0), "size", Float.NaN))));
+		BufferedImage image = new BufferedImage(800, 600, BufferedImage.TYPE_INT_RGB);
+		Graphics2D g = image.createGraphics();
+		MapPainterTest.blankPainter(new MapIcons(), messages, new MapFilters()).paint(g,
+			new MapViewport.View(3222, 3218, 4, 800, 600), MapArea.SURFACE, 0, null, null, true,
+			MapPainterTest.settings(RoutingPlugin.NONE), Progress.NONE, null);
+		g.dispose();
+		MapLayer layer = messages.layers().get(0);
+		assertEquals(0, layer.getOrder());
+		assertEquals(3f, layer.getLines().get(0).getWidth(), 0);
+		assertEquals(10, layer.getMarkers().get(0).getSize());
 	}
 
 	@Test
