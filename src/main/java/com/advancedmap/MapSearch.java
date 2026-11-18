@@ -1212,6 +1212,12 @@ final class MapSearch
 		return shown.isEmpty() ? 0 : shown.size() * ROW + headings(shown) * HEADING_ROW + 4;
 	}
 
+	/** How far the results are scrolled, no further than their end: the list may be taller than when they were. */
+	private int offset(Rectangle list)
+	{
+		return Math.min(scroll, Math.max(0, contentHeight(results()) - list.height));
+	}
+
 	/** The mouse wheel over the results scrolls them. */
 	void scroll(double notches)
 	{
@@ -1273,9 +1279,10 @@ final class MapSearch
 		if (list.height > 0 && list.contains(x, y))
 		{
 			int[] tops = rowTops(results());
+			int first = list.y + 2 - offset(list);
 			for (int i = 0; i < tops.length; i++)
 			{
-				int top = list.y + 2 + tops[i] - scroll;
+				int top = first + tops[i];
 				if (y >= top && y < top + ROW)
 				{
 					return new Hit(Part.RESULT, i);
@@ -1415,10 +1422,11 @@ final class MapSearch
 			int[] tops = rowTops(shown);
 			Shape clip = g.getClip();
 			g.clip(list);
+			int offset = offset(list);
 			for (int i = 0; i < shown.size(); i++)
 			{
 				Entry entry = shown.get(i);
-				int y = list.y + 2 + tops[i] - scroll;
+				int y = list.y + 2 + tops[i] - offset;
 				if (y + ROW < list.y || y - HEADING_ROW > list.y + list.height)
 				{
 					continue;
@@ -1447,7 +1455,7 @@ final class MapSearch
 			if (content > list.height)
 			{
 				int thumb = Math.max(20, list.height * list.height / content);
-				int top = list.y + (list.height - thumb) * scroll / Math.max(1, content - list.height);
+				int top = list.y + (list.height - thumb) * offset / Math.max(1, content - list.height);
 				g.setColor(new Color(255, 255, 255, 60));
 				g.fillRoundRect(list.x + list.width - 5, top, 3, thumb, 3, 3);
 			}

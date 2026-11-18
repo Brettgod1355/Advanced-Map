@@ -634,6 +634,40 @@ public class MapSearchTest
 	}
 
 	@Test
+	public void aTallerMapShowsTheResultsFromTheirTop()
+	{
+		// the results scrolled to their end, then the map made taller: the rows stayed shifted up by the old scroll,
+		// the first ones above the list and its lower part empty, until the wheel was turned
+		for (boolean window : new boolean[]{true, false})
+		{
+			MapSearch search = new MapSearch();
+			search.setFocused(true);
+			for (char c : "gob".toCharArray())
+			{
+				search.type(c, index, null);
+			}
+			int[] tops = MapSearch.rowTops(search.results());
+			int last = tops.length - 1;
+			MapSearch.Layout small = search.layout(MapPainter.buttons(700, 350, window), 700);
+			Rectangle list = small.getResults();
+			assertTrue("it scrolls: " + list.height, list.height < tops[last] + MapSearch.ROW);
+			search.scroll(1000);
+			assertEquals(last, search.hitAt(list.x + 10, list.y + list.height - 6, small).getIndex());
+			// taller, and still scrolling: the last row stays at the bottom, with no gap under it
+			MapSearch.Layout mid = search.layout(MapPainter.buttons(700, 500, window), 700);
+			list = mid.getResults();
+			assertTrue("it still scrolls: " + list.height, list.height < tops[last] + MapSearch.ROW);
+			assertEquals(last, search.hitAt(list.x + 10, list.y + list.height - 6, mid).getIndex());
+			// tall enough for every row: the first is at the top again
+			MapSearch.Layout tall = search.layout(MapPainter.buttons(700, 1000, window), 700);
+			list = tall.getResults();
+			assertTrue("all fit: " + list.height, list.height > tops[last] + MapSearch.ROW);
+			assertEquals(0, search.hitAt(list.x + 10, list.y + 2 + tops[0] + 5, tall).getIndex());
+			assertEquals(last, search.hitAt(list.x + 10, list.y + list.height - 6, tall).getIndex());
+		}
+	}
+
+	@Test
 	public void aResultsNameIsWholeBeforeItsNote()
 	{
 		// fixed mode's default box has a 162 px list. The note was drawn whole and the name got what was left: the
