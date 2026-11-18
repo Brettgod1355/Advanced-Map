@@ -3293,6 +3293,12 @@ public class AdvancedMapPlugin extends Plugin
 				return true;
 			}
 		}
+		if (editor.isOpen()
+			&& MarkerEditor.layout(MapPainter.buttons(width, height, window)).getPanel().contains(x, y))
+		{
+			// the marker box does not scroll, and the map under it does not zoom
+			return true;
+		}
 		if (search.isScopesOpen()
 			&& search.layout(MapPainter.buttons(width, height, window), width).getResults().contains(x, y))
 		{

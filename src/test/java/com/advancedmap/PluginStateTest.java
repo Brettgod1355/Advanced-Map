@@ -132,6 +132,32 @@ public class PluginStateTest
 	}
 
 	@Test
+	public void theWheelOverTheMarkerBoxIsNotTheMapsUnderIt()
+	{
+		// a press on the box was the box's already; the wheel over it zoomed the map hidden under it
+		for (boolean window : new boolean[]{false, true})
+		{
+			AdvancedMapPlugin plugin = new AdvancedMapPlugin();
+			java.awt.Rectangle box = MarkerEditor.layout(MapPainter.buttons(1200, 800, window)).getPanel();
+			assertFalse("closed: the map's", plugin.wheelPanels(box.x + 20, box.y + 40, 1, 1200, 800, window));
+			plugin.editor().create(new WorldPoint(3222, 3218, 0));
+			assertTrue("open: the box's", plugin.wheelPanels(box.x + 20, box.y + 40, 1, 1200, 800, window));
+			assertFalse("beside it: the map's", plugin.wheelPanels(box.x - 30, box.y + 40, 1, 1200, 800, window));
+			// "Your markers" open behind the box is not drawn while the box is: below the box the map still zooms
+			java.util.List<SideList.Row> rows = new java.util.ArrayList<>();
+			for (int i = 0; i < 60; i++)
+			{
+				rows.add(new SideList.Row("Row " + i, null, null, null, new WorldPoint(3000 + i, 3000, 0), null));
+			}
+			plugin.sideList().open("Your markers", rows, AdvancedMapPlugin.MARKERS_LIST);
+			assertTrue(plugin.wheelPanels(box.x + 20, box.y + 40, 1, 1200, 800, window));
+			assertFalse(plugin.wheelPanels(box.x + 20, box.y + box.height + 30, 1, 1200, 800, window));
+			plugin.editor().close();
+			assertTrue("the list's again", plugin.wheelPanels(box.x + 20, box.y + box.height + 30, 1, 1200, 800, window));
+		}
+	}
+
+	@Test
 	public void theMenuOpensFromItsButtonAndEscapeClosesItsPageThenTheMenu()
 	{
 		AdvancedMapPlugin plugin = new AdvancedMapPlugin();
