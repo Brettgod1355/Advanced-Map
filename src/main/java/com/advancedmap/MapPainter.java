@@ -1204,7 +1204,7 @@ final class MapPainter
 	 * its icon (owner, 2026-11-07: "I wanted the hover to show the box at the top right"; "hovering on a transport or
 	 * any icon needs to show the same details as a click"). Over another shop's or transport's list a click opened,
 	 * as pointing at the next one does; never over this one's, nor over search results or the other lists, which it
-	 * would hide. Made once per icon.
+	 * would hide, nor over the open Filters list or the menu's page. Made once per icon.
 	 */
 	private void drawClickPreview(Graphics2D g, MapViewport.View view, boolean window, Object owner,
 		java.util.function.Supplier<String> title, java.util.function.Supplier<List<SideList.Row>> rows)
@@ -1225,7 +1225,20 @@ final class MapPainter
 				monster ? new SideList.Row("Wiki", null, null, null, null, null) : null);
 			previewed = owner;
 		}
-		clickPreview.draw(g, clickPreview.layout(buttons(view.width, view.height, window)), null);
+		Map<Button, Rectangle> buttons = buttons(view.width, view.height, window);
+		SideList.Layout at = clickPreview.layout(buttons);
+		Rectangle list = at.getPanel();
+		// nor over the open Filters list, or the open menu and its page: on a narrow map they reach where this goes
+		MapMenu shownMenu = menu;
+		MapMenu.Layout page = shownMenu != null && shownMenu.isOpen()
+			? shownMenu.layout(buttons, view.width, view.height) : null;
+		if (filters.isOpen() && MapFilters.layout(buttons.get(Button.FILTERS), view.height).getPanel().intersects(list)
+			|| page != null && (page.getMenu().intersects(list)
+			|| page.getContent() != null && page.getContent().intersects(list)))
+		{
+			return;
+		}
+		clickPreview.draw(g, at, null);
 	}
 
 	/** True when a point is on one of the map's buttons, its open lists or boxes, or the search bar. */

@@ -480,6 +480,14 @@ public class MapPainterTest
 	/** A painter over a world with no regions drawn, its pictures made on the calling thread. */
 	static MapPainter blankPainter(MapIcons icons)
 	{
+		return blankPainter(icons, new MapMessages((at, zoom) ->
+		{
+		}), new MapFilters());
+	}
+
+	/** As above, with the layers and the Filters list a test puts or opens itself. */
+	static MapPainter blankPainter(MapIcons icons, MapMessages messages, MapFilters filters)
+	{
 		com.advancedmap.cache.MapSource none = new NoSource();
 		java.util.concurrent.ExecutorService direct = new java.util.concurrent.AbstractExecutorService()
 		{
@@ -518,9 +526,8 @@ public class MapPainterTest
 				return true;
 			}
 		};
-		return new MapPainter(new RegionImages(none, direct, icons), new MapMessages((at, zoom) ->
-		{
-		}), icons, new MapLabels(), new MapFilters(), new SideList(), new MapSearch());
+		return new MapPainter(new RegionImages(none, direct, icons), messages, icons, new MapLabels(), filters,
+			new SideList(), new MapSearch());
 	}
 
 	/** Paints a frame with the mouse at a point, twice, the hover delay apart, and returns the second. */
@@ -637,6 +644,58 @@ public class MapPainterTest
 			}
 		}
 		assertTrue("the marker box is drawn over what a hover draws: " + plain, plain <= 12);
+	}
+
+	/**
+	 * Nor over the menu's open page or the open Filters list. On a narrow map both reach the top right corner, and a
+	 * hover's list covered the page being read (What's new, popped up after an update) or the Filters' switches and
+	 * search box. On a map wide enough the list is still drawn, beside them.
+	 */
+	@Test
+	public void aHoversListIsNotDrawnOverTheOpenMenuPageOrTheFiltersList() throws InterruptedException
+	{
+		Transports.load();
+		// {the map's width, 1 with the Filters list open or 0 with What's new, 1 when the list has room beside it}
+		for (int[] each : new int[][]{{765, 0, 0}, {1125, 0, 0}, {1126, 0, 1}, {508, 1, 0}, {653, 1, 0}, {654, 1, 1}})
+		{
+			int width = each[0];
+			MapIcons icons = new MapIcons();
+			icons.addSprite(0, com.advancedmap.cache.MapSprite.of(15, 15, 0, 0, 1, 1, new int[]{0xFFFFFF}));
+			MapSpot carpet = MapSpot.icon(3312, 3107, 0, 0, 1104);
+			icons.addRegion(3312 >> 6 << 8 | 3107 >> 6, Collections.singletonList(carpet));
+			// the carpet at the left edge: under the menu, left of its page and of the Filters list
+			MapViewport.View view = new MapViewport.View(3312.5 + (width / 2.0 - 40) / 4, 3107.5 + 25, 4, width, 600);
+			java.awt.Point on = new java.awt.Point((int) Math.round(view.screenX(3312.5)),
+				(int) Math.round(view.screenY(3107.5)));
+			MapFilters filters = new MapFilters();
+			MapPainter painter = blankPainter(icons, new MapMessages((at, zoom) ->
+			{
+			}), filters);
+			painter.setInfoOnHover(true);
+			if (each[1] == 1)
+			{
+				filters.setOpen(true);
+			}
+			else
+			{
+				MapMenu menu = new MapMenu(() -> "saved", () -> new MapMenu.Build(1, 0, false, false, 0));
+				menu.popUp(MapMenu.Page.WHATS_NEW);
+				painter.setMenu(menu);
+			}
+			// where the list goes: its title and first rows, well above the carpet's own box and lines
+			Rectangle list = new Rectangle(width - 248, 42, 240, 90);
+			int drawn = differences(restOn(painter, view, new java.awt.Point(on.x, on.y + 100)),
+				restOn(painter, view, on), list);
+			String where = width + (each[1] == 1 ? " wide, Filters open: " : " wide, What's new open: ") + drawn;
+			if (each[2] == 1)
+			{
+				assertTrue(where, drawn > 500);
+			}
+			else
+			{
+				assertEquals(where, 0, drawn);
+			}
+		}
 	}
 
 	/** How many pixels of an area differ plainly (by more than 24 on a channel), all of them or the lines' yellow only. */
