@@ -1,6 +1,9 @@
 # Fishing spots (F) and hunter areas (H), from RuneLite 1.13.4's world map plugin (FishingSpotLocation,
 # HunterAreaLocation) and FishingSpot; BSD 2-Clause, see THIRD_PARTY_NOTICES.md.
 #   F area catches tiles(x,y,plane;...)     H area creature level x,y,plane
+# Changed from RuneLite's list, which has them where the game's world map draws their dungeon, or on plane 0: the
+# lava eels of the Charred dungeon and the Wyrmscraig cavern and the fish shoal under Fossil Island are at the game's
+# own tile and plane, where the map's icon is.
 F	Aldarin north	Shrimp, Anchovies, Sardine, Herring	1372,2985,0
 F	Aldarin west	Shrimp, Anchovies, Sardine, Herring	1313,2963,0
 F	Al kharid	Shrimp, Anchovies, Sardine, Herring	3274,3140,0;3266,3148,0
@@ -23,7 +26,7 @@ F	Catherby	Shark, Bass, Lobster, Swordfish, Tuna, Shrimp, Anchovies, Sardine, He
 F	Catherby bay	Lobster, Swordfish, Tuna	2827,3414,0
 F	Camdozaal north	Slimy eel, Cave eel	2921,5808,0
 F	Camdozaal south	Guppy, Cavefish, Tetra, Catfish, Barronite shards, Barronite handle	2927,5778,0;2921,5787,0
-F	Charred dungeon	Lava eel	2788,8781,0
+F	Charred dungeon	Lava eel	2725,8845,0
 F	Chinchompa island	Shark, Bass	1888,3436,0
 F	Civitas illa fortis park	House Keys	1737,3101,0
 F	Custodia	Salmon, Trout, Pike	1290,3382,0;1260,3408,0;1250,3400,0
@@ -130,7 +133,7 @@ F	Wilderness lava maze	Lava eel	3071,3840,0
 F	Wilderness resource area	Dark Crab	3186,3925,0
 F	Wintumber island	Squid	2073,2604,0
 F	Wyrmscraig	Shark, Bass, Lobster, Swordfish, Tuna	2574,2219,0
-F	Wyrmscraig cavern	Lava eel	2802,8598,0
+F	Wyrmscraig cavern	Lava eel	2611,8598,0
 F	Zul andra	Sacred eel	2183,3068,0;2195,3067,0
 H	Aldarin north	Copper longtail	9	1357,2977,0
 H	Aldarin west	Ruby harvest	15	1342,2934,0
@@ -158,7 +161,7 @@ H	Fossil island2	Herbiboar	80	3701,3809,0
 H	Fossil island3	Herbiboar	80	3703,3829,0
 H	Fossil island4	Herbiboar	80	3749,3850,0
 H	Fossil island5	Herbiboar	80	3684,3870,0
-H	Fossil island underwater	Fish shoal	44	3743,10295,0
+H	Fossil island underwater	Fish shoal	44	3743,10295,1
 H	Gwenith hunter area outside	Carnivorous chinchompa	63	2269,3408,0
 H	Gwenith hunter area inside	Carnivorous chinchompa	63	3293,6160,0
 H	Isle of souls north	Copper longtail	9	2207,2964,0

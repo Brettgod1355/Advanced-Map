@@ -36,6 +36,25 @@ public class SkillSpotsTest
 	}
 
 	@Test
+	public void aSpotRuneLitesMapDrawsElsewhereIsAtTheGamesOwnIcon()
+	{
+		new MapSearch().load();
+		// RuneLite's list has these where the game's world map draws their dungeon, or a floor down; the map's icons
+		// are on the game's own tiles: the lava eels of the Charred dungeon and the Wyrmscraig cavern, the fish shoal
+		// under Fossil Island and the Gauntlet's lobby
+		assertEquals(Collections.singletonList("Lava eel"), MapSearch.skillNear(true, 2725, 8845, 0).getWhat());
+		assertEquals(Collections.singletonList("Lava eel"), MapSearch.skillNear(true, 2611, 8598, 0).getWhat());
+		MapSearch.SkillSpot shoal = MapSearch.skillNear(false, 3744, 10295, 1);
+		assertEquals(Collections.singletonList("Fish shoal"), shoal.getWhat());
+		assertEquals(44, shoal.getLevel());
+		assertEquals("The Gauntlet", MapSearch.minigameNear(3032, 6129));
+		// nothing is left where RuneLite's map has them
+		assertNull(MapSearch.skillNear(true, 2788, 8781, 0));
+		assertNull(MapSearch.skillNear(true, 2802, 8598, 0));
+		assertNull(MapSearch.minigameNear(3223, 12505));
+	}
+
+	@Test
 	public void aMinigameIconIsNamedForItsMinigame()
 	{
 		new MapSearch().load();
