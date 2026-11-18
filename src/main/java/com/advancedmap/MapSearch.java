@@ -773,6 +773,12 @@ final class MapSearch
 		java.util.Set<String> placesListed = new java.util.HashSet<>();
 		for (Ranked match : ranked)
 		{
+			// a name that only has the letters in order somewhere ("steel" in "caSTle cELlar") is left out once a name's
+			// words match: the first of the list is then one of those, as the best thousand comes first
+			if (match.score < 1000 && ranked.get(0).score >= 6000)
+			{
+				continue;
+			}
 			Entry entry = match.entry;
 			// a dungeon's entrance and the game's name for it ("Ardougne Sewers" twice): the first only
 			if (entry.getImportance() > 0 && entry.getKind() != Kind.MARKER && !placesListed.add(entry.getKey()))

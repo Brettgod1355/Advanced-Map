@@ -391,6 +391,24 @@ public class MapSearchTest
 	}
 
 	@Test
+	public void lettersOnlyInOrderAreLeftOutBesideARealMatch()
+	{
+		// "steel" is in order somewhere in "caSTle cELlar": that listed the cellar, a place, over every Steel name
+		assertEquals("Steel dragon", names("steel").get(0));
+		assertFalse(names("steel").contains("Lumbridge Castle cellar"));
+		assertEquals("Green dragon", names("green").get(0));
+		assertFalse(names("bolt").contains("Hobgoblin (The Slug Menace)"));
+		assertFalse(names("rune").contains("Scabaras Dungeon"));
+		// kept: letters in order when nothing matches better, initials, and a plural's singular beside a real match
+		assertTrue(names("dscim").contains("Dragon scimitar"));
+		assertEquals("Tombs of Amascut", names("toa").get(0));
+		assertTrue(names("kq").contains("Kalphite Queen"));
+		assertTrue(names("dragons").contains("Green dragon"));
+		assertTrue(names("ogres").contains("Ogre"));
+		assertTrue(names("anchovy").contains("Raw anchovies"));
+	}
+
+	@Test
 	public void resultsAreGroupedPlacesMonstersItemsThenTheRest()
 	{
 		List<MapSearch.Entry> found = MapSearch.search(index, "dragon");
