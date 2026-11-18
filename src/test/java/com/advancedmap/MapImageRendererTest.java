@@ -19,6 +19,7 @@ import com.advancedmap.cache.UnderlayLoader;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import org.junit.Test;
 
@@ -58,7 +59,17 @@ public class MapImageRendererTest
 
 	private static final class FlatSource implements MapSource
 	{
-		final Region region = flat(new Region(50, 50));
+		/** How often the region's objects were asked for. */
+		int listed;
+		final Region region = flat(new Region(50, 50)
+		{
+			@Override
+			public List<Location> getLocations()
+			{
+				listed++;
+				return super.getLocations();
+			}
+		});
 		/** The flat regions around it that a test asked for, by region id. */
 		final Map<Integer, Region> beside = new HashMap<>();
 		/** The objects a test places, by id, and the picture of the map scenery. */
@@ -167,6 +178,41 @@ public class MapImageRendererTest
 		assertSceneryAt(renderer.drawRegion(source.beside(51, 50), 0), -4, 252, pixels);
 		assertSceneryAt(renderer.drawRegion(source.beside(50, 49), 0), 252, -4, pixels);
 		assertSceneryAt(renderer.drawRegion(source.beside(51, 49), 0), -4, -4, pixels);
+	}
+
+	@Test
+	public void aRegionsObjectsAreGoneThroughOnceAndDrawnInTheOrderTheyAreListed()
+	{
+		FlatSource source = new FlatSource();
+		ObjectDefinition wall = new ObjectDefinition();
+		wall.setWallOrDoor(0);
+		source.objects.put(1, wall);
+		source.objects.put(2, new ObjectDefinition());
+		// a wall and then a door on the west side of one tile, a door and then a wall on another's
+		place(source.region, 1, 0, 10, 20, 0);
+		place(source.region, 2, 0, 10, 20, 0);
+		place(source.region, 2, 0, 30, 40, 0);
+		place(source.region, 1, 0, 30, 40, 0);
+		// a door on the corner tile, a door upstairs and a wall in the region to the east
+		place(source.region, 2, 0, 63, 0, 0);
+		place(source.region, 2, 0, 12, 20, 1);
+		place(source.beside(51, 50), 1, 0, 5, 5, 0);
+		source.listed = 0;
+		BufferedImage image = new MapImageRenderer(source).drawRegion(source.region, 0);
+		int ground = westSide(image, 40, 40);
+		assertEquals("the door, listed after the wall, is drawn over it", 0xFFCC0000, westSide(image, 10, 20));
+		assertEquals("the wall, listed after the door, is drawn over it", 0xFFCCCCCC, westSide(image, 30, 40));
+		assertEquals("the corner tile's door", 0xFFCC0000, westSide(image, 63, 0));
+		assertEquals("a door upstairs is not on the ground floor's picture", ground, westSide(image, 12, 20));
+		assertEquals("the neighbor's wall is not on this region's tile", ground, westSide(image, 5, 5));
+		assertEquals("the next tile has nothing", ground, westSide(image, 11, 20));
+		assertEquals("the region's objects are listed once, not once for each of its 4,096 tiles", 1, source.listed);
+	}
+
+	/** The color at the top of the west side of a tile in a region's picture, where a wall or door there is drawn. */
+	private static int westSide(BufferedImage image, int x, int y)
+	{
+		return image.getRGB(x * MapImageRenderer.MAP_SCALE, (Region.Y - 1 - y) * MapImageRenderer.MAP_SCALE);
 	}
 
 	/** Places an object of a type (0 a straight wall, 10 scenery) on a tile of a region's floor. */

@@ -26,8 +26,8 @@
  * Advanced Map: adapted from RuneLite's MapImageDumper (net.runelite.cache, runelite-parent-1.13.4). The drawing is
  * unchanged, but for a map scenery picture cut by the picture's left or top edge, which is read from the cut on;
  * what changed is where the data comes from (a MapSource over the running client's cache instead of a
- * cache folder on disk), one region at a time, with the command-line tool, whole-world images, world map labels
- * and the inter-map link icons left out. See THIRD_PARTY_NOTICES.md.
+ * cache folder on disk), one region at a time, its objects grouped by tile once, with the command-line tool,
+ * whole-world images, world map labels and the inter-map link icons left out. See THIRD_PARTY_NOTICES.md.
  */
 package com.advancedmap.cache;
 
@@ -35,6 +35,8 @@ import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * Draws one 64x64 map region the way the OSRS Wiki's map is drawn: blended ground colors, tile shapes, walls,
@@ -1069,6 +1071,10 @@ public class MapImageRenderer
 
 	private void drawObjects(BufferedImage image, int drawBaseX, int drawBaseY, Region region, int z)
 	{
+		// Advanced Map: the region's objects by tile, in their own order. Going through the whole list for every
+		// tile, as MapImageDumper does, was nine tenths of the time a region took to draw.
+		Map<Integer, List<Location>> byTile = region.getLocations().stream()
+			.collect(Collectors.groupingBy(loc -> loc.getPosition().getX() << 14 | loc.getPosition().getY()));
 
 		List<Location> planeLocs = new ArrayList<>();
 		List<Location> pushDownLocs = new ArrayList<>();
@@ -1085,7 +1091,7 @@ public class MapImageRenderer
 				boolean isBridge = (region.getTileSetting(1, localX, localY) & 2) != 0;
 				int tileZ = z + (isBridge ? 1 : 0);
 
-				for (Location loc : region.getLocations())
+				for (Location loc : byTile.getOrDefault(regionX << 14 | regionY, List.of()))
 				{
 					Position pos = loc.getPosition();
 					if (pos.getX() != regionX || pos.getY() != regionY)
