@@ -121,6 +121,23 @@ public class MapMessagesTest
 	}
 
 	@Test
+	public void aShowWhoseZoomIsNotANumberOpensTheMapAtTheZoomItHad()
+	{
+		// a zoom the sender worked out as 0 / 0 is a Number, and passed the view's limits too: the view's zoom was NaN
+		// and the map blank, whatever the wheel, a drag or a search did after
+		WorldPoint point = new WorldPoint(2964, 3378, 0);
+		messages.handle("show", map("point", point, "zoom", 0.0 / 0.0));
+		messages.handle("show", map("point", point, "zoom", Float.NaN));
+		messages.handle("show", map("point", point, "zoom", "8"));
+		assertEquals(3, shown.size());
+		for (Object[] show : shown)
+		{
+			assertEquals(point, show[0]);
+			assertNull("no zoom: " + show[1], show[1]);
+		}
+	}
+
+	@Test
 	public void theNumberOfLayersIsCapped()
 	{
 		for (int i = 0; i < MapMessages.MAX_LAYERS + 5; i++)

@@ -104,9 +104,9 @@ class MapMessages
 			case "show":
 				if (in.get("point") instanceof WorldPoint)
 				{
-					Object zoom = in.get("zoom");
-					show.accept(Prifddinas.toSurface((WorldPoint) in.get("point")),
-						zoom instanceof Number ? ((Number) zoom).doubleValue() : null);
+					// a NaN zoom passes the view's limits and leaves the map blank: it is taken as none given
+					double zoom = number(in.get("zoom"), Double.NaN);
+					show.accept(Prifddinas.toSurface((WorldPoint) in.get("point")), Double.isNaN(zoom) ? null : zoom);
 				}
 				break;
 			default:
