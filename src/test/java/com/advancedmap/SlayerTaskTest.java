@@ -65,6 +65,21 @@ public class SlayerTaskTest
 	}
 
 	@Test
+	public void aTaskLeavesOutTheMonstersItsRowNamesWithADash()
+	{
+		// Sailing's sea krakens are krakens by name only: a Kraken task is the old ones (owner, 2026-11-18)
+		assertEquals(Arrays.asList("Cave kraken", "Kraken"), names("Cave kraken"));
+		assertEquals(Arrays.asList("Cave kraken", "Kraken"), names("The Cave Kraken Boss"));
+		assertEquals(26, SlayerTask.spawns("Cave kraken").size());
+		List<String> vampyres = names("Vampyres");
+		assertFalse(vampyres.contains("Vampyre kraken"));
+		assertTrue(vampyres.contains("Vyrewatch"));
+		assertTrue(vampyres.contains("Feral Vampyre"));
+		// an entry with a dash is never a word to look for
+		assertFalse(names("Cave kraken").stream().anyMatch(name -> name.startsWith("Armoured")));
+	}
+
+	@Test
 	public void aTaskCoversItsMonstersAsWholeWords()
 	{
 		List<String> goblins = names("Goblins");

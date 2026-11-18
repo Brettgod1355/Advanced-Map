@@ -1,6 +1,8 @@
 # Slayer tasks and the other monsters each covers, from RuneLite 1.13.4's Slayer plugin (Task); BSD 2-Clause,
 # see THIRD_PARTY_NOTICES.md. The three kings of "Dagannoth Kings" and the four TzHaar of "Tzhaar" are Advanced Map's
-# additions: no word of those tasks' names is one of their monsters'. task name, other target names (;-separated)
+# additions: no word of those tasks' names is one of their monsters'. A target that starts with "-" is Advanced Map's
+# too: a monster left out by its exact name, whose words match but which is not the task's (Sailing's sea krakens).
+# task name, other target names (;-separated)
 Aberrant spectres	Spectre
 Abyssal demons	Abyssal Sire
 The Abyssal Sire	
@@ -28,7 +30,7 @@ Catablepon
 Cave bugs	
 Cave crawlers	Chasm crawler
 Cave horrors	Cave abomination
-Cave kraken	Kraken
+Cave kraken	Kraken;-Armoured kraken;-Pygmy kraken;-Spined kraken;-Vampyre kraken;-Veiled kraken
 Cave slimes	
 Cerberus	
 Chaos druids	
@@ -85,7 +87,7 @@ Kalphites
 The Kalphite Queen	
 Killerwatts	
 The King Black Dragon	
-The Cave Kraken Boss	Kraken
+The Cave Kraken Boss	Kraken;-Armoured kraken;-Pygmy kraken;-Spined kraken;-Vampyre kraken;-Veiled kraken
 Kree'arra	
 K'ril Tsutsaroth	
 Kurask	
@@ -137,7 +139,7 @@ The Thermonuclear Smoke Devil
 Trolls	Dad;Arrg;Stick;Kraka;Pee Hat;Rock;Twig;Berry
 Turoth	
 Tzhaar	TzTok-Jad;TzKal-Zuk;TzHaar-Hur;TzHaar-Ket;TzHaar-Mej;TzHaar-Xil
-Vampyres	Vyrewatch
+Vampyres	Vyrewatch;-Vampyre kraken
 Vardorvis	
 Venators	
 Venenatis	

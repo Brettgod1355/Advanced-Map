@@ -24,7 +24,8 @@ import net.runelite.api.coords.WorldPoint;
  * own setting names), and every spawn of the monsters it covers, matched as that plugin matches them: the task's name
  * without its last "s", or one of its other targets ({@code slayer-tasks.tsv}, from that plugin's task list), as whole
  * words of a monster's name. A boss's task marked nothing that way, so the name counts with its "s" too, and without
- * a leading "The".
+ * a leading "The". A target written "-Name" leaves that monster out: its words match, but it is not the task's
+ * (Sailing's sea krakens on a Kraken task).
  */
 @Slf4j
 final class SlayerTask
@@ -77,14 +78,18 @@ final class SlayerTask
 		String name = task.replaceFirst("(?i)^the ", "");
 		wanted.add(word(name));
 		wanted.add(word(name.replaceAll("s$", "")));
-		for (String other : targets.getOrDefault(task.toLowerCase(Locale.ROOT), Collections.emptyList()))
+		List<String> others = targets.getOrDefault(task.toLowerCase(Locale.ROOT), Collections.emptyList());
+		for (String other : others)
 		{
-			wanted.add(word(other));
+			if (!other.startsWith("-"))
+			{
+				wanted.add(word(other));
+			}
 		}
 		List<Spawns.Creature> out = new ArrayList<>();
 		for (Spawns.Creature creature : Spawns.all())
 		{
-			if (!creature.isMonster())
+			if (!creature.isMonster() || others.contains("-" + creature.getName()))
 			{
 				continue;
 			}
