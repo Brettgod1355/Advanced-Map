@@ -74,6 +74,25 @@ public class TransportsTest
 	}
 
 	@Test
+	public void aPatchOrHousePortalNearATransportIsNotThatTransport()
+	{
+		// the Gnome Stronghold's fruit tree patch, 11 tiles from its spirit tree, and two Farming Guild patches, 10 and
+		// 12 tiles from the guild's
+		assertTrue(Transports.from(MapSpot.icon(2473, 3445, 0, 0, 1101)).isEmpty());
+		assertTrue(Transports.from(MapSpot.icon(1243, 3755, 0, 0, 1101)).isEmpty());
+		assertTrue(Transports.from(MapSpot.icon(1265, 3745, 0, 0, 1101)).isEmpty());
+		// the guild's spirit tree patch, 3 tiles from where its tree is boarded, is still one
+		MapSpot guildTree = MapSpot.icon(1255, 3753, 0, 0, 1101);
+		assertEquals(13, Transports.from(guildTree).size());
+		assertEquals("Spirit tree: Farming Guild", Transports.stopTitle(guildTree));
+		// Pollnivneach's house portal, 10 tiles from the magic carpet
+		MapSpot portal = MapSpot.icon(3340, 3001, 0, 0, 1105);
+		assertFalse(Transports.mayBeTransport(portal));
+		assertTrue(Transports.from(portal).isEmpty());
+		assertEquals("Shantay Pass", Transports.from(MapSpot.icon(3352, 3001, 0, 0, 1104)).get(0).getName());
+	}
+
+	@Test
 	public void theGrandExchangeMinecartGoesToKeldagrimAlone()
 	{
 		// the trapdoor in the Grand Exchange, 3139, 3504; a fairy ring (DKR) and a canoe are within reach too

@@ -345,12 +345,15 @@ final class Transports
 		return from(x, y, plane, null);
 	}
 
-	/** As {@link #from(int, int, int)}, only one kind of transport when {@code onlyKind} is set. */
+	/**
+	 * As {@link #from(int, int, int)}, only one kind of transport when {@code onlyKind} is set, and then only within
+	 * {@link #NAME_REACH} tiles: a patch that is a spirit tree stands on it, one further off is another patch.
+	 */
 	static List<Destination> from(int x, int y, int plane, String onlyKind)
 	{
 		Data known = data;
 		Station best = null;
-		int bestDistance = REACH + 1;
+		int bestDistance = (onlyKind == null ? REACH : NAME_REACH) + 1;
 		for (Station station : known.stations)
 		{
 			int distance = distance(station.point, x, y, plane);
@@ -425,11 +428,12 @@ final class Transports
 
 	/**
 	 * The kind of transport an icon may be: any for a transport icon, a spirit tree for a farming patch, the other
-	 * obelisks for a Wilderness obelisk's, the crab's other mines for a Gemstone Crab cave's, else none.
+	 * obelisks for a Wilderness obelisk's, the crab's other mines for a Gemstone Crab cave's, else none. A house
+	 * portal, the Transportation group's other icon, is none.
 	 */
 	static boolean mayBeTransport(MapSpot spot)
 	{
-		return spot.getGroup() == IconGroup.TRANSPORTATION || spot.getGroup() == IconGroup.FARMING || isObelisk(spot)
+		return spot.getCategory() == IconGroup.TRANSPORT || spot.getGroup() == IconGroup.FARMING || isObelisk(spot)
 			|| spot.getGroup() == IconGroup.DUNGEONS
 			&& !from(spot.getX(), spot.getY(), spot.getPlane(), CRAB_CAVE).isEmpty();
 	}
