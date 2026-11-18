@@ -158,6 +158,22 @@ public class PrepareEmptyFloorsTest
 		}
 	}
 
+	/**
+	 * An icon is on the floor its object is drawn on. An object on ground that is drawn a floor lower is drawn there
+	 * too, but its icon stayed a floor up: three Agility shortcut icons were left on floors that are no floors.
+	 */
+	@Test
+	public void anIconOnGroundDrawnAFloorLowerIsOnThatFloor()
+	{
+		RegionImagesCacheTest.Flat flat = new RegionImagesCacheTest.Flat();
+		flat.upstairs = true;
+		assertEquals(1, RegionImages.floorOf(flat.region(50, 50), 3205, 3210, 1));
+		flat.lowered = true;
+		assertEquals(0, RegionImages.floorOf(flat.region(51, 50), 3269, 3210, 1));
+		assertEquals("the ground is the lowest", 0, RegionImages.floorOf(flat.region(51, 50), 3269, 3210, 0));
+		assertEquals("a floor not flagged so keeps its own", 2, RegionImages.floorOf(flat.region(51, 50), 3269, 3210, 2));
+	}
+
 	@Test
 	public void theBuildAfterATablesChangeBuildsSuchAFloorOnce() throws Exception
 	{

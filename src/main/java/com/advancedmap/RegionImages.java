@@ -976,11 +976,17 @@ class RegionImages
 		return false;
 	}
 
-	/** The floor an object on a tile is drawn on: a floor lower over a bridge tile. */
+	/**
+	 * The floor an object on a tile is drawn on: a floor lower over a bridge tile, and where its own ground is flagged
+	 * to be drawn a floor lower, as the renderer draws it.
+	 */
 	static int floorOf(Region region, int x, int y, int z)
 	{
-		boolean bridge = (region.getTileSetting(1, x - region.getBaseX(), y - region.getBaseY()) & 2) != 0;
-		return bridge && z > 0 ? z - 1 : z;
+		int localX = x - region.getBaseX();
+		int localY = y - region.getBaseY();
+		boolean lower = (region.getTileSetting(1, localX, localY) & 2) != 0
+			|| (region.getTileSetting(z, localX, localY) & 8) != 0;
+		return lower && z > 0 ? z - 1 : z;
 	}
 
 	/** Averages each square of {@code by} x {@code by} pixels into one, see-through parts included. */
