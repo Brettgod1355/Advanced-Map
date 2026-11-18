@@ -26,8 +26,14 @@ import net.runelite.client.util.Filepath;
 @Slf4j
 final class MapStore
 {
-	/** Raised when the drawing changes, so pictures drawn the old way are drawn again. */
+	/** The saved files' format. Raising it deletes a map saved in an older format, which nothing could read. */
 	static final int VERSION = 1;
+	/**
+	 * Raised when the drawing changes. It is part of the tables' stamp, so every saved picture is then out of date, as
+	 * after a game update that changed the tables: none is deleted first, each is shown as it was and drawn again in
+	 * the background. 1.2 and before had no such number.
+	 */
+	static final int DRAWING = 2;
 
 	enum Kind
 	{

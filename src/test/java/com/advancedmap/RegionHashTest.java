@@ -558,4 +558,25 @@ public class RegionHashTest
 		org.junit.Assert.assertNotNull(drawn[0]);
 		org.junit.Assert.assertSame("the second gets the first's reading", drawn[0], drawn[1]);
 	}
+
+	/**
+	 * The drawing's number is part of the tables' stamp, so a plugin update that draws the map differently leaves every
+	 * saved picture out of date, as a game update that changed the tables does: each is shown as it was and drawn again
+	 * in the background, none deleted first. A map saved by 1.2, whose stamp had no such number, is one of them.
+	 */
+	@Test
+	public void aMapSavedBeforeTheDrawingChangedIsOutOfDate()
+	{
+		ClientMapSource source = world().source();
+		long stamp = source.tablesStamp();
+		// as 1.2 stamped it: the two tables alone
+		java.util.zip.CRC32 was = new java.util.zip.CRC32();
+		java.nio.ByteBuffer data = java.nio.ByteBuffer.allocate(8);
+		was.update(data.putLong(0, source.tablesCrc).array());
+		was.update(data.putLong(0, source.spritesCrc).array());
+		assertNotEquals("a map saved by 1.2 is out of date", was.getValue(), stamp);
+		// and as this version stamps it: the drawing's number with them
+		was.update(data.putLong(0, MapStore.DRAWING).array());
+		assertEquals(was.getValue(), stamp);
+	}
 }

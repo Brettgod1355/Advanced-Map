@@ -93,9 +93,9 @@ class ClientMapSource implements MapSource
 	/** The surface regions at Prifddinas's walls, with the city drawn in. */
 	private final Map<Integer, Region> withCity = new ConcurrentHashMap<>();
 	/** CRC32 of the ground and texture tables, which every region's picture depends on. */
-	private volatile long tablesCrc;
+	volatile long tablesCrc;
 	/** CRC32 of the map scenery sprite sheet (trees, rocks and the like drawn on the map). */
-	private volatile long spritesCrc;
+	volatile long spritesCrc;
 	/** CRC32 of each object definition read, by object id: a region's walls and scenery come from them. */
 	private final Map<Integer, Long> objectCrcs = new ConcurrentHashMap<>();
 	/** The map areas that are place names: a name and no icon. */
@@ -681,6 +681,8 @@ class ClientMapSource implements MapSource
 		CRC32 tables = new CRC32();
 		update(tables, data, tablesCrc);
 		update(tables, data, spritesCrc);
+		// and of how the map is drawn: a plugin update that draws it differently leaves every saved picture out of date
+		update(tables, data, MapStore.DRAWING);
 		return tables.getValue();
 	}
 
