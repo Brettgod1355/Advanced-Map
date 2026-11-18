@@ -16,8 +16,9 @@ import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.Quest;
 
 /**
- * Where a boat can dock and the Sailing level (and quest) it needs, from {@code sailing-docks.tsv}. The list has names
- * only: a dock is placed at the game's map label of its name, and a docking or port icon takes the nearest one.
+ * Where a boat can dock and the Sailing level (and quest) it needs, from {@code sailing-docks.tsv}. A dock is placed
+ * at the game's map label of its name, and a docking or port icon takes the nearest one; a dock no label of its name
+ * leads to has its docking icon's tile in the list and is placed there too.
  */
 @Slf4j
 final class SailingDocks
@@ -32,6 +33,9 @@ final class SailingDocks
 		int level;
 		/** The quest it also needs, or null. */
 		Quest quest;
+		/** Its docking icon's tile, for a dock the labels alone would not place right (Ardougne has none); else 0. */
+		int x;
+		int y;
 	}
 
 	@Value
@@ -54,10 +58,17 @@ final class SailingDocks
 		return DOCKS;
 	}
 
-	/** Places each dock at the game's labels of its name; called again whenever the labels are read. */
+	/** Places each dock at its tile and at the game's labels of its name; called again whenever the labels are read. */
 	static void place(List<MapLabels.Label> labels)
 	{
 		List<Placed> out = new ArrayList<>();
+		for (Dock dock : DOCKS)
+		{
+			if (dock.x > 0)
+			{
+				out.add(new Placed(dock, dock.x, dock.y));
+			}
+		}
 		for (MapLabels.Label label : labels)
 		{
 			String text = String.join(" ", label.getLines()).trim().toLowerCase(Locale.ROOT);
@@ -72,7 +83,7 @@ final class SailingDocks
 		placed = Collections.unmodifiableList(out);
 	}
 
-	/** The dock whose label is nearest a docking or port icon, within {@link #REACH} tiles; null when none is. */
+	/** The dock placed nearest a docking or port icon, within {@link #REACH} tiles; null when none is. */
 	static Dock near(int x, int y)
 	{
 		Placed best = null;
@@ -111,7 +122,9 @@ final class SailingDocks
 		List<Dock> out = new ArrayList<>();
 		for (String[] f : DataFiles.rows(in))
 		{
-			out.add(new Dock(f[0], Integer.parseInt(f[1]), f.length > 2 ? quest(f[2]) : null));
+			boolean tile = f.length > 4;
+			out.add(new Dock(f[0], Integer.parseInt(f[1]), f.length > 2 ? quest(f[2]) : null,
+				tile ? Integer.parseInt(f[3]) : 0, tile ? Integer.parseInt(f[4]) : 0));
 		}
 		return Collections.unmodifiableList(out);
 	}

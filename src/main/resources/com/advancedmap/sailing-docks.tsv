@@ -1,17 +1,21 @@
 # Where a boat can dock and the Sailing level it needs, with the quest some also need: the "Dock at" lines of the
 # OSRS Wiki's Sailing/Level up table (oldschool.runescape.wiki/w/Sailing/Level_up_table, read 2026-10-31; CC BY-NC-SA
 # 3.0, see THIRD_PARTY_NOTICES.md). A docking or port icon of the game's takes the nearest of these whose name is one of
-# the game's map labels. name, Sailing level, quest (empty when none)
+# the game's map labels. A dock that would not place right (the game has no label of its name, or another dock's label
+# lies nearer its icon than its own) also has its docking icon's tile, from the game's own data. Red Rock, Last Light,
+# Remote Island and Wyrmscraig Cavern are not in the wiki's table: their names and levels are the game's own dock
+# table's, as is Port Piscarilius's spelling. name, Sailing level, quest (empty when none), then the tile's x and y
+# where it has one
 Port Sarim	1	
 The Pandemonium	1	
 Land's End	5	
 Hosidius	5	
 Musa Point	10	
-Port Piscarillius	15	
+Port Piscarilius	15	
 Rimmington	18	
 Catherby	20	
 Brimhaven	25	
-Ardougne	28	
+Ardougne	28		2672	3265
 Port Khazard	30	
 Witchaven	34	
 Entrana	36	
@@ -23,22 +27,26 @@ Chinchompa Island	42
 Sunset Coast	44	Children of the Sun
 The Summer Shore	45	Troubled Tortugans
 The Little Pearl	45	Troubled Tortugans
+Remote Island	45		2972	2603
 Vatrachos Island	46	
-Aldarin	46	Children of the Sun
+Aldarin	46	Children of the Sun	1453	2970
 The Onyx Crest	47	
 Ruins of Unkah	48	
 Shimmering Atoll	49	
 Void Knights' Outpost	50	
 Port Roberts	50	
 Anglers' Retreat	51	
+Red Rock	52	
+Last Light	52	
 Minotaurs' Rest	54	
-Isle of Souls	55	
+Isle of Souls	55		2283	2823
 Isle of Bones	56	
 Laguna Aurorae	58	
 Charred Island	60	
 Tear of the Soul	61	
 Rellekka	62	The Fremennik Trials
 Wyrmscraig	62	
+Wyrmscraig Cavern	62	
 Wintumber Island	63	
 The Crown Jewel	64	
 Etceteria	65	Royal Trouble

@@ -1,0 +1,124 @@
+# The game's map labels that carry the name of one of its 61 docks (L, x, y, text) and its docking point icons, each
+# with the dock it belongs to and the Sailing level the game's dock table gives that dock (I, x, y, dock, level).
+# Read from the game cache, revision 2746 (2026-10-20). For SailingDocksTest and YourPlacesTest.
+L	3047	3221	Port Sarim
+L	2779	3174	Brimhaven
+L	2850	3379	Entrana
+L	2960	3222	Rimmington
+L	2764	2979	Cairn Isle
+L	2836	3457	Catherby
+L	2659	3189	Port Khazard
+L	2570	2858	Corsair Cove
+L	2240	3328	Prifddinas
+L	2672	3681	Rellekka
+L	2609	3874	Etceteria
+L	2522	3756	Waterbirth Island
+L	2636	2666	Void Knights' Outpost
+L	2141	3877	Lunar Isle
+L	2155	3122	Port Tyras
+L	2710	3291	Witchaven
+L	2914	3161	Musa Point
+L	2320	3821	Neitiznot
+L	2392	3822	Jatizso
+L	1750	3607	Hosidius
+L	1824	3704	Port Piscarilius
+L	1510	3434	Land's End
+L	2878	3940	Weiss
+L	2209	2878	Isle of Souls
+L	3171	2841	Ruins of Unkah
+L	2331	3604	Piscatoris
+L	1713	3127	Civitas illa Fortis
+L	1516	2990	Sunset Coast
+L	1391	2942	Aldarin
+L	3042	2992	The Pandemonium
+L	3166	2414	The Summer Shore
+L	3048	2648	Dognose Island
+L	3356	2205	The Little Pearl
+L	2977	2271	The Onyx Crest
+L	2797	2518	Red Rock
+L	2857	2330	Last Light
+L	2642	2405	Charred Island
+L	1886	2984	Vatrachos Island
+L	2477	2711	Anglers' Retreat
+L	1965	3104	Minotaurs' Rest
+L	2530	2533	Isle of Bones
+L	2333	2770	Tear of the Soul
+L	2067	2608	Wintumber Island
+L	1949	2793	Deepfin Point
+L	1758	2665	The Crown Jewel
+L	2335	2273	Rainbow's End
+L	2212	2327	Sunbleak Island
+L	1568	2786	Shimmering Atoll
+L	1190	2778	Laguna Aurorae
+L	1884	3435	Chinchompa Island
+L	1892	3303	Port Roberts
+L	2091	3181	Lledrith Island
+L	2218	3476	Ynysdail
+L	2080	3681	Buccaneers' Haven
+L	2145	3547	Drumstick Isle
+L	1948	4071	Brittle Isle
+L	2913	4075	Grimstone
+L	2600	2240	Wyrmscraig
+L	3070	9387	The Pandemonium
+L	2593	8639	Wyrmscraig Cavern
+I	2059	2606	Wintumber Island	63
+I	2098	3188	Lledrith Island	66
+I	2081	3690	Buccaneers' Haven	76
+I	3175	2367	The Summer Shore	45
+I	3144	2824	Ruins of Unkah	48
+I	2145	3120	Port Tyras	66
+I	2159	3324	Prifddinas	70
+I	2151	3530	Drumstick Isle	79
+I	2152	3880	Lunar Isle	76
+I	2190	2327	Sunbleak Island	72
+I	1203	2733	Laguna Aurorae	58
+I	2223	3466	Ynysdail	73
+I	2283	2823	Isle of Souls	55
+I	3355	2216	The Little Pearl	45
+I	2345	2270	Rainbow's End	69
+I	2319	2774	Tear of the Soul	61
+I	2304	3690	Piscatoris	75
+I	2309	3783	Neitiznot	68
+I	2413	3780	Jatizso	68
+I	2468	2721	Anglers' Retreat	51
+I	1453	2970	Aldarin	46
+I	2533	2531	Isle of Bones	56
+I	1512	2975	Sunset Coast	44
+I	1507	3402	Land's End	5
+I	2544	3765	Waterbirth Island	74
+I	2568	2297	Wyrmscraig	62
+I	1558	2771	Shimmering Atoll	49
+I	2580	2843	Corsair Cove	40
+I	2612	3840	Etceteria	65
+I	2582	8607	Wyrmscraig Cavern	62
+I	2661	2395	Charred Island	60
+I	2652	2678	Void Knights' Outpost	50
+I	2686	3161	Port Khazard	30
+I	2672	3265	Ardougne	28
+I	2631	3705	Rellekka	62
+I	2750	2951	Cairn Isle	42
+I	2747	3304	Witchaven	34
+I	1727	3452	Hosidius	5
+I	2809	2510	Red Rock	52
+I	1766	2659	The Crown Jewel	64
+I	1775	3141	Civitas illa Fortis	38
+I	2758	3229	Brimhaven	25
+I	2797	3412	Catherby	20
+I	2849	2327	Last Light	52
+I	2879	3335	Entrana	36
+I	1846	3687	Port Piscarilius	15
+I	2861	3972	Weiss	80
+I	1873	2985	Vatrachos Island	46
+I	2906	3226	Rimmington	18
+I	1861	3306	Port Roberts	50
+I	1893	3429	Chinchompa Island	42
+I	2928	4056	Grimstone	87
+I	2998	2288	The Onyx Crest	47
+I	2972	2603	Remote Island	45
+I	1924	2758	Deepfin Point	67
+I	1959	3117	Minotaurs' Rest	54
+I	2961	3147	Musa Point	10
+I	1955	4056	Brittle Isle	81
+I	3062	2639	Dognose Island	40
+I	3070	2986	The Pandemonium	1
+I	3051	3192	Port Sarim	1

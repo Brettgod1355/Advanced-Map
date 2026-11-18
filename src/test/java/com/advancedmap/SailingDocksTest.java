@@ -6,8 +6,10 @@
 package com.advancedmap;
 
 import java.awt.Color;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.List;
 import net.runelite.api.Quest;
 import org.junit.Test;
 
@@ -24,7 +26,7 @@ public class SailingDocksTest
 	@Test
 	public void everyDockHasItsLevelAndQuest()
 	{
-		assertEquals(57, SailingDocks.all().size());
+		assertEquals(61, SailingDocks.all().size());
 		SailingDocks.Dock corsairCove = SailingDocks.all().stream().filter(d -> d.getName().equals("Corsair Cove"))
 			.findFirst().orElse(null);
 		assertEquals(40, corsairCove.getLevel());
@@ -37,6 +39,41 @@ public class SailingDocksTest
 				"Jatizso", "Neitiznot", "Prifddinas", "Waterbirth Island", "Piscatoris", "Lunar Isle", "Weiss")
 				.contains(dock.getName()));
 		}
+	}
+
+	@Test
+	public void everyDockingIconOfTheGameTakesItsOwnDock()
+	{
+		// the game's own labels and docking icons: a misspelled row, a dock with no label of its name (Ardougne), one
+		// whose label lies further from it than another dock's (Aldarin) and a dock the list leaves out all show here
+		List<MapLabels.Label> labels = new ArrayList<>();
+		List<String[]> icons = new ArrayList<>();
+		for (String[] row : DataFiles.rows("dock-fixture.tsv"))
+		{
+			if (row[0].equals("L"))
+			{
+				labels.add(label(Integer.parseInt(row[1]), Integer.parseInt(row[2]), row[3]));
+			}
+			else
+			{
+				icons.add(row);
+			}
+		}
+		assertEquals(61, icons.size());
+		SailingDocks.place(labels);
+		StringBuilder wrong = new StringBuilder();
+		for (String[] icon : icons)
+		{
+			SailingDocks.Dock dock = SailingDocks.near(Integer.parseInt(icon[1]), Integer.parseInt(icon[2]));
+			String reads = dock == null ? "nothing" : dock.getName() + " " + dock.getLevel();
+			if (!reads.equals(icon[3] + " " + icon[4]))
+			{
+				wrong.append(icon[1]).append(",").append(icon[2]).append(" is ").append(icon[3]).append(" ")
+					.append(icon[4]).append(" but reads ").append(reads).append("\n");
+			}
+		}
+		SailingDocks.place(Collections.emptyList());
+		assertEquals("", wrong.toString());
 	}
 
 	@Test

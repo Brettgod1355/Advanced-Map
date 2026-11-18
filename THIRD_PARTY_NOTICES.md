@@ -284,7 +284,10 @@ one RuneLite's list has left out.
 
 `src/main/resources/com/advancedmap/sailing-docks.tsv` (where a boat can dock, the Sailing level and quest it needs) is
 adapted from the same wiki under the same license: the "Dock at" lines of its "Sailing/Level up table" page (read on
-2026-10-31). Changes: each place's name, level and quest only, one row per place. The last row of
+2026-10-31). Changes: each place's name, level and quest only, one row per place; Port Piscarilius spelled as the game
+spells it; the four docks the page leaves out (Red Rock, Last Light, Remote Island, Wyrmscraig Cavern) added with the
+names and levels of the game's own dock table; and, for a dock the game's map labels do not lead to, the tile of the
+game's docking icon. The last row of
 `src/main/resources/com/advancedmap/transport-points.tsv`, the group ironmen's portal from Lumbridge to the Node, takes
 the Node's place from the same wiki's "The Node" page (read on 2026-10-31). The two rows in
 `src/main/resources/com/advancedmap/transports.tsv` for fairy ring DLP at Grimstone take the ring from the same wiki's
