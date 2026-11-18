@@ -865,6 +865,11 @@ public class MapPainterTest
 	/** What a layer changes in a frame of a map: how many pixels, and the first and the last row with one. */
 	private static int[] drawnBy(MapLayer layer, MapViewport.View view, MapArea area)
 	{
+		return drawnBy(layer, view, area, 0);
+	}
+
+	private static int[] drawnBy(MapLayer layer, MapViewport.View view, MapArea area, int plane)
+	{
 		MapMessages messages = new MapMessages((at, zoom) ->
 		{
 		});
@@ -874,7 +879,7 @@ public class MapPainterTest
 		{
 			frames[i] = new BufferedImage(view.width, view.height, BufferedImage.TYPE_INT_RGB);
 			Graphics2D g = frames[i].createGraphics();
-			painter.paint(g, view, area, 0, null, null, true, settings(RoutingPlugin.NONE), Progress.NONE, null);
+			painter.paint(g, view, area, plane, null, null, true, settings(RoutingPlugin.NONE), Progress.NONE, null);
 			g.dispose();
 			messages.put(layer);
 		}
@@ -943,6 +948,29 @@ public class MapPainterTest
 			MapArea.SURFACE)[0] > 500);
 		MapLayer city = SearchSpots.layer("advancedmap:search", Collections.singletonList(new WorldPoint(3263, 6065, 0)));
 		assertTrue(drawnBy(city, new MapViewport.View(2239.5, 3313.5, 2, 900, 700), MapArea.SURFACE)[0] > 20);
+	}
+
+	/**
+	 * A search's dots are on their own floor, as the map's icons are: the spectres upstairs in the Slayer Tower were
+	 * dotted on the ground floor too, among the crawling hands (owner, 2026-11-18: per floor). The ground zoomed out
+	 * shows every floor's, as it shows every floor's icons; another plugin's layer has no floor and is on each.
+	 */
+	@Test
+	public void aSearchsDotsAreOnTheirOwnFloor()
+	{
+		WorldPoint upstairs = new WorldPoint(3428, 3543, 1);
+		MapLayer dots = SearchSpots.layer(AdvancedMapPlugin.SEARCH_LAYER, Collections.singletonList(upstairs));
+		MapViewport.View near = new MapViewport.View(3423.5, 3542.5, 4, 800, 600);
+		assertEquals(0, drawnBy(dots, near, MapArea.SURFACE, 0)[0]);
+		assertTrue(drawnBy(dots, near, MapArea.SURFACE, 1)[0] > 20);
+		assertEquals(0, drawnBy(dots, near, MapArea.SURFACE, 2)[0]);
+		MapViewport.View far = new MapViewport.View(3423.5, 3542.5, 2, 800, 600);
+		assertTrue(drawnBy(dots, far, MapArea.SURFACE, 0)[0] > 20);
+		assertTrue(drawnBy(dots, far, MapArea.SURFACE, 1)[0] > 20);
+		assertEquals(0, drawnBy(dots, far, MapArea.SURFACE, 2)[0]);
+		MapLayer other = SearchSpots.layer("otherplugin:dots", Collections.singletonList(upstairs));
+		assertTrue(drawnBy(other, near, MapArea.SURFACE, 0)[0] > 20);
+		assertTrue(drawnBy(other, near, MapArea.SURFACE, 3)[0] > 20);
 	}
 
 	static MapSettings settings(RoutingPlugin routing)

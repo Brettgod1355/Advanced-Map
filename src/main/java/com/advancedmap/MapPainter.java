@@ -543,7 +543,10 @@ final class MapPainter
 		g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 		for (MapLayer layer : messages.layers())
 		{
-			drawLayer(g, view, area, layer);
+			// a search's dots on their own floor, as the icons are: the ground zoomed out shows every floor's. Another
+			// plugin's layer has no floor
+			drawLayer(g, view, area, layer, AdvancedMapPlugin.SEARCH_LAYER.equals(layer.getId())
+				&& (plane > 0 || view.zoom >= MapIcons.OWN_FLOOR_ZOOM) ? plane : -1);
 		}
 		List<MapPins.Shown> pinsShown = pins.visible(view, area, plane, settings.getIconScale(), window);
 		Object rested = rested(view, window, mouse, settings, selection, shown, pinsShown);
@@ -552,7 +555,7 @@ final class MapPainter
 			// a transport's lines to where it goes, where a click's are: under the buttons, the lists and the boxes
 			MapSpot spot = (MapSpot) rested;
 			drawLayer(g, view, area, Transports.layer(new WorldPoint(spot.getX(), spot.getY(), spot.getPlane()),
-				Transports.from(spot)));
+				Transports.from(spot)), -1);
 		}
 		SpawnMarks.Shown spawn = spawnAt(view, window, mouse, settings, selection, shown, pinsShown, spawns);
 		if (spawn != null)
@@ -563,7 +566,7 @@ final class MapPainter
 				spawnHovered = spawn.getMark();
 				spawnDots = SearchSpots.layer("spawns", spawnHovered.getTiles());
 			}
-			drawLayer(g, view, area, spawnDots);
+			drawLayer(g, view, area, spawnDots, -1);
 		}
 		MapPins.draw(g, pinsShown, view.zoom);
 		drawPlayer(g, view, area, player, settings);
@@ -1743,9 +1746,9 @@ final class MapPainter
 
 	/**
 	 * A layer's lines and marks, those on the map shown only: the view reaches past a map's edge, where the other
-	 * map's tiles would fall in the dark beside it.
+	 * map's tiles would fall in the dark beside it. Its marks on {@code floor} only, or on every floor for -1.
 	 */
-	private static void drawLayer(Graphics2D g, MapViewport.View view, MapArea area, MapLayer layer)
+	private static void drawLayer(Graphics2D g, MapViewport.View view, MapArea area, MapLayer layer, int floor)
 	{
 		Stroke stroke = g.getStroke();
 		for (MapLayer.Line line : layer.getLines())
@@ -1791,7 +1794,7 @@ final class MapPainter
 			double sx = view.screenX(point.getX() + 0.5);
 			double sy = view.screenY(point.getY() + 0.5);
 			if (MapArea.of(point.getY()) != area || sx < -50 || sy < -50 || sx > view.width + 50
-				|| sy > view.height + 50)
+				|| sy > view.height + 50 || floor >= 0 && point.getPlane() != floor)
 			{
 				continue;
 			}
