@@ -6,7 +6,10 @@
 package com.advancedmap;
 
 import java.awt.Color;
+import java.awt.FontMetrics;
+import java.awt.Graphics2D;
 import java.awt.Rectangle;
+import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -16,6 +19,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 import net.runelite.api.coords.WorldPoint;
+import net.runelite.client.ui.FontManager;
 import org.junit.BeforeClass;
 import org.junit.Test;
 
@@ -627,6 +631,43 @@ public class MapSearchTest
 		Rectangle box = layout.getBox();
 		assertTrue(layout.getClear().x - (layout.getScopes().x + layout.getScopes().width) >= 30);
 		assertTrue(box.contains(layout.getScopes()));
+	}
+
+	@Test
+	public void aResultsNameIsWholeBeforeItsNote()
+	{
+		// fixed mode's default box has a 162 px list. The note was drawn whole and the name got what was left: the
+		// Graceful outfit read "G...", and a note wider than the widest list left only "..." of Zombie (Tarn's Lair)
+		assertEquals(162, MapSearch.layout(MapPainter.buttons(508, 311, false), 508, 5).getResults().width);
+		Graphics2D g = new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB).createGraphics();
+		FontMetrics metrics = g.getFontMetrics(FontManager.getRunescapeSmallFont());
+		g.dispose();
+		for (int room : new int[]{162 - 16, MapSearch.WIDTH - 16})
+		{
+			for (MapSearch.Entry entry : index)
+			{
+				String label = entry.getName() + " in " + room;
+				int name = metrics.stringWidth(entry.getName());
+				String note = MapSearch.note(entry, metrics, room);
+				// a name that fits the row is whole, with a gap before the note
+				assertTrue(label, name > room || note.isEmpty() || name + 8 + metrics.stringWidth(note) <= room);
+				// a name wider than the row has the row to itself
+				assertTrue(label, name <= room || note.isEmpty());
+				if (name + 8 + metrics.stringWidth(entry.getNote()) <= room)
+				{
+					assertEquals("a note that fits is whole, however short the room: " + label, entry.getNote(), note);
+				}
+				if (room > 200)
+				{
+					assertTrue("no bundled name is cut in the widest list: " + label, name <= room);
+					assertEquals("and none loses its note: " + label, entry.getNote().isEmpty(), note.isEmpty());
+				}
+			}
+		}
+		MapSearch.Entry zombie = MapSearch.search(index, "zombie tarn's lair").get(0);
+		assertEquals("Zombie (Tarn's Lair)", zombie.getName());
+		String cut = MapSearch.note(zombie, metrics, MapSearch.WIDTH - 16);
+		assertTrue(cut, cut.startsWith("Lvl 40, 42") && cut.endsWith("..."));
 	}
 
 	@Test

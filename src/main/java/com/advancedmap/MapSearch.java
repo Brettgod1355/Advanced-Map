@@ -1197,6 +1197,15 @@ final class MapSearch
 		return layout;
 	}
 
+	/** A result's note beside its name in a row with room for both: the name comes first, so the note is cut to what
+	 *  the name leaves, and left out where that is next to nothing and it does not fit. */
+	static String note(Entry entry, FontMetrics metrics, int room)
+	{
+		String note = entry.getNote();
+		int left = room - PAD - metrics.stringWidth(entry.getName());
+		return left < PAD * 4 && metrics.stringWidth(note) > left ? "" : SideList.fit(note, metrics, left);
+	}
+
 	/** How tall all the results are, headings counted; more than the list when it scrolls. */
 	private static int contentHeight(List<Entry> shown)
 	{
@@ -1426,13 +1435,12 @@ final class MapSearch
 					g.fillRect(list.x + 2, y, list.width - 4, ROW);
 				}
 				int rowBaseline = y + (ROW + metrics.getAscent() - metrics.getDescent()) / 2;
-				String note = entry.getNote();
-				int noteWidth = metrics.stringWidth(note) + PAD;
+				// a note that is drawn has left the name whole
+				String note = note(entry, metrics, list.width - PAD * 2);
 				g.setColor(QUIET);
 				g.drawString(note, list.x + list.width - PAD - metrics.stringWidth(note), rowBaseline);
 				g.setColor(TEXT);
-				g.drawString(SideList.fit(entry.getName(), metrics, list.width - PAD * 2 - noteWidth), list.x + PAD,
-					rowBaseline);
+				g.drawString(SideList.fit(entry.getName(), metrics, list.width - PAD * 2), list.x + PAD, rowBaseline);
 			}
 			g.setClip(clip);
 			int content = contentHeight(shown);
