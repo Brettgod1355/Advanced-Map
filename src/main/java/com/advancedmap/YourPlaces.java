@@ -163,12 +163,20 @@ final class YourPlaces
 	}
 
 	/**
-	 * Where a dock is: the docking icon nearest the game's label of its name, within {@link #DOCK_REACH} tiles, else the
+	 * Where a dock is: the tile the list of docks gives it (Ardougne has no label, Hosidius's dock lies far from the
+	 * town's), else the docking icon nearest the game's label of its name, within {@link #DOCK_REACH} tiles, else the
 	 * label; null when the map has no such label.
 	 */
 	static WorldPoint dockSpot(String name, List<MapLabels.Label> labels, List<int[]> docks)
 	{
 		String wanted = name.trim().toLowerCase(Locale.ROOT);
+		for (SailingDocks.Dock dock : SailingDocks.all())
+		{
+			if (dock.getX() > 0 && dock.getName().equalsIgnoreCase(wanted))
+			{
+				return new WorldPoint(dock.getX(), dock.getY(), 0);
+			}
+		}
 		for (MapLabels.Label label : labels)
 		{
 			if (!String.join(" ", label.getLines()).trim().toLowerCase(Locale.ROOT).equals(wanted))

@@ -7,6 +7,7 @@ package com.advancedmap;
 
 import java.awt.Color;
 import java.awt.image.BufferedImage;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -49,6 +50,43 @@ public class YourPlacesTest
 		// no docking icon read near it yet: the label
 		assertEquals(new WorldPoint(3025, 3220, 0), YourPlaces.dockSpot("Port Sarim", labels, Collections.emptyList()));
 		assertNull(YourPlaces.dockSpot("Lunar Isle", labels, docks));
+	}
+
+	@Test
+	public void everyDockOfTheGameIsAtItsOwnDockingIcon()
+	{
+		// the game's own labels and docking icons: it has no label "Ardougne" or "Remote Island", and Hosidius's dock
+		// lies 157 tiles from the town's name, further than Port Piscarilius's
+		List<MapLabels.Label> labels = new ArrayList<>();
+		List<String[]> icons = new ArrayList<>();
+		List<int[]> docks = new ArrayList<>();
+		for (String[] row : DataFiles.rows("dock-fixture.tsv"))
+		{
+			if (row[0].equals("L"))
+			{
+				labels.add(label(Integer.parseInt(row[1]), Integer.parseInt(row[2]), row[3]));
+			}
+			else
+			{
+				icons.add(row);
+				docks.add(new int[]{Integer.parseInt(row[1]), Integer.parseInt(row[2]), 0});
+			}
+		}
+		assertEquals(61, icons.size());
+		StringBuilder wrong = new StringBuilder();
+		for (String[] icon : icons)
+		{
+			WorldPoint at = YourPlaces.dockSpot(icon[3], labels, docks);
+			if (!new WorldPoint(Integer.parseInt(icon[1]), Integer.parseInt(icon[2]), 0).equals(at))
+			{
+				wrong.append(icon[3]).append(" is at ").append(icon[1]).append(",").append(icon[2])
+					.append(" but its pin at ").append(at).append("\n");
+			}
+		}
+		assertEquals("", wrong.toString());
+		// a tile the list gives needs no icon read yet, and no label
+		assertEquals(new WorldPoint(2972, 2603, 0), YourPlaces.dockSpot("Remote Island", Collections.emptyList(),
+			Collections.emptyList()));
 	}
 
 	@Test

@@ -2,14 +2,14 @@
 # OSRS Wiki's Sailing/Level up table (oldschool.runescape.wiki/w/Sailing/Level_up_table, read 2026-10-31; CC BY-NC-SA
 # 3.0, see THIRD_PARTY_NOTICES.md). A docking or port icon of the game's takes the nearest of these whose name is one of
 # the game's map labels. A dock that would not place right (the game has no label of its name, or another dock's label
-# lies nearer its icon than its own) also has its docking icon's tile, from the game's own data. Red Rock, Last Light,
-# Remote Island and Wyrmscraig Cavern are not in the wiki's table: their names and levels are the game's own dock
-# table's, as is Port Piscarilius's spelling. name, Sailing level, quest (empty when none), then the tile's x and y
-# where it has one
+# lies nearer its icon than its own) also has its docking icon's tile, from the game's own data; so has Hosidius, whose
+# dock lies 157 tiles from the town's label, for the pin of a boat moored there. Red Rock, Last Light, Remote Island
+# and Wyrmscraig Cavern are not in the wiki's table: their names and levels are the game's own dock table's, as is Port
+# Piscarilius's spelling. name, Sailing level, quest (empty when none), then the tile's x and y where it has one
 Port Sarim	1	
 The Pandemonium	1	
 Land's End	5	
-Hosidius	5	
+Hosidius	5		1727	3452
 Musa Point	10	
 Port Piscarilius	15	
 Rimmington	18	
