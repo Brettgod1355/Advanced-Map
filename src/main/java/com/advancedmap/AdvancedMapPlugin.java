@@ -1726,8 +1726,20 @@ public class AdvancedMapPlugin extends Plugin
 		{
 			return;
 		}
-		current.execute(() -> java.awt.Toolkit.getDefaultToolkit().getSystemClipboard()
-			.setContents(new MapPicture(picture), null));
+		current.execute(() -> copy(java.awt.Toolkit.getDefaultToolkit().getSystemClipboard(), picture));
+	}
+
+	/** A clipboard another program has open at that moment (Windows) refuses: the report goes without its picture. */
+	static void copy(java.awt.datatransfer.Clipboard clipboard, BufferedImage picture)
+	{
+		try
+		{
+			clipboard.setContents(new MapPicture(picture), null);
+		}
+		catch (IllegalStateException e)
+		{
+			log.warn("Advanced Map could not copy the map's picture: the clipboard is in use", e);
+		}
 	}
 
 	/** Does what a map button does. {@code window} when pressed in the pop-out window. */

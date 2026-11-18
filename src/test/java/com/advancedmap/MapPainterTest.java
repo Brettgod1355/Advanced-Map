@@ -336,6 +336,27 @@ public class MapPainterTest
 	}
 
 	@Test
+	public void aBusyClipboardLeavesTheReportWithoutItsPictureAndThrowsNothing() throws Exception
+	{
+		BufferedImage picture = new BufferedImage(8, 8, BufferedImage.TYPE_INT_ARGB);
+		java.awt.datatransfer.Clipboard free = new java.awt.datatransfer.Clipboard("free");
+		AdvancedMapPlugin.copy(free, picture);
+		assertEquals(picture, free.getContents(null).getTransferData(java.awt.datatransfer.DataFlavor.imageFlavor));
+		// Windows refuses while another program has the clipboard open: thrown on, it ended the render thread and
+		// RuneLite logged an uncaught exception
+		java.awt.datatransfer.Clipboard busy = new java.awt.datatransfer.Clipboard("busy")
+		{
+			@Override
+			public synchronized void setContents(java.awt.datatransfer.Transferable contents,
+				java.awt.datatransfer.ClipboardOwner owner)
+			{
+				throw new IllegalStateException("cannot open system clipboard");
+			}
+		};
+		AdvancedMapPlugin.copy(busy, picture);
+	}
+
+	@Test
 	public void aRightClickedTileDrawsWithIconsOnScreen()
 	{
 		// a tile's selection has no icon; drawing the icons beside it once threw on every frame
