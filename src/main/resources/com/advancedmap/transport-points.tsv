@@ -1,6 +1,8 @@
 # Transport icons and where some go, transcribed from RuneLite's world map plugin,
 # TransportationPointLocation.java (runelite/runelite ad137adad1cb5052a5fef6e391888a8895d09830, BSD 2-Clause); see THIRD_PARTY_NOTICES.md.
 # Fields: name, x, y, plane, and the destination x, y, plane when the list gives one.
+# A fifth field alone, on the three carts to Keldagrim, is not from RuneLite's list: Advanced Map's name for the place
+# the icon stands at, which the cart from Keldagrim goes to.
 Ship to Sunset Coast	1443	2976	0	1492	2985	0
 Ship to Brimhaven / Rimmington	2675	3275	0
 Ship to Fishing Platform	2722	3304	0	2779	3271	0
@@ -110,10 +112,10 @@ Ferry to Ruins of Unkah	3269	3142	0	3145	2843	0
 Ferry to Al Kharid	3145	2843	0	3269	3142	0
 Lovakengj Minecart Network - Arceuus	1673	3832	0
 Lovakengj Minecart Network - Farming Guild	1219	3738	0
-Minecart to Keldagrim	3139	3504	0
+Minecart to Keldagrim	3139	3504	0	Grand Exchange
 Lovakengj Minecart Network - Hosidius South	1805	3480	0
 Lovakengj Minecart Network - Hosidius West	1656	3542	0
-Minecart to Keldagrim	2995	9836	0
+Minecart to Keldagrim	2995	9836	0	Dwarven Mine
 Keldagrim Minecart System	2908	10170	0
 Lovakengj Minecart Network - Kingstown	1697	3658	0
 Lovakengj Minecart Network - Kourend Woodland	1570	3464	0
@@ -123,7 +125,7 @@ Lovakengj Minecart Network - Northern Tundras	1646	3930	0
 Lovakengj Minecart Network - Port Piscarilius	1760	3708	0
 Lovakengj Minecart Network - Shayzien East	1586	3622	0
 Lovakengj Minecart Network - Shayzien West	1413	3579	0
-Minecart to Keldagrim	2874	9870	0
+Minecart to Keldagrim	2874	9870	0	White Wolf Mountain
 Cart to Brimhaven	2833	2958	0	2780	3214	0
 Cart to Shilo Village	2780	3214	0	2833	2958	0
 Canoe	3111	3409	0

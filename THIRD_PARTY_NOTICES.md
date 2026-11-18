@@ -129,7 +129,8 @@ wvanderp, mpickering). Kept: each origin and destination tile and its name; boar
 merged into one spot; everything else (items, quests, skills, durations, varbits) left out.
 `src/main/resources/com/advancedmap/transport-costs.tsv` takes from the same files at the same pin each trip's fare
 (the coins it needs) and what it needs to be taken (quests, skill levels, other items), by origin and destination
-tile; durations and varbits are left out. 28 rows of
+tile (the Keldagrim carts' rows by the cart icons' tiles in `transport-points.tsv`); durations and varbits are left
+out. 28 rows of
 `src/main/resources/com/advancedmap/dungeon-links.tsv`, where surface dungeon entrances the game's own map does not
 link lead, are taken from its `transports.tsv` at the same pin (origin and destination tiles only), and so are the
 ways between two underground places (ladders, ropes, stairs, tunnels) in `src/main/resources/com/advancedmap/inner-links.tsv`,

@@ -93,6 +93,30 @@ public class TransportsTest
 	}
 
 	@Test
+	public void theKeldagrimCartsNameTheirPlacesAndFares()
+	{
+		// the station in Keldagrim, the game's icon a tile off it: a cart to each of three places
+		List<Transports.Destination> to = Transports.from(MapSpot.icon(2909, 10170, 0, 0, 1104));
+		assertEquals(Arrays.asList("Grand Exchange", "Dwarven Mine", "White Wolf Mountain"), labels(to));
+		assertEquals("", to.get(0).fareText());
+		assertEquals("150 gp", to.get(1).fareText());
+		assertEquals("100 gp", to.get(2).fareText());
+		assertTrue(to.get(2).getNeeds().contains("Fishing Contest"));
+		// the two places underground are marked by their names, not the station's
+		MapLayer layer = Transports.layer(new WorldPoint(2909, 10170, 0), to);
+		assertEquals(Arrays.asList("Dwarven Mine", "White Wolf Mountain"),
+			layer.getMarkers().stream().map(MapLayer.Marker::getLabel).collect(Collectors.toList()));
+		// the way back costs the same
+		assertEquals("150 gp", Transports.from(2996, 9836, 0).get(0).fareText());
+		Transports.Destination back = Transports.from(2874, 9870, 0).get(0);
+		assertEquals("Keldagrim", back.label());
+		assertEquals("100 gp", back.fareText());
+		assertTrue(back.getNeeds().contains("Fishing Contest"));
+		// the Grand Exchange's cart is free
+		assertEquals("", Transports.from(3140, 3504, 0).get(0).fareText());
+	}
+
+	@Test
 	public void theSpiritTreeToPrifddinasLandsOnTheSurface()
 	{
 		// the Grand Exchange spirit tree reaches Prifddinas: its tree at 3274, 6123 in the city's copy, drawn in Tirannwn

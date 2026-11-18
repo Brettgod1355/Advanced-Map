@@ -1,6 +1,8 @@
 # The fare (coins) and what a transport trip needs (quests, levels, things to bring), by boarding tile (empty
 # for every stop of a network) and destination tile. From Shortest Path's transport lists (pin 50f3043,
 # BSD 2-Clause) and, for the Shilo Village cart, the OSRS Wiki (2026-10-27); see THIRD_PARTY_NOTICES.md.
+# The Keldagrim carts' four rows are keyed to the cart icons' tiles in transport-points.tsv, where the map boards
+# and lands them; their fares and needs are Shortest Path's.
 # kind, origin x y plane, destination x y plane, coins, needs
 Boat	2720 3301 0	2782 3273 0		Sea Slug
 Boat	2782 3273 0	2720 3301 0		Sea Slug
@@ -537,14 +539,10 @@ Magic carpet	3348 2942 0	3287 2813 0	200
 Magic carpet	3287 2813 0	3348 2942 0	200	
 Magic carpet	3348 2942 0	3243 2813 0	200	
 Magic carpet	3243 2813 0	3348 2942 0	200	
-Minecart	2923 10176 0	2995 9835 0	150	
-Minecart	2923 10174 0	2995 9835 0	150	
-Minecart	2995 9835 0	2909 10174 0	150	
-Minecart	2995 9837 0	2909 10174 0	150	
-Minecart	2919 10170 0	2876 9868 0	100	Fishing Contest
-Minecart	2919 10168 0	2876 9868 0	100	Fishing Contest
-Minecart	2876 9868 0	2909 10174 0	100	Fishing Contest
-Minecart	2874 9868 0	2909 10174 0	100	Fishing Contest
+Minecart	2908 10170 0	2995 9836 0	150	
+Minecart	2995 9836 0	2908 10170 0	150	
+Minecart	2908 10170 0	2874 9870 0	100	Fishing Contest
+Minecart	2874 9870 0	2908 10170 0	100	Fishing Contest
 Quetzal		1389 2901 0		Twilight's Promise
 Quetzal		1411 3361 0		Twilight's Promise
 Quetzal		1697 3140 0		Twilight's Promise

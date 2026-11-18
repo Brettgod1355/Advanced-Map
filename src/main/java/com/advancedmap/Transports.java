@@ -46,7 +46,10 @@ final class Transports
 	/** The Gemstone Crab's caves, dungeon icons on the game's map: each leads to the crab's mine of the moment. */
 	static final String CRAB_CAVE = "Gemstone Crab cave";
 
-	/** RuneLite's list names the Keldagrim carts but not where they go: the minecart station in Keldagrim. */
+	/**
+	 * RuneLite's list names the Keldagrim carts but not where they go: the minecart station in Keldagrim, whose own
+	 * carts go back to each, named by the row's fifth field.
+	 */
 	private static final String TO_KELDAGRIM = "Minecart to Keldagrim";
 	private static final String KELDAGRIM = "Keldagrim Minecart System";
 
@@ -284,7 +287,7 @@ final class Transports
 			}
 			if (TO_KELDAGRIM.equals(name))
 			{
-				fromKeldagrim.add(new Destination(at, KELDAGRIM, ""));
+				fromKeldagrim.add(priced(out, keldagrim, at, KELDAGRIM, f.length == 5 ? f[4] : ""));
 			}
 		}
 		if (keldagrim != null && !fromKeldagrim.isEmpty())
