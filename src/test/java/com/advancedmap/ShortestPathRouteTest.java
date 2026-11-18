@@ -75,6 +75,20 @@ public class ShortestPathRouteTest
 	}
 
 	@Test
+	public void theMapsOwnClearTakesTheRouteOffAndTheSameRouteIsAskedForAgain()
+	{
+		// "Clear route" on the map does not wait for Shortest Path to be asked what it shows
+		route.onMessage("currentTarget", message("set", true, "target", VARROCK), LUMBRIDGE, layers);
+		route.onMessage("result", message("path", Arrays.asList(LUMBRIDGE, new WorldPoint(3223, 3218, 0))), LUMBRIDGE,
+			layers);
+		assertEquals(1, layers.layers().size());
+		route.clear(layers);
+		assertTrue(layers.layers().isEmpty());
+		// the same route set again afterwards (or still shown, had Shortest Path not cleared it) is drawn again
+		assertNotNull(route.onMessage("currentTarget", message("set", true, "target", VARROCK), LUMBRIDGE, layers));
+	}
+
+	@Test
 	public void otherPluginsAnswersAreLeftAlone()
 	{
 		Map<String, Object> theirs = new HashMap<>();

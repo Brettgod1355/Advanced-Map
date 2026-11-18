@@ -1938,7 +1938,17 @@ public class AdvancedMapPlugin extends Plugin
 		String namespace = settings.getRouting().getNamespace();
 		if (namespace != null)
 		{
-			clientThread.invokeLater(() -> eventBus.post(new PluginMessage(namespace, "clear")));
+			clientThread.invokeLater(() ->
+			{
+				eventBus.post(new PluginMessage(namespace, "clear"));
+				// off this map now, not when Shortest Path is next asked what it shows (up to three game ticks later)
+				ShortestPathRoute route = shortestPathRoute;
+				MapMessages layers = messages;
+				if (route != null && layers != null)
+				{
+					route.clear(layers);
+				}
+			});
 		}
 	}
 

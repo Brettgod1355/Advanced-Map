@@ -77,6 +77,18 @@ public class PluginStateTest
 	}
 
 	@Test
+	public void clearRouteTakesTheMapsOwnCopyOfTheRouteOffAtOnce() throws IOException
+	{
+		// "Clear route" only told Shortest Path: the line stayed on the map until Shortest Path was next asked what it
+		// shows, up to three game ticks later. The entry needs the injected event bus, so the source is read
+		String source = new String(Files.readAllBytes(Paths.get("src", "main", "java", "com", "advancedmap",
+			"AdvancedMapPlugin.java")), StandardCharsets.UTF_8);
+		int from = source.indexOf("private void clearRoute()");
+		String method = source.substring(from, source.indexOf("\n\t}\n", from));
+		assertTrue(method, method.contains("route.clear(layers)"));
+	}
+
+	@Test
 	public void aStartForgetsTheListSelectionAndSearchOfBeforeTheStop()
 	{
 		// RuneLite keeps the plugin object: a fairy ring's list, a selected marker and a typed search survived a stop,
