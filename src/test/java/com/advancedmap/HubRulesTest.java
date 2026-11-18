@@ -258,6 +258,14 @@ public class HubRulesTest
 		assertEquals(1, violations("class X { Object s = Toolkit.getDefaultToolkit().getScreenSize(); }").size());
 		// ...and ignores the same words in comments and strings.
 		assertTrue(violations("// Thread.sleep( is forbidden\nclass X { String s = \"new Gson(\"; }").isEmpty());
+		// two slashes inside a string are no comment: the code from there to the file's next string is still read
+		// (a link's address hid most of MonsterInfo and the end of MapIcons from every rule)
+		String sleeps = " void f() throws Exception { Thread.sleep(10); }\n String v = \"z\"; }";
+		assertEquals(1, violations("class X { String u = \"https://x.y/\";\n" + sleeps).size());
+		// nor does a quote as a character open a string
+		assertEquals(1, violations("class X { char q = '\"';\n" + sleeps).size());
+		// and a quote or two slashes inside a comment open nothing
+		assertEquals(1, violations("/* \"it's\" */ // \"\nclass X {\n" + sleeps).size());
 	}
 
 	/** Every forbidden pattern found in code, with the rule it breaks. */
@@ -275,11 +283,17 @@ public class HubRulesTest
 		return found;
 	}
 
+	/** A string, a character, a line comment or a block comment: whichever starts first. */
+	private static final Pattern LITERAL_OR_COMMENT = Pattern.compile(
+		"\"(?:\\\\.|[^\"\\\\\\n])*\"|'(?:\\\\.|[^'\\\\\\n])*'|//[^\\n]*|(?s:/\\*.*?\\*/)");
+
 	private static String stripCommentsAndStrings(String source)
 	{
-		String noBlockComments = source.replaceAll("(?s)/\\*.*?\\*/", " ");
-		String noLineComments = noBlockComments.replaceAll("//[^\\n]*", "");
-		return noLineComments.replaceAll("\"(?:\\\\.|[^\"\\\\])*\"", "\"\"");
+		// in one pass, so two slashes inside a string are no comment and a quote inside a comment opens no string:
+		// taken out one kind after another, a link's address lost its closing quote and the code after it was read
+		// as a string up to the file's next quote
+		return LITERAL_OR_COMMENT.matcher(source).replaceAll(found ->
+			found.group().startsWith("\"") ? "\"\"" : found.group().startsWith("'") ? "''" : " ");
 	}
 
 	private static List<Path> javaFiles(Path root) throws IOException
