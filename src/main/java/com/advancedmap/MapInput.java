@@ -296,14 +296,15 @@ class MapInput implements MouseListener, MouseWheelListener, KeyListener
 			return e;
 		}
 		plugin.touched();
-		// the drag (and a click made of it) is the left button's: another button let go meanwhile (a right click on
-		// the map during a drag) ends neither
-		boolean endsDrag = dragging && (e.getButton() == MouseEvent.BUTTON1 || e.getButton() == MouseEvent.NOBUTTON);
+		// the drag of the map (and a click made of it) and of the frame are the left button's: another button let go
+		// meanwhile (a right click on the map during a drag) ends none of them
+		boolean left = e.getButton() == MouseEvent.BUTTON1 || e.getButton() == MouseEvent.NOBUTTON;
+		boolean endsDrag = dragging && left;
 		if (endsDrag)
 		{
 			plugin.setDragging(false);
 		}
-		String moved = plugin.gameBox().release();
+		String moved = left ? plugin.gameBox().release() : null;
 		if (moved != null)
 		{
 			plugin.saveGameBox(moved);

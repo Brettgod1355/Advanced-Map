@@ -508,6 +508,46 @@ public class MapInputTest
 		assertFalse(plugin.box.isGrabbed());
 	}
 
+	/** A move with the left button down. */
+	static MouseEvent drag(int x, int y)
+	{
+		return new MouseEvent(SOURCE, MouseEvent.MOUSE_DRAGGED, 0, MouseEvent.BUTTON1_DOWN_MASK, x, y, 0, false,
+			MouseEvent.NOBUTTON);
+	}
+
+	@Test
+	public void anotherButtonLetGoOnTheBoxKeepsTheFrameGrabbed()
+	{
+		// the top bar held with the left button to move the box; another button clicked meanwhile on the bar under
+		// the pointer, or on the map: the box froze where it was, the left button still down
+		int[][] others = {
+			{MouseEvent.BUTTON3, MouseEvent.BUTTON3_DOWN_MASK, 420, 122},
+			{MouseEvent.BUTTON3, MouseEvent.BUTTON3_DOWN_MASK, 420, 320},
+			{MouseEvent.BUTTON2, MouseEvent.BUTTON2_DOWN_MASK, 420, 122},
+		};
+		for (int[] other : others)
+		{
+			Stub plugin = new Stub();
+			MapInput input = new MapInput(plugin, () -> 1280, () -> 800, at -> at);
+			input.mousePressed(pressWith(400, 102, MouseEvent.BUTTON1, MouseEvent.BUTTON1_DOWN_MASK));
+			assertTrue(plugin.box.isGrabbed());
+			input.mouseDragged(drag(420, 122));
+			assertEquals(new java.awt.Rectangle(120, 120, 600, 400), plugin.box.outer(1280, 800));
+			input.mousePressed(pressWith(other[2], other[3], other[0], MouseEvent.BUTTON1_DOWN_MASK | other[1]));
+			MouseEvent otherRelease = releaseWith(other[2], other[3], other[0]);
+			input.mouseReleased(otherRelease);
+			assertTrue("its press was the map's, so its release is", otherRelease.isConsumed());
+			assertTrue("the frame stays grabbed", plugin.box.isGrabbed());
+			assertEquals("and the box is not saved half moved", null, plugin.savedBox);
+			input.mouseDragged(drag(460, 162));
+			assertEquals("the box still follows the pointer", new java.awt.Rectangle(160, 160, 600, 400),
+				plugin.box.outer(1280, 800));
+			input.mouseReleased(releaseWith(460, 162, MouseEvent.BUTTON1));
+			assertFalse("the left button lets go of it", plugin.box.isGrabbed());
+			assertEquals("160,160,600,400", plugin.savedBox);
+		}
+	}
+
 	@Test
 	public void aKeyHeldIntoTheLoginScreenIsForgotten()
 	{
