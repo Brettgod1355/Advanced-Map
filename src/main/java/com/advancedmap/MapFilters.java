@@ -401,8 +401,14 @@ final class MapFilters
 		}
 		else
 		{
+			String shown = typed + "|";
+			while (metrics.stringWidth(shown) > search.width - 12 && shown.length() > 1)
+			{
+				// the end of a long text stays in view, as in the search bar
+				shown = shown.substring(1);
+			}
 			g.setColor(TEXT);
-			g.drawString(Caret.draw(typed + "|"), search.x + 6, textY);
+			g.drawString(Caret.draw(shown), search.x + 6, textY);
 		}
 		drawButton(g, layout.getAllOn(), "All on", metrics, mouse);
 		drawButton(g, layout.getAllOff(), "All off", metrics, mouse);

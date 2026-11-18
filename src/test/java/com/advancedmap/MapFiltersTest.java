@@ -203,6 +203,59 @@ public class MapFiltersTest
 		assertEquals("", filters.search());
 	}
 
+	@Test
+	public void aLongSearchTextStaysInItsBoxWithItsEndInView()
+	{
+		// a key held with the list open (A or D turning the camera through Key Remapping) went on being typed: the
+		// text ran out of the box, past the panel and across the map
+		MapFilters.Layout layout = MapFilters.layout(new Rectangle(80, 4, 60, 20), 334);
+		Rectangle box = layout.getSearch();
+		Rectangle panel = layout.getPanel();
+		String held = String.join("", Collections.nCopies(80, "W"));
+		BufferedImage long1 = drawnTyping(held + "i", layout);
+		BufferedImage long2 = drawnTyping(held + "W", layout);
+		BufferedImage bank = drawnTyping("bank", layout);
+		int text = MapFilters.TEXT.getRGB();
+		boolean endInView = false;
+		boolean shortAtTheLeft = false;
+		for (int y = box.y; y < box.y + box.height; y++)
+		{
+			for (int x = box.x; x < long1.getWidth(); x++)
+			{
+				if (x >= box.x + box.width - 1)
+				{
+					assertTrue("no text past the box at " + x + ", " + y, long1.getRGB(x, y) != text);
+				}
+				if (x >= panel.x + panel.width)
+				{
+					assertEquals("nothing past the panel at " + x + ", " + y, 0, long1.getRGB(x, y) >>> 24);
+				}
+				endInView |= long1.getRGB(x, y) != long2.getRGB(x, y);
+				shortAtTheLeft |= x < box.x + 16 && bank.getRGB(x, y) == text;
+			}
+		}
+		assertTrue("the last letter typed is in view", endInView);
+		assertTrue("a text that fits starts at the box's left, as before", shortAtTheLeft);
+	}
+
+	/** The open list with a text typed into its search box, drawn on an empty picture. */
+	private static BufferedImage drawnTyping(String typed, MapFilters.Layout layout)
+	{
+		MapFilters filters = new MapFilters();
+		filters.setOpen(true);
+		for (char c : typed.toCharArray())
+		{
+			filters.type(c);
+		}
+		Caret.typed();
+		BufferedImage image = new BufferedImage(900, 400, BufferedImage.TYPE_INT_ARGB);
+		Graphics2D g = image.createGraphics();
+		filters.draw(g, layout, Collections.emptyList(), settings(EnumSet.allOf(IconGroup.class),
+			Collections.emptySet()), new MapIcons(), null);
+		g.dispose();
+		return image;
+	}
+
 	private static int indexOf(List<MapFilters.Entry> entries, String name)
 	{
 		for (int i = 0; i < entries.size(); i++)
