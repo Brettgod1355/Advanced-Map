@@ -6,6 +6,7 @@
 package com.advancedmap;
 
 import net.runelite.api.Client;
+import net.runelite.api.GameState;
 import net.runelite.api.IndexDataBase;
 import net.runelite.api.SpritePixels;
 
@@ -13,6 +14,12 @@ import net.runelite.api.SpritePixels;
 interface GameCache
 {
 	boolean isClientThread();
+
+	/** False while the client is still starting: its indexes are not there, or not loaded, and reading one throws. */
+	default boolean isReady()
+	{
+		return true;
+	}
 
 	IndexDataBase getIndex(int id);
 
@@ -33,6 +40,13 @@ interface GameCache
 			public boolean isClientThread()
 			{
 				return client.isClientThread();
+			}
+
+			@Override
+			public boolean isReady()
+			{
+				// from the login screen on, as RuneLite's own plugins wait before they read the cache
+				return client.getGameState().getState() >= GameState.LOGIN_SCREEN.getState();
 			}
 
 			@Override

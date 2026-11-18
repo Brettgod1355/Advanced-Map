@@ -73,10 +73,16 @@ class CacheReader
 
 	/**
 	 * Runs {@code work} on the client thread and returns its result, waiting for it when called from another
-	 * thread. Throws {@link CancellationException} once the plugin has stopped.
+	 * thread. Throws {@link CancellationException} once the plugin has stopped, and {@link CacheNotReadyException}
+	 * while the client is still starting.
 	 */
 	<T> T read(Read<T> work)
 	{
+		if (!client.isReady())
+		{
+			// asked again later; the client's own failure would be taken for data the game does not have
+			throw new CacheNotReadyException();
+		}
 		if (client.isClientThread())
 		{
 			return work.read(client);

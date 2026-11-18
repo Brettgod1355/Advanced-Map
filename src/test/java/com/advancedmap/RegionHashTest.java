@@ -39,6 +39,8 @@ public class RegionHashTest
 	{
 		final Map<Integer, Map<Integer, Map<Integer, byte[]>>> indexes = new HashMap<>();
 		int[] scenery = {0xFF00FF00};
+		/** The client is still starting: its indexes' file tables are not loaded, and reading one throws. */
+		volatile boolean starting;
 		/** Thrown by the next read of the config index, once, as the client's own cache code might. */
 		RuntimeException failNextConfigRead;
 		/** The client thread when a test has one; else every thread is it, and reads run where they are asked. */
@@ -60,6 +62,12 @@ public class RegionHashTest
 		}
 
 		@Override
+		public boolean isReady()
+		{
+			return !starting;
+		}
+
+		@Override
 		public boolean isClientThread()
 		{
 			Thread client = clientThread;
@@ -69,6 +77,10 @@ public class RegionHashTest
 		@Override
 		public IndexDataBase getIndex(int id)
 		{
+			if (starting)
+			{
+				throw new IllegalStateException("the client's file table is not loaded");
+			}
 			Index index = new Index(indexes.getOrDefault(id, new HashMap<>()));
 			if (id != MAPS)
 			{
@@ -447,6 +459,39 @@ public class RegionHashTest
 		}), source.regionHash(50, 50));
 		assertEquals("an object the game does not list is an empty one, not a wait", -1,
 			source.object(9).getMapSceneID());
+	}
+
+	@Test(timeout = 20_000)
+	public void aMapOpenedWhileTheClientIsStillStartingDrawsOnceTheCacheIsThere() throws Exception
+	{
+		// "Checking for updates": the map is opened from the sidebar and paints, and no read can work yet
+		Cache cache = world();
+		cache.starting = true;
+		int region = 50 << 8 | 50;
+		java.util.List<Integer> shown = java.util.Collections.singletonList(region);
+		java.util.concurrent.ExecutorService executor = java.util.concurrent.Executors.newFixedThreadPool(2);
+		try
+		{
+			RegionImages images = new RegionImages(cache.source(), executor, new MapIcons());
+			for (int i = 0; i < 50; i++)
+			{
+				images.request(0, shown, RegionImages.Level.SMALL);
+				Thread.sleep(10);
+			}
+			org.junit.Assert.assertFalse("a floor that could not be read yet is not empty space for the session",
+				images.isAbsent(0, region));
+			// the client reaches its login screen: the floor on screen is asked for again, and drawn
+			cache.starting = false;
+			while (images.get(0, region, RegionImages.Level.SMALL) == null)
+			{
+				images.request(0, shown, RegionImages.Level.SMALL);
+				Thread.sleep(10);
+			}
+		}
+		finally
+		{
+			executor.shutdownNow();
+		}
 	}
 
 	private static void assertNotReady(ClientMapSource source)
