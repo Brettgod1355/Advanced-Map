@@ -683,10 +683,13 @@ final class MapIcons
 				lines.add(new Line(rocks, PLAIN));
 			}
 		}
+		// the game's own tile, in Prifddinas the city's
+		WorldPoint tile = Prifddinas.toCity(new WorldPoint(spot.getX(), spot.getY(), spot.getPlane()));
 		if (RARE_TREES.equalsIgnoreCase(progress.categoryName(spot.getCategory())))
 		{
-			// which trees, as RuneLite's own map says; the game's map leaves it out too
-			for (RareTrees.Tree tree : RareTrees.near(spot.getX(), spot.getY(), spot.getPlane()))
+			// which trees, as RuneLite's own map says; the game's map leaves it out too. The list has the city's
+			// trees at the city's own tiles.
+			for (RareTrees.Tree tree : RareTrees.near(tile.getX(), tile.getY(), tile.getPlane()))
 			{
 				lines.add(new Line(tree.getName(), PLAIN));
 				levelLine(lines, Skill.WOODCUTTING, tree.getLevel(), progress);
@@ -741,8 +744,6 @@ final class MapIcons
 				}
 			}
 		}
-		// the game's own tile, in Prifddinas the city's
-		WorldPoint tile = Prifddinas.toCity(new WorldPoint(spot.getX(), spot.getY(), spot.getPlane()));
 		lines.add(new Line(tile.getPlane() > 0 ? tile.getX() + ", " + tile.getY() + ", " + floors.name(tile.getPlane())
 			: tile.getX() + ", " + tile.getY(), QUIET));
 		if (hidden)

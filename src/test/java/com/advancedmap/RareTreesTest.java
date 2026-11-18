@@ -7,6 +7,9 @@ package com.advancedmap;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import org.junit.BeforeClass;
 import org.junit.Test;
@@ -42,6 +45,36 @@ public class RareTreesTest
 		assertEquals(1, trees.size());
 		assertEquals("Willow tree", trees.get(0).getName());
 		assertEquals(30, trees.get(0).getLevel());
+	}
+
+	@Test
+	public void aRareTreesIconInPrifddinasSaysWhichTree()
+	{
+		// the city's trees are listed where the game has them, in the city's copy; their icons are drawn on the surface
+		int[][] icons = {{2206, 3349}, {2265, 3314}, {2282, 3280}, {2278, 3377}, {2286, 3371}};
+		String[] trees = {"Magic tree", "Yew tree", "Yew tree", "Mahogany tree", "Teak tree"};
+		int[] levels = {75, 60, 60, 50, 35};
+		for (int i = 0; i < icons.length; i++)
+		{
+			assertEquals(Arrays.asList(trees[i], "Needs " + levels[i] + " Woodcutting"),
+				treeLines(icons[i][0], icons[i][1]));
+		}
+		// the maple outside the walls is listed on the surface and in the copy: named once
+		assertEquals(Arrays.asList("Maple tree", "Needs 45 Woodcutting"), treeLines(2210, 3427));
+	}
+
+	/** What a rare trees icon's box says above its tile. */
+	private static List<String> treeLines(int x, int y)
+	{
+		Progress names = new Progress(false, new int[net.runelite.api.Skill.values().length], Collections.emptyMap(),
+			Collections.emptyMap(), Collections.singletonMap(1085, MapIcons.RARE_TREES), Collections.emptyMap());
+		List<String> out = new ArrayList<>();
+		for (MapIcons.Line line : MapIcons.info(MapSpot.icon(x, y, 0, 0, 1085), names, false,
+			FloorNumbers.GROUND_IS_FIRST))
+		{
+			out.add(line.getText());
+		}
+		return out.subList(0, out.size() - 1);
 	}
 
 	@Test
