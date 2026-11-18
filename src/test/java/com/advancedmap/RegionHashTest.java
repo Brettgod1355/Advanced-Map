@@ -416,6 +416,39 @@ public class RegionHashTest
 		assertEquals(3, source.categoryArea(7));
 	}
 
+	@Test
+	public void anObjectTheClientIsStillDownloadingIsReadAgainNotKeptEmpty()
+	{
+		// the tree next door has map scenery; the client lists it but has not downloaded the objects yet
+		byte[] tree = {68, 0, 3, 0};
+		Cache cache = world();
+		cache.put(2, OBJECTS, TREE, null);
+		// an object the game does not have at all stands in the middle region
+		cache.put(MAPS, 50 << 8 | 50, 1, oneObject(9));
+		ClientMapSource source = cache.source();
+		for (Runnable read : new Runnable[]{() -> source.regionHash(50, 50), () -> source.object(TREE)})
+		{
+			try
+			{
+				read.run();
+				org.junit.Assert.fail("an object without its data was kept as an empty one");
+			}
+			catch (CacheNotReadyException e)
+			{
+				// asked again later
+			}
+		}
+		cache.put(2, OBJECTS, TREE, tree);
+		assertEquals("the tree's scenery is known once it has arrived", 3, source.object(TREE).getMapSceneID());
+		assertEquals("and the region's fingerprint is the whole cache's", hash(complete ->
+		{
+			complete.put(2, OBJECTS, TREE, tree);
+			complete.put(MAPS, 50 << 8 | 50, 1, oneObject(9));
+		}), source.regionHash(50, 50));
+		assertEquals("an object the game does not list is an empty one, not a wait", -1,
+			source.object(9).getMapSceneID());
+	}
+
 	private static void assertNotReady(ClientMapSource source)
 	{
 		try

@@ -405,7 +405,7 @@ class ClientMapSource implements MapSource
 			Map<Integer, byte[]> out = new HashMap<>();
 			for (int id : missing)
 			{
-				out.put(id, client.getIndexConfig().loadData(OBJECTS, id));
+				out.put(id, objectData(client, id));
 			}
 			return out;
 		});
@@ -414,6 +414,20 @@ class ClientMapSource implements MapSource
 			objectCrcs.put(id, crcOf(bytes));
 			objects.put(id, decodeObject(id, bytes));
 		});
+	}
+
+	/** An object's data, or null for an object the game does not have. Client thread. */
+	private static byte[] objectData(GameCache client, int id)
+	{
+		IndexDataBase config = client.getIndexConfig();
+		byte[] bytes = config.loadData(OBJECTS, id);
+		int[] listed = bytes == null ? config.getFileIds(OBJECTS) : null;
+		if (listed != null && Arrays.stream(listed).anyMatch(file -> file == id))
+		{
+			// listed, but not downloaded yet: an empty object would be kept, and drawn, for the whole session
+			throw new CacheNotReadyException();
+		}
+		return bytes;
 	}
 
 	private ObjectDefinition decodeObject(int id, byte[] bytes)
@@ -457,7 +471,7 @@ class ClientMapSource implements MapSource
 		{
 			return known;
 		}
-		byte[] bytes = config(OBJECTS, id);
+		byte[] bytes = reader.read(client -> objectData(client, id));
 		objectCrcs.put(id, crcOf(bytes));
 		ObjectDefinition object = decodeObject(id, bytes);
 		objects.put(id, object);
