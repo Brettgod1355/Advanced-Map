@@ -741,7 +741,8 @@ class RegionImages
 	 * Saves a region's floors above the ground that have nothing on them as empty, while the region's data is in hand
 	 * from drawing its ground: half of all floors are such, and the preparer's later passes, floor by floor, found each
 	 * by reading the region again after it had left memory, more than half of a first-time prepare's reads of the
-	 * game's cache. A floor already saved from this game data is left as it is.
+	 * game's cache. A floor already saved from this game data is left as it is; one saved as empty from older data that
+	 * has something on it now is checked, so it is drawn and saved.
 	 */
 	private void markEmptyFloors(MapStore saved, int id, Region region, long hash)
 	{
@@ -753,6 +754,11 @@ class RegionImages
 			{
 				saved.saveEmpty(above, hash);
 				absent.add(above);
+			}
+			else if (known != null && known != hash && saved.isEmpty(above, known))
+			{
+				// empty before a game update put something on it: the preparer lists it only when the tables changed
+				checkLater(above);
 			}
 		}
 	}

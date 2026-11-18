@@ -5,6 +5,8 @@
  */
 package com.advancedmap;
 
+import java.awt.image.BufferedImage;
+import java.util.Collections;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import net.runelite.client.util.Filepath;
@@ -13,6 +15,7 @@ import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 /** Preparing a region's ground floor saves its empty upper floors too, so they are not read again floor by floor. */
@@ -49,6 +52,95 @@ public class PrepareEmptyFloorsTest
 				images.prepare(RegionImages.key(up, id));
 			}
 			assertEquals(readsForTheGround, flat.draws.get());
+		}
+		finally
+		{
+			executor.shutdownNow();
+		}
+	}
+
+	private static final int ID = 50 << 8 | 50;
+	private static final int GROUND = RegionImages.key(0, ID);
+	private static final int UPSTAIRS = RegionImages.key(1, ID);
+	private static final long OLD = 0x1234;
+
+	/** A region saved before a game update: its ground, and its first and second floors as empty. */
+	private MapStore savedWithEmptyFloors() throws Exception
+	{
+		Filepath root = Filepath.Unchecked.getRooted(folder.getRoot().toPath());
+		MapStore before = MapStore.open(root);
+		BufferedImage old = new BufferedImage(256, 256, BufferedImage.TYPE_INT_ARGB);
+		before.save(GROUND, OLD, old, RegionImages.shrink(RegionImages.shrink(old, 2), 2));
+		before.saveEmpty(UPSTAIRS, OLD);
+		before.saveEmpty(RegionImages.key(2, ID), OLD);
+		// read from disk again, as after a restart
+		return MapStore.open(root);
+	}
+
+	/** Waits until the render thread has run what it was given, and what that gave it in turn. */
+	private static void settle(ExecutorService executor) throws Exception
+	{
+		for (int i = 0; i < 10; i++)
+		{
+			executor.submit(() ->
+			{
+			}).get();
+		}
+	}
+
+	@Test
+	public void aFloorSavedAsEmptyIsBuiltWithTheGroundOnceTheGameHasSomethingOnIt() throws Exception
+	{
+		// a game update put something on the first floor and left the tables alone, so the preparer does not list the
+		// floor: its old marker kept calling it empty until that floor itself was looked at
+		RegionImagesCacheTest.Flat flat = new RegionImagesCacheTest.Flat();
+		flat.hash = OLD + 1;
+		flat.upstairs = true;
+		ExecutorService executor = Executors.newSingleThreadExecutor();
+		try
+		{
+			RegionImages images = new RegionImages(flat, executor, new MapIcons());
+			MapStore store = savedWithEmptyFloors();
+			images.setStore(store);
+			assertTrue("not listed by the preparer", store.isCurrent(UPSTAIRS, flat.tablesStamp()));
+			assertFalse(images.hasFloor(1, ID));
+			// the ground is looked at: shown from disk, checked against the game's data and drawn again
+			images.request(0, Collections.singletonList(ID), RegionImages.Level.FULL);
+			settle(executor);
+			assertEquals("the ground is drawn again", flat.hash, (long) store.savedHash(GROUND));
+			assertEquals("and the floor above it is built", flat.hash, (long) store.savedHash(UPSTAIRS));
+			assertFalse(store.isEmpty(UPSTAIRS, flat.hash));
+			assertTrue("the map knows the floor is there", images.hasFloor(1, ID));
+			assertTrue("a floor still empty stays so", store.isEmpty(RegionImages.key(2, ID), flat.hash));
+		}
+		finally
+		{
+			executor.shutdownNow();
+		}
+	}
+
+	@Test
+	public void theBuildAfterATablesChangeBuildsSuchAFloorOnce() throws Exception
+	{
+		RegionImagesCacheTest.Flat flat = new RegionImagesCacheTest.Flat();
+		flat.hash = 7L << 32 | 1;
+		flat.upstairs = true;
+		ExecutorService executor = Executors.newSingleThreadExecutor();
+		try
+		{
+			RegionImages images = new RegionImages(flat, executor, new MapIcons());
+			MapStore store = savedWithEmptyFloors();
+			images.setStore(store);
+			assertTrue(images.prepare(GROUND));
+			settle(executor);
+			assertEquals(flat.hash, (long) store.savedHash(UPSTAIRS));
+			assertFalse(store.isEmpty(UPSTAIRS, flat.hash));
+			assertTrue(store.isEmpty(RegionImages.key(2, ID), flat.hash));
+			// the preparer's own pass over the floor finds it built and reads nothing
+			int reads = flat.draws.get();
+			assertTrue(images.prepare(UPSTAIRS));
+			settle(executor);
+			assertEquals(reads, flat.draws.get());
 		}
 		finally
 		{
