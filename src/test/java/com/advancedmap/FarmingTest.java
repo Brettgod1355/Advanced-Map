@@ -43,6 +43,18 @@ public class FarmingTest
 	}
 
 	@Test
+	public void everySiteHasItsPatches()
+	{
+		for (Farming.Site site : Farming.sites())
+		{
+			assertTrue(site.getLabel() + " at " + site.getPoint(), !site.getPatches().isEmpty());
+		}
+		// Etceteria's spirit tree and the Hespori patch, from the game's own icons
+		assertEquals(4772, Farming.siteNear(2615, 3856).getPatches().get(0).getVarbit());
+		assertEquals(7908, Farming.siteNear(1247, 10084).getPatches().get(0).getVarbit());
+	}
+
+	@Test
 	public void aGrowingHerbIsReadyAfterItsLastTick()
 	{
 		Farming.Patch herb = falador().getPatches().stream().filter(p -> p.getKind().equals("HERB")).findFirst().get();
