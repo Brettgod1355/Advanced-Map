@@ -5,7 +5,9 @@
  */
 package com.advancedmap;
 
+import java.awt.Graphics2D;
 import java.awt.Rectangle;
+import java.awt.image.BufferedImage;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.EnumSet;
@@ -119,6 +121,47 @@ public class MapFiltersTest
 		assertEquals(MapFilters.Part.SLAYER, filters.hitAt(slayer.x + 5, slayer.y + 5, layout, entries).getPart());
 		assertTrue(showHidden.y + showHidden.height <= slayer.y && slayer.y + slayer.height < layout.getSearch().y);
 		assertTrue(slayer.width > items.x + items.width - monsters.x - 1);
+	}
+
+	@Test
+	public void aListGrownTallerStaysAtItsEnd()
+	{
+		// wheeled to its end on a short map, then the map made taller (its window dragged, the box's frame pulled): the
+		// last rows sat high in the list with nothing under them and the scrollbar's thumb was painted under the panel
+		Map<Integer, Integer> many = new HashMap<>();
+		for (int category = 1049; category < 1129; category++)
+		{
+			many.put(category, -1);
+		}
+		MapFilters filters = new MapFilters();
+		filters.setCategoryIcons(many);
+		filters.setOpen(true);
+		List<MapFilters.Entry> entries = filters.entries(NAMES);
+		MapFilters.Entry last = entries.get(entries.size() - 1);
+		Rectangle button = MapPainter.buttons(900, 300, true).get(MapPainter.Button.FILTERS);
+		MapFilters.Layout small = MapFilters.layout(button, 300);
+		filters.scroll(1000, small, entries.size());
+		Rectangle list = small.getList();
+		assertEquals(last, filters.hitAt(list.x + 20, list.y + list.height - 2, small, entries).getEntry());
+		MapFilters.Layout tall = MapFilters.layout(button, 700);
+		list = tall.getList();
+		assertTrue("taller, and still scrolling", list.height > small.getList().height
+			&& list.height < entries.size() * MapFilters.ROW);
+		assertEquals(last, filters.hitAt(list.x + 20, list.y + list.height - 2, tall, entries).getEntry());
+		BufferedImage image = new BufferedImage(900, 700, BufferedImage.TYPE_INT_ARGB);
+		Graphics2D g = image.createGraphics();
+		filters.draw(g, tall, entries, settings(EnumSet.allOf(IconGroup.class), Collections.emptySet()), new MapIcons(),
+			null);
+		g.dispose();
+		Rectangle panel = tall.getPanel();
+		for (int y = panel.y + panel.height; y < 700; y++)
+		{
+			assertEquals("nothing drawn under the panel at y=" + y, 0,
+				image.getRGB(panel.x + panel.width - 6, y) >>> 24);
+		}
+		// made short again, the list is where it was left
+		list = small.getList();
+		assertEquals(last, filters.hitAt(list.x + 20, list.y + list.height - 2, small, entries).getEntry());
 	}
 
 	@Test

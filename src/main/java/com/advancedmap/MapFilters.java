@@ -210,6 +210,12 @@ final class MapFilters
 		scroll = (int) Math.max(0, Math.min(max, scroll + Math.round(notches * ROW * 3)));
 	}
 
+	/** How far the list is scrolled, no further than its end: a map made taller has a taller list. */
+	private int offset(Layout layout, int rows)
+	{
+		return Math.min(scroll, Math.max(0, rows * ROW - layout.getList().height));
+	}
+
 	/** The rows to show: every group with its kinds, sorted by name; while searching, only what matches. */
 	/** The entries as last made, with what they were made from: made again only when that changes (paints are many). */
 	private volatile Object[] made;
@@ -340,7 +346,7 @@ final class MapFilters
 		Rectangle list = layout.getList();
 		if (list.contains(x, y))
 		{
-			int index = (y - list.y + scroll) / ROW;
+			int index = (y - list.y + offset(layout, entries.size())) / ROW;
 			if (index >= 0 && index < entries.size())
 			{
 				return new Hit(Part.ENTRY, entries.get(index));
@@ -404,7 +410,8 @@ final class MapFilters
 		Rectangle list = layout.getList();
 		Shape clip = g.getClip();
 		g.clip(list);
-		int y = list.y - scroll;
+		int offset = offset(layout, entries.size());
+		int y = list.y - offset;
 		if (entries.isEmpty())
 		{
 			g.setColor(QUIET);
@@ -425,7 +432,7 @@ final class MapFilters
 		if (content > list.height)
 		{
 			int thumb = Math.max(20, list.height * list.height / content);
-			int top = list.y + (list.height - thumb) * scroll / Math.max(1, content - list.height);
+			int top = list.y + (list.height - thumb) * offset / Math.max(1, content - list.height);
 			g.setColor(new Color(255, 255, 255, 60));
 			g.fillRoundRect(list.x + list.width - 7, top, 4, thumb, 4, 4);
 		}
