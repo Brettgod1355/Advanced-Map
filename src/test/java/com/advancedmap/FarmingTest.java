@@ -49,17 +49,38 @@ public class FarmingTest
 		Map<String, String> saved = new HashMap<>();
 		// Ranarr at its third of five stages, 20-minute ticks: two ticks to go from the tick before the save
 		saved.put("12083.4774", "34:" + SAVED);
-		Farming.Reading early = Farming.read(herb, saved::get, SAVED + 100);
+		Farming.Reading early = Farming.read(herb, saved::get, SAVED + 100, false);
 		assertEquals("Ranarr", early.getProduce());
 		assertEquals(Farming.Status.GROWING, early.getStatus());
 		assertEquals(SAVED - 800 + 2 * 1200, early.getDone());
-		assertEquals(Farming.Status.READY, Farming.read(herb, saved::get, SAVED + 2000).getStatus());
+		assertEquals(Farming.Status.READY, Farming.read(herb, saved::get, SAVED + 2000, false).getStatus());
 		saved.put("12083.4774", "37:" + SAVED);
-		assertEquals(Farming.Status.READY, Farming.read(herb, saved::get, SAVED).getStatus());
+		assertEquals(Farming.Status.READY, Farming.read(herb, saved::get, SAVED, false).getStatus());
 		saved.put("12083.4774", "2:" + SAVED);
-		assertEquals(Farming.Status.EMPTY, Farming.read(herb, saved::get, SAVED).getStatus());
+		assertEquals(Farming.Status.EMPTY, Farming.read(herb, saved::get, SAVED, false).getStatus());
 		saved.remove("12083.4774");
-		assertNull(Farming.read(herb, saved::get, SAVED));
+		assertNull(Farming.read(herb, saved::get, SAVED, false));
+	}
+
+	@Test
+	public void aLeaguesWorldGrowsFiveTimesAsFast()
+	{
+		Farming.Patch herb = falador().getPatches().stream().filter(p -> p.getKind().equals("HERB")).findFirst().get();
+		Map<String, String> saved = new HashMap<>();
+		// Ranarr just planted, four ticks to go: of 20 minutes, and of 4 on a Leagues world, as Time Tracking has it
+		// (the save is 80 seconds past a 4-minute tick)
+		saved.put("12083.4774", "32:" + SAVED);
+		assertEquals(SAVED - 800 + 4 * 1200, Farming.read(herb, saved::get, SAVED + 100, false).getDone());
+		assertEquals(SAVED - 80 + 4 * 240, Farming.read(herb, saved::get, SAVED + 100, true).getDone());
+		long later = SAVED + 16 * 60;
+		assertEquals(Farming.Status.GROWING, Farming.read(herb, saved::get, later, false).getStatus());
+		assertEquals(Farming.Status.READY, Farming.read(herb, saved::get, later, true).getStatus());
+		// Time Tracking's tick offset counts once it is known to the length of a tick: the shorter tick's there
+		saved.put(Farming.TICK_OFFSET_PRECISION, "4");
+		saved.put(Farming.TICK_OFFSET, "3");
+		assertEquals(SAVED - 800 + 4 * 1200, Farming.read(herb, saved::get, SAVED + 100, false).getDone());
+		assertEquals(SAVED + 180 - (SAVED + 180) % 240 + 4 * 240 - 180,
+			Farming.read(herb, saved::get, SAVED + 100, true).getDone());
 	}
 
 	@Test
@@ -68,7 +89,7 @@ public class FarmingTest
 		Map<String, String> saved = new HashMap<>();
 		saved.put("12083.4774", "37:" + SAVED);
 		saved.put("12083.4773", "2:" + SAVED);
-		List<Farming.Reading> readings = Farming.readings(falador(), saved::get, SAVED);
+		List<Farming.Reading> readings = Farming.readings(falador(), saved::get, SAVED, false);
 		assertEquals(2, readings.size());
 		assertEquals(Farming.Status.READY, Farming.summary(readings));
 		assertTrue(Farming.timeLeft(5400).startsWith("1h 30m"));

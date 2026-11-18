@@ -226,9 +226,10 @@ final class Farming
 
 	/**
 	 * A patch's state now, from what Time Tracking saved ({@code saved} reads its settings by key), or null when it
-	 * saved nothing for it. Growth goes on by the patch's tick rate since the time saved, as Time Tracking predicts it.
+	 * saved nothing for it. Growth goes on by the patch's tick rate since the time saved, as Time Tracking predicts it:
+	 * by a fifth of the rate on a Leagues world.
 	 */
-	static Reading read(Patch patch, Function<String, String> saved, long now)
+	static Reading read(Patch patch, Function<String, String> saved, long now, boolean leagues)
 	{
 		String stored = saved.apply(patch.getRegion() + "." + patch.getVarbit());
 		if (stored == null)
@@ -259,11 +260,12 @@ final class Farming
 		}
 		int stage = row.stage + row.step * (value - row.from);
 		long done = 0;
-		if (row.tickRate > 0)
+		int rate = leagues ? row.tickRate / 5 : row.tickRate;
+		if (rate > 0)
 		{
-			long offset = tickOffset(saved, row.tickRate);
-			long tickTime = tickTime(row.tickRate, 0, time, offset);
-			done = tickTime(row.tickRate, row.stages - 1 - stage, tickTime, offset);
+			long offset = tickOffset(saved, rate);
+			long tickTime = tickTime(rate, 0, time, offset);
+			done = tickTime(rate, row.stages - 1 - stage, tickTime, offset);
 		}
 		Status status;
 		switch (row.state)
@@ -315,12 +317,12 @@ final class Farming
 	}
 
 	/** A site's patches now, those Time Tracking knows. */
-	static List<Reading> readings(Site site, Function<String, String> saved, long now)
+	static List<Reading> readings(Site site, Function<String, String> saved, long now, boolean leagues)
 	{
 		List<Reading> out = new ArrayList<>();
 		for (Patch patch : site.getPatches())
 		{
-			Reading reading = read(patch, saved, now);
+			Reading reading = read(patch, saved, now, leagues);
 			if (reading != null)
 			{
 				out.add(reading);

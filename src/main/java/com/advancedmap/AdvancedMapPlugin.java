@@ -32,6 +32,7 @@ import net.runelite.api.MenuAction;
 import net.runelite.api.MenuEntry;
 import net.runelite.api.Player;
 import net.runelite.api.WorldEntity;
+import net.runelite.api.WorldType;
 import net.runelite.api.WorldView;
 import net.runelite.api.coords.LocalPoint;
 import net.runelite.api.coords.WorldPoint;
@@ -696,9 +697,12 @@ public class AdvancedMapPlugin extends Plugin
 		Map<Farming.Site, List<Farming.Reading>> out = new java.util.HashMap<>();
 		java.util.function.Function<String, String> saved = key ->
 			configManager.getRSProfileConfiguration(Farming.GROUP, key);
+		// a Leagues world, as Time Tracking tells one: crops grow five times as fast there
+		java.util.Set<WorldType> world = client.getWorldType();
+		boolean leagues = world.contains(WorldType.SEASONAL) && !world.contains(WorldType.DEADMAN);
 		for (Farming.Site site : Farming.sites())
 		{
-			out.put(site, Farming.readings(site, saved, now));
+			out.put(site, Farming.readings(site, saved, now, leagues));
 		}
 		return out;
 	}
