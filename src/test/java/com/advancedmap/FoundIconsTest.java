@@ -256,6 +256,24 @@ public class FoundIconsTest
 	}
 
 	@Test
+	public void aChestNotReadYetSaysNeitherBuiltNorNot()
+	{
+		// logged in, the chest's variable not read yet: its region's icons were found a moment ago
+		MapSpot chest = FoundIcons.find(region(new int[]{CHARRED_ISLAND, 30, 30}), SOURCE,
+			Collections.singletonList(bankIcon(30, 30))).get(0);
+		Progress unread = new Progress(true, new int[Skill.values().length], new EnumMap<>(Quest.class),
+			Collections.emptyMap(), Collections.emptyMap(), Collections.emptyMap());
+		assertEquals(MapIcons.Look.NORMAL, MapIcons.look(chest, MapPainterTest.settings(RoutingPlugin.NONE), unread));
+		List<String> texts = MapIcons.info(chest, unread, false, FloorNumbers.GROUND_IS_FIRST).stream()
+			.map(MapIcons.Line::getText).collect(Collectors.toList());
+		assertFalse("not known yet, so not said", texts.contains("You have not built it yet"));
+		assertFalse(texts.contains("You have built it"));
+		assertFalse(texts.contains("Log in to see whether you have built it"));
+		assertTrue("what it needs is said as before", texts.contains("Needs 70 Construction (you have 0)"));
+		assertTrue(texts.contains("  4 ironwood planks"));
+	}
+
+	@Test
 	public void anEventChestShowsOnlyWhileItIsABank()
 	{
 		List<MapSpot> found = FoundIcons.find(region(new int[]{600, 20, 17}), SOURCE, Collections.emptyList());

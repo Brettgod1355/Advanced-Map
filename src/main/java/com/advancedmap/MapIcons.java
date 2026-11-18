@@ -836,18 +836,20 @@ final class MapIcons
 	{
 		Unlockable unlockable = spot.getUnlockable();
 		lines.add(new Line(unlockable.note, QUIET));
+		int value = progress.value(spot.getUnlock().getVariable());
 		if (!progress.isLoggedIn())
 		{
 			lines.add(new Line(unlockable.built ? "Log in to see whether you have built it"
 				: "Log in to see whether it is open to you", QUIET));
 		}
-		else if (spot.getUnlock().isOpen(progress.value(spot.getUnlock().getVariable())))
+		else if (spot.getUnlock().isOpen(value))
 		{
 			lines.add(new Line(unlockable.built ? "You have built it" : "Open to you", GOOD));
 			return;
 		}
-		else
+		else if (value >= 0)
 		{
+			// nothing is said before the player's value is read, as the icon is not grayed before it either
 			lines.add(new Line(unlockable.built ? "You have not built it yet" : "Not open to you yet", BAD));
 		}
 		if (unlockable.construction > 0)
