@@ -214,6 +214,20 @@ public class MapPinsTest
 		assertEquals(0, AdvancedMapPlugin.apart(varrock, varrock));
 	}
 
+	@Test
+	public void aKeyLastSeenDownLongAgoIsNoLongerDown()
+	{
+		// the key held as the game loses the keyboard to another program is let go there, and its release is never
+		// heard: the next press in the map's window was dropped as a repeat of that old one
+		long now = 1_000_000L;
+		// never pressed, or let go
+		assertFalse(AdvancedMapPlugin.stillDown(0, now));
+		// held: a repeat at the slowest rate a system offers is not a new press
+		assertTrue(AdvancedMapPlugin.stillDown(now - 1800, now));
+		// not seen down for three seconds: it was let go somewhere else
+		assertFalse(AdvancedMapPlugin.stillDown(now - 3000, now));
+	}
+
 	private static Rectangle centered(WorldPoint spot, BufferedImage picture, MapViewport.View view)
 	{
 		MapPins pins = new MapPins();

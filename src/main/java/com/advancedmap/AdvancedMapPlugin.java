@@ -321,7 +321,7 @@ public class AdvancedMapPlugin extends Plugin
 			@Override
 			public void hotkeyPressed()
 			{
-				targetDown = true;
+				targetDown = System.currentTimeMillis();
 				clientThread.invokeLater(() ->
 				{
 					List<MapPins.Pin> spots = targets();
@@ -335,17 +335,22 @@ public class AdvancedMapPlugin extends Plugin
 			@Override
 			public void hotkeyReleased()
 			{
-				targetDown = false;
+				targetDown = 0;
 			}
 
 			@Override
 			public void focusLost()
 			{
 				// the game lost the keyboard, often to the map's own window the key just opened: the key is still
-				// down there, and its repeats in the window are not a second press
-				boolean down = targetDown;
+				// down there, and its repeats in the window are not a second press. Counted from now, and only for
+				// a key this let go of: where the keyboard went is not told, and a key let go in another program
+				// is never heard of again
+				long was = targetDown;
 				super.focusLost();
-				targetDown = down;
+				if (targetDown != was)
+				{
+					targetDown = System.currentTimeMillis();
+				}
 			}
 		};
 		// a tab in the sidebar: a button with no panel would go in the client's title bar instead
@@ -895,8 +900,19 @@ public class AdvancedMapPlugin extends Plugin
 		return jumps && !markerClass.startsWith("net.runelite.client.plugins.party.");
 	}
 
-	/** The clue and quest key is down, as far as its presses and releases tell. Swing thread. */
-	private boolean targetDown;
+	/**
+	 * When the clue and quest key was last seen down (its press, a repeat in the map's window, the game losing the
+	 * keyboard with it down), 0 once let go. Swing thread.
+	 */
+	private long targetDown;
+	/** Longer than any system waits between a held key's repeats; a release that went to another program is past. */
+	private static final long HELD_MILLIS = 3000;
+
+	/** Whether a key last seen down at {@code downAt} (0: let go) still counts as down at {@code now}. */
+	static boolean stillDown(long downAt, long now)
+	{
+		return now - downAt < HELD_MILLIS;
+	}
 
 	/**
 	 * A key of the map's own window, which RuneLite's key listeners do not hear, for the clue and quest key; null
@@ -910,20 +926,25 @@ public class AdvancedMapPlugin extends Plugin
 		{
 			return;
 		}
+		long now = System.currentTimeMillis();
 		if (e == null)
 		{
-			targetDown = false;
+			targetDown = 0;
 			key.focusLost();
 		}
 		else if (e.getID() != KeyEvent.KEY_PRESSED)
 		{
 			if (config.targetKey().matches(e))
 			{
-				targetDown = false;
+				targetDown = 0;
 			}
 			key.keyReleased(e);
 		}
-		else if (!targetDown)
+		else if (stillDown(targetDown, now))
+		{
+			targetDown = now;
+		}
+		else
 		{
 			key.keyPressed(e);
 		}
