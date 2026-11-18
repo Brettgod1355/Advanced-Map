@@ -131,7 +131,7 @@ class MapOverlay extends Overlay
 			clock.painted(touches, changes, now);
 			painted = map;
 		}
-		java.awt.Point mark = plugin.takePictureMark();
+		var mark = plugin.takePictureMark();
 		if (mark != null)
 		{
 			plugin.copyPicture(painter.picture(g, plugin.viewport().view(map.width, map.height), plugin.area(),

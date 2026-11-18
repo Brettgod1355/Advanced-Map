@@ -942,23 +942,52 @@ public class MapPainterTest
 			new Rectangle(0, 0, view.width, view.height)));
 	}
 
+	private static boolean isRing(BufferedImage picture, int x, int y)
+	{
+		java.awt.Color at = new java.awt.Color(picture.getRGB(x, y));
+		return at.getRed() > 200 && at.getGreen() < 120 && at.getBlue() < 120;
+	}
+
+	@Test
+	public void aReportsRingIsOnTheTileWhereverTheViewHasIt()
+	{
+		// a tile right-clicked at 600, 300, and the view moved under the open menu before "Report a problem here" was
+		// chosen (the map following a runner four tiles east, the wheel turned): the ring stayed at 600, 300, round
+		// another tile than the one the report names
+		MapPainter painter = blankPainter(new MapIcons());
+		Graphics2D like = new BufferedImage(1, 1, BufferedImage.TYPE_INT_RGB).createGraphics();
+		WorldPoint tile = new WorldPoint(3272, 3218, 0);
+		BufferedImage moved = painter.picture(like, new MapViewport.View(3276.5, 3218.5, 8, 1200, 600), MapArea.SURFACE,
+			0, null, false, settings(RoutingPlugin.NONE), Progress.NONE, tile);
+		assertTrue("round the tile, now at 568, 300", isRing(moved, 568 + 14, 300));
+		assertFalse("not where it was right-clicked", isRing(moved, 600 + 14, 300));
+		// the view has left the tile behind: the ring is whole, at the edge toward it, where a pin kept at the edge
+		// is drawn (another plugin's arrow to a spot off the screen is reported there)
+		BufferedImage left = painter.picture(like, new MapViewport.View(3400.5, 3218.5, 8, 1200, 600), MapArea.SURFACE,
+			0, null, false, settings(RoutingPlugin.NONE), Progress.NONE, tile);
+		like.dispose();
+		assertTrue("its right side", isRing(left, 28, 300));
+		assertTrue("its top", isRing(left, 14, 286));
+		assertTrue("its bottom", isRing(left, 14, 314));
+	}
+
 	@Test
 	public void aReportsPictureIsTheMapWithTheSpotRingedAndNothingUnderTheMouse()
 	{
-		// what a report puts on the clipboard: the view's size, a red ring where the spot was right-clicked
+		// what a report puts on the clipboard: the view's size, a red ring round the tile reported
 		MapPainter painter = blankPainter(new MapIcons());
 		MapViewport.View view = new MapViewport.View(3222, 3218, 4, 400, 300);
 		Graphics2D like = new BufferedImage(1, 1, BufferedImage.TYPE_INT_RGB).createGraphics();
 		BufferedImage picture = painter.picture(like, view, MapArea.SURFACE, 0, null, false, settings(RoutingPlugin.NONE),
-			Progress.NONE, new java.awt.Point(200, 150));
+			Progress.NONE, new WorldPoint(3221, 3218, 0));
 		like.dispose();
 		assertEquals(400, picture.getWidth());
 		assertEquals(300, picture.getHeight());
-		// the ring's right-hand side, 14 pixels out from the spot: red
-		java.awt.Color ring = new java.awt.Color(picture.getRGB(214, 150));
+		// the ring's right-hand side, 14 pixels out from the tile's middle at 198, 148: red
+		java.awt.Color ring = new java.awt.Color(picture.getRGB(212, 148));
 		assertTrue(ring.toString(), ring.getRed() > 200 && ring.getGreen() < 120 && ring.getBlue() < 120);
 		// and the spot itself is left as the map has it
-		java.awt.Color spot = new java.awt.Color(picture.getRGB(200, 150));
+		java.awt.Color spot = new java.awt.Color(picture.getRGB(198, 148));
 		assertTrue(spot.toString(), !(spot.getRed() > 200 && spot.getGreen() < 120));
 	}
 }

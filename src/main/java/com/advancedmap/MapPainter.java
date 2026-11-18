@@ -456,12 +456,13 @@ final class MapPainter
 	 * opened (or null).
 	 */
 	/**
-	 * The map as it is on screen, for a report: no menu, no box under the mouse, and the spot reported ({@code mark},
-	 * where it was right-clicked) ringed. Only what the map draws, so nothing of the game (chat, names) is in it. On
-	 * the thread that paints the map, as the map's own paint is.
+	 * The map as it is on screen, for a report: no menu, no box under the mouse, and the tile reported ({@code mark})
+	 * ringed where this view has it, which is not where it was right-clicked once the view has moved under the open
+	 * menu. Only what the map draws, so nothing of the game (chat, names) is in it. On the thread that paints the map,
+	 * as the map's own paint is.
 	 */
 	BufferedImage picture(Graphics2D like, MapViewport.View view, MapArea area, int plane, WorldPoint player,
-		boolean window, MapSettings settings, Progress progress, Point mark)
+		boolean window, MapSettings settings, Progress progress, WorldPoint mark)
 	{
 		BufferedImage picture = new BufferedImage(Math.max(1, view.width), Math.max(1, view.height),
 			BufferedImage.TYPE_INT_RGB);
@@ -473,13 +474,19 @@ final class MapPainter
 			paint(g, view, area, plane, player, null, window, settings, progress, null);
 			if (mark != null)
 			{
+				// the ring is kept whole inside the picture: a tile the view has left is ringed at the edge toward it,
+				// where another plugin's arrow to a spot off the screen is kept, and reported
+				int x = (int) Math.round(Math.max(MARK, Math.min(view.width - MARK, view.screenX(mark.getX() + 0.5))))
+					- MARK;
+				int y = (int) Math.round(Math.max(MARK, Math.min(view.height - MARK, view.screenY(mark.getY() + 0.5))))
+					- MARK;
 				g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 				g.setStroke(new BasicStroke(5));
 				g.setColor(new Color(0, 0, 0, 160));
-				g.drawOval(mark.x - MARK, mark.y - MARK, MARK * 2, MARK * 2);
+				g.drawOval(x, y, MARK * 2, MARK * 2);
 				g.setStroke(new BasicStroke(2.5f));
 				g.setColor(new Color(255, 70, 70));
-				g.drawOval(mark.x - MARK, mark.y - MARK, MARK * 2, MARK * 2);
+				g.drawOval(x, y, MARK * 2, MARK * 2);
 			}
 		}
 		finally

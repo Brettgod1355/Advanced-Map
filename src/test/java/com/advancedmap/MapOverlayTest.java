@@ -100,7 +100,7 @@ public class MapOverlayTest
 		}
 
 		@Override
-		java.awt.Point takePictureMark()
+		WorldPoint takePictureMark()
 		{
 			return null;
 		}

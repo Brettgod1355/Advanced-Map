@@ -1708,12 +1708,12 @@ public class AdvancedMapPlugin extends Plugin
 		return selection;
 	}
 
-	/** Where a reported spot was right-clicked, until the next paint takes the map's picture for the report. */
-	private final java.util.concurrent.atomic.AtomicReference<java.awt.Point> pictureMark =
+	/** The tile a report is about, until the next paint takes the map's picture for the report. */
+	private final java.util.concurrent.atomic.AtomicReference<WorldPoint> pictureMark =
 		new java.util.concurrent.atomic.AtomicReference<>();
 
-	/** For the painting thread: the spot to ring in a picture for a report, once; null when none is wanted. */
-	java.awt.Point takePictureMark()
+	/** For the painting thread: the tile to ring in a picture for a report, once; null when none is wanted. */
+	WorldPoint takePictureMark()
 	{
 		return pictureMark.getAndSet(null);
 	}
@@ -1892,9 +1892,9 @@ public class AdvancedMapPlugin extends Plugin
 				// "near" only a place that is near: with none within reach, or before the names have loaded, the tile alone
 				String spotText = MapPainter.spotText(on, progress, settings.getFloorNumbers(),
 					SearchSpots.placeName(at, labelsNow()));
-				// a picture of the map, ringed where it was right-clicked, taken by the next paint (the menu is gone by
-				// then) and put on the clipboard: the issue says to paste it
-				pictureMark.set(new java.awt.Point(on.getX(), on.getY()));
+				// a picture of the map with that tile ringed, taken by the next paint (the menu is gone by then) and
+				// put on the clipboard: the issue says to paste it
+				pictureMark.set(at);
 				touched();
 				LinkBrowser.browse(reportUrl(spotText));
 				break;
