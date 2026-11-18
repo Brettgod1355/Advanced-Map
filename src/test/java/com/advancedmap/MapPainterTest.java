@@ -639,6 +639,77 @@ public class MapPainterTest
 		assertTrue("the marker box is drawn over what a hover draws: " + plain, plain <= 12);
 	}
 
+	/** How many pixels of an area differ plainly (by more than 24 on a channel), all of them or the lines' yellow only. */
+	private static int plainDifferences(BufferedImage a, BufferedImage b, Rectangle where, boolean linesOnly)
+	{
+		int count = 0;
+		for (int y = where.y; y < where.y + where.height; y++)
+		{
+			for (int x = where.x; x < where.x + where.width; x++)
+			{
+				Color before = new Color(a.getRGB(x, y));
+				Color after = new Color(b.getRGB(x, y));
+				boolean differs = Math.abs(before.getRed() - after.getRed()) > 24
+					|| Math.abs(before.getGreen() - after.getGreen()) > 24
+					|| Math.abs(before.getBlue() - after.getBlue()) > 24;
+				boolean line = after.getRed() > 200 && after.getGreen() > 150 && after.getBlue() < 120;
+				count += differs && (line || !linesOnly) ? 1 : 0;
+			}
+		}
+		return count;
+	}
+
+	/**
+	 * A hovered transport's dashed lines are drawn where a click's are, with the map's other lines: they were drawn
+	 * last, across the top row's buttons and the search box every time, and through the text of an open list or page.
+	 */
+	@Test
+	public void aHoveredTransportsLinesGoUnderTheButtonsAndTheOpenMenu() throws InterruptedException
+	{
+		Transports.load();
+		MapIcons icons = new MapIcons();
+		// the Wilderness obelisk furthest south (level 13, at 3156, 3620): its lines fan out north to the other five
+		MapSpot obelisk = null;
+		for (MapIcons.Shown shown : icons.visible(new MapViewport.View(3156, 3660, 4, 800, 600), MapArea.SURFACE, 0,
+			settings(RoutingPlugin.NONE), Progress.NONE))
+		{
+			if (obelisk == null && shown.getSpot().getTeleport() != null && !Transports.from(shown.getSpot()).isEmpty())
+			{
+				obelisk = shown.getSpot();
+			}
+		}
+		Map<MapPainter.Button, Rectangle> buttons = MapPainter.buttons(800, 600, true);
+
+		// the menu open, the obelisk below its list: no line crosses the list
+		MapViewport.View left = new MapViewport.View(obelisk.getX() + 75, 3660, 4, 800, 600);
+		java.awt.Point on = new java.awt.Point((int) Math.round(left.screenX(obelisk.getX() + 0.5)),
+			(int) Math.round(left.screenY(obelisk.getY() + 0.5)));
+		MapMenu menu = new MapMenu(() -> "", () -> new MapMenu.Build(1, 0, false, false, 0));
+		menu.setOpen(true);
+		MapPainter withMenu = blankPainter(icons);
+		withMenu.setInfoOnHover(true);
+		withMenu.setMenu(menu);
+		Rectangle list = menu.layout(buttons, 800, 600).getMenu();
+		assertTrue("the obelisk is under the menu's list", on.y > list.y + list.height && on.x < list.x + list.width);
+		BufferedImage away = restOn(withMenu, left, new java.awt.Point(on.x + 150, on.y + 100));
+		assertEquals("the menu's list is as it was", 0, plainDifferences(away, restOn(withMenu, left, on), list, false));
+
+		// the menu closed, the obelisk in the middle: the lines pass under the top row. A button's fill lets the map
+		// show through, a click's line too, so only a line in its own color counts as drawn over it
+		MapViewport.View middle = new MapViewport.View(obelisk.getX(), 3660, 4, 800, 600);
+		on = new java.awt.Point((int) Math.round(middle.screenX(obelisk.getX() + 0.5)),
+			(int) Math.round(middle.screenY(obelisk.getY() + 0.5)));
+		MapPainter painter = blankPainter(icons);
+		painter.setInfoOnHover(true);
+		away = restOn(painter, middle, new java.awt.Point(on.x + 150, on.y + 100));
+		BufferedImage resting = restOn(painter, middle, on);
+		assertTrue("the lines are drawn", plainDifferences(away, resting, new Rectangle(0, 60, 800, 300), true) > 100);
+		assertEquals("none over the Icons button", 0,
+			plainDifferences(away, resting, buttons.get(MapPainter.Button.ICONS), true));
+		assertEquals("none over the search box", 0,
+			plainDifferences(away, resting, MapSearch.layout(buttons, 800, 0).getBox(), true));
+	}
+
 	@Test
 	public void theArrowToThePlayerStopsShortOfTheMapsButtons()
 	{

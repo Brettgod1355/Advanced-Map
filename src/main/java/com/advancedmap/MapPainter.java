@@ -205,9 +205,10 @@ final class MapPainter
 	/** Set while a frame draws a dungeon preview; without one, its pictures are no longer wanted. */
 	private boolean previewShown;
 	private final DungeonPreview preview;
-	/** The icon or pin the mouse rests on (a {@link MapSpot} or a {@link MapPins.Pin}), and since when. */
+	/** The icon or pin the mouse rests on (a {@link MapSpot} or a {@link MapPins.Pin}), since when, and where it is. */
 	private Object hovered;
 	private long hoveredSince;
+	private Rectangle hoveredAt;
 
 	void setMenu(MapMenu menu)
 	{
@@ -545,6 +546,14 @@ final class MapPainter
 			drawLayer(g, view, layer);
 		}
 		List<MapPins.Shown> pinsShown = pins.visible(view, area, plane, settings.getIconScale(), window);
+		Object rested = rested(view, window, mouse, settings, selection, shown, pinsShown);
+		if (rested instanceof MapSpot)
+		{
+			// a transport's lines to where it goes, where a click's are: under the buttons, the lists and the boxes
+			MapSpot spot = (MapSpot) rested;
+			drawLayer(g, view, Transports.layer(new WorldPoint(spot.getX(), spot.getY(), spot.getPlane()),
+				Transports.from(spot)));
+		}
 		SpawnMarks.Shown spawn = spawnAt(view, window, mouse, settings, selection, shown, pinsShown, spawns);
 		if (spawn != null)
 		{
@@ -605,7 +614,7 @@ final class MapPainter
 			Rectangle button = buttons(view.width, view.height, window).get(Button.FILTERS);
 			filters.draw(g, MapFilters.layout(button, view.height), filters.entries(progress), settings, icons, mouse);
 		}
-		// the marker box is drawn last but for the menu's page: nothing a hover draws (a transport's lines) crosses it
+		// the marker box is drawn last but for the menu's page: nothing a hover draws (its box, its list) covers it
 		boolean box = editor.isOpen();
 		if (box && menuOpen)
 		{
@@ -624,7 +633,10 @@ final class MapPainter
 				mouse);
 		}
 		previewShown = false;
-		drawHovered(g, view, area, window, mouse, settings, progress, selection, shown, pinsShown, farms);
+		if (rested != null)
+		{
+			drawHovered(g, view, window, rested, settings, progress, shown, farms);
+		}
 		if (spawn != null)
 		{
 			SpawnMarks.Mark mark = spawn.getMark();
@@ -1094,16 +1106,14 @@ final class MapPainter
 	}
 
 	/**
-	 * The info box of the icon or pin the mouse has rested on for {@link #HOVER_NANOS}, unless a click already opened
-	 * it, a menu is open, a mouse button is held, or the mouse is on a button or panel; for a dungeon's entrance, the
-	 * dungeon's preview. It goes when the mouse moves off; a click keeps it (as the selection).
+	 * The icon or pin the mouse has rested on for {@link #HOVER_NANOS}, or null: also when a click already opened it,
+	 * a menu is open, a mouse button is held, or the mouse is on a button or panel. Asked once a frame, before the
+	 * map's lines are drawn, a hovered transport's among them.
 	 */
-	private void drawHovered(Graphics2D g, MapViewport.View view, MapArea area, boolean window, Point mouse,
-		MapSettings settings, Progress progress, Selection selection, List<MapIcons.Shown> shown,
-		List<MapPins.Shown> pinsShown, Map<Farming.Site, List<Farming.Reading>> farms)
+	private Object rested(MapViewport.View view, boolean window, Point mouse, MapSettings settings,
+		Selection selection, List<MapIcons.Shown> shown, List<MapPins.Shown> pinsShown)
 	{
 		Object target = null;
-		Rectangle at = null;
 		if (infoOnHover && mouse != null && !dragging && (selection == null || !selection.isMenu())
 			&& !onPanel(mouse, view, window, settings))
 		{
@@ -1112,14 +1122,14 @@ final class MapPainter
 				if (pinsShown.get(i).getBounds().contains(mouse))
 				{
 					target = pinsShown.get(i).getPin();
-					at = pinsShown.get(i).getBounds();
+					hoveredAt = pinsShown.get(i).getBounds();
 				}
 			}
 			MapIcons.Shown icon = target == null ? MapIcons.at(shown, mouse.x, mouse.y) : null;
 			if (icon != null)
 			{
 				target = icon.getSpot();
-				at = icon.getBounds();
+				hoveredAt = icon.getBounds();
 			}
 		}
 		long now = System.nanoTime();
@@ -1127,12 +1137,20 @@ final class MapPainter
 		{
 			hovered = target;
 			hoveredSince = now;
-			return;
+			return null;
 		}
-		if (now - hoveredSince < HOVER_NANOS)
-		{
-			return;
-		}
+		return now - hoveredSince < HOVER_NANOS || selection != null && target.equals(selection.getSpot())
+			? null : target;
+	}
+
+	/**
+	 * The info box of what the mouse {@link #rested} on; for a dungeon's entrance, the dungeon's preview. It goes when
+	 * the mouse moves off; a click keeps it (as the selection).
+	 */
+	private void drawHovered(Graphics2D g, MapViewport.View view, boolean window, Object target, MapSettings settings,
+		Progress progress, List<MapIcons.Shown> shown, Map<Farming.Site, List<Farming.Reading>> farms)
+	{
+		Rectangle at = hoveredAt;
 		if (target instanceof MapPins.Pin)
 		{
 			MapPins.Pin pin = (MapPins.Pin) target;
@@ -1144,17 +1162,9 @@ final class MapPainter
 			return;
 		}
 		MapSpot spot = (MapSpot) target;
-		if (selection != null && spot.equals(selection.getSpot()))
-		{
-			return;
-		}
-		// a transport's lines to where it goes, as a click shows them, under its box; its list is drawn last, below
+		// a transport's list of where it goes is drawn last, below
 		List<Transports.Destination> destinations = Transports.from(spot);
 		WorldPoint from = new WorldPoint(spot.getX(), spot.getY(), spot.getPlane());
-		if (!destinations.isEmpty())
-		{
-			drawLayer(g, view, Transports.layer(from, destinations));
-		}
 		WorldPoint to = links.apply(spot);
 		if (to != null)
 		{
