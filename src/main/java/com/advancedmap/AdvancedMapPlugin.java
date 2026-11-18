@@ -302,7 +302,7 @@ public class AdvancedMapPlugin extends Plugin
 		painter.setPlayerArrow(config.playerArrow());
 		painter.setToPrepare(this::leftToPrepare);
 		painter.setLinks(this::leadsTo);
-		overlay = new MapOverlay(client, this, painter);
+		overlay = new MapOverlay(client::getCanvasWidth, client::getCanvasHeight, this, painter);
 		gameBox = new GameBox(config.gameBounds(), config.gameMaximized());
 		painter.setGameMaximized(gameBox.isMaximized());
 		input = new MapInput(this, client::getCanvasWidth, client::getCanvasHeight,

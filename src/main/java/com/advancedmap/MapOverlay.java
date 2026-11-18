@@ -9,7 +9,7 @@ import java.awt.Dimension;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
-import net.runelite.api.Client;
+import java.util.function.IntSupplier;
 import net.runelite.client.ui.overlay.Overlay;
 import net.runelite.client.ui.overlay.OverlayLayer;
 import net.runelite.client.ui.overlay.OverlayPosition;
@@ -17,8 +17,8 @@ import net.runelite.client.ui.overlay.OverlayPosition;
 /**
  * The map over the game view, in its box ({@link GameBox}: moved and sized by its frame, or maximized over the whole
  * view), while it is open there rather than in its own window. The map is drawn into a picture that each of the
- * game's frames copies: drawn again when {@link RedrawClock} says (at once after input or an arrival, a steady rate
- * while the pointer moves, else a slow heartbeat)
+ * game's frames copies: drawn again when the view changes size or {@link RedrawClock} says (at once after input or an
+ * arrival, a steady rate while the pointer moves, else a slow heartbeat)
  * (as the pop-out window is), not for every one of the game's hundreds of frames a second.
  */
 class MapOverlay extends Overlay
@@ -26,17 +26,20 @@ class MapOverlay extends Overlay
 	/** How often the map is drawn again while nothing is done to it: regions drawn meanwhile, the player moving. */
 	private final RedrawClock clock = new RedrawClock();
 
-	private final Client client;
+	private final IntSupplier viewWidth;
+	private final IntSupplier viewHeight;
 	private final AdvancedMapPlugin plugin;
 	private final MapPainter painter;
 	private BufferedImage frame;
+	/** Where the map was when the picture was last painted: a view of another size is painted at once. */
+	private Rectangle painted;
 
-
-	MapOverlay(Client client, AdvancedMapPlugin plugin, MapPainter painter)
+	MapOverlay(IntSupplier viewWidth, IntSupplier viewHeight, AdvancedMapPlugin plugin, MapPainter painter)
 	{
 		// the plugin this overlay is: RuneLite opens the plugin's settings page for it (the menu's Settings entry)
 		super(plugin);
-		this.client = client;
+		this.viewWidth = viewWidth;
+		this.viewHeight = viewHeight;
 		this.plugin = plugin;
 		this.painter = painter;
 		setPosition(OverlayPosition.DYNAMIC);
@@ -87,8 +90,8 @@ class MapOverlay extends Overlay
 			frame = null;
 			return null;
 		}
-		int width = client.getCanvasWidth();
-		int height = client.getCanvasHeight();
+		int width = viewWidth.getAsInt();
+		int height = viewHeight.getAsInt();
 		if (width <= 0 || height <= 0)
 		{
 			return null;
@@ -104,7 +107,7 @@ class MapOverlay extends Overlay
 		int touches = plugin.touches();
 		int changes = plugin.changes();
 		Dimension bigger = frameSize(frame, map.width, map.height);
-		if (bigger != null || clock.due(touches, changes, mouse, now))
+		if (bigger != null || !map.equals(painted) || clock.due(touches, changes, mouse, now))
 		{
 			if (bigger != null)
 			{
@@ -126,6 +129,7 @@ class MapOverlay extends Overlay
 				into.dispose();
 			}
 			clock.painted(touches, changes, now);
+			painted = map;
 		}
 		java.awt.Point mark = plugin.takePictureMark();
 		if (mark != null)

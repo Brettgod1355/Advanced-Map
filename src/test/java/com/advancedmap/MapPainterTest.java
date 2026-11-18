@@ -423,7 +423,7 @@ public class MapPainterTest
 	}
 
 	/** A painter over a world with no regions drawn, its pictures made on the calling thread. */
-	private static MapPainter blankPainter(MapIcons icons)
+	static MapPainter blankPainter(MapIcons icons)
 	{
 		com.advancedmap.cache.MapSource none = new NoSource();
 		java.util.concurrent.ExecutorService direct = new java.util.concurrent.AbstractExecutorService()
