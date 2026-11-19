@@ -671,8 +671,8 @@ public class MapPainterTest
 	}
 
 	/**
-	 * Nor over the menu's open page, the open Filters list or what the search lists under its box. On a narrow map
-	 * all three reach the top right corner, and a hover's list covered the page being read (What's new, popped up
+	 * Nor over the open menu and its page, the open Filters list or what the search lists under its box. On a narrow
+	 * map all of them reach the top right corner, and a hover's list covered the page being read (What's new, popped up
 	 * after an update), the Filters' switches and search box, or the notes at the end of the first results. On a map
 	 * wide enough the list is still drawn, beside them.
 	 */
@@ -680,10 +680,10 @@ public class MapPainterTest
 	public void aHoversListIsNotDrawnOverTheOpenMenuPageOrTheFiltersList() throws InterruptedException
 	{
 		Transports.load();
-		// {the map's width, 0 with What's new open, 1 with the Filters list, 2 with search results, 1 when the list has
-		// room beside it}
+		// {the map's width, 0 with What's new open, 1 with the Filters list, 2 with search results, 3 with the menu
+		// and no page (its list reaches the corner only in a window under 456 wide), 1 when the list has room beside it}
 		for (int[] each : new int[][]{{765, 0, 0}, {1125, 0, 0}, {1126, 0, 1}, {508, 1, 0}, {653, 1, 0}, {654, 1, 1},
-			{508, 2, 0}, {834, 2, 0}, {835, 2, 1}})
+			{508, 2, 0}, {834, 2, 0}, {835, 2, 1}, {455, 3, 0}, {456, 3, 1}})
 		{
 			int width = each[0];
 			MapIcons icons = new MapIcons();
@@ -714,14 +714,21 @@ public class MapPainterTest
 			else
 			{
 				MapMenu menu = new MapMenu(() -> "saved", () -> new MapMenu.Build(1, 0, false, false, 0));
-				menu.popUp(MapMenu.Page.WHATS_NEW);
+				if (each[1] == 3)
+				{
+					menu.setOpen(true);
+				}
+				else
+				{
+					menu.popUp(MapMenu.Page.WHATS_NEW);
+				}
 				painter.setMenu(menu);
 			}
 			// where the list goes: its title and first rows, well above the carpet's own box and lines
 			Rectangle list = new Rectangle(width - 248, 42, 240, 90);
 			int drawn = differences(restOn(painter, view, new java.awt.Point(on.x, on.y + 100)),
 				restOn(painter, view, on), list);
-			String where = width + " wide, " + new String[]{"What's new", "Filters", "search results"}[each[1]]
+			String where = width + " wide, " + new String[]{"What's new", "Filters", "search results", "the menu alone"}[each[1]]
 				+ " open: " + drawn;
 			if (each[2] == 1)
 			{
