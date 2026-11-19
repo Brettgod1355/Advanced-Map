@@ -89,5 +89,7 @@ public class SailingDocksTest
 		assertNull(SailingDocks.near(1200, 1200));
 		SailingDocks.place(Collections.emptyList());
 		assertNull(SailingDocks.near(3051, 3193));
+		// Witchaven's icon, within reach of Ardougne's own tile: no dock is named while no label is read
+		assertNull(SailingDocks.near(2747, 3304));
 	}
 }

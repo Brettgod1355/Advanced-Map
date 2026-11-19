@@ -64,7 +64,8 @@ final class SailingDocks
 		List<Placed> out = new ArrayList<>();
 		for (Dock dock : DOCKS)
 		{
-			if (dock.x > 0)
+			// none while no label is read: its tile alone would give a dock to every icon within reach
+			if (dock.x > 0 && !labels.isEmpty())
 			{
 				out.add(new Placed(dock, dock.x, dock.y));
 			}
