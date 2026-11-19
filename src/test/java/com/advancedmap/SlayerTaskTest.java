@@ -83,6 +83,11 @@ public class SlayerTaskTest
 		assertFalse(trolls.contains("Giant Rock Crab"));
 		assertFalse(trolls.contains("Rock lobster"));
 		assertTrue(names("Crabs").contains("Rock Crab"));
+		// the giant bats of the Brine Rat Cavern have "Rat" in the name of their place only: bats, not rats
+		List<String> rats = names("Rats");
+		assertFalse(rats.contains("Giant bat (Brine Rat Cavern)"));
+		assertTrue(rats.contains("Brine rat"));
+		assertTrue(names("Bats").contains("Giant bat (Brine Rat Cavern)"));
 		// an entry with a dash is never a word to look for
 		assertFalse(names("Cave kraken").stream().anyMatch(name -> name.startsWith("Armoured")));
 	}
