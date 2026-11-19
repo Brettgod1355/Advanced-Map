@@ -22,7 +22,7 @@ public class MapMenuTest
 
 	private static MapMenu.Build built()
 	{
-		return new MapMenu.Build(11716, 0, false, false, 0);
+		return new MapMenu.Build(11716, 0, false, false, 0, false);
 	}
 
 	@Test
@@ -207,9 +207,9 @@ public class MapMenuTest
 	public void theWelcomeShowsEachStageOfTheBuilding()
 	{
 		// not counted yet, building (with its bar), built: each draws, its title on top
-		MapMenu.Build[] stages = {new MapMenu.Build(-1, -1, false, false, 0), new MapMenu.Build(-1, -1, true, false, 0), new MapMenu.Build(4000, 7716, false, true, 0),
-			new MapMenu.Build(120, -1, false, false, 0),
-			new MapMenu.Build(4000, 7716, false, false, 0), new MapMenu.Build(11716, 0, false, false, 0), new MapMenu.Build(11714, 0, false, false, 2)};
+		MapMenu.Build[] stages = {new MapMenu.Build(-1, -1, false, false, 0, false), new MapMenu.Build(-1, -1, true, false, 0, false), new MapMenu.Build(4000, 7716, false, true, 0, false),
+			new MapMenu.Build(120, -1, false, false, 0, false),
+			new MapMenu.Build(4000, 7716, false, false, 0, false), new MapMenu.Build(11716, 0, false, false, 0, false), new MapMenu.Build(11714, 0, false, false, 2, false)};
 		Map<MapPainter.Button, Rectangle> buttons = MapPainter.buttons(1280, 800, false);
 		for (MapMenu.Build stage : stages)
 		{
@@ -226,6 +226,33 @@ public class MapMenuTest
 			menu.setPage(MapMenu.Page.WELCOME);
 			assertTrue(!menu.popped());
 		}
+	}
+
+	/**
+	 * While a saved map is built again (a game update, or a plugin update that draws it differently), its old floors
+	 * are still saved: the Welcome page counted them as built on top of what is left, "4,000 built of 8,000" at the
+	 * start, under the first build's heading.
+	 */
+	@Test
+	public void theWelcomeCountsARebuildByWhatIsDoneOfTheSavedMap()
+	{
+		MapMenu.Column column = new MapMenu.Column(600, new java.awt.font.FontRenderContext(null, false, false));
+		java.util.List<MapMenu.Line> again = new java.util.ArrayList<>();
+		MapMenu.status(again, new MapMenu.Build(4000, 3000, false, false, 0, true), column);
+		String text = again.stream().map(MapMenu.Line::getText).collect(java.util.stream.Collectors.joining(" "));
+		assertTrue(text, text.startsWith("Rebuilding the map: 3,000 to go"));
+		assertTrue(text, text.contains("1,000 regions and floors built again of 4,000"));
+		assertEquals(0.25, again.get(1).getBar(), 0.001);
+		// more left than saved, as when new regions came with the update: never under nothing
+		java.util.List<MapMenu.Line> more = new java.util.ArrayList<>();
+		MapMenu.status(more, new MapMenu.Build(4000, 4100, false, false, 0, true), column);
+		assertEquals(0, more.get(1).getBar(), 0.001);
+		// a first build is as it was
+		java.util.List<MapMenu.Line> first = new java.util.ArrayList<>();
+		MapMenu.status(first, new MapMenu.Build(4000, 3000, false, false, 0, false), column);
+		text = first.stream().map(MapMenu.Line::getText).collect(java.util.stream.Collectors.joining(" "));
+		assertTrue(text, text.startsWith("Building the map: 3,000 to go"));
+		assertTrue(text, text.contains("4,000 regions and floors built of 7,000"));
 	}
 
 	@Test
@@ -272,7 +299,7 @@ public class MapMenuTest
 	{
 		Map<MapPainter.Button, Rectangle> buttons = MapPainter.buttons(1280, 800, false);
 		int[] left = {500};
-		MapMenu menu = new MapMenu(() -> "saved", () -> new MapMenu.Build(1000, left[0], false, false, 0));
+		MapMenu menu = new MapMenu(() -> "saved", () -> new MapMenu.Build(1000, left[0], false, false, 0, false));
 		menu.setOpen(true);
 		menu.setPage(MapMenu.Page.HELP);
 		Graphics2D g = new BufferedImage(1280, 800, BufferedImage.TYPE_INT_ARGB).createGraphics();

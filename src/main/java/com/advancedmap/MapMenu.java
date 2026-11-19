@@ -76,6 +76,8 @@ final class MapMenu
 		boolean halted;
 		/** Floors left out because they could not be drawn; the log says why. */
 		int failed;
+		/** A map built before is being built again: what is left is still saved, from before a game or plugin update. */
+		boolean again;
 	}
 
 	enum Part
@@ -475,7 +477,7 @@ final class MapMenu
 	}
 
 	/** The Welcome page's first lines: how far the building is, with a bar while it goes on. */
-	private static void status(List<Line> out, Build build, Column column)
+	static void status(List<Line> out, Build build, Column column)
 	{
 		if (build.isUnopened())
 		{
@@ -503,11 +505,16 @@ final class MapMenu
 		}
 		else if (build.getLeft() > 0)
 		{
-			int total = build.getSaved() + build.getLeft();
-			heading(out, String.format(java.util.Locale.ROOT, "Building the map: %,d to go", build.getLeft()), column);
-			out.add(new Line("", false, (double) build.getSaved() / total));
-			paragraph(out, String.format(java.util.Locale.ROOT, "%,d regions and floors built of %,d. You can play"
-				+ " and use the map meanwhile.", build.getSaved(), total), column);
+			// built again, the floors still to do are among the saved: counted once, not on top
+			boolean again = build.isAgain();
+			int built = again ? Math.max(0, build.getSaved() - build.getLeft()) : build.getSaved();
+			int total = again ? Math.max(1, build.getSaved()) : build.getSaved() + build.getLeft();
+			heading(out, String.format(java.util.Locale.ROOT, again ? "Rebuilding the map: %,d to go"
+				: "Building the map: %,d to go", build.getLeft()), column);
+			out.add(new Line("", false, (double) built / total));
+			paragraph(out, String.format(java.util.Locale.ROOT, again ? "%,d regions and floors built again of %,d,"
+				+ " after a game or plugin update. The map you have shows meanwhile." : "%,d regions and floors built of"
+				+ " %,d. You can play and use the map meanwhile.", built, total), column);
 		}
 		else
 		{

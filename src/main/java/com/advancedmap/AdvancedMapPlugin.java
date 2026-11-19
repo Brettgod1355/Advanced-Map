@@ -1649,7 +1649,8 @@ public class AdvancedMapPlugin extends Plugin
 		MapPreparer currentPreparer = preparer;
 		return new MapMenu.Build(store == null ? -1 : store.count(),
 			currentPreparer == null ? -1 : currentPreparer.remaining(), store == null && storeFailed,
-			currentPreparer != null && currentPreparer.isHalted(), currentPreparer == null ? 0 : currentPreparer.failed());
+			currentPreparer != null && currentPreparer.isHalted(), currentPreparer == null ? 0 : currentPreparer.failed(),
+			mapBuilt && !deleted);
 	}
 
 	/** For the sidebar: how much of the map is saved on this computer. */

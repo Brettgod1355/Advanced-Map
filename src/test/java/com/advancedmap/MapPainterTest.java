@@ -713,7 +713,7 @@ public class MapPainterTest
 			}
 			else
 			{
-				MapMenu menu = new MapMenu(() -> "saved", () -> new MapMenu.Build(1, 0, false, false, 0));
+				MapMenu menu = new MapMenu(() -> "saved", () -> new MapMenu.Build(1, 0, false, false, 0, false));
 				if (each[1] == 3)
 				{
 					menu.setOpen(true);
@@ -786,7 +786,7 @@ public class MapPainterTest
 		MapViewport.View left = new MapViewport.View(obelisk.getX() + 75, 3660, 4, 800, 600);
 		java.awt.Point on = new java.awt.Point((int) Math.round(left.screenX(obelisk.getX() + 0.5)),
 			(int) Math.round(left.screenY(obelisk.getY() + 0.5)));
-		MapMenu menu = new MapMenu(() -> "", () -> new MapMenu.Build(1, 0, false, false, 0));
+		MapMenu menu = new MapMenu(() -> "", () -> new MapMenu.Build(1, 0, false, false, 0, false));
 		menu.setOpen(true);
 		MapPainter withMenu = blankPainter(icons);
 		withMenu.setInfoOnHover(true);
@@ -1241,7 +1241,7 @@ public class MapPainterTest
 		MapIcons icons = new MapIcons();
 		MapPainter plain = blankPainter(icons);
 		MapPainter withMenu = blankPainter(icons);
-		MapMenu menu = new MapMenu(() -> "saved", () -> new MapMenu.Build(1, 0, false, false, 0));
+		MapMenu menu = new MapMenu(() -> "saved", () -> new MapMenu.Build(1, 0, false, false, 0, false));
 		menu.setOpen(true);
 		menu.setPage(MapMenu.Page.HELP);
 		withMenu.setMenu(menu);
