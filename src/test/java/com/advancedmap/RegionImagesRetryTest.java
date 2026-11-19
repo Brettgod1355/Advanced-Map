@@ -32,9 +32,11 @@ public class RegionImagesRetryTest
 	private final ExecutorService executor = Executors.newFixedThreadPool(2);
 
 	@After
-	public void stop()
+	public void stop() throws InterruptedException
 	{
-		executor.shutdownNow();
+		// a save still running would be writing into the folder as the rule deletes it, and leave it behind
+		executor.shutdown();
+		assertTrue(executor.awaitTermination(10, TimeUnit.SECONDS));
 	}
 
 	private MapStore store() throws Exception
