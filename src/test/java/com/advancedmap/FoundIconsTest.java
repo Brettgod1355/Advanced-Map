@@ -23,6 +23,8 @@ import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.stream.Collectors;
 import net.runelite.api.Quest;
 import net.runelite.api.Skill;
@@ -313,6 +315,130 @@ public class FoundIconsTest
 		assertTrue("a bank now", AdvancedMapPlugin.iconPlaces(found, new Progress(true,
 			new int[Skill.values().length], new EnumMap<>(Quest.class), Collections.emptyMap(),
 			Collections.emptyMap(), vars)).get(IconGroup.BANK).contains(chest));
+	}
+
+	/** The game's map area with the farming patch icon, and the one with the transport icon. */
+	private static final int PATCH_AREA = 55;
+	private static final int TRANSPORT_AREA = 58;
+
+	/** Game data with one object in all: a farming patch, with the game's icon for one, on a tile. */
+	private static MapSource patchAt(int x, int y)
+	{
+		ObjectDefinition patch = new ObjectDefinition();
+		patch.setMapAreaId(PATCH_AREA);
+		return new MapSource()
+		{
+			@Override
+			public Region region(int regionX, int regionY)
+			{
+				if (regionX != x >> 6 || regionY != y >> 6)
+				{
+					return null;
+				}
+				Region region = new Region(regionX, regionY);
+				LocationsDefinition locations = new LocationsDefinition();
+				locations.setLocations(Collections.singletonList(new Location(1, 10, 0, new Position(x & 63, y & 63, 0))));
+				region.loadLocations(locations);
+				return region;
+			}
+
+			@Override
+			public UnderlayDefinition underlay(int id)
+			{
+				return null;
+			}
+
+			@Override
+			public OverlayDefinition overlay(int id)
+			{
+				return null;
+			}
+
+			@Override
+			public ObjectDefinition object(int id)
+			{
+				return patch;
+			}
+
+			@Override
+			public int textureColor(int textureId)
+			{
+				return 0;
+			}
+
+			@Override
+			public MapSprite mapScene(int index)
+			{
+				return null;
+			}
+
+			@Override
+			public MapSprite areaIcon(int areaId)
+			{
+				return null;
+			}
+
+			@Override
+			public int areaCategory(int areaId)
+			{
+				return areaId == PATCH_AREA ? 1101 : -1;
+			}
+
+			@Override
+			public int categoryArea(int category)
+			{
+				return category == IconGroup.TRANSPORT ? TRANSPORT_AREA : -1;
+			}
+		};
+	}
+
+	/** The tiles of the transport icons a scan puts in the region of such a patch. */
+	private static List<WorldPoint> transportIconsBeside(int patchX, int patchY)
+	{
+		MapIcons icons = new MapIcons();
+		ExecutorService unused = Executors.newSingleThreadExecutor();
+		try
+		{
+			new RegionImages(patchAt(patchX, patchY), unused, icons).scanIcons(patchX >> 6 << 8 | patchY >> 6);
+		}
+		finally
+		{
+			unused.shutdownNow();
+		}
+		return icons.allSpots(Progress.NONE).stream()
+			.filter(spot -> spot.getAreaId() == TRANSPORT_AREA && spot.getCategory() == IconGroup.TRANSPORT)
+			.map(spot -> new WorldPoint(spot.getX(), spot.getY(), spot.getPlane())).collect(Collectors.toList());
+	}
+
+	@Test
+	public void aFarmingPatchStandsForATransportsIconOnlyWhereItMayBeASpiritTree()
+	{
+		Transports.load();
+		// Entrana's hot air balloon boards at 2806, 3356, and the game's map has no transport icon near: only the hops
+		// patch's, 22 tiles south. Too far off to be a spirit tree, it stood for the balloon's icon and none was added
+		assertTrue(transportIconsBeside(2813, 3334).contains(new WorldPoint(2806, 3356, 0)));
+		// the Farming Guild's spirit tree, boarded at 1253, 3750, is the patch with its icon at 1255, 3753: no second
+		assertFalse(transportIconsBeside(1255, 3753).contains(new WorldPoint(1253, 3750, 0)));
+		// the Guild's minecart is 37 tiles from that patch, and gets its icon as before
+		assertTrue(transportIconsBeside(1255, 3753).contains(new WorldPoint(1218, 3738, 0)));
+	}
+
+	@Test
+	public void onlyAnIconThatMayBeTheTransportMarksItsBoardingSpot()
+	{
+		// a farming patch within the reach of a planted spirit tree, and no further
+		assertTrue(RegionImages.marksTransport(1101, 2, 3));
+		assertTrue(RegionImages.marksTransport(1101, -Transports.NAME_REACH, Transports.NAME_REACH));
+		assertFalse(RegionImages.marksTransport(1101, Transports.NAME_REACH + 1, 0));
+		assertFalse(RegionImages.marksTransport(1101, 2813 - 2806, 3334 - 3356));
+		// the game's transport icon and a dock within 24 tiles
+		assertTrue(RegionImages.marksTransport(IconGroup.TRANSPORT, -24, 12));
+		assertFalse(RegionImages.marksTransport(IconGroup.TRANSPORT, 25, 0));
+		assertFalse(RegionImages.marksTransport(IconGroup.TRANSPORT, 0, -25));
+		assertTrue(RegionImages.marksTransport(2393, 20, -9));
+		// a house portal, of the same group as a transport, never; nor another kind of icon on the spot itself
+		assertFalse(RegionImages.marksTransport(1105, 3, 0));
+		assertFalse(RegionImages.marksTransport(IconGroup.DUNGEON, 0, 0));
 	}
 
 	private static Progress progress(boolean loggedIn, int charredIsland)

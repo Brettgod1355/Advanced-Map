@@ -931,8 +931,8 @@ class RegionImages
 			boolean marked = false;
 			for (MapSpot spot : all)
 			{
-				marked |= marksTransport(spot.getGroup()) && spot.getPlane() == at.getPlane()
-					&& Math.abs(spot.getX() - at.getX()) <= TRANSPORT_REACH && Math.abs(spot.getY() - at.getY()) <= TRANSPORT_REACH;
+				marked |= spot.getPlane() == at.getPlane()
+					&& marksTransport(spot.getCategory(), spot.getX() - at.getX(), spot.getY() - at.getY());
 			}
 			if (!marked && !transportIconBeside(region, at))
 			{
@@ -942,10 +942,17 @@ class RegionImages
 		}
 	}
 
-	/** True for an icon that already shows a place to board: a transport, a farming patch (a planted spirit tree), a dock. */
-	private static boolean marksTransport(IconGroup group)
+	/**
+	 * True for an icon that already shows a place to board so many tiles off: the game's transport icon or a dock
+	 * within {@link #TRANSPORT_REACH}, a farming patch only where it may be a planted spirit tree, within
+	 * {@link Transports#NAME_REACH}. A house portal, or a patch further off, shows none.
+	 */
+	static boolean marksTransport(int category, int dx, int dy)
 	{
-		return group == IconGroup.TRANSPORTATION || group == IconGroup.FARMING || group == IconGroup.SAILING;
+		IconGroup group = IconGroup.of(category);
+		int reach = group == IconGroup.FARMING ? Transports.NAME_REACH
+			: category == IconGroup.TRANSPORT || group == IconGroup.SAILING ? TRANSPORT_REACH : -1;
+		return Math.max(Math.abs(dx), Math.abs(dy)) <= reach;
 	}
 
 	/** True when a neighboring region's objects put such an icon within {@link #TRANSPORT_REACH} of a place to board. */
@@ -965,8 +972,7 @@ class RegionImages
 					int areaId = source.object(location.getId()).getMapAreaId();
 					int x = location.getPosition().getX();
 					int y = location.getPosition().getY();
-					if (areaId != -1 && marksTransport(IconGroup.of(source.areaCategory(areaId)))
-						&& Math.abs(x - at.getX()) <= TRANSPORT_REACH && Math.abs(y - at.getY()) <= TRANSPORT_REACH
+					if (areaId != -1 && marksTransport(source.areaCategory(areaId), x - at.getX(), y - at.getY())
 						&& floorOf(near, x, y, location.getPosition().getZ()) == at.getPlane())
 					{
 						return true;
