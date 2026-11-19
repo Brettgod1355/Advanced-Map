@@ -8,6 +8,7 @@ package com.advancedmap;
 import java.awt.Color;
 import java.awt.FontMetrics;
 import java.awt.Graphics2D;
+import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
@@ -25,6 +26,7 @@ import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
@@ -690,13 +692,40 @@ public class MapSearchTest
 			list = mid.getResults();
 			assertTrue("it still scrolls: " + list.height, list.height < tops[last] + MapSearch.ROW);
 			assertEquals(last, search.hitAt(list.x + 10, list.y + list.height - 6, mid).getIndex());
+			assertDrawnToItsEnd(search, mid);
 			// tall enough for every row: the first is at the top again
 			MapSearch.Layout tall = search.layout(MapPainter.buttons(700, 1000, window), 700);
 			list = tall.getResults();
 			assertTrue("all fit: " + list.height, list.height > tops[last] + MapSearch.ROW);
 			assertEquals(0, search.hitAt(list.x + 10, list.y + 2 + tops[0] + 5, tall).getIndex());
 			assertEquals(last, search.hitAt(list.x + 10, list.y + list.height - 6, tall).getIndex());
+			assertDrawnToItsEnd(search, tall);
 		}
+	}
+
+	/** The last row is drawn where a click finds it, at the list's bottom, and nothing is painted under the list. */
+	private static void assertDrawnToItsEnd(MapSearch search, MapSearch.Layout layout)
+	{
+		Rectangle list = layout.getResults();
+		// left of a row's text, so only the light under the mouse changes it
+		Point mouse = new Point(list.x + 3, list.y + list.height - 6);
+		BufferedImage plain = drawn(search, layout, null);
+		BufferedImage lit = drawn(search, layout, mouse);
+		assertNotEquals("a row is drawn under the mouse at the list's bottom", plain.getRGB(mouse.x, mouse.y),
+			lit.getRGB(mouse.x, mouse.y));
+		for (int y = list.y + list.height; y < plain.getHeight(); y++)
+		{
+			assertEquals("nothing drawn under the list at y=" + y, 0, plain.getRGB(list.x + list.width - 4, y) >>> 24);
+		}
+	}
+
+	private static BufferedImage drawn(MapSearch search, MapSearch.Layout layout, Point mouse)
+	{
+		BufferedImage image = new BufferedImage(700, 1000, BufferedImage.TYPE_INT_ARGB);
+		Graphics2D g = image.createGraphics();
+		search.draw(g, layout, mouse);
+		g.dispose();
+		return image;
 	}
 
 	@Test
