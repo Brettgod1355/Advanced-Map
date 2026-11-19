@@ -485,7 +485,8 @@ class RegionImages
 			if (savedHash != null)
 			{
 				Drawn quick = saved.isEmpty(key, savedHash) ? NOTHING : loadSaved(saved, key, savedHash, level);
-				if (quick != null)
+				// checked while it was read: the check drew what was in memory then, so this size is drawn from the data
+				if (quick != null && !checked.contains(key))
 				{
 					// the first shown stays: another size loaded before the check may be from a newer save already
 					shownFrom.putIfAbsent(key, savedHash);

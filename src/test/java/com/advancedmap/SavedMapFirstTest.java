@@ -17,6 +17,7 @@ import java.util.Collections;
 import java.util.Deque;
 import java.util.List;
 import java.util.concurrent.AbstractExecutorService;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
@@ -250,6 +251,96 @@ public class SavedMapFirstTest
 		assertNotEquals("the check swaps the old picture for the new one", 0xFF336699,
 			images.get(0, REGION, RegionImages.Level.FULL).getRGB(5, 5));
 		assertNotEquals("and the smallest", oldSmall.getRGB(1, 1),
+			images.get(0, REGION, RegionImages.Level.SMALL).getRGB(1, 1));
+	}
+
+	/** A store that runs something once after the full picture saved from {@link #SAVED} is read, and once before any other read. */
+	private static final class Paused extends MapStore
+	{
+		volatile Runnable afterOld;
+		volatile Runnable beforeNew;
+
+		Paused(Filepath folder)
+		{
+			super(folder);
+		}
+
+		@Override
+		BufferedImage load(int key, long hash, Kind kind)
+		{
+			Runnable first = hash == SAVED ? null : beforeNew;
+			if (first != null)
+			{
+				beforeNew = null;
+				first.run();
+			}
+			BufferedImage image = super.load(key, hash, kind);
+			Runnable then = hash == SAVED && kind == Kind.FULL ? afterOld : null;
+			if (then != null)
+			{
+				afterOld = null;
+				then.run();
+			}
+			return image;
+		}
+	}
+
+	@Test
+	public void aBiggerSizeReadWhileTheFloorIsCheckedIsNotTheOldPicture() throws Exception
+	{
+		int key = RegionImages.key(0, REGION);
+		BufferedImage old = new BufferedImage(256, 256, BufferedImage.TYPE_INT_ARGB);
+		old.setRGB(5, 5, 0xFF336699);
+		Paused store = new Paused(Filepath.Unchecked.getRooted(folder.getRoot().toPath()));
+		store.save(key, SAVED, old, RegionImages.shrink(RegionImages.shrink(old, 2), 2));
+		RegionImagesCacheTest.Flat game = new RegionImagesCacheTest.Flat();
+		game.hash = 7L << 32 | 1;
+		Manual render = new Manual();
+		RegionImages images = new RegionImages(game, render, new MapIcons());
+		images.setStore(store);
+		// a far view shows the saved small picture and queues the floor's check; the player zooms in before it ran
+		images.request(0, Collections.singletonList(REGION), RegionImages.Level.SMALL);
+		render.runOne();
+		images.request(0, Collections.singletonList(REGION), RegionImages.Level.FULL);
+		// one render thread has read the old full picture from disk and not yet put it in memory...
+		CountDownLatch read = new CountDownLatch(1);
+		CountDownLatch go = new CountDownLatch(1);
+		store.afterOld = () ->
+		{
+			read.countDown();
+			try
+			{
+				go.await(10, TimeUnit.SECONDS);
+			}
+			catch (InterruptedException e)
+			{
+				Thread.currentThread().interrupt();
+			}
+		};
+		Thread bigger = new Thread(render.tasks.removeLast());
+		bigger.start();
+		assertTrue(read.await(10, TimeUnit.SECONDS));
+		// ...when the other checks the floor, finds only the small picture in memory, and starts on that size
+		store.beforeNew = () ->
+		{
+			go.countDown();
+			try
+			{
+				bigger.join(10_000);
+			}
+			catch (InterruptedException e)
+			{
+				Thread.currentThread().interrupt();
+			}
+		};
+		render.runAll();
+		bigger.join(10_000);
+		render.runAll();
+		assertNotEquals("the full picture is the one from the game's data", 0xFF336699,
+			images.get(0, REGION, RegionImages.Level.FULL).getRGB(5, 5));
+		assertNotEquals("and the half-size one", RegionImages.shrink(old, 2).getRGB(2, 2),
+			images.get(0, REGION, RegionImages.Level.HALF).getRGB(2, 2));
+		assertNotEquals("and the smallest", RegionImages.shrink(RegionImages.shrink(old, 2), 2).getRGB(1, 1),
 			images.get(0, REGION, RegionImages.Level.SMALL).getRGB(1, 1));
 	}
 

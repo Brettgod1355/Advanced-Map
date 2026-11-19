@@ -24,7 +24,7 @@ import net.runelite.client.util.Filepath;
  * empty marker. Render threads only; never the client thread.
  */
 @Slf4j
-final class MapStore
+class MapStore
 {
 	/** The saved files' format. Raising it deletes a map saved in an older format, which nothing could read. */
 	static final int VERSION = 1;
@@ -54,7 +54,7 @@ final class MapStore
 	private final Map<Integer, Long> saved = new ConcurrentHashMap<>();
 	private final Map<Integer, Boolean> empty = new ConcurrentHashMap<>();
 
-	private MapStore(Filepath folder)
+	MapStore(Filepath folder)
 	{
 		this.folder = folder;
 	}
