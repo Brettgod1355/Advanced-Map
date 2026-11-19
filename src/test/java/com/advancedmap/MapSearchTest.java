@@ -766,6 +766,53 @@ public class MapSearchTest
 	}
 
 	@Test
+	public void theListDrawsTheNameWholeBesideItsNote()
+	{
+		// the row itself, drawn: in fixed mode's list the Graceful outfit's name ends where the whole name ends, and
+		// its note starts a gap after it
+		MapSearch search = new MapSearch();
+		search.setFocused(true);
+		for (char c : "graceful outfit".toCharArray())
+		{
+			search.type(c, index, null);
+		}
+		List<String> names = search.results().stream().map(MapSearch.Entry::getName).collect(Collectors.toList());
+		int row = names.indexOf("Graceful outfit");
+		assertTrue(names.toString(), row >= 0);
+		MapSearch.Layout layout = search.layout(MapPainter.buttons(508, 311, false), 508);
+		Rectangle list = layout.getResults();
+		assertEquals(162, list.width);
+		BufferedImage image = new BufferedImage(508, 311, BufferedImage.TYPE_INT_ARGB);
+		Graphics2D g = image.createGraphics();
+		search.draw(g, layout, null);
+		int end = list.x + 8 + g.getFontMetrics(FontManager.getRunescapeSmallFont()).stringWidth("Graceful outfit");
+		g.dispose();
+		int top = list.y + 2 + MapSearch.rowTops(search.results())[row];
+		assertTrue("the row is in view", top + MapSearch.ROW <= list.y + list.height);
+		// the name's color and the note's, as far as each reaches in the row; short of the scrollbar's thumb
+		int nameEnd = -1;
+		int noteStart = Integer.MAX_VALUE;
+		for (int y = top; y < top + MapSearch.ROW; y++)
+		{
+			for (int x = list.x; x < list.x + list.width - 8; x++)
+			{
+				int rgb = image.getRGB(x, y) & 0xFFFFFF;
+				if (rgb == 0xE8E2D0)
+				{
+					nameEnd = Math.max(nameEnd, x);
+				}
+				else if (rgb == 0x8C8676)
+				{
+					noteStart = Math.min(noteStart, x);
+				}
+			}
+		}
+		assertTrue("the name is drawn whole: " + nameEnd + " of " + end, nameEnd >= end - 3 && nameEnd < end);
+		assertTrue("a note is drawn", noteStart < Integer.MAX_VALUE);
+		assertTrue("and starts after the name: " + noteStart + " after " + end, noteStart >= end + 8);
+	}
+
+	@Test
 	public void coordinatesFindTheirTileAndItsRing()
 	{
 		// owner, 2026-11-14: paste coordinates from the bar or a reply and go there
