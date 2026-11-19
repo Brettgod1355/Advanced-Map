@@ -149,6 +149,8 @@ public class MapPainterTest
 		assertEquals("Hallowed Sepulchre", NamedIcons.at(2400, 5982, 0).getName());
 		assertEquals("Gnome Ball", NamedIcons.at(1934, 5536, 0).getName());
 		assertEquals("Mahogany Homes", NamedIcons.at(3945, 4943, 0).getName());
+		// its icon is on the floor its ground is drawn on, a floor lower than the game has it
+		assertEquals("Penguin Agility Course", NamedIcons.at(2639, 4041, 0).getName());
 		assertEquals("Soul Wars", NamedIcons.at(2018, 5927, 0).getName());
 		assertEquals("Rat Pits", NamedIcons.at(3971, 4872, 0).getName());
 		assertEquals("Gnome Restaurant", NamedIcons.at(1989, 5550, 1).getName());
