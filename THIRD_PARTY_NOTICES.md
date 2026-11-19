@@ -26,8 +26,10 @@ More data from the same RuneLite release (BSD 2-Clause), kept as tables in `src/
 - `slayer-tasks.tsv`: the Slayer plugin's `Task` names and the other monsters each covers. `SlayerTask.java` matches
   monsters the way that plugin does (`targetNamePattern`: whole words, the task's name without its last "s"),
   written anew. Changes: the task's name is also matched with its last "s" and without a leading "The", for the
-  bosses' tasks, and the table's "Dagannoth Kings" and "Tzhaar" rows name the three kings and four TzHaar, which that
-  plugin's list does not.
+  bosses' tasks; the table's "Dagannoth Kings" and "Tzhaar" rows name the three kings and four TzHaar, which that
+  plugin's list does not; and a target written "-Name" leaves out a monster whose words match but which is not the
+  task's (Sailing's sea krakens on the two Kraken tasks, the Vampyre kraken on Vampyres, the rock crabs and rock
+  lobster on Trolls, the Brine Rat Cavern's giant bats on Rats), which that plugin's list and matcher do not.
 
 The files those four tables are transcribed from carry the license above under their own holders, whose notices
 are reproduced here: `places.tsv` from "Copyright (c) 2020, Arman S <https://github.com/Rman887>"

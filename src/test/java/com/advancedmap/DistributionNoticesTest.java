@@ -71,4 +71,20 @@ public class DistributionNoticesTest
 			assertTrue(holder + " is not named in THIRD_PARTY_NOTICES.md", notices.contains(holder));
 		}
 	}
+
+	/**
+	 * The notices list what Advanced Map changed in a table it transcribed. The Slayer table's "-Name" targets, and
+	 * the monsters the matcher leaves out for them, are such a change; once no row has one, the clause goes too.
+	 */
+	@Test
+	public void theSlayerTablesLeftOutMonstersAreAListedChange() throws Exception
+	{
+		String table = new String(Files.readAllBytes(
+			new File("src/main/resources/com/advancedmap/slayer-tasks.tsv").toPath()), StandardCharsets.UTF_8);
+		assertTrue("a row still leaves a monster out", table.contains("\t-") || table.contains(";-"));
+		String notices = new String(Files.readAllBytes(new File("THIRD_PARTY_NOTICES.md").toPath()), StandardCharsets.UTF_8)
+			.replaceAll("\\s+", " ");
+		assertTrue("the \"-Name\" targets are not listed as a change in THIRD_PARTY_NOTICES.md",
+			notices.contains("a target written \"-Name\" leaves out a monster"));
+	}
 }
