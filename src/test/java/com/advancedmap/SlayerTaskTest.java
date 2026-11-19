@@ -88,8 +88,33 @@ public class SlayerTaskTest
 		assertFalse(rats.contains("Giant bat (Brine Rat Cavern)"));
 		assertTrue(rats.contains("Brine rat"));
 		assertTrue(names("Bats").contains("Giant bat (Brine Rat Cavern)"));
-		// an entry with a dash is never a word to look for
-		assertFalse(names("Cave kraken").stream().anyMatch(name -> name.startsWith("Armoured")));
+	}
+
+	@Test
+	public void everyMonsterARowLeavesOutIsOnTheMapUnderThatName()
+	{
+		// the leaving out is by the exact name though words match in any case: an entry the spawns spell another way,
+		// or no longer have, would leave nothing out and say nothing
+		List<String> monsters = Spawns.all().stream().filter(Spawns.Creature::isMonster).map(Spawns.Creature::getName)
+			.collect(Collectors.toList());
+		StringBuilder stale = new StringBuilder();
+		int leftOut = 0;
+		for (String[] row : DataFiles.rows("slayer-tasks.tsv"))
+		{
+			for (String entry : row.length > 1 ? row[1].split(";") : new String[0])
+			{
+				if (entry.startsWith("-"))
+				{
+					leftOut++;
+					if (!monsters.contains(entry.substring(1)))
+					{
+						stale.append(row[0]).append(": ").append(entry).append("\n");
+					}
+				}
+			}
+		}
+		assertEquals("", stale.toString());
+		assertTrue("the rows' entries were read", leftOut > 0);
 	}
 
 	@Test
