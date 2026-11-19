@@ -165,6 +165,29 @@ public class MapFiltersTest
 	}
 
 	@Test
+	public void theFirstNotchUpMovesAGrownList()
+	{
+		// wheeled to its end on a short map, then the map made taller: the list shows its end, and the first notch up
+		// was spent bringing the scroll back to that end, so nothing moved
+		Map<Integer, Integer> many = new HashMap<>();
+		for (int category = 1049; category < 1129; category++)
+		{
+			many.put(category, -1);
+		}
+		MapFilters filters = new MapFilters();
+		filters.setCategoryIcons(many);
+		filters.setOpen(true);
+		List<MapFilters.Entry> entries = filters.entries(NAMES);
+		Rectangle button = MapPainter.buttons(900, 300, true).get(MapPainter.Button.FILTERS);
+		filters.scroll(1000, MapFilters.layout(button, 300), entries.size());
+		MapFilters.Layout tall = MapFilters.layout(button, 700);
+		Rectangle list = tall.getList();
+		filters.scroll(-1, tall, entries.size());
+		assertEquals("one notch is three rows", entries.get(entries.size() - 4),
+			filters.hitAt(list.x + 20, list.y + list.height - 2, tall, entries).getEntry());
+	}
+
+	@Test
 	public void aKindTurnedOffHidesOnlyThatKind()
 	{
 		MapSpot sword = MapSpot.icon(3208, 3220, 0, 1, 1050);

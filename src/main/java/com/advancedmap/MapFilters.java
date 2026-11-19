@@ -207,7 +207,8 @@ final class MapFilters
 	void scroll(double notches, Layout layout, int rows)
 	{
 		int max = Math.max(0, rows * ROW - layout.getList().height);
-		scroll = (int) Math.max(0, Math.min(max, scroll + Math.round(notches * ROW * 3)));
+		// from the list's end when a map made taller left the scroll past it: the first notch up moves the list too
+		scroll = (int) Math.max(0, Math.min(max, Math.min(scroll, max) + Math.round(notches * ROW * 3)));
 	}
 
 	/** How far the list is scrolled, no further than its end: a map made taller has a taller list. */
