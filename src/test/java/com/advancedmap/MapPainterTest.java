@@ -506,6 +506,12 @@ public class MapPainterTest
 	/** As above, with the layers and the Filters list a test puts or opens itself. */
 	static MapPainter blankPainter(MapIcons icons, MapMessages messages, MapFilters filters)
 	{
+		return blankPainter(icons, messages, filters, new MapSearch());
+	}
+
+	/** As above, with the search a test types in itself. */
+	static MapPainter blankPainter(MapIcons icons, MapMessages messages, MapFilters filters, MapSearch search)
+	{
 		com.advancedmap.cache.MapSource none = new NoSource();
 		java.util.concurrent.ExecutorService direct = new java.util.concurrent.AbstractExecutorService()
 		{
@@ -545,7 +551,7 @@ public class MapPainterTest
 			}
 		};
 		return new MapPainter(new RegionImages(none, direct, icons), messages, icons, new MapLabels(), filters,
-			new SideList(), new MapSearch());
+			new SideList(), search);
 	}
 
 	/** Paints a frame with the mouse at a point, twice, the hover delay apart, and returns the second. */
@@ -665,16 +671,19 @@ public class MapPainterTest
 	}
 
 	/**
-	 * Nor over the menu's open page or the open Filters list. On a narrow map both reach the top right corner, and a
-	 * hover's list covered the page being read (What's new, popped up after an update) or the Filters' switches and
-	 * search box. On a map wide enough the list is still drawn, beside them.
+	 * Nor over the menu's open page, the open Filters list or what the search lists under its box. On a narrow map
+	 * all three reach the top right corner, and a hover's list covered the page being read (What's new, popped up
+	 * after an update), the Filters' switches and search box, or the notes at the end of the first results. On a map
+	 * wide enough the list is still drawn, beside them.
 	 */
 	@Test
 	public void aHoversListIsNotDrawnOverTheOpenMenuPageOrTheFiltersList() throws InterruptedException
 	{
 		Transports.load();
-		// {the map's width, 1 with the Filters list open or 0 with What's new, 1 when the list has room beside it}
-		for (int[] each : new int[][]{{765, 0, 0}, {1125, 0, 0}, {1126, 0, 1}, {508, 1, 0}, {653, 1, 0}, {654, 1, 1}})
+		// {the map's width, 0 with What's new open, 1 with the Filters list, 2 with search results, 1 when the list has
+		// room beside it}
+		for (int[] each : new int[][]{{765, 0, 0}, {1125, 0, 0}, {1126, 0, 1}, {508, 1, 0}, {653, 1, 0}, {654, 1, 1},
+			{508, 2, 0}, {834, 2, 0}, {835, 2, 1}})
 		{
 			int width = each[0];
 			MapIcons icons = new MapIcons();
@@ -686,13 +695,21 @@ public class MapPainterTest
 			java.awt.Point on = new java.awt.Point((int) Math.round(view.screenX(3312.5)),
 				(int) Math.round(view.screenY(3107.5)));
 			MapFilters filters = new MapFilters();
+			MapSearch search = new MapSearch();
 			MapPainter painter = blankPainter(icons, new MapMessages((at, zoom) ->
 			{
-			}), filters);
+			}), filters, search);
 			painter.setInfoOnHover(true);
 			if (each[1] == 1)
 			{
 				filters.setOpen(true);
+			}
+			else if (each[1] == 2)
+			{
+				search.setFocused(true);
+				search.type('c', Collections.singletonList(new MapSearch.Entry(MapSearch.Kind.PLACE, "Cow field", "Place",
+					Collections.singletonList(new WorldPoint(3200, 3200, 0)), Collections.emptyList(), null)), null);
+				assertEquals(1, search.results().size());
 			}
 			else
 			{
@@ -704,7 +721,8 @@ public class MapPainterTest
 			Rectangle list = new Rectangle(width - 248, 42, 240, 90);
 			int drawn = differences(restOn(painter, view, new java.awt.Point(on.x, on.y + 100)),
 				restOn(painter, view, on), list);
-			String where = width + (each[1] == 1 ? " wide, Filters open: " : " wide, What's new open: ") + drawn;
+			String where = width + " wide, " + new String[]{"What's new", "Filters", "search results"}[each[1]]
+				+ " open: " + drawn;
 			if (each[2] == 1)
 			{
 				assertTrue(where, drawn > 500);
