@@ -159,6 +159,14 @@ public class MapFiltersTest
 			assertEquals("nothing drawn under the panel at y=" + y, 0,
 				image.getRGB(panel.x + panel.width - 6, y) >>> 24);
 		}
+		// the last row is drawn where a click finds it: its tick box is in the list's bottom row
+		int rowY = list.y + list.height - MapFilters.ROW / 2;
+		boolean drawn = false;
+		for (int x = list.x + 8; x < list.x + 40; x++)
+		{
+			drawn |= image.getRGB(x, rowY) != image.getRGB(list.x + 2, rowY);
+		}
+		assertTrue("the last row is drawn at the list's end", drawn);
 		// made short again, the list is where it was left
 		list = small.getList();
 		assertEquals(last, filters.hitAt(list.x + 20, list.y + list.height - 2, small, entries).getEntry());
