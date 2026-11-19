@@ -16,7 +16,9 @@ import java.util.ArrayDeque;
 import java.util.Collections;
 import java.util.Deque;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.AbstractExecutorService;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -58,6 +60,8 @@ public class SavedMapFirstTest
 	{
 		final boolean ready;
 		final long hash;
+		/** One region per place: a new one for every tile the renderer asks about took a second of a redraw. */
+		private final Map<Integer, Region> regions = new ConcurrentHashMap<>();
 
 		Source(boolean ready, long hash)
 		{
@@ -72,7 +76,7 @@ public class SavedMapFirstTest
 			{
 				throw new CacheNotReadyException();
 			}
-			return new Region(regionX, regionY);
+			return regions.computeIfAbsent(regionX << 8 | regionY, id -> new Region(regionX, regionY));
 		}
 
 		@Override
