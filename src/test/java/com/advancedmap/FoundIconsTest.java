@@ -302,19 +302,37 @@ public class FoundIconsTest
 		WorldPoint chest = new WorldPoint(3220, 3217, 0);
 		WorldPoint gameBank = new WorldPoint(3240, 3240, 0);
 		WorldPoint unbuilt = new WorldPoint(3250, 3250, 0);
-		Map<Integer, Integer> vars = new HashMap<>();
-		vars.put(CHARRED_ISLAND_VARBIT, 0);
-		vars.put(3984, 0);
+		// through the plugin's own list of search entries, which is made again when the player's progress changes
+		AdvancedMapPlugin plugin = new AdvancedMapPlugin();
+		plugin.icons = new MapIcons();
+		plugin.icons.addRegion(50 << 8 | 50, found);
+		plugin.progress = searching(true, 0);
 		assertEquals("no bank now: only the game's bank and the unbuilt chest, which is drawn gray",
-			Arrays.asList(gameBank, unbuilt), AdvancedMapPlugin.iconPlaces(found, new Progress(true,
-				new int[Skill.values().length], new EnumMap<>(Quest.class), Collections.emptyMap(),
-				Collections.emptyMap(), vars)).get(IconGroup.BANK));
-		assertEquals("logged out it is not drawn, so not listed either", Arrays.asList(gameBank, unbuilt),
-			AdvancedMapPlugin.iconPlaces(found, Progress.NONE).get(IconGroup.BANK));
-		vars.put(3984, 1);
-		assertTrue("a bank now", AdvancedMapPlugin.iconPlaces(found, new Progress(true,
-			new int[Skill.values().length], new EnumMap<>(Quest.class), Collections.emptyMap(),
-			Collections.emptyMap(), vars)).get(IconGroup.BANK).contains(chest));
+			Arrays.asList(gameBank, unbuilt), banks(plugin));
+		plugin.progress = searching(false, 0);
+		assertEquals("logged out it is not drawn, so not listed either", Arrays.asList(gameBank, unbuilt), banks(plugin));
+		plugin.progress = searching(true, 1);
+		assertTrue("a bank now", banks(plugin).contains(chest));
+	}
+
+	/** The places of the search's "Bank" entry. */
+	private static List<WorldPoint> banks(AdvancedMapPlugin plugin)
+	{
+		return plugin.extraEntries().stream().filter(entry -> entry.getName().equals("Bank")).findFirst().get()
+			.getPoints();
+	}
+
+	/** A player's progress with the game's name for the bank icon; the event's chest is a bank at 1. */
+	private static Progress searching(boolean loggedIn, int eventChest)
+	{
+		Map<Integer, Integer> vars = new HashMap<>();
+		if (loggedIn)
+		{
+			vars.put(CHARRED_ISLAND_VARBIT, 0);
+			vars.put(3984, eventChest);
+		}
+		return new Progress(loggedIn, new int[Skill.values().length], new EnumMap<>(Quest.class), Collections.emptyMap(),
+			Collections.singletonMap(IconGroup.BANK, "Bank"), vars);
 	}
 
 	/** The game's map area with the farming patch icon, and the one with the transport icon. */

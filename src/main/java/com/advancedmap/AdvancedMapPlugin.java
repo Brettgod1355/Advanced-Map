@@ -213,7 +213,7 @@ public class AdvancedMapPlugin extends Plugin
 	/** Where the player was last seen, map open or not, for the background drawing to start near them. */
 	private volatile WorldPoint lastSeen;
 	volatile MapSettings settings;
-	private volatile Progress progress = Progress.NONE;
+	volatile Progress progress = Progress.NONE;
 	private volatile MapPainter.Selection selection;
 	/** The map's box over the game: where it is, its size, maximized or not. */
 	private volatile GameBox gameBox = new GameBox("", false);
@@ -2675,7 +2675,7 @@ public class AdvancedMapPlugin extends Plugin
 	 * The search entries that change while the plugin runs: the player's markers, and each kind of map icon found so
 	 * far ("Bank", "Anvil": every one of them, to list the nearest). Built again when either changes.
 	 */
-	private List<MapSearch.Entry> extraEntries()
+	List<MapSearch.Entry> extraEntries()
 	{
 		MapIcons known = icons;
 		List<MapPins.Marker> markers = pins.shown();
@@ -2708,26 +2708,8 @@ public class AdvancedMapPlugin extends Plugin
 					Collections.singletonList(at), Collections.emptyList(), null));
 			}
 		});
-		iconPlaces(spots, progress).forEach((category, points) ->
-		{
-			String name = progress.categoryName(category);
-			if (name != null)
-			{
-				out.add(new MapSearch.Entry(MapSearch.Kind.ICON, name, points.size() == 1 ? "Map icon"
-					: points.size() + " on the map", points, Collections.emptyList(), null));
-			}
-		});
-		extraEntries = Collections.unmodifiableList(out);
-		extraKey = key;
-		return extraEntries;
-	}
-
-	/**
-	 * Where each kind of map icon is, for the search: not the teleports, the links to other maps, or a chest of a game
-	 * event that is no bank now, which the map does not draw either ({@link MapIcons#look}).
-	 */
-	static Map<Integer, List<WorldPoint>> iconPlaces(List<MapSpot> spots, Progress progress)
-	{
+		// where each kind of map icon is: not the teleports, the links to other maps, or a chest of a game event that
+		// is no bank now, which the map does not draw either (MapIcons.look)
 		Map<Integer, List<WorldPoint>> byCategory = new java.util.TreeMap<>();
 		for (MapSpot spot : spots)
 		{
@@ -2741,7 +2723,18 @@ public class AdvancedMapPlugin extends Plugin
 					.add(new WorldPoint(spot.getX(), spot.getY(), spot.getPlane()));
 			}
 		}
-		return byCategory;
+		byCategory.forEach((category, points) ->
+		{
+			String name = progress.categoryName(category);
+			if (name != null)
+			{
+				out.add(new MapSearch.Entry(MapSearch.Kind.ICON, name, points.size() == 1 ? "Map icon"
+					: points.size() + " on the map", points, Collections.emptyList(), null));
+			}
+		});
+		extraEntries = Collections.unmodifiableList(out);
+		extraKey = key;
+		return extraEntries;
 	}
 
 	/**
