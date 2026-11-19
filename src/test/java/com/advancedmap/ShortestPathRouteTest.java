@@ -84,8 +84,14 @@ public class ShortestPathRouteTest
 		assertEquals(1, layers.layers().size());
 		route.clear(layers);
 		assertTrue(layers.layers().isEmpty());
+		// an answer that was still on its way (Shortest Path does not cancel a query when cleared) is not drawn
+		Map<String, Object> late = message("path", Arrays.asList(LUMBRIDGE, new WorldPoint(3223, 3218, 0)));
+		route.onMessage("result", late, LUMBRIDGE, layers);
+		assertTrue("the line is not back after the clear", layers.layers().isEmpty());
 		// the same route set again afterwards (or still shown, had Shortest Path not cleared it) is drawn again
 		assertNotNull(route.onMessage("currentTarget", message("set", true, "target", VARROCK), LUMBRIDGE, layers));
+		route.onMessage("result", late, LUMBRIDGE, layers);
+		assertEquals(1, layers.layers().size());
 	}
 
 	@Test

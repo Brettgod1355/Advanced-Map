@@ -76,7 +76,8 @@ class ShortestPathRoute
 			query.put("target", target);
 			return query;
 		}
-		if ("result".equals(name))
+		// an answer still on its way when the route was cleared is not drawn
+		if ("result".equals(name) && targets != null)
 		{
 			Object path = data.get("path");
 			List<WorldPoint> points = new ArrayList<>();
