@@ -451,6 +451,7 @@ public class AdvancedMapPlugin extends Plugin
 	protected void shutDown()
 	{
 		started = false;
+		forgetClue();
 		boolean wasOpen = mapOpen || windowOpen;
 		mapOpen = false;
 		windowOpen = false;
@@ -855,14 +856,25 @@ public class AdvancedMapPlugin extends Plugin
 		}
 	}
 
-	/** The clue's window that is open, by its interface: 0 with none. Client thread. */
-	private int clueWindow;
+	/** The clue's window that is open, by its interface: 0 with none. Set on the client thread, read by a press. */
+	volatile int clueWindow;
 	/** Where the open clue's spot is, once the Clue Scroll plugin has said; asked each tick the window is open. */
 	private MapPins.Pin clueSpot;
+	/**
+	 * True once a tick has passed with the clue's window open: the Clue Scroll plugin reads a clue on the tick its
+	 * window opens, before this plugin's turn or after it, so the spot asked for on that tick could still be the
+	 * last clue's.
+	 */
+	private boolean clueRead;
 	/** The world map orb's globe, the game's own picture. */
 	private BufferedImage clueIcon;
-	/** Where the globe is drawn on the clue's window: empty while it is not. */
-	private final Rectangle clueButton = new Rectangle();
+	/** No globe: never changed. */
+	private static final Rectangle NO_CLUE = new Rectangle();
+	/**
+	 * Where the globe is drawn on the clue's window, {@link #NO_CLUE} while it is not: a new rectangle each frame,
+	 * never one changed in place, since a press reads it on the Swing thread.
+	 */
+	private volatile Rectangle clueButton = NO_CLUE;
 	/** Over the globe while the mouse is on it, and what it says then (owner, 2026-11-28). */
 	private static final java.awt.Color CLUE_LIT = new java.awt.Color(255, 255, 255, 80);
 	private static final net.runelite.client.ui.overlay.tooltip.Tooltip CLUE_TIP =
@@ -887,6 +899,7 @@ public class AdvancedMapPlugin extends Plugin
 	{
 		if (isClue(event.getGroupId()))
 		{
+			forgetClue();
 			clueWindow = event.getGroupId();
 		}
 	}
@@ -896,9 +909,21 @@ public class AdvancedMapPlugin extends Plugin
 	{
 		if (event.getGroupId() == clueWindow)
 		{
-			clueWindow = 0;
-			clueSpot = null;
+			forgetClue();
 		}
+	}
+
+	/**
+	 * No clue's window is open any more: it closed, another opened in its place, or it went with a logout, a hop or
+	 * the plugin stopping, none of which says a window closed. Without this the globe's place took a click on the
+	 * login screen, where nothing is drawn to move it (stress scan, 2026-11-28).
+	 */
+	private void forgetClue()
+	{
+		clueWindow = 0;
+		clueSpot = null;
+		clueRead = false;
+		clueButton = NO_CLUE;
 	}
 
 	/**
@@ -911,8 +936,10 @@ public class AdvancedMapPlugin extends Plugin
 	 */
 	void drawClueIcon(java.awt.Graphics2D g)
 	{
-		clueButton.width = 0;
-		net.runelite.api.widgets.Widget window = clueWindow == 0 ? null : client.getWidget(clueWindow, 0);
+		clueButton = NO_CLUE;
+		// not over the game's own open menu: an entry lying on the globe is the game's to take
+		net.runelite.api.widgets.Widget window = clueWindow == 0 || client.isMenuOpen() ? null
+			: client.getWidget(clueWindow, 0);
 		if (window == null || clueSpot == null)
 		{
 			return;
@@ -928,14 +955,15 @@ public class AdvancedMapPlugin extends Plugin
 			clueIcon = globe[0].toBufferedImage();
 		}
 		Rectangle at = window.getBounds();
-		clueButton.setBounds(at.x - window.getRelativeX() + 396 - clueIcon.getWidth(),
+		Rectangle button = new Rectangle(at.x - window.getRelativeX() + 396 - clueIcon.getWidth(),
 			at.y - window.getRelativeY() + 296 - clueIcon.getHeight(), clueIcon.getWidth(), clueIcon.getHeight());
-		g.drawImage(clueIcon, clueButton.x, clueButton.y, null);
+		clueButton = button;
+		g.drawImage(clueIcon, button.x, button.y, null);
 		net.runelite.api.Point mouse = client.getMouseCanvasPosition();
-		if (clueButton.contains(mouse.getX(), mouse.getY()))
+		if (button.contains(mouse.getX(), mouse.getY()))
 		{
 			g.setColor(CLUE_LIT);
-			g.fillOval(clueButton.x, clueButton.y, clueButton.width, clueButton.height);
+			g.fillOval(button.x, button.y, button.width, button.height);
 			tooltipManager.add(CLUE_TIP);
 		}
 	}
@@ -943,7 +971,7 @@ public class AdvancedMapPlugin extends Plugin
 	/** A left press on the clue's globe: true when it was on it, and the map opens on the clue's spot. */
 	boolean pressClueIcon(java.awt.Point at)
 	{
-		if (clueWindow == 0 || !clueButton.contains(at))
+		if (clueWindow == 0 || !clueButton.contains(at) || client.getGameState() != GameState.LOGGED_IN)
 		{
 			return false;
 		}
@@ -1167,6 +1195,10 @@ public class AdvancedMapPlugin extends Plugin
 	public void onGameStateChanged(GameStateChanged event)
 	{
 		GameState state = event.getGameState();
+		if (state == GameState.LOGIN_SCREEN || state == GameState.HOPPING)
+		{
+			forgetClue();
+		}
 		if (mapOpen && (state == GameState.LOGIN_SCREEN || state == GameState.HOPPING
 			|| state == GameState.CONNECTION_LOST))
 		{
@@ -1223,7 +1255,9 @@ public class AdvancedMapPlugin extends Plugin
 		}
 		if (clueWindow != 0)
 		{
-			clueSpot = targets().stream().filter(pin -> pin.getName().startsWith("Clue")).findFirst().orElse(null);
+			clueSpot = !clueRead ? null
+				: targets().stream().filter(pin -> pin.getName().startsWith("Clue")).findFirst().orElse(null);
+			clueRead = true;
 		}
 		boolean due = progressDue;
 		progressDue = false;

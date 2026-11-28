@@ -351,4 +351,47 @@ public class PluginStateTest
 		// with no clue open there is no globe to press: the click is the game's
 		assertFalse(new AdvancedMapPlugin().pressClueIcon(new java.awt.Point(10, 10)));
 	}
+
+	@Test
+	public void aClueOpenAtALogoutOrAHopIsForgotten() throws Exception
+	{
+		// stress scan, 2026-11-28: a logout or a hop with a clue open says no window closed, so the globe's place
+		// stayed and took a click on the login screen, opening the map's window on the old clue's spot
+		for (net.runelite.api.GameState state : net.runelite.api.GameState.values())
+		{
+			AdvancedMapPlugin plugin = new AdvancedMapPlugin();
+			net.runelite.api.events.WidgetLoaded opened = new net.runelite.api.events.WidgetLoaded();
+			opened.setGroupId(net.runelite.api.gameval.InterfaceID.TRAIL_CLUETEXT);
+			plugin.onWidgetLoaded(opened);
+			assertEquals(net.runelite.api.gameval.InterfaceID.TRAIL_CLUETEXT, plugin.clueWindow);
+			net.runelite.api.events.GameStateChanged changed = new net.runelite.api.events.GameStateChanged();
+			changed.setGameState(state);
+			plugin.onGameStateChanged(changed);
+			boolean gone = state == net.runelite.api.GameState.LOGIN_SCREEN || state == net.runelite.api.GameState.HOPPING;
+			// a scene load (a teleport with the clue open) keeps it, as does a lost connection that comes back
+			assertEquals(state.name(), gone ? 0 : net.runelite.api.gameval.InterfaceID.TRAIL_CLUETEXT, plugin.clueWindow);
+		}
+		// another window closing is not the clue's; the clue's own is
+		AdvancedMapPlugin plugin = new AdvancedMapPlugin();
+		net.runelite.api.events.WidgetLoaded opened = new net.runelite.api.events.WidgetLoaded();
+		opened.setGroupId(net.runelite.api.gameval.InterfaceID.TRAIL_MAP01);
+		plugin.onWidgetLoaded(opened);
+		net.runelite.api.events.WidgetClosed closed = new net.runelite.api.events.WidgetClosed(
+			net.runelite.api.gameval.InterfaceID.TRAIL_CLUETEXT, 0, true);
+		plugin.onWidgetClosed(closed);
+		assertEquals(net.runelite.api.gameval.InterfaceID.TRAIL_MAP01, plugin.clueWindow);
+		plugin.onWidgetClosed(new net.runelite.api.events.WidgetClosed(
+			net.runelite.api.gameval.InterfaceID.TRAIL_MAP01, 0, true));
+		assertEquals(0, plugin.clueWindow);
+		// with a window known but no globe drawn yet (no frame since), a press is the game's
+		plugin.onWidgetLoaded(opened);
+		assertFalse(plugin.pressClueIcon(new java.awt.Point(10, 10)));
+		// the globe is not drawn over the game's open menu, a press on it counts in the game only, and the spot is
+		// asked for from the tick after the window opened (the Clue Scroll plugin reads the clue on the first)
+		String source = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(
+			"src/main/java/com/advancedmap/AdvancedMapPlugin.java")), java.nio.charset.StandardCharsets.UTF_8);
+		assertTrue(source.contains("clueWindow == 0 || client.isMenuOpen() ? null"));
+		assertTrue(source.contains("|| client.getGameState() != GameState.LOGGED_IN)"));
+		assertTrue(source.contains("clueSpot = !clueRead ? null"));
+	}
 }
