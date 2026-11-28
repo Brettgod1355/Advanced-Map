@@ -281,6 +281,9 @@ public class AdvancedMapPlugin extends Plugin
 		// run's (a preparer step still finishing at the stop may have put some back after it forgot them)
 		storeFailed = false;
 		linksRead = false;
+		// nor is last run's "Build the map again": kept, a later rebuild after a game or plugin update read "Building
+		// the map" and counted its floors twice (PR audit, 2026-11-28)
+		deleted = false;
 		YourPlaces.start();
 		executor.execute(this::openStore);
 		markerFiles = Executors.newSingleThreadExecutor(task ->

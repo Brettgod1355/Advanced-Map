@@ -299,6 +299,11 @@ public class PluginStateTest
 		String opened = source.substring(source.indexOf("public void onMenuOpened("));
 		opened = opened.substring(0, opened.indexOf("\n\t}\n"));
 		assertTrue(opened.contains("if (reader == null || !orb && !clue)") && !source.contains("onMinimap"));
+		// "Build the map again" is this run's: RuneLite keeps the plugin object between a stop and a start, and a
+		// later rebuild read "Building the map" with its floors counted twice (PR audit, 2026-11-28)
+		String start = source.substring(source.indexOf("protected void startUp()"));
+		assertTrue("a start forgets last run's deleted map",
+			start.substring(0, start.indexOf("\n\t}\n")).contains("deleted = false;"));
 		String dock = source.substring(source.indexOf("\tvoid dock()"));
 		assertTrue("docking keeps the window on the login screen",
 			dock.substring(0, dock.indexOf("\n\t}\n")).contains("if (!inGame(gameState))"));
