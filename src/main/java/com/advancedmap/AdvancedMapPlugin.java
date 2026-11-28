@@ -863,6 +863,12 @@ public class AdvancedMapPlugin extends Plugin
 	private BufferedImage clueIcon;
 	/** Where the globe is drawn on the clue's window: empty while it is not. */
 	private final Rectangle clueButton = new Rectangle();
+	/** Over the globe while the mouse is on it, and what it says then (owner, 2026-11-28). */
+	private static final java.awt.Color CLUE_LIT = new java.awt.Color(255, 255, 255, 80);
+	private static final net.runelite.client.ui.overlay.tooltip.Tooltip CLUE_TIP =
+		new net.runelite.client.ui.overlay.tooltip.Tooltip("Open in Advanced Map");
+	@Inject
+	private net.runelite.client.ui.overlay.tooltip.TooltipManager tooltipManager;
 
 	/**
 	 * True for a clue's own window, by its interface's number: the scroll of text (InterfaceID.TRAIL_CLUETEXT, 203)
@@ -925,6 +931,13 @@ public class AdvancedMapPlugin extends Plugin
 		clueButton.setBounds(at.x - window.getRelativeX() + 396 - clueIcon.getWidth(),
 			at.y - window.getRelativeY() + 296 - clueIcon.getHeight(), clueIcon.getWidth(), clueIcon.getHeight());
 		g.drawImage(clueIcon, clueButton.x, clueButton.y, null);
+		net.runelite.api.Point mouse = client.getMouseCanvasPosition();
+		if (clueButton.contains(mouse.getX(), mouse.getY()))
+		{
+			g.setColor(CLUE_LIT);
+			g.fillOval(clueButton.x, clueButton.y, clueButton.width, clueButton.height);
+			tooltipManager.add(CLUE_TIP);
+		}
 	}
 
 	/** A left press on the clue's globe: true when it was on it, and the map opens on the clue's spot. */
