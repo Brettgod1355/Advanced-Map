@@ -2276,18 +2276,33 @@ public class AdvancedMapPlugin extends Plugin
 	}
 
 	/**
-	 * The highest floor known to have something in the region in the middle of a view: 0 when only the lowest does, or
-	 * nothing is known yet (the floors are known once drawn, or saved).
+	 * The highest floor known to have something in the region in the middle of a view or in one of the eight round it:
+	 * 0 when only the lowest does, or nothing is known yet (the floors are known once drawn, or saved). The middle
+	 * region alone missed the upper floors of a dungeon lying across two regions, or a little off the middle, and
+	 * Floor Up left for the surface (owner, 2026-11-28). Not the whole view: zoomed out it holds many dungeons, and
+	 * Floor Up would climb the floors of one at its edge.
 	 */
 	private int highestFloor(MapViewport.View view)
 	{
 		RegionImages known = images;
-		int regionId = ((int) Math.floor(view.centerX) >> 6) << 8 | (int) Math.floor(view.centerY) >> 6;
-		for (int floor = RegionImages.PLANES - 1; floor > 0 && known != null; floor--)
+		return known == null ? 0 : highestFloor(known::hasFloor, view.centerX, view.centerY);
+	}
+
+	static int highestFloor(java.util.function.BiPredicate<Integer, Integer> hasFloor, double x, double y)
+	{
+		int rx = (int) Math.floor(x) >> 6;
+		int ry = (int) Math.floor(y) >> 6;
+		for (int floor = RegionImages.PLANES - 1; floor > 0; floor--)
 		{
-			if (known.hasFloor(floor, regionId))
+			for (int dx = -1; dx <= 1; dx++)
 			{
-				return floor;
+				for (int dy = -1; dy <= 1; dy++)
+				{
+					if (hasFloor.test(floor, rx + dx << 8 | ry + dy))
+					{
+						return floor;
+					}
+				}
 			}
 		}
 		return 0;

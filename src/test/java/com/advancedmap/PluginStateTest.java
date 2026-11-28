@@ -351,4 +351,29 @@ public class PluginStateTest
 		// with no clue open there is no globe to press: the click is the game's
 		assertFalse(new AdvancedMapPlugin().pressClueIcon(new java.awt.Point(10, 10)));
 	}
+
+	@Test
+	public void floorUpAsksTheRegionInTheMiddleAndTheEightRoundIt()
+	{
+		// owner, 2026-11-28: only the middle region was asked, so a dungeon's upper floors a little off the middle were
+		// missed and Floor Up left for the surface. The view's middle here is in region 48, 150
+		double x = 48 * 64 + 10;
+		double y = 150 * 64 + 60;
+		assertEquals(0, AdvancedMapPlugin.highestFloor((floor, region) -> false, x, y));
+		assertEquals(2, AdvancedMapPlugin.highestFloor((floor, region) -> region == (48 << 8 | 150) && floor <= 2, x, y));
+		// a floor in the region to the north east, and in each of the others round the middle
+		for (int dx = -1; dx <= 1; dx++)
+		{
+			for (int dy = -1; dy <= 1; dy++)
+			{
+				int beside = 48 + dx << 8 | 150 + dy;
+				assertEquals(dx + ", " + dy, 1, AdvancedMapPlugin.highestFloor((floor, region) -> region == beside && floor == 1, x, y));
+			}
+		}
+		// two regions off is another dungeon's: zoomed out the view holds many, and theirs are not climbed
+		assertEquals(0, AdvancedMapPlugin.highestFloor((floor, region) -> region == (50 << 8 | 150), x, y));
+		assertEquals(0, AdvancedMapPlugin.highestFloor((floor, region) -> region == (48 << 8 | 148), x, y));
+		// the ground floor is never the answer's reason: only floors above it count
+		assertEquals(0, AdvancedMapPlugin.highestFloor((floor, region) -> floor == 0, x, y));
+	}
 }
