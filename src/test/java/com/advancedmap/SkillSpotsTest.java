@@ -55,7 +55,7 @@ public class SkillSpotsTest
 	}
 
 	@Test
-	public void aMinigameIconIsNamedForItsMinigame()
+	public void aMinigameIconIsNamedForItsMinigame() throws Exception
 	{
 		new MapSearch().load();
 		// the game's map calls them all "Minigame"; RuneLite's list names the one beside it
@@ -72,8 +72,15 @@ public class SkillSpotsTest
 		assertEquals(1, MapSearch.minigameIcons().stream().filter(entry -> entry.getName().equals("Wintertodt")).count());
 		// Pete Kayer's Challenges in the Ferox Enclave (owner, 2026-11-28: "can we add him to the map?"), on his tile
 		assertEquals("Pete Kayer's Challenges", MapSearch.minigameNear(3139, 3630));
-		assertEquals(1, MapSearch.minigameIcons().stream()
+		// his icon is a row of added-icons.tsv, not one of those left out near a minigame icon of the game's: Last
+		// Man Standing's and the Castle Wars portal's are within 8 tiles, and with "icon" none showed (owner, in game)
+		assertEquals(0, MapSearch.minigameIcons().stream()
 			.filter(entry -> entry.getName().equals("Pete Kayer's Challenges")).count());
+		assertTrue(new String(MapIcons.class.getResourceAsStream("added-icons.tsv").readAllBytes(),
+			java.nio.charset.StandardCharsets.UTF_8).contains("\n3139\t3630\t0\tMinigame\t"));
+		// and the icons round him keep their own names
+		assertEquals("Last Man Standing", MapSearch.minigameNear(3138, 3636));
+		assertEquals("Castle Wars Portal", MapSearch.minigameNear(3140, 3626));
 	}
 
 	@Test

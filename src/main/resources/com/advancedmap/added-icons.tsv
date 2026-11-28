@@ -9,3 +9,4 @@
 3635	9503	0	Agility shortcut	The east rubble in Guardians of the Rift, the same (owner, 2026-11-15)
 2504	3192	0	Transportation	Elkoy outside the Tree Gnome Village maze, who leads through it to 2515, 3159 (owner, 2026-11-15: seen in game to have no icon, the canoe station's being within 24 tiles); its line comes from transports.tsv
 2515	3159	0	Transportation	Elkoy inside the Tree Gnome Village maze, who leads back out to 2504, 3192 (owner, 2026-11-15: seen in game to have no icon, the spirit tree's being within 24 tiles); its line comes from transports.tsv
+3139	3630	0	Minigame	Pete Kayer in the Ferox Enclave, who hosts his PvP challenges (owner, 2026-11-28: no icon of the game's on his tile, two within 8 tiles of it); named by its row in places.tsv
