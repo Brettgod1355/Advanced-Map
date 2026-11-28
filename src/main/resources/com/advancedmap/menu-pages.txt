@@ -79,31 +79,15 @@ Game updates need nothing from you. The map, its place names and the game's own 
 # the version being run: its "- " lines are WhatsNew.CHANGES. A release of fixes only says so in a plain line and has
 # no "- " lines, so the page does not open by itself.
 ## Version 1.3 - TBD
+- This update will rebuild your map in the background to make improvements
 - A clue's own window has a globe in its corner: click it to open the map on the clue's spot
 - Right-click a clue or the world map orb to open the map on the clue's spot; the orb lists Quest Helper's step too
 - "Show clue or quest spot" in the settings: a key that opens the map on the nearest spot, and the next when pressed again
 - Click a clue's or Quest Helper's icon on the map to go to its spot
-- That icon waits at the map's edge when its spot is out of view, on another floor or on the other map
-- After an update the saved map is drawn again in the background, while the one you have stays up
-- Floor Up climbs only to a floor that is in view; with none, one press is the surface
-- Search opens on what you typed: "steel" on Steel dragon, not on a place that only has the letters in order
-- Search from inside a dungeon lists the places over it first
-- "Your Slayer task" marks a boss task's boss, the TzHaar and the Dagannoth Kings
-- A Kraken, Trolls or Rats task no longer marks sea krakens, rock crabs or giant bats
+- Improved search
 - Docking icons name their own dock and the Sailing level it needs, and your moored boat's pin is on its dock
-- The rare trees inside Prifddinas say which tree
-- The Keldagrim carts name where they go and what they cost
-- Etceteria's spirit tree and the Hespori patch show their farming status
-- Tempoross and Wintertodt carry the Minigame icon
-- Entrana's hot air balloon has its icon
-- Farming times are right on a Leagues world
-- A marker's name types on the first try after a click in RuneLite's side panel
-- The mouse wheel over the marker box no longer zooms the map under it
-- A right-click on a list, the search or the Filters no longer opens the map's menu under it
-- "Clear route" takes Shortest Path's line off the map at once
-- The hotkey pressed during a world hop opens the map over the game, not in its own window
-- The sidebar names your hotkey as it is set now
-- Switching RuneLite profile brings that profile's map box
+- Improved Floor Switching
+- Bug fixes
 ## Version 1.2 - 11/15/26
 - The map opens where you left it; the round button at the bottom right takes it back to you
 - "Open where you left it" in the settings: turn it off to have the map always open on you
