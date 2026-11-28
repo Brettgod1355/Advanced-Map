@@ -193,6 +193,11 @@ class MapInput implements MouseListener, MouseWheelListener, KeyListener
 	{
 		if (!plugin.mapTakesInput())
 		{
+			// the globe on an open clue: the one thing of the map's on the game while the map is closed
+			if (SwingUtilities.isLeftMouseButton(e) && plugin.pressClueIcon(toGame.apply(e.getPoint())))
+			{
+				e.consume();
+			}
 			return e;
 		}
 		GameBox.Part part = partAt(e);

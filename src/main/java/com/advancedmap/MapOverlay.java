@@ -88,6 +88,7 @@ class MapOverlay extends Overlay
 		{
 			// the picture is not kept while the map is closed
 			frame = null;
+			plugin.drawClueIcon(g);
 			return null;
 		}
 		int width = viewWidth.getAsInt();

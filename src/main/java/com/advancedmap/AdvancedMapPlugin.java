@@ -829,11 +829,14 @@ public class AdvancedMapPlugin extends Plugin
 	public void onMenuOpened(MenuOpened event)
 	{
 		boolean orb = false;
+		// the clue's own menu too, wherever the clue is: it lists the clue's spot only (owner, 2026-11-28)
+		boolean clue = false;
 		for (MenuEntry entry : event.getMenuEntries())
 		{
 			orb |= ORB.contains(entry.getParam1());
+			clue |= entry.getTarget().contains("Clue scroll");
 		}
-		if (reader == null || !orb)
+		if (reader == null || !orb && !clue)
 		{
 			return;
 		}
@@ -841,7 +844,7 @@ public class AdvancedMapPlugin extends Plugin
 		Set<String> names = new HashSet<>();
 		for (MapPins.Pin spot : targets())
 		{
-			if (!spot.getName().isEmpty() && names.add(spot.getName()))
+			if (!spot.getName().isEmpty() && (orb || spot.getName().startsWith("Clue")) && names.add(spot.getName()))
 			{
 				client.getMenu().createMenuEntry(1)
 					.setOption("Open Advanced Map:")
@@ -850,6 +853,91 @@ public class AdvancedMapPlugin extends Plugin
 					.onClick(entry -> show(spot));
 			}
 		}
+	}
+
+	/** The clue's window that is open, by its interface: 0 with none. Client thread. */
+	private int clueWindow;
+	/** Where the open clue's spot is, once the Clue Scroll plugin has said; asked each tick the window is open. */
+	private MapPins.Pin clueSpot;
+	/** The world map orb's globe, the game's own picture. */
+	private BufferedImage clueIcon;
+	/** Where the globe is drawn on the clue's window: empty while it is not. */
+	private final Rectangle clueButton = new Rectangle();
+
+	/**
+	 * True for a clue's own window, by its interface's number: the scroll of text (InterfaceID.TRAIL_CLUETEXT, 203)
+	 * or one of the 32 maps: TRAIL_CLUE_EASY_MAP006 to TRAIL_MAP17 (337 to 362, but for 345), TRAIL_MAP20 to
+	 * TRAIL_MAP22 (314 to 318, but for 315), TRAIL_MAP19, 18 and 24 (86, 87, 102). In numbers for the Plugin Hub's
+	 * token count (33 names are some 300 tokens); the test names every one, so a renumbering fails it.
+	 */
+	static boolean isClue(int group)
+	{
+		return group == 203 || group >= 337 && group <= 362 && group != 345
+			|| group >= 314 && group <= 318 && group != 315 || group == 86 || group == 87 || group == 102;
+	}
+
+	@Subscribe
+	public void onWidgetLoaded(net.runelite.api.events.WidgetLoaded event)
+	{
+		if (isClue(event.getGroupId()))
+		{
+			clueWindow = event.getGroupId();
+		}
+	}
+
+	@Subscribe
+	public void onWidgetClosed(net.runelite.api.events.WidgetClosed event)
+	{
+		if (event.getGroupId() == clueWindow)
+		{
+			clueWindow = 0;
+			clueSpot = null;
+		}
+	}
+
+	/**
+	 * The globe at the top left of an open clue whose spot is known: a click opens the map there (owner,
+	 * 2026-11-28: "add a map icon when you open a clue"). Drawn by the map's overlay while the map is closed,
+	 * since a text clue's window has no layer a game icon could be added to. Client thread.
+	 */
+	void drawClueIcon(java.awt.Graphics2D g)
+	{
+		clueButton.width = 0;
+		net.runelite.api.widgets.Widget window = clueWindow == 0 ? null : client.getWidget(clueWindow, 0);
+		if (window == null || clueSpot == null)
+		{
+			return;
+		}
+		if (clueIcon == null)
+		{
+			net.runelite.api.SpritePixels[] globe = client.getSprites(client.getIndexSprites(),
+				net.runelite.api.SpriteID.MINIMAP_ORB_WORLD_MAP_PLANET, 0);
+			if (globe == null)
+			{
+				return;
+			}
+			clueIcon = globe[0].toBufferedImage();
+		}
+		Rectangle at = window.getBounds();
+		clueButton.setBounds(at.x + 8, at.y + 8, clueIcon.getWidth(), clueIcon.getHeight());
+		g.drawImage(clueIcon, clueButton.x, clueButton.y, null);
+	}
+
+	/** A left press on the clue's globe: true when it was on it, and the map opens on the clue's spot. */
+	boolean pressClueIcon(java.awt.Point at)
+	{
+		if (clueWindow == 0 || !clueButton.contains(at))
+		{
+			return false;
+		}
+		clientThread.invokeLater(() ->
+		{
+			if (clueSpot != null)
+			{
+				show(clueSpot);
+			}
+		});
+		return true;
 	}
 
 	/**
@@ -1115,6 +1203,10 @@ public class AdvancedMapPlugin extends Plugin
 		if (here != null)
 		{
 			lastSeen = Prifddinas.toSurface(here);
+		}
+		if (clueWindow != 0)
+		{
+			clueSpot = targets().stream().filter(pin -> pin.getName().startsWith("Clue")).findFirst().orElse(null);
 		}
 		boolean due = progressDue;
 		progressDue = false;

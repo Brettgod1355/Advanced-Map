@@ -298,9 +298,57 @@ public class PluginStateTest
 		// opens none, so they never showed there (owner, in game, 2026-11-28)
 		String opened = source.substring(source.indexOf("public void onMenuOpened("));
 		opened = opened.substring(0, opened.indexOf("\n\t}\n"));
-		assertTrue(opened.contains("if (reader == null || !orb)") && !source.contains("onMinimap"));
+		assertTrue(opened.contains("if (reader == null || !orb && !clue)") && !source.contains("onMinimap"));
 		String dock = source.substring(source.indexOf("\tvoid dock()"));
 		assertTrue("docking keeps the window on the login screen",
 			dock.substring(0, dock.indexOf("\n\t}\n")).contains("if (!inGame(client.getGameState()))"));
+	}
+
+	@Test
+	public void everyCluesWindowIsOneAndItsNeighboursAreNot()
+	{
+		// owner, 2026-11-28: a globe on the open clue that opens the map on its spot, "so it covers all clue
+		// scrolls": the scroll of text and each of the 32 maps the game has an interface for
+		int[] clues = {
+			net.runelite.api.gameval.InterfaceID.TRAIL_CLUETEXT, net.runelite.api.gameval.InterfaceID.TRAIL_MAP01,
+			net.runelite.api.gameval.InterfaceID.TRAIL_MAP02, net.runelite.api.gameval.InterfaceID.TRAIL_MAP03,
+			net.runelite.api.gameval.InterfaceID.TRAIL_MAP04, net.runelite.api.gameval.InterfaceID.TRAIL_MAP05,
+			net.runelite.api.gameval.InterfaceID.TRAIL_MAP06, net.runelite.api.gameval.InterfaceID.TRAIL_MAP07,
+			net.runelite.api.gameval.InterfaceID.TRAIL_MAP08, net.runelite.api.gameval.InterfaceID.TRAIL_MAP09,
+			net.runelite.api.gameval.InterfaceID.TRAIL_MAP10, net.runelite.api.gameval.InterfaceID.TRAIL_MAP11,
+			net.runelite.api.gameval.InterfaceID.TRAIL_MAP12, net.runelite.api.gameval.InterfaceID.TRAIL_MAP13,
+			net.runelite.api.gameval.InterfaceID.TRAIL_MAP14, net.runelite.api.gameval.InterfaceID.TRAIL_MAP15,
+			net.runelite.api.gameval.InterfaceID.TRAIL_MAP16, net.runelite.api.gameval.InterfaceID.TRAIL_MAP17,
+			net.runelite.api.gameval.InterfaceID.TRAIL_MAP18, net.runelite.api.gameval.InterfaceID.TRAIL_MAP19,
+			net.runelite.api.gameval.InterfaceID.TRAIL_MAP20, net.runelite.api.gameval.InterfaceID.TRAIL_MAP21,
+			net.runelite.api.gameval.InterfaceID.TRAIL_MAP22, net.runelite.api.gameval.InterfaceID.TRAIL_MAP23,
+			net.runelite.api.gameval.InterfaceID.TRAIL_MAP24,
+			net.runelite.api.gameval.InterfaceID.TRAIL_CLUE_EASY_MAP006,
+			net.runelite.api.gameval.InterfaceID.TRAIL_CLUE_HARD_MAP006,
+			net.runelite.api.gameval.InterfaceID.TRAIL_CLUE_HARD_MAP007,
+			net.runelite.api.gameval.InterfaceID.TRAIL_CLUE_MEDIUM_MAP008,
+			net.runelite.api.gameval.InterfaceID.TRAIL_CLUE_MEDIUM_MAP009,
+			net.runelite.api.gameval.InterfaceID.TRAIL_CLUE_MEDIUM_MAP010,
+			net.runelite.api.gameval.InterfaceID.TRAIL_CLUE_MEDIUM_MAP011,
+			net.runelite.api.gameval.InterfaceID.TRAIL_CLUE_MEDIUM_MAP012};
+		assertEquals(33, clues.length);
+		for (int clue : clues)
+		{
+			assertTrue("interface " + clue, AdvancedMapPlugin.isClue(clue));
+		}
+		// the two strangers inside the maps' runs of numbers, the runs' neighbours, and the clue things that are no
+		// clue's window
+		for (int other : new int[]{0, net.runelite.api.gameval.InterfaceID.SAILING_INTRO_HUD,
+			net.runelite.api.gameval.InterfaceID.SOULBANE_ANGERBAR,
+			net.runelite.api.gameval.InterfaceID.TRAIL_REWARDSCREEN,
+			net.runelite.api.gameval.InterfaceID.TRAIL_SLIDEPUZZLE, net.runelite.api.gameval.InterfaceID.TRAIL_SEXTANT,
+			net.runelite.api.gameval.InterfaceID.TRAIL_CLUE_EASY_MAP006 - 1,
+			net.runelite.api.gameval.InterfaceID.TRAIL_MAP17 + 1, net.runelite.api.gameval.InterfaceID.TRAIL_MAP20 - 1,
+			net.runelite.api.gameval.InterfaceID.TRAIL_MAP22 + 1, 85, 88, 101, 103, 202, 204})
+		{
+			assertFalse("interface " + other, AdvancedMapPlugin.isClue(other));
+		}
+		// with no clue open there is no globe to press: the click is the game's
+		assertFalse(new AdvancedMapPlugin().pressClueIcon(new java.awt.Point(10, 10)));
 	}
 }

@@ -41,7 +41,7 @@ The map opens on your character, on the surface or the underground map, whicheve
 | Zoom | Scroll, around the pointer |
 | Go back to your character | The round button at the bottom right (it keeps following you until you drag). A map you moved opens where you left it until you press it |
 | Go back after a jump (into a dungeon, to a search result or a pin) | The mouse's back button; its forward button goes on again |
-| Go to your clue scroll's spot or Quest Helper's next step | Click its icon on the map (it waits at the map's edge when the spot is out of view), or right-click the world map orb and pick "Open Advanced Map: Clue Scroll" (or Quest Helper), or press the key you set under "Show clue or quest spot" |
+| Go to your clue scroll's spot or Quest Helper's next step | Click its icon on the map (it waits at the map's edge when the spot is out of view), or click the globe at the top left of the clue's own window, or right-click the clue or the world map orb and pick "Open Advanced Map: Clue Scroll" (or Quest Helper on the orb), or press the key you set under "Show clue or quest spot" |
 | Change floor | The arrows at the top right, with the floor's name between them |
 | Switch surface / underground | Click the floor's name between those arrows |
 | See what an icon is | Rest the pointer on it; click it to keep its box open |
