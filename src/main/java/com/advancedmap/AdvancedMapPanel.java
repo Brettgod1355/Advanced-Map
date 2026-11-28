@@ -188,8 +188,18 @@ class AdvancedMapPanel extends PluginPanel
 	private void update()
 	{
 		open.setText(plugin.isOpen() ? "Close the map" : "Open the map");
-		keys.setText(wrap(plugin.toggleKey() + " also opens and closes it, and Escape closes it."));
+		keys.setText(wrap(keyLine(plugin.toggleKey())));
 		saved.setText(wrap(plugin.savedMapStatus()));
+	}
+
+	/**
+	 * What the panel says of the keys: the hotkey by its name, and Escape alone with none set (it read "Not set
+	 * also opens and closes it"; scan, 2026-11-28).
+	 */
+	static String keyLine(net.runelite.client.config.Keybind key)
+	{
+		return (net.runelite.client.config.Keybind.NOT_SET.equals(key) ? "Escape"
+			: key + " also opens and closes it, and Escape") + " closes it.";
 	}
 
 	private static JLabel text(String text)

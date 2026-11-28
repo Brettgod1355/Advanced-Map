@@ -947,7 +947,7 @@ public class AdvancedMapPlugin extends Plugin
 		if (clueIcon == null)
 		{
 			net.runelite.api.SpritePixels[] globe = client.getSprites(client.getIndexSprites(),
-				net.runelite.api.SpriteID.MINIMAP_ORB_WORLD_MAP_PLANET, 0);
+				net.runelite.api.gameval.SpriteID.WorldmapIcon.PLANET, 0);
 			if (globe == null)
 			{
 				return;
@@ -1414,10 +1414,10 @@ public class AdvancedMapPlugin extends Plugin
 		painter.setGameMaximized(gameBox.isMaximized());
 	}
 
-	/** The hotkey that opens and closes the map, as its setting names it now. */
-	String toggleKey()
+	/** The hotkey that opens and closes the map, as it is set now. */
+	net.runelite.client.config.Keybind toggleKey()
 	{
-		return config.toggleKey().toString();
+		return config.toggleKey();
 	}
 
 	@Subscribe
