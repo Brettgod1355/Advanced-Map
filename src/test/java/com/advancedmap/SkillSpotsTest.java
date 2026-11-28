@@ -70,6 +70,10 @@ public class SkillSpotsTest
 		// and Wintertodt, at its doors
 		assertEquals("Wintertodt", MapSearch.minigameNear(1630, 3963));
 		assertEquals(1, MapSearch.minigameIcons().stream().filter(entry -> entry.getName().equals("Wintertodt")).count());
+		// Pete Kayer's Challenges in the Ferox Enclave (owner, 2026-11-28: "can we add him to the map?"), on his tile
+		assertEquals("Pete Kayer's Challenges", MapSearch.minigameNear(3139, 3630));
+		assertEquals(1, MapSearch.minigameIcons().stream()
+			.filter(entry -> entry.getName().equals("Pete Kayer's Challenges")).count());
 	}
 
 	@Test

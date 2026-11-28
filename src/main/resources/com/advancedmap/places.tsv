@@ -316,6 +316,10 @@ G	Volcanic Mine	3812	3810	0
 # Changed from RuneLite's list: the Hallowed Sepulchre on the ground floor, where the game's own icon is (it gives floor 1).
 G	Tempoross	3137	2840	0	icon
 G	Wintertodt	1630	3963	0	icon
+# Pete Kayer in the Ferox Enclave, who hosts his PvP challenges there (in the game since 2026-10-07; OSRS Wiki's
+# pin and the tile the client gave his NPC, 16576). Owner, 2026-11-28: "can we add him to the map?"; a right-click
+# on his tile showed the game's map has no icon there.
+G	Pete Kayer's Challenges	3139	3630	0	icon
 # Not in RuneLite's list: the game's minigame icon in the Temple of the Eye (owner's hover, 2026-11-07)
 G	Guardians of the Rift	3615	9483	0
 # From the OSRS Wiki's Minigames page and each minigame's own page (map spots, 2026-11-07; cached in the notes): a
