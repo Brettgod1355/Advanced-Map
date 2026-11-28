@@ -404,4 +404,36 @@ public class SavedMapFirstTest
 		assertNotNull(now);
 		assertNotEquals("swapped for the one drawn again", 0xFF336699, now.getRGB(5, 5));
 	}
+
+	@Test
+	public void aFloorIsThereOnlyWhereItIsDrawnInTheTilesAskedAbout() throws Exception
+	{
+		// owner, 2026-11-28: Floor Up from the Lumbridge cellar showed a blank "U2", the caves beside it having a
+		// floor above; "only if there is a floor above what is currently being viewed"
+		MapStore store = MapStore.open(Filepath.Unchecked.getRooted(folder.getRoot().toPath()));
+		BufferedImage full = new BufferedImage(256, 256, BufferedImage.TYPE_INT_ARGB);
+		// one tile of the floor above: ten tiles east and twenty north of the region's south-west corner
+		full.setRGB(10 * 4, (63 - 20) * 4, 0xFF336699);
+		store.save(RegionImages.key(1, REGION), SAVED, full, RegionImages.shrink(RegionImages.shrink(full, 2), 2));
+		store.saveEmpty(RegionImages.key(1, REGION + 1), SAVED);
+		RegionImages images = new RegionImages(new Source(false, SAVED), executor, new MapIcons());
+		images.setStore(MapStore.open(Filepath.Unchecked.getRooted(folder.getRoot().toPath())));
+		int x = 50 * 64 + 10;
+		int y = 50 * 64 + 20;
+		assertTrue(images.hasFloor(1, REGION));
+		// the tile itself, a view with it on an edge, and a far view over many regions
+		assertTrue(images.drawnIn(1, x, y, x, y));
+		assertTrue(images.drawnIn(1, x - 30, y - 30, x, y));
+		assertTrue(images.drawnIn(1, x, y, x + 300, y + 300));
+		assertTrue(images.drawnIn(1, x - 500, y - 500, x + 500, y + 500));
+		// the same region with the tile just out of view, on each side
+		assertFalse(images.drawnIn(1, x + 1, 50 * 64, 50 * 64 + 63, 50 * 64 + 63));
+		assertFalse(images.drawnIn(1, 50 * 64, 50 * 64, x - 1, 50 * 64 + 63));
+		assertFalse(images.drawnIn(1, 50 * 64, y + 1, 50 * 64 + 63, 50 * 64 + 63));
+		assertFalse(images.drawnIn(1, 50 * 64, 50 * 64, 50 * 64 + 63, y - 1));
+		// a floor saved as empty, regions nothing is known of, and a floor nothing is saved for
+		assertFalse(images.drawnIn(1, 50 * 64, 51 * 64, 50 * 64 + 63, 51 * 64 + 63));
+		assertFalse(images.drawnIn(1, 0, 0, 40 * 64, 40 * 64));
+		assertFalse(images.drawnIn(2, x - 500, y - 500, x + 500, y + 500));
+	}
 }

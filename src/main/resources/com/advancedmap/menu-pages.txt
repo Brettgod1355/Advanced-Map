@@ -85,7 +85,7 @@ Game updates need nothing from you. The map, its place names and the game's own 
 - Click a clue's or Quest Helper's icon on the map to go to its spot
 - That icon waits at the map's edge when its spot is out of view, on another floor or on the other map
 - After an update the saved map is drawn again in the background, while the one you have stays up
-- Floor Up no longer stops on blank floors: one press from the Lumbridge cellar is the surface
+- Floor Up climbs only to a floor that is in view; with none, one press is the surface
 - Search opens on what you typed: "steel" on Steel dragon, not on a place that only has the letters in order
 - Search from inside a dungeon lists the places over it first
 - "Your Slayer task" marks a boss task's boss, the TzHaar and the Dagannoth Kings

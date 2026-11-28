@@ -231,6 +231,53 @@ class RegionImages
 		return hash != null && !saved.isEmpty(key, hash);
 	}
 
+	/**
+	 * True when a floor has something drawn on the tiles from (x0, y0) to (x1, y1), the part of the map in view:
+	 * what Floor Up asks before it climbs. A region's picture is looked at where it is in memory, or read from disk
+	 * at its smallest (a floor above is seldom in memory before it is shown); a floor known to have something whose
+	 * picture cannot be read counts as having it here.
+	 */
+	boolean drawnIn(int plane, int x0, int y0, int x1, int y1)
+	{
+		for (int rx = x0 >> 6; rx <= x1 >> 6; rx++)
+		{
+			for (int ry = y0 >> 6; ry <= y1 >> 6; ry++)
+			{
+				int key = key(plane, rx << 8 | ry);
+				if (!hasFloor(plane, rx << 8 | ry))
+				{
+					continue;
+				}
+				BufferedImage image = get(plane, rx << 8 | ry, Level.SMALL);
+				MapStore saved = store;
+				Long hash = saved == null ? null : saved.savedHash(key);
+				if (image == null && hash != null)
+				{
+					image = saved.load(key, hash, MapStore.Kind.SMALL);
+				}
+				if (image == null)
+				{
+					return true;
+				}
+				// the picture's top row is the region's north edge
+				int scale = image.getWidth() / 64;
+				int west = Math.max(0, x0 - (rx << 6));
+				int south = Math.max(0, y0 - (ry << 6));
+				for (int px = west * scale; px < (Math.min(63, x1 - (rx << 6)) + 1) * scale; px++)
+				{
+					for (int py = (63 - Math.min(63, y1 - (ry << 6))) * scale; py < (64 - south) * scale; py++)
+					{
+						if (image.getRGB(px, py) >>> 24 != 0)
+						{
+							return true;
+						}
+					}
+				}
+			}
+		}
+		return false;
+	}
+
 	/** True while pictures asked for are still being made. */
 	boolean isBusy()
 	{

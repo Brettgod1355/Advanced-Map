@@ -1859,7 +1859,7 @@ public class AdvancedMapPlugin extends Plugin
 	}
 
 	/** Does what a map button does. {@code window} when pressed in the pop-out window. */
-	void pressButton(MapPainter.Button button, boolean window)
+	void pressButton(MapPainter.Button button, boolean window, int width, int height)
 	{
 		if (button == MapPainter.Button.AREA || button == MapPainter.Button.FLOOR_UP
 			|| button == MapPainter.Button.FLOOR_DOWN)
@@ -1912,11 +1912,11 @@ public class AdvancedMapPlugin extends Plugin
 				}
 				break;
 			case FLOOR_UP:
-				MapViewport.View under = viewports.get(MapArea.UNDERGROUND).view(1, 1);
+				MapViewport.View under = viewports.get(MapArea.UNDERGROUND).view(width, height);
 				if (area == MapArea.UNDERGROUND && MapArea.underTheGround(under.centerX, under.centerY)
-					&& highestFloor(under) <= plane)
+					&& !floorAbove(under))
 				{
-					// up from a dungeon's highest floor: out to the ground above it, as down from the ground leads in
+					// up with no floor above in view: out to the ground above it, as down from the ground leads in
 					viewports.get(MapArea.SURFACE).follow(viewports.get(MapArea.UNDERGROUND), -MapArea.UNDERGROUND_SHIFT);
 					area = MapArea.SURFACE;
 					plane = 0;
@@ -2276,36 +2276,24 @@ public class AdvancedMapPlugin extends Plugin
 	}
 
 	/**
-	 * The highest floor known to have something in the region in the middle of a view or in one of the eight round it:
-	 * 0 when only the lowest does, or nothing is known yet (the floors are known once drawn, or saved). The middle
-	 * region alone missed the upper floors of a dungeon lying across two regions, or a little off the middle, and
-	 * Floor Up left for the surface (owner, 2026-11-28). Not the whole view: zoomed out it holds many dungeons, and
-	 * Floor Up would climb the floors of one at its edge.
+	 * True when a floor above the one shown has something drawn in the part of the map in view: Floor Up climbs to
+	 * it, and leaves for the ground above when there is none. What is in view and nothing else (owner, 2026-11-28:
+	 * "only if there is a floor above what is currently being viewed"): the region in the middle alone missed a
+	 * dungeon off to one side, and its neighbours as well sent Floor Up from the Lumbridge cellar to a blank "U2",
+	 * the Lumbridge Swamp Caves beside it having a floor above (owner, in game).
 	 */
-	private int highestFloor(MapViewport.View view)
+	private boolean floorAbove(MapViewport.View view)
 	{
 		RegionImages known = images;
-		return known == null ? 0 : highestFloor(known::hasFloor, view.centerX, view.centerY);
-	}
-
-	static int highestFloor(java.util.function.BiPredicate<Integer, Integer> hasFloor, double x, double y)
-	{
-		int rx = (int) Math.floor(x) >> 6;
-		int ry = (int) Math.floor(y) >> 6;
-		for (int floor = RegionImages.PLANES - 1; floor > 0; floor--)
+		for (int floor = plane + 1; floor < RegionImages.PLANES && known != null; floor++)
 		{
-			for (int dx = -1; dx <= 1; dx++)
+			if (known.drawnIn(floor, (int) Math.floor(view.worldX(0)), (int) Math.floor(view.worldY(view.height)),
+				(int) Math.floor(view.worldX(view.width)), (int) Math.floor(view.worldY(0))))
 			{
-				for (int dy = -1; dy <= 1; dy++)
-				{
-					if (hasFloor.test(floor, rx + dx << 8 | ry + dy))
-					{
-						return floor;
-					}
-				}
+				return true;
 			}
 		}
-		return 0;
+		return false;
 	}
 
 	/** Both maps' views as at the start: the surface at Lumbridge, underground at Edgeville's dungeon; no jumps back. */

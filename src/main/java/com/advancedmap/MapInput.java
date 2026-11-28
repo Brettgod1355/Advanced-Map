@@ -244,7 +244,7 @@ class MapInput implements MouseListener, MouseWheelListener, KeyListener
 			? MapPainter.buttonAt(x, y, w, h, false) : null;
 		if (button != null)
 		{
-			plugin.pressButton(button, false);
+			plugin.pressButton(button, false, w, h);
 		}
 		else if (SwingUtilities.isLeftMouseButton(e) && !plugin.pressMenu(x, y, w, h))
 		{

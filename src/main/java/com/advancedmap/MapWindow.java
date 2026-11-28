@@ -293,7 +293,7 @@ final class MapWindow extends JFrame
 						? MapPainter.buttonAt(x(e), y(e), width(), height(), true) : null;
 					if (button != null)
 					{
-						plugin.pressButton(button, true);
+						plugin.pressButton(button, true, width(), height());
 					}
 					else if (SwingUtilities.isLeftMouseButton(e)
 						&& !plugin.pressMenu(x(e), y(e), width(), height()))
