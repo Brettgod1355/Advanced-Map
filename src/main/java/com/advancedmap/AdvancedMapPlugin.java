@@ -896,9 +896,12 @@ public class AdvancedMapPlugin extends Plugin
 	}
 
 	/**
-	 * The globe at the top left of an open clue whose spot is known: a click opens the map there (owner,
-	 * 2026-11-28: "add a map icon when you open a clue"). Drawn by the map's overlay while the map is closed,
-	 * since a text clue's window has no layer a game icon could be added to. Client thread.
+	 * The globe in the bottom right corner of an open clue whose spot is known: a click opens the map there
+	 * (owner, 2026-11-28: "add a map icon when you open a clue", then "at like the bottom right corner"). Drawn
+	 * by the map's overlay while the map is closed, since a text clue's window has no layer a game icon could be
+	 * added to. Every clue's window is laid out on the same 512 by 334 with its close button at 401, 17 and the
+	 * parchment's face down to about 396, 296 (read from the game's interfaces, all 33); the window's corner is
+	 * where its first part is drawn less that part's own place in it. Client thread.
 	 */
 	void drawClueIcon(java.awt.Graphics2D g)
 	{
@@ -919,7 +922,8 @@ public class AdvancedMapPlugin extends Plugin
 			clueIcon = globe[0].toBufferedImage();
 		}
 		Rectangle at = window.getBounds();
-		clueButton.setBounds(at.x + 8, at.y + 8, clueIcon.getWidth(), clueIcon.getHeight());
+		clueButton.setBounds(at.x - window.getRelativeX() + 396 - clueIcon.getWidth(),
+			at.y - window.getRelativeY() + 296 - clueIcon.getHeight(), clueIcon.getWidth(), clueIcon.getHeight());
 		g.drawImage(clueIcon, clueButton.x, clueButton.y, null);
 	}
 
