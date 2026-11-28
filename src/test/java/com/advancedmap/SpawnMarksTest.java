@@ -337,4 +337,35 @@ public class SpawnMarksTest
 			Collections.emptyList());
 		assertTrue(MapIcons.wikiUrl(MapSpot.spawn(mace), null).endsWith("search=Iron+mace"));
 	}
+
+	@Test
+	public void aPictureIsDrawnOnAPaleDiscRingedForWhatItIs()
+	{
+		// owner, 2026-11-28: monsters and ground items "can kinda blend into the map": bare pictures, nothing behind
+		BufferedImage item = new BufferedImage(8, 8, BufferedImage.TYPE_INT_ARGB);
+		item.setRGB(4, 4, 0xFF123456);
+		WorldPoint at = new WorldPoint(3200, 3200, 0);
+		List<WorldPoint> tiles = java.util.Collections.singletonList(at);
+		int[] rings = new int[2];
+		for (int kind = 0; kind < 2; kind++)
+		{
+			SpawnMarks.Mark mark = new SpawnMarks.Mark(kind == 0 ? "Goblin" : "Hammer", kind == 0 ? "2" : "",
+				kind == 0 ? Integer.MIN_VALUE : 2347, at, tiles);
+			BufferedImage map = new BufferedImage(60, 60, BufferedImage.TYPE_INT_ARGB);
+			java.awt.Graphics2D g = map.createGraphics();
+			SpawnMarks.draw(g, java.util.Collections.singletonList(new SpawnMarks.Shown(mark,
+				new java.awt.Rectangle(20, 20, 16, 16), false)), id -> item, Runnable::run);
+			g.dispose();
+			// just above the picture's box, inside the disc: the disc's pale fill; well outside it: nothing
+			int above = map.getRGB(28, 18);
+			assertEquals("drawn over all of it", 0xFF, above >>> 24);
+			assertTrue("pale", (above >> 16 & 0xFF) > 200 && (above >> 8 & 0xFF) > 200 && (above & 0xFF) > 170);
+			assertEquals(0, map.getRGB(28, 12) >>> 24);
+			// the ring, at the disc's left edge: red for a monster, black for an item
+			rings[kind] = map.getRGB(17, 28);
+			assertEquals(0xFF, rings[kind] >>> 24);
+		}
+		assertTrue("a monster's ring is red", (rings[0] >> 16 & 0xFF) > 150 && (rings[0] & 0xFF) < 100);
+		assertTrue("an item's is black", (rings[1] >> 16 & 0xFF) < 60 && (rings[1] & 0xFF) < 60);
+	}
 }

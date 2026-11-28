@@ -51,6 +51,8 @@ final class SpawnMarks
 	private static final int ITEM = 16;
 	private static final Color MARKER = new Color(0xC8372D);
 	private static final Color ITEM_DOT = new Color(0xE8D27A);
+	/** Behind a monster's or an item's picture, as the game's own icons have one: bare, it blended into the map. */
+	private static final Color DISC = new Color(0xF2E8CF);
 	private static final BasicStroke THIN = new BasicStroke(1);
 	private static final BasicStroke THICK = new BasicStroke(2);
 
@@ -253,6 +255,13 @@ final class SpawnMarks
 				: mark.getItemId() >= 0 ? itemPictures.apply(mark.getItemId()) : null;
 			if (image != null)
 			{
+				// on a pale disc a little wider than the picture, ringed red for a monster and black for an item
+				// (owner, 2026-11-28: "they can kinda blend into the map")
+				g.setColor(DISC);
+				g.fillOval(at.x - 3, at.y - 3, at.width + 6, at.height + 6);
+				g.setStroke(THIN);
+				g.setColor(mark.isMonster() ? MARKER : Color.BLACK);
+				g.drawOval(at.x - 3, at.y - 3, at.width + 6, at.height + 6);
 				// kept in shape, as big as fits the box
 				double scale = Math.min((double) at.width / image.getWidth(), (double) at.height / image.getHeight());
 				int w = (int) Math.round(image.getWidth() * scale);
