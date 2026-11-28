@@ -114,6 +114,36 @@ public class MapPinsTest
 	}
 
 	@Test
+	public void twoPinsKeptAtOneSpotOfTheEdgeStandSideBySide()
+	{
+		// owner, in game, 2026-11-28, a clue's and Quest Helper's spots both off the bottom left corner: "quest helper
+		// and clue scroll hide behind one another on the map"
+		BufferedImage picture = new BufferedImage(26, 26, BufferedImage.TYPE_INT_ARGB);
+		MapViewport.View view = new MapViewport.View(3222.5, 3218.5, 4, 800, 600);
+		for (int[] far : new int[][]{{-400, -400}, {400, -400}, {-400, 400}, {400, 400}, {-400, 0}, {400, 0}})
+		{
+			MapPins pins = new MapPins();
+			WorldPoint clue = new WorldPoint(3222 + far[0], 3218 + far[1], 0);
+			WorldPoint quest = new WorldPoint(3222 + far[0] * 2, 3218 + far[1] * 2, 0);
+			pins.setOthers(Arrays.asList(new MapPins.Pin(clue, picture, null, "Clue Scroll", "", clue, true, null),
+				new MapPins.Pin(quest, picture, null, "Quest Helper", "", quest, true, null),
+				new MapPins.Pin(quest, picture, null, "A third", "", quest, true, null)));
+			List<MapPins.Shown> shown = pins.visible(view, MapArea.SURFACE, 0, 100, false);
+			assertEquals(3, shown.size());
+			for (int a = 0; a < 3; a++)
+			{
+				Rectangle at = shown.get(a).getBounds();
+				assertTrue("on the map: " + at, at.x >= 0 && at.x + at.width <= 800);
+				for (int b = a + 1; b < 3; b++)
+				{
+					assertFalse(shown.get(a).getPin().getName() + " " + at + " under " + shown.get(b).getBounds(),
+						at.intersects(shown.get(b).getBounds()));
+				}
+			}
+		}
+	}
+
+	@Test
 	public void aPinKeptAtTheEdgeStopsShortOfTheMapsButtons()
 	{
 		// the owner, 2026-11-17: a clue's or Quest Helper's icon at the very edge "could be hidden underneath of the

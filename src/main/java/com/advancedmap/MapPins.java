@@ -337,6 +337,16 @@ final class MapPins
 				{
 					continue;
 				}
+				// two kept at one spot of the edge (a clue's and Quest Helper's, both off the same corner) stand side by
+				// side, the later one toward the map's middle: one hid behind the other (owner, 2026-11-28)
+				for (Shown other : out)
+				{
+					Rectangle taken = other.getBounds();
+					if (other.isAtEdge() && taken.intersects(bounds))
+					{
+						bounds.x = bounds.x < view.width / 2 ? taken.x + taken.width + 2 : taken.x - width - 2;
+					}
+				}
 			}
 			out.add(new Shown(pin, bounds, off));
 		}
