@@ -309,4 +309,22 @@ public class MapWatchTest
 		assertFalse(MapWatch.shopsNear(new WorldPoint(2670, 3435, 0)).isEmpty());
 		assertTrue(MapWatch.shopsNear(new WorldPoint(2670, 3435, 1)).isEmpty());
 	}
+
+	@Test
+	public void aTeleportByAnItemIsNotTheDoingOfWhatWasUsedBefore()
+	{
+		// owner's session, 2026-11-28 (Black Box): "Inside" on "Teleport to house" (item 8013) right after the clue's
+		// chest, and again after a banker: both were reported as transports to Rimmington
+		assertTrue(MapWatch.forgetsUse("CC_OP", "Inside", "Teleport to house", 8013));
+		assertTrue(MapWatch.forgetsUse("CC_OP", "Outside", "Teleport to house", -1));
+		// worn jewellery names the place, not a teleport: the item is what tells
+		assertTrue(MapWatch.forgetsUse("CC_OP", "Grand Exchange", "Ring of wealth (5)", 11980));
+		// as before
+		assertTrue(MapWatch.forgetsUse("WALK", "Walk here", "", 0));
+		assertTrue(MapWatch.forgetsUse("CC_OP", "Cast", "Varrock Teleport", -1));
+		assertTrue(MapWatch.forgetsUse("CC_OP", "Break", "Varrock teleport", 8007));
+		// a charter ship's destination, clicked on its interface after the crew member: still the crew member's trip
+		assertFalse(MapWatch.forgetsUse("CC_OP", "Port Sarim", "", -1));
+		assertFalse(MapWatch.forgetsUse("WIDGET_CONTINUE", "Continue", "", -1));
+	}
 }

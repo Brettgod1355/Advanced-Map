@@ -215,8 +215,7 @@ public class MapWatchPlugin extends Plugin
 			usedTick = client.getTickCount();
 			usedReport = report(action, npc, event.getId());
 		}
-		else if (action.equals("WALK") || option.startsWith("Cast") || option.contains("eleport")
-			|| option.equals("Rub") || option.equals("Break"))
+		else if (MapWatch.forgetsUse(action, option, Text.removeTags(event.getMenuTarget()), event.getItemId()))
 		{
 			used = null;
 		}

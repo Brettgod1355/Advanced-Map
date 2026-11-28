@@ -243,6 +243,19 @@ final class MapWatch
 		return state != net.runelite.api.GameState.LOGGED_IN && state != net.runelite.api.GameState.LOADING;
 	}
 
+	/**
+	 * True for a click after which a jump is no longer the doing of the object or NPC used before it: a walk, a spell,
+	 * a teleport by its option or by what was clicked, and any click on an item. A house tablet's options are "Inside"
+	 * and "Outside" on "Teleport to house": two jumps to Rimmington right after a chest and a banker were reported as
+	 * the chest's and the banker's (owner's session, 2026-11-28, read from Black Box). An interface's own buttons do
+	 * not count: a charter ship's destination is one, clicked after its crew member.
+	 */
+	static boolean forgetsUse(String action, String option, String target, int itemId)
+	{
+		return action.equals("WALK") || option.startsWith("Cast") || option.contains("eleport")
+			|| option.equals("Rub") || option.equals("Break") || target.contains("eleport") || itemId > 0;
+	}
+
 	/** True when a tick's move is no walk: onto the other map, or farther than {@link #JUMP}. */
 	static boolean jumped(WorldPoint from, WorldPoint to)
 	{
