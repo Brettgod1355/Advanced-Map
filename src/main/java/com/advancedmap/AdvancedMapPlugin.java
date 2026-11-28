@@ -252,7 +252,12 @@ public class AdvancedMapPlugin extends Plugin
 		// everything reads them through fields that are empty until then, so a map opened at once shows them a moment late
 		SpawnMarks.started();
 		executor.execute(this::loadTables);
-		reader = new CacheReader(GameCache.of(client));
+		gameState = GameState.UNKNOWN;
+		clientThread.invokeLater(() ->
+		{
+			gameState = client.getGameState();
+		});
+		reader = new CacheReader(GameCache.of(client, () -> gameState));
 		shortestPathRoute = new ShortestPathRoute();
 		source = new ClientMapSource(reader);
 		icons = new MapIcons();
@@ -856,6 +861,13 @@ public class AdvancedMapPlugin extends Plugin
 		}
 	}
 
+	/**
+	 * The game's state as its last change gave it, for the threads that are not the client's: a press on the Swing
+	 * thread, the cache's readers on the render threads (PR audit, 2026-11-28). Unknown until the client thread
+	 * has said after a start.
+	 */
+	private volatile GameState gameState = GameState.UNKNOWN;
+
 	/** The clue's window that is open, by its interface: 0 with none. Set on the client thread, read by a press. */
 	volatile int clueWindow;
 	/** Where the open clue's spot is, once the Clue Scroll plugin has said; asked each tick the window is open. */
@@ -971,7 +983,7 @@ public class AdvancedMapPlugin extends Plugin
 	/** A left press on the clue's globe: true when it was on it, and the map opens on the clue's spot. */
 	boolean pressClueIcon(java.awt.Point at)
 	{
-		if (clueWindow == 0 || !clueButton.contains(at) || client.getGameState() != GameState.LOGGED_IN)
+		if (clueWindow == 0 || !clueButton.contains(at) || gameState != GameState.LOGGED_IN)
 		{
 			return false;
 		}
@@ -1195,6 +1207,7 @@ public class AdvancedMapPlugin extends Plugin
 	public void onGameStateChanged(GameStateChanged event)
 	{
 		GameState state = event.getGameState();
+		gameState = state;
 		if (state == GameState.LOGIN_SCREEN || state == GameState.HOPPING)
 		{
 			forgetClue();
@@ -3905,7 +3918,7 @@ public class AdvancedMapPlugin extends Plugin
 	void dock()
 	{
 		configManager.setConfiguration(AdvancedMapConfig.GROUP, "popOut", false);
-		if (!inGame(client.getGameState()))
+		if (!inGame(gameState))
 		{
 			// on the login screen nothing is drawn over the game: the window stays, and the next opening in the game
 			// is over it. Docked there, the map was open and unseen until the login (the stress test, 2026-11-15)

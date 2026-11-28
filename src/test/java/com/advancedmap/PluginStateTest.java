@@ -301,7 +301,7 @@ public class PluginStateTest
 		assertTrue(opened.contains("if (reader == null || !orb && !clue)") && !source.contains("onMinimap"));
 		String dock = source.substring(source.indexOf("\tvoid dock()"));
 		assertTrue("docking keeps the window on the login screen",
-			dock.substring(0, dock.indexOf("\n\t}\n")).contains("if (!inGame(client.getGameState()))"));
+			dock.substring(0, dock.indexOf("\n\t}\n")).contains("if (!inGame(gameState))"));
 	}
 
 	@Test
@@ -391,7 +391,9 @@ public class PluginStateTest
 		String source = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(
 			"src/main/java/com/advancedmap/AdvancedMapPlugin.java")), java.nio.charset.StandardCharsets.UTF_8);
 		assertTrue(source.contains("clueWindow == 0 || client.isMenuOpen() ? null"));
-		assertTrue(source.contains("|| client.getGameState() != GameState.LOGGED_IN)"));
+		assertTrue(source.contains("|| gameState != GameState.LOGGED_IN)"));
+		// and the game's state is the plugin's own copy wherever the thread is not the client's (PR audit)
+		assertTrue(source.contains("GameCache.of(client, () -> gameState)"));
 		assertTrue(source.contains("clueSpot = !clueRead ? null"));
 	}
 

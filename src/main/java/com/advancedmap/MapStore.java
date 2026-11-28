@@ -21,7 +21,8 @@ import net.runelite.client.util.Filepath;
  * every character and RuneLite profile on the computer shares. Each region is kept at full size and at the smallest
  * size, one picture per floor, named with a hash of the game data it was drawn from: when a game update changes the
  * region, the hash no longer matches and the region is drawn again. A floor the region has nothing on is kept as an
- * empty marker. Render threads only; never the client thread.
+ * empty marker. Render threads, and the Swing thread when Floor Up looks at a floor above (a few small pictures,
+ * {@link RegionImages#drawnIn}); never the client thread.
  */
 @Slf4j
 class MapStore

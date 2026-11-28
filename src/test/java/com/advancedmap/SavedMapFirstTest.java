@@ -435,5 +435,15 @@ public class SavedMapFirstTest
 		assertFalse(images.drawnIn(1, 50 * 64, 51 * 64, 50 * 64 + 63, 51 * 64 + 63));
 		assertFalse(images.drawnIn(1, 0, 0, 40 * 64, 40 * 64));
 		assertFalse(images.drawnIn(2, x - 500, y - 500, x + 500, y + 500));
+		// PR audit, 2026-11-28: a region wholly in view is known to have its floor without a look at the picture,
+		// so a far view reads nothing on the click's thread. Shown with a floor saved with a blank small picture:
+		// the whole region in view has it, a part of it is looked at and has nothing
+		store.save(RegionImages.key(1, REGION + 256), SAVED, full,
+			new BufferedImage(64, 64, BufferedImage.TYPE_INT_ARGB));
+		RegionImages again = new RegionImages(new Source(false, SAVED), executor, new MapIcons());
+		again.setStore(MapStore.open(Filepath.Unchecked.getRooted(folder.getRoot().toPath())));
+		assertTrue(again.drawnIn(1, 51 * 64, 50 * 64, 51 * 64 + 63, 50 * 64 + 63));
+		assertTrue(again.drawnIn(1, 51 * 64 - 10, 50 * 64 - 10, 51 * 64 + 80, 50 * 64 + 80));
+		assertFalse(again.drawnIn(1, 51 * 64, 50 * 64, 51 * 64 + 62, 50 * 64 + 63));
 	}
 }

@@ -239,37 +239,48 @@ class RegionImages
 	 */
 	boolean drawnIn(int plane, int x0, int y0, int x1, int y1)
 	{
-		for (int rx = x0 >> 6; rx <= x1 >> 6; rx++)
+		// first the regions wholly in view, which need no look at their picture: a far view over many dungeons
+		// reads nothing from disk, and only regions cut by the view's edge are ever read (PR audit, 2026-11-28:
+		// the read is on the click's thread)
+		for (int pass = 0; pass < 2; pass++)
 		{
-			for (int ry = y0 >> 6; ry <= y1 >> 6; ry++)
+			for (int rx = x0 >> 6; rx <= x1 >> 6; rx++)
 			{
-				int key = key(plane, rx << 8 | ry);
-				if (!hasFloor(plane, rx << 8 | ry))
+				for (int ry = y0 >> 6; ry <= y1 >> 6; ry++)
 				{
-					continue;
-				}
-				BufferedImage image = get(plane, rx << 8 | ry, Level.SMALL);
-				MapStore saved = store;
-				Long hash = saved == null ? null : saved.savedHash(key);
-				if (image == null && hash != null)
-				{
-					image = saved.load(key, hash, MapStore.Kind.SMALL);
-				}
-				if (image == null)
-				{
-					return true;
-				}
-				// the picture's top row is the region's north edge
-				int scale = image.getWidth() / 64;
-				int west = Math.max(0, x0 - (rx << 6));
-				int south = Math.max(0, y0 - (ry << 6));
-				for (int px = west * scale; px < (Math.min(63, x1 - (rx << 6)) + 1) * scale; px++)
-				{
-					for (int py = (63 - Math.min(63, y1 - (ry << 6))) * scale; py < (64 - south) * scale; py++)
+					int key = key(plane, rx << 8 | ry);
+					boolean whole = rx << 6 >= x0 && (rx << 6) + 63 <= x1 && ry << 6 >= y0 && (ry << 6) + 63 <= y1;
+					if (whole != (pass == 0) || !hasFloor(plane, rx << 8 | ry))
 					{
-						if (image.getRGB(px, py) >>> 24 != 0)
+						continue;
+					}
+					if (whole)
+					{
+						return true;
+					}
+					BufferedImage image = get(plane, rx << 8 | ry, Level.SMALL);
+					MapStore saved = store;
+					Long hash = saved == null ? null : saved.savedHash(key);
+					if (image == null && hash != null)
+					{
+						image = saved.load(key, hash, MapStore.Kind.SMALL);
+					}
+					if (image == null)
+					{
+						return true;
+					}
+					// the picture's top row is the region's north edge
+					int scale = image.getWidth() / 64;
+					int west = Math.max(0, x0 - (rx << 6));
+					int south = Math.max(0, y0 - (ry << 6));
+					for (int px = west * scale; px < (Math.min(63, x1 - (rx << 6)) + 1) * scale; px++)
+					{
+						for (int py = (63 - Math.min(63, y1 - (ry << 6))) * scale; py < (64 - south) * scale; py++)
 						{
-							return true;
+							if (image.getRGB(px, py) >>> 24 != 0)
+							{
+								return true;
+							}
 						}
 					}
 				}

@@ -31,8 +31,11 @@ interface GameCache
 
 	SpritePixels[] getSprites(IndexDataBase index, int group, int file);
 
-	/** The running client's cache. */
-	static GameCache of(Client client)
+	/**
+	 * The running client's cache. The game's state comes from the plugin's copy of it: the readers ask whether the
+	 * cache is ready on the render threads, where the client itself is not to be asked.
+	 */
+	static GameCache of(Client client, java.util.function.Supplier<GameState> state)
 	{
 		return new GameCache()
 		{
@@ -46,7 +49,7 @@ interface GameCache
 			public boolean isReady()
 			{
 				// from the login screen on, as RuneLite's own plugins wait before they read the cache
-				return client.getGameState().getState() >= GameState.LOGIN_SCREEN.getState();
+				return state.get().getState() >= GameState.LOGIN_SCREEN.getState();
 			}
 
 			@Override
