@@ -10,6 +10,7 @@ import java.util.Collections;
 import java.util.Map;
 import org.junit.Test;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 public class DungeonLinksTest
@@ -90,6 +91,22 @@ public class DungeonLinksTest
 			RegionImages.LINK_REACH));
 		assertEquals("Tree Gnome Village Dungeon", DungeonLinks.name(2533, 3155, 0));
 		assertEquals("Tree Gnome Village", DungeonLinks.name(2533, 9556, 0));
+	}
+
+	@Test
+	public void theLumbridgeCellarsIconIsOnItsTrapdoorAndStillLeadsDown() throws Exception
+	{
+		// owner, 2026-11-28: "can we move the lumbridge celler icon to this position marked instead of in the other
+		// room above it" (3209, 3216). The game's icon two tiles north is left out, one of the same kind is added
+		// on the trapdoor, and the game's link from the old tile is within an icon's reach of the new one
+		assertTrue(MapIcons.removed(MapSpot.icon(3209, 3218, 0, 0, 0)));
+		assertFalse(MapIcons.removed(MapSpot.icon(3209, 3216, 0, 0, 0)));
+		assertTrue(new String(MapIcons.class.getResourceAsStream("added-icons.tsv").readAllBytes(),
+			java.nio.charset.StandardCharsets.UTF_8).contains("\n3209\t3216\t0\tDungeon\t"));
+		Map<Integer, Integer> games = Collections.singletonMap(MapLinks.pack(3209, 3218, 0),
+			MapLinks.pack(3209, 9616, 0));
+		assertEquals(MapLinks.pack(3209, 9616, 0), MapLinks.destinationNear(games, 3209, 3216, 0,
+			RegionImages.LINK_REACH));
 	}
 
 	@Test
