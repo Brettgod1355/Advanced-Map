@@ -294,6 +294,11 @@ public class PluginStateTest
 			tables.substring(0, tables.indexOf("\n\t}\n")).contains("Teleport.values().forEach(Teleport::picture);"));
 		String profile = source.substring(source.indexOf("public void onProfileChanged("));
 		assertTrue("another profile's box is read", profile.substring(0, profile.indexOf("\n\t}\n")).contains("readBox();"));
+		// the clue and quest entries are offered where the game opens a menu, the world map orb: on the minimap it
+		// opens none, so they never showed there (owner, in game, 2026-11-28)
+		String opened = source.substring(source.indexOf("public void onMenuOpened("));
+		opened = opened.substring(0, opened.indexOf("\n\t}\n"));
+		assertTrue(opened.contains("if (reader == null || !orb)") && !source.contains("onMinimap"));
 		String dock = source.substring(source.indexOf("\tvoid dock()"));
 		assertTrue("docking keeps the window on the login screen",
 			dock.substring(0, dock.indexOf("\n\t}\n")).contains("if (!inGame(client.getGameState()))"));

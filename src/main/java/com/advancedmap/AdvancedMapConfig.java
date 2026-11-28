@@ -134,7 +134,7 @@ public interface AdvancedMapConfig extends Config
 		keyName = "targetKey",
 		name = "Show clue or quest spot",
 		description = "Opens the map on your clue scroll's spot or Quest Helper's next step: the nearest first, press"
-			+ " again for the next. Also in the minimap's and the world map orb's right-click menu.",
+			+ " again for the next. Also in the world map orb's right-click menu.",
 		position = 0
 	)
 	default Keybind targetKey()

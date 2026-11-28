@@ -41,7 +41,7 @@ The map opens on your character, on the surface or the underground map, whicheve
 | Zoom | Scroll, around the pointer |
 | Go back to your character | The round button at the bottom right (it keeps following you until you drag). A map you moved opens where you left it until you press it |
 | Go back after a jump (into a dungeon, to a search result or a pin) | The mouse's back button; its forward button goes on again |
-| Go to your clue scroll's spot or Quest Helper's next step | Click its icon on the map (it waits at the map's edge when the spot is out of view), or right-click the minimap or the world map orb and pick "Open Advanced Map: Clue Scroll" (or Quest Helper), or press the key you set under "Show clue or quest spot" |
+| Go to your clue scroll's spot or Quest Helper's next step | Click its icon on the map (it waits at the map's edge when the spot is out of view), or right-click the world map orb and pick "Open Advanced Map: Clue Scroll" (or Quest Helper), or press the key you set under "Show clue or quest spot" |
 | Change floor | The arrows at the top right, with the floor's name between them |
 | Switch surface / underground | Click the floor's name between those arrows |
 | See what an icon is | Rest the pointer on it; click it to keep its box open |
@@ -156,9 +156,9 @@ on this computer, two clients at once included; turn off "Share markers between 
 - **Other plugins' markers**: a clue scroll's spot, Quest Helper's next step and other plugins' world map markers
   show on this map as well. A clue's or Quest Helper's icon waits at the map's edge while its spot is out of view,
   on another floor or on the other map (surface or underground), clear of the map's buttons: click it and the map
-  goes to the spot, on its floor. While one is active, a right click on the game's minimap or on the world map
-  orb lists "Open Advanced Map: Clue Scroll" (or Quest Helper), which opens the map there; with none active the
-  menus are as they were. One key, set under "Show clue or quest spot", does the same: the nearest spot first,
+  goes to the spot, on its floor. While one is active, a right click on the world map orb lists "Open Advanced
+  Map: Clue Scroll" (or Quest Helper), which opens the map there; with none active the menu is as it was. One
+  key, set under "Show clue or quest spot", does the same: the nearest spot first,
   and the next when pressed again.
 - **Arrow to you**: when you are out of view, an arrow at the map's edge points to you with how many tiles away.
 

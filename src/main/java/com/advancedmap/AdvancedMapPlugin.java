@@ -819,10 +819,11 @@ public class AdvancedMapPlugin extends Plugin
 	}
 
 	/**
-	 * A right click on the game's minimap or on the world map orb while another plugin points somewhere
-	 * ({@link #targets}): "Open Advanced Map: Clue Scroll" and the like, right over "Cancel". Added as the menu
-	 * opens, not while the mouse rests there: a menu of two or more shows the game's "more options" text, and with
-	 * one mouse button a left click opens a menu of more than two instead of walking.
+	 * A right click on the world map orb while another plugin points somewhere ({@link #targets}): "Open Advanced
+	 * Map: Clue Scroll" and the like, right over "Cancel". Added as the menu opens, not while the mouse rests
+	 * there: a menu of two or more shows the game's "more options" text. Not on the minimap, where it was meant
+	 * to be as well: the game opens no menu there, with RuneLite's minimap zoom on (its right click resets the
+	 * zoom) or off, so the entries never showed (owner, in game, 2026-11-28).
 	 */
 	@Subscribe
 	public void onMenuOpened(MenuOpened event)
@@ -832,7 +833,7 @@ public class AdvancedMapPlugin extends Plugin
 		{
 			orb |= ORB.contains(entry.getParam1());
 		}
-		if (reader == null || !orb && !onMinimap())
+		if (reader == null || !orb)
 		{
 			return;
 		}
@@ -849,24 +850,6 @@ public class AdvancedMapPlugin extends Plugin
 					.onClick(entry -> show(spot));
 			}
 		}
-	}
-
-	/** The game's minimap, in each of its layouts. */
-	private static final int[] MINIMAP = {InterfaceID.Toplevel.MINIMAP, InterfaceID.ToplevelOsrsStretch.MINIMAP,
-		InterfaceID.ToplevelPreEoc.MINIMAP};
-
-	/** True with the mouse on the game's minimap (the box around it: its corners too). */
-	private boolean onMinimap()
-	{
-		for (int id : MINIMAP)
-		{
-			net.runelite.api.widgets.Widget minimap = client.getWidget(id);
-			if (minimap != null && !minimap.isHidden() && minimap.contains(client.getMouseCanvasPosition()))
-			{
-				return true;
-			}
-		}
-		return false;
 	}
 
 	/**
