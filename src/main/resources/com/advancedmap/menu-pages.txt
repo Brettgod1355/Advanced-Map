@@ -86,6 +86,7 @@ Game updates need nothing from you. The map, its place names and the game's own 
 - Click a clue's or Quest Helper's icon on the map to go to its spot
 - Improved search
 - Docking icons name their own dock and the Sailing level it needs, and your moored boat's pin is on its dock
+- Monsters and ground items have a background to make them easier to see
 - Improved Floor Switching
 - Bug fixes
 ## Version 1.2 - 11/15/26
