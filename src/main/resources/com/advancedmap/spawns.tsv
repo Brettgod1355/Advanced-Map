@@ -4,8 +4,8 @@
 # Added by hand 2026-11-29 (owner: "add their logo and infobox where there enrence is"): 26 bosses the wiki's
 # locline has no tile for, fought in an instance or behind a door, each where it is entered or fought. Zulrah on
 # its shrine; the Barrows brothers on their mounds (RuneLite 1.13.8, BarrowsBrothers); Yama, Sol Heredit, Doom of
-# Mokhaiotl, the Maggot King, The Mimic and TzKal-Zuk on the OSRS Wiki's own map pins; TzTok-Jad and Hespori on the
-# tiles the owner chose in game (2436, 5164, and 1247, 10087 on its patch); the others
+# Mokhaiotl, the Maggot King, The Mimic and TzKal-Zuk on the OSRS Wiki's own map pins; TzTok-Jad, Hespori and Branda
+# the Fire Queen on the tiles the owner chose in game (2436, 5164; 1247, 10087 on its patch; 2911, 9572); the others
 # beside the entrance places.tsv names (the notes' research/gen/bosses_at_entrances.py lists each one's source).
 # kind, name, levels, tiles x,y,plane[,floor really on, when the map has no ground on its own floor];...
 N	'Squawking' Steve Beanie		3050,2966,0
@@ -203,7 +203,7 @@ I	Bowl of water		2556,5952,2;2518,5862,2;2510,5862,2;1639,3572,0;3621,3378,0;329
 I	Box trap		2164,2983,0;1628,3093,0
 N	Boy		2928,3456,0
 I	Bracelet mould		2928,3289,0
-M	Branda the Fire Queen	350	3005,3150,0
+M	Branda the Fire Queen	350	2911,9572,0
 N	Brass Hand Harry		3043,2965,0
 I	Brass key		3131,9862,0
 I	Brass necklace		3122,9881,0;3191,9820,0
