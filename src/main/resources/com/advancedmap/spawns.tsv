@@ -4,8 +4,8 @@
 # Added by hand 2026-11-29 (owner: "add their logo and infobox where there enrence is"): 28 bosses the wiki's
 # locline has no tile for, fought in an instance or behind a door, each where it is entered or fought. Zulrah on
 # its shrine; the Barrows brothers on their mounds (RuneLite 1.13.8, BarrowsBrothers); Yama, Sol Heredit, Doom of
-# Mokhaiotl, the Maggot King, The Mimic and TzKal-Zuk on the OSRS Wiki's own map pins; TzTok-Jad on the tile the
-# owner chose in game (2436, 5164); the others
+# Mokhaiotl, the Maggot King, The Mimic and TzKal-Zuk on the OSRS Wiki's own map pins; TzTok-Jad and Hespori on the
+# tiles the owner chose in game (2436, 5164, and 1247, 10087 on its patch); the others
 # beside the entrance places.tsv names (the notes' research/gen/bosses_at_entrances.py lists each one's source).
 # kind, name, levels, tiles x,y,plane[,floor really on, when the map has no ground on its own floor];...
 N	'Squawking' Steve Beanie		3050,2966,0
@@ -755,7 +755,7 @@ N	Herman Caranos		2354,3681,0
 M	Hermit crab	19	3282,2358,0;3281,2357,0;3283,2357,0;3292,2354,0;3292,2352,0;3294,2348,0;3291,2343,0;3292,2342,0;3300,2343,0;3305,2336,0;3311,2334,0;3311,2332,0;3304,2330,0;3305,2329,0;3306,2330,0;3298,2320,0;3286,2316,0;3285,2316,0;3277,2314,0;3276,2313,0;3277,2312,0;3268,2317,0;3268,2319,0;3271,2324,0;3263,2327,0;3263,2328,0;3260,2335,0;3260,2337,0;3261,2336,0;3259,2336,0
 M	Hero	69	2630,3288,0;2647,3306,0;2667,3316,0
 I	Herring		2563,9511,0
-M	Hespori	284	1233,3729,0
+M	Hespori	284	1247,10087,0
 N	Hetty		2968,3206,0
 N	Hewey		3236,3155,0
 N	Hickton		2824,3443,0
