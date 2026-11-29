@@ -347,10 +347,13 @@ public class MapPainterTest
 	public void aTileWithNoIconRoutesAndTakesAMarker()
 	{
 		MapPainter.Selection tile = new MapPainter.Selection(null, true, 10, 10, new WorldPoint(3222, 3218, 1));
-		List<MapPainter.MenuEntry> entries = MapPainter.menuEntries(tile, settings(RoutingPlugin.GPS));
+		List<MapPainter.MenuEntry> entries = MapPainter.menuEntries(tile, settings(RoutingPlugin.SHORTEST_PATH));
 		assertEquals(4, entries.size());
 		assertEquals(MapPainter.Action.ROUTE, entries.get(0).getAction());
-		assertEquals("Route here (GPS)", entries.get(0).getText());
+		assertEquals("Route here (Shortest Path)", entries.get(0).getText());
+		// GPS is no choice since 1.4 (owner, 2026-11-29: "it doesn't currently work for route with"): it gives no
+		// plugin its path, so the map could not draw its route. A setting saved as GPS reads as the default
+		assertEquals(2, RoutingPlugin.values().length);
 		assertEquals("3222, 3218, Floor 2", MapPainter.menuTitle(tile, Progress.NONE, FloorNumbers.GROUND_IS_FIRST));
 		assertEquals("3222, 3218, Floor 1", MapPainter.menuTitle(tile, Progress.NONE,
 			FloorNumbers.FIRST_ABOVE_GROUND));

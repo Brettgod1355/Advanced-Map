@@ -689,7 +689,7 @@ public interface AdvancedMapConfig extends Config
 	@ConfigItem(
 		keyName = "routing",
 		name = "Route with",
-		description = "The plugin that right-click \"Route here\" asks for a route: Shortest Path or GPS. \"Route"
+		description = "The plugin that right-click \"Route here\" asks for a route: Shortest Path. \"Route"
 			+ " here\" shows only while that plugin is installed and on. With None the menu has no route entries.",
 		// right under the two keys (owner, 2026-11-29)
 		position = 0
