@@ -4,8 +4,9 @@
 # Added by hand 2026-11-29 (owner: "add their logo and infobox where there enrence is"): 26 bosses the wiki's
 # locline has no tile for, fought in an instance or behind a door, each where it is entered or fought. Zulrah on
 # its shrine; the Barrows brothers on their mounds (RuneLite 1.13.8, BarrowsBrothers); Yama, Sol Heredit, Doom of
-# Mokhaiotl, the Maggot King, The Mimic and TzKal-Zuk on the OSRS Wiki's own map pins; TzTok-Jad, Hespori and Branda
-# the Fire Queen on the tiles the owner chose in game (2436, 5164; 1247, 10087 on its patch; 2911, 9572); the others
+# Mokhaiotl, the Maggot King, The Mimic and TzKal-Zuk on the OSRS Wiki's own map pins; TzTok-Jad, Hespori and the
+# two Royal Titans on the tiles the owner chose in game (2436, 5164; 1247, 10087 on its patch; Branda 2911, 9572
+# and Eldric 2910, 9561 in the Asgarnian Ice Dungeon); the others
 # beside the entrance places.tsv names (the notes' research/gen/bosses_at_entrances.py lists each one's source).
 # kind, name, levels, tiles x,y,plane[,floor really on, when the map has no ground on its own floor];...
 N	'Squawking' Steve Beanie		3050,2966,0
@@ -496,7 +497,7 @@ M	Einar	1	2501,3868,0
 M	Elder Chaos druid	129	3229,3613,0;3231,3607,0;3235,3615,0;3245,3616,0;3249,3608,0;3249,3611,0;3231,3610,0;3232,3615,0;3239,3613,0;3240,3603,0;3241,3607,0;3247,3613,0;3249,3606,0
 N	Elder Raley		3187,2404,0
 M	Elder custodian stalker	142	1296,9818,0;1297,9821,0;1299,9817,0;1301,9824,0;1303,9818,0;1304,9822,0;1322,9806,0;1323,9808,0;1324,9804,0;1328,9803,0;1328,9809,0;1329,9806,0;1331,9805,0;1332,9810,0;1263,9767,0;1265,9770,0;1266,9764,0;1267,9773,0;1268,9767,0;1270,9770,0
-M	Eldric the Ice King	350	3009,3150,0
+M	Eldric the Ice King	350	2910,9561,0
 N	Elemental rock		2690,9880,0;2690,9903,0;2691,9899,0;2692,9874,0;2692,9876,0;2692,9885,0;2692,9895,0;2692,9900,0;2692,9902,0;2692,9914,0;2693,9881,0;2693,9891,0;2693,9900,0;2693,9906,0;2694,9878,0;2694,9908,0;2694,9915,0;2695,9869,0;2695,9870,0;2695,9877,0;2695,9881,0;2695,9889,0;2696,9880,0;2696,9900,0;2696,9906,0;2696,9910,0;2697,9866,0;2697,9915,0;2698,9871,0;2698,9900,0;2698,9901,0;2699,9865,0;2699,9872,0;2699,9876,0;2699,9882,0;2699,9915,0;2700,9879,0;2701,9867,0;2701,9870,0;2702,9868,0;2703,9894,0;2703,9911,0;2704,9906,0;2705,9897,0;2706,9904,0;2706,9910,0;2707,9906,0
 N	Elena		2592,3336,0;2541,9672,0;3276,6118,0;2574,9714,0
 M	Elf Archer	90	2329,3170,0;2336,3167,1;2777,6114,0;2784,6111,1
