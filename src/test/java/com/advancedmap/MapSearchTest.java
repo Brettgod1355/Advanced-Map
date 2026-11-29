@@ -547,7 +547,6 @@ public class MapSearchTest
 		assertEquals("TzKal-Zuk", names("zuk").get(0));
 		assertTrue(names("royal titans").subList(0, 2).containsAll(Arrays.asList("Branda the Fire Queen",
 			"Eldric the Ice King")));
-		assertTrue(names("grotesque guardians").subList(0, 2).containsAll(Arrays.asList("Dusk", "Dawn")));
 		assertTrue(names("hunllef").subList(0, 2).containsAll(Arrays.asList("Crystalline Hunllef",
 			"Corrupted Hunllef")));
 		assertTrue(names("barrows brothers").subList(0, 6).contains("Dharok the Wretched"));

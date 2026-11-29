@@ -57,9 +57,8 @@ public class SlayerTaskTest
 			"Maggot King", "The Nightmare", "Phosani's Nightmare", "Yama", "Demonic Brutus", "The Mimic", "Hespori",
 			"Ahrim the Blighted", "Dharok the Wretched", "Guthan the Infested", "Karil the Tainted",
 			"Torag the Corrupted", "Verac the Defiled", "Revenant maledictus", "Calvar'ion", "Spindel",
-			"Shellbane gryphon", "Dusk", "Dawn", "Crystalline Hunllef", "Corrupted Hunllef", "TzTok-Jad", "TzKal-Zuk",
-			"Sol Heredit"};
-		assertEquals(28, bosses.length);
+			"Shellbane gryphon", "Crystalline Hunllef", "Corrupted Hunllef", "TzTok-Jad", "TzKal-Zuk", "Sol Heredit"};
+		assertEquals(26, bosses.length);
 		for (String boss : bosses)
 		{
 			long marks = Spawns.all().stream().filter(c -> c.isMonster() && c.getName().equals(boss)).count();
@@ -69,7 +68,9 @@ public class SlayerTaskTest
 		}
 		assertEquals(Arrays.asList("Zulrah"), names("Zulrah"));
 		assertEquals(Arrays.asList("TzTok-Jad"), names("TzTok-Jad"));
-		assertEquals(Arrays.asList("Dawn", "Dusk"), names("The Grotesque Guardians"));
+		// Dusk and Dawn are left off for now (owner, 2026-11-29: "im not sure exactly where they go"): the roof's
+		// door is not known, and a mark in the wrong place is worse than none
+		assertEquals(Arrays.asList(), names("The Grotesque Guardians"));
 		// the six brothers, none of them named by a word of their task: the table names them
 		assertEquals(Arrays.asList("Ahrim the Blighted", "Dharok the Wretched", "Guthan the Infested",
 			"Karil the Tainted", "Torag the Corrupted", "Verac the Defiled"), names("Barrows Brothers"));
