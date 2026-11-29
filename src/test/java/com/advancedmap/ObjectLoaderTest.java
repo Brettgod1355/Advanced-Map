@@ -10,6 +10,7 @@ import com.advancedmap.cache.ObjectLoader;
 import java.nio.charset.StandardCharsets;
 import org.junit.Test;
 
+import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 
 public class ObjectLoaderTest
@@ -34,5 +35,63 @@ public class ObjectLoaderTest
 		ObjectDefinition def = new ObjectLoader().load(12, data);
 		assertEquals(12, def.getId());
 		assertEquals("Door", def.getName());
+	}
+
+	private static ObjectDefinition load(int... bytes)
+	{
+		byte[] data = new byte[bytes.length];
+		for (int i = 0; i < bytes.length; i++)
+		{
+			data[i] = (byte) bytes[i];
+		}
+		return new ObjectLoader().load(1, data);
+	}
+
+	/**
+	 * An object that stands for others by a varbit or varp, in each form the game has used. The newer two (97 and 98,
+	 * three-byte ids) were unknown to the loader: by November 2026 every one of the game's 4,884 such objects used
+	 * them and none of their forms was read, which is what tells a built or unlocked bank from one that is not.
+	 * Each record ends with a map icon (82), read only if what came before it was read in step.
+	 */
+	@Test
+	public void anObjectThatStandsForOthersIsReadInEachFormTheGameHasUsed()
+	{
+		// 77: varbit 5629, no varp, three forms, 0xFFFF for none
+		ObjectDefinition old = load(77, 0x15, 0xFD, 0xFF, 0xFF, 2, 0x75, 0xF7, 0xFF, 0xFF, 0x75, 0xF8, 82, 0, 9, 0);
+		assertEquals(5629, old.getVarbitID());
+		assertEquals(-1, old.getVarpID());
+		assertArrayEquals(new int[]{30199, -1, 30200, -1}, old.getConfigChangeDest());
+		assertEquals(9, old.getMapAreaId());
+		// 92: varp 150, and the object for any value past the list (kept last)
+		ObjectDefinition oldLast = load(92, 0xFF, 0xFF, 0, 150, 0x2C, 0xB9, 0, 0x2C, 0xBA, 82, 0, 9, 0);
+		assertEquals(-1, oldLast.getVarbitID());
+		assertEquals(150, oldLast.getVarpID());
+		assertArrayEquals(new int[]{11450, 11449}, oldLast.getConfigChangeDest());
+		assertEquals(9, oldLast.getMapAreaId());
+		// 97: the same as 77 with three-byte ids, one of them past 65535, 0xFFFFFF for none
+		ObjectDefinition wide = load(97, 0x15, 0xFD, 0xFF, 0xFF, 1, 1, 0, 5, 0xFF, 0xFF, 0xFF, 82, 0, 9, 0);
+		assertEquals(5629, wide.getVarbitID());
+		assertEquals(-1, wide.getVarpID());
+		assertArrayEquals(new int[]{65541, -1, -1}, wide.getConfigChangeDest());
+		assertEquals(9, wide.getMapAreaId());
+		// 98: the same as 92 with three-byte ids
+		ObjectDefinition wideLast = load(98, 0xFF, 0xFF, 0, 150, 1, 0, 6, 0, 1, 0, 5, 82, 0, 9, 0);
+		assertEquals(150, wideLast.getVarpID());
+		assertArrayEquals(new int[]{65541, 65542}, wideLast.getConfigChangeDest());
+		assertEquals(9, wideLast.getMapAreaId());
+	}
+
+	/**
+	 * What the map has no use for is read past, never kept (2026-11-29): the right number of bytes for each, or
+	 * everything after it would be read out of step. Colors (40: two pairs), a sound (78), sounds (79: two), a
+	 * sound's fades (93), a size (14), an animation (24) and a switch (62), then the map icon.
+	 */
+	@Test
+	public void whatTheMapDoesNotUseIsReadPastInStep()
+	{
+		ObjectDefinition def = load(40, 2, 1, 2, 3, 4, 5, 6, 7, 8, 78, 1, 2, 3, 4, 79, 1, 2, 3, 4, 5, 6, 2, 9, 9, 9, 9,
+			93, 1, 2, 3, 4, 5, 6, 14, 5, 24, 1, 2, 62, 15, 3, 82, 0, 9, 0);
+		assertEquals(9, def.getMapAreaId());
+		assertEquals(3, def.getSizeY());
 	}
 }

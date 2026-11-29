@@ -183,35 +183,24 @@ public class ObjectLoader
 		{
 			def.setOffsetY(is.readUnsignedShort());
 		}
-		else if (opcode == 77)
+		else if (opcode == 77 || opcode == 92 || opcode == 97 || opcode == 98)
 		{
-			int varpID = is.readUnsignedShort();
-			if (varpID == 0xFFFF)
-			{
-				varpID = -1;
-			}
-			def.setVarbitID(varpID);
-
-			int configId = is.readUnsignedShort();
-			if (configId == 0xFFFF)
-			{
-				configId = -1;
-			}
-			def.setVarpID(configId);
-
+			// an object that stands for others by a varbit or a varp: the two variables, with 92 and 98 the object
+			// for any value past the list, then the list. 97 and 98 are the game's newer form, with three-byte ids:
+			// every such object used them by November 2026, and none of their forms was read
+			boolean wide = opcode > 92;
+			def.setVarbitID(id(is, false));
+			def.setVarpID(id(is, false));
+			int last = opcode == 77 || opcode == 97 ? -1 : id(is, wide);
 			int length = is.readUnsignedByte();
 			int[] configChangeDest = new int[length + 2];
 
 			for (int index = 0; index <= length; ++index)
 			{
-				configChangeDest[index] = is.readUnsignedShort();
-				if (0xFFFF == configChangeDest[index])
-				{
-					configChangeDest[index] = -1;
-				}
+				configChangeDest[index] = id(is, wide);
 			}
 
-			configChangeDest[length + 1] = -1;
+			configChangeDest[length + 1] = last;
 
 			def.setConfigChangeDest(configChangeDest);
 		}
@@ -229,45 +218,6 @@ public class ObjectLoader
 		else if (opcode == 82)
 		{
 			def.setMapAreaId(is.readUnsignedShort());
-		}
-		else if (opcode == 92)
-		{
-			int varpID = is.readUnsignedShort();
-			if (varpID == 0xFFFF)
-			{
-				varpID = -1;
-			}
-			def.setVarbitID(varpID);
-
-			int configId = is.readUnsignedShort();
-			if (configId == 0xFFFF)
-			{
-				configId = -1;
-			}
-			def.setVarpID(configId);
-
-
-			int var = is.readUnsignedShort();
-			if (var == 0xFFFF)
-			{
-				var = -1;
-			}
-
-			int length = is.readUnsignedByte();
-			int[] configChangeDest = new int[length + 2];
-
-			for (int index = 0; index <= length; ++index)
-			{
-				configChangeDest[index] = is.readUnsignedShort();
-				if (0xFFFF == configChangeDest[index])
-				{
-					configChangeDest[index] = -1;
-				}
-			}
-
-			configChangeDest[length + 1] = var;
-
-			def.setConfigChangeDest(configChangeDest);
 		}
 		else if (opcode == 93)
 		{
@@ -298,6 +248,13 @@ public class ObjectLoader
 		return true;
 	}
 
+
+	/** A variable's or an object's id, -1 for none: two bytes, or three (signed) in the newer form. */
+	private static int id(InputStream is, boolean wide)
+	{
+		int id = wide ? is.read24BitInt() << 8 >> 8 : is.readUnsignedShort();
+		return id == 0xFFFF && !wide ? -1 : id;
+	}
 
 	private void post(ObjectDefinition def)
 	{
