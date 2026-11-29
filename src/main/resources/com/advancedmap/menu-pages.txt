@@ -69,17 +69,23 @@ The three lines at the top left open the menu: a welcome (how far the map is bui
 # which the Help page shows after HELP.
 = WELCOME
 
-## About the map
-The first time, Advanced Map builds the map on your computer from the game data your client already has. Nothing is downloaded.
-- It takes about 5 to 10 minutes in the background; you can play and use the map meanwhile
-- Places not built yet look blank or blurry until their turn comes
-- Once built, the map takes a few seconds to load the first time you open it each session, then it is almost instant
-- After a game update, only what changed is built again
+When first installed, Advanced Map builds the map on your computer from the game data already on your computer. Nothing is downloaded.
+- Takes a few minutes when first installed
+- Places will look blank or blurry until finished
+- Once fully built, loads within a second
+
+## Future proof
+- When Jagex changes the map, the plugin detects that and updates your map in the background, without a plugin update
+- Any new icons added to the game's own map are added to this map automatically
+
+## Plugin updates
+- Shops, monsters, drops and teleport details come from the OSRS Wiki and arrive with plugin updates
+- RuneLite updates the plugin by itself when it starts
 
 = BUILDING
 
 ## Once, then almost instant
-The first time, Advanced Map builds the map on this computer from the game data your client already has, and saves it (about 60 MB). This happens once: from then on the map takes a few seconds to load the first time you open it after starting the client and is almost instant after that, on every character and RuneLite profile on this computer. Nothing is downloaded. After a game update, or a plugin update that draws the map differently, the saved map is rebuilt in the background the same way; the map you have stays on screen meanwhile.
+The first time, Advanced Map builds the map on this computer from the game data your client already has, and saves it (about 60 MB). This happens once: from then on the map loads within a second when you first open it and is almost instant after that, on every character and RuneLite profile on this computer. Nothing is downloaded. After a game update, or a plugin update that draws the map differently, the saved map is rebuilt in the background the same way; the map you have stays on screen meanwhile.
 
 ## How the map is built
 In the background from the moment the client starts, one region after another: the ground near you first, then farther out, then the floors above. It uses spare processor time, so the game comes first, and takes about 5 to 10 minutes for the whole world. You can play and use the map meanwhile: places not built yet are blank or blurry, and their icons are missing from the map and the search. The sidebar tab shows how far along it is.
