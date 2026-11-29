@@ -289,6 +289,11 @@ on 2026-10-27), and the crab trapping levels from its "Red crab (Hunter)", "Blue
 (Hunter)" pages (read on 2026-10-30). Changes: each area's tiles reduced to their middle; areas within 25 tiles of
 one RuneLite's list has left out.
 
+`src/main/resources/com/advancedmap/icon-notes.tsv` (what each minigame is, what it needs and its main rewards, shown
+in the minigame's info box) is written for this plugin from the facts on each minigame's page on the same wiki
+(read on 2026-11-07 and 2026-11-29), and is shared under the same license. Changes: a few short lines a minigame,
+in the plugin's own words; only rewards and requirements the page names.
+
 `src/main/resources/com/advancedmap/sailing-docks.tsv` (where a boat can dock, the Sailing level and quest it needs) is
 adapted from the same wiki under the same license: the "Dock at" lines of its "Sailing/Level up table" page (read on
 2026-10-31). Changes: each place's name, level and quest only, one row per place; Port Piscarilius spelled as the game
