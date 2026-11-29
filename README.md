@@ -172,6 +172,10 @@ Right-click anywhere on the map, or on an icon, and choose "Route here" to have
 [Shortest Path](https://runelite.net/plugin-hub/show/shortest-path) show the way, with its route drawn on the map
 ("Route with" in the settings). Shortest Path must be installed and on.
 
+Right-click anywhere and choose "Nearest teleport" for the ten teleports that land closest to that spot, nearest
+first, each with how many tiles away it lands in a straight line. Click one to see where it lands. A spell you
+cannot cast yet says in red what it needs.
+
 ## The menu
 
 The three lines at the top left open a menu down the left side of the map; each entry opens a page beside it, and

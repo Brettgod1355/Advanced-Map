@@ -120,12 +120,13 @@ public class MapPainterTest
 		MapSpot varrock = MapSpot.teleport(Teleport.named("VARROCK"));
 		MapPainter.Selection near = new MapPainter.Selection(varrock, true, 790, 590, Teleport.named("VARROCK").getLocation());
 		List<MapPainter.MenuEntry> entries = MapPainter.menuEntries(near, settings(RoutingPlugin.SHORTEST_PATH));
-		assertEquals(6, entries.size());
+		assertEquals(7, entries.size());
 		assertEquals(MapPainter.Action.HIDE, entries.get(0).getAction());
 		// every icon opens its wiki page, a teleport too (owner, 2026-11-08)
 		assertEquals(MapPainter.Action.WIKI, entries.get(1).getAction());
 		assertEquals("Route here (Shortest Path)", entries.get(2).getText());
-		assertEquals(MapPainter.Action.ADD_MARKER, entries.get(4).getAction());
+		assertEquals(MapPainter.Action.TELEPORTS, entries.get(4).getAction());
+		assertEquals(MapPainter.Action.ADD_MARKER, entries.get(5).getAction());
 		Rectangle menu = MapPainter.menuBounds(near, "Varrock Teleport", entries, 800, 600);
 		assertTrue(menu.x + menu.width <= 800 && menu.y + menu.height <= 600);
 		for (int i = 0; i < entries.size(); i++)
@@ -348,8 +349,10 @@ public class MapPainterTest
 	{
 		MapPainter.Selection tile = new MapPainter.Selection(null, true, 10, 10, new WorldPoint(3222, 3218, 1));
 		List<MapPainter.MenuEntry> entries = MapPainter.menuEntries(tile, settings(RoutingPlugin.SHORTEST_PATH));
-		assertEquals(4, entries.size());
+		assertEquals(5, entries.size());
 		assertEquals(MapPainter.Action.ROUTE, entries.get(0).getAction());
+		// after the route's two: the teleports nearest this tile (owner, 2026-11-29)
+		assertEquals(MapPainter.Action.TELEPORTS, entries.get(2).getAction());
 		assertEquals("Route here (Shortest Path)", entries.get(0).getText());
 		// GPS is no choice since 1.4 (owner, 2026-11-29: "it doesn't currently work for route with"): it gives no
 		// plugin its path, so the map could not draw its route. A setting saved as GPS reads as the default
@@ -358,9 +361,10 @@ public class MapPainterTest
 		assertEquals("3222, 3218, Floor 1", MapPainter.menuTitle(tile, Progress.NONE,
 			FloorNumbers.FIRST_ABOVE_GROUND));
 		List<MapPainter.MenuEntry> plain = MapPainter.menuEntries(tile, settings(RoutingPlugin.NONE));
-		assertEquals(2, plain.size());
-		assertEquals("Add marker here", plain.get(0).getText());
-		assertEquals("Report a problem here", plain.get(1).getText());
+		assertEquals(3, plain.size());
+		assertEquals("Nearest teleport", plain.get(0).getText());
+		assertEquals("Add marker here", plain.get(1).getText());
+		assertEquals("Report a problem here", plain.get(2).getText());
 	}
 
 	@Test

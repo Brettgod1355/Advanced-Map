@@ -2064,6 +2064,9 @@ public class AdvancedMapPlugin extends Plugin
 				touched();
 				LinkBrowser.browse(reportUrl(spotText));
 				break;
+			case TELEPORTS:
+				sideList.open("Nearest teleports", MapIcons.nearestTeleports(on.getPoint(), settings, progress), on);
+				break;
 			case WIKI:
 				if (on.getSpot() != null)
 				{

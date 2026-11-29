@@ -16,9 +16,11 @@ import net.runelite.api.Quest;
 import net.runelite.api.QuestState;
 import net.runelite.api.Skill;
 import net.runelite.client.game.AgilityShortcut;
+import net.runelite.api.coords.WorldPoint;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotSame;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertFalse;
@@ -50,6 +52,47 @@ public class MapIconsTest
 		quests.put(QUEST_ICON, new Progress.QuestInfo("Cook's Assistant", cooksAssistant, 0, 0, false, new int[0]));
 		return new Progress(true, levels, states, quests, Collections.singletonMap(IconGroup.QUEST, "Quest"),
 			Collections.emptyMap());
+	}
+
+	@Test
+	public void theNearestTeleportsAreListedNearestFirstWithHowFarTheyAre()
+	{
+		// owner, 2026-11-29: a right click option "Nearest teleport" with "a list of nearby teleports and how many
+		// tiles away they are and clicking on them on the list would show where they are"
+		MapSettings shown = settings(Collections.emptySet(), false, false, false);
+		WorldPoint castle = new WorldPoint(3222, 3218, 0);
+		List<SideList.Row> rows = MapIcons.nearestTeleports(castle, shown, Progress.NONE);
+		assertEquals(10, rows.size());
+		// the Lumbridge spell lands on this very tile; a click on its row takes the map there
+		assertEquals("Lumbridge Teleport", rows.get(0).getText());
+		assertEquals("0 tiles", rows.get(0).getNote());
+		assertEquals(castle, rows.get(0).getPoint());
+		int last = 0;
+		for (SideList.Row row : rows)
+		{
+			int tiles = Integer.parseInt(row.getNote().replace(" tiles", ""));
+			assertTrue(row.getText(), tiles >= last);
+			last = tiles;
+			// on the map the tile is on: none from under the ground
+			assertEquals(row.getText(), MapArea.SURFACE, MapArea.of(row.getPoint().getY()));
+			// logged out, nothing is known of what the player can cast
+			assertNull(row.getText(), row.getSub());
+		}
+		// a spell the player cannot cast yet says what it needs, in red; one they can says nothing
+		SideList.Row low = MapIcons.nearestTeleports(castle, shown, progress(1, 1, QuestState.NOT_STARTED)).get(0);
+		assertEquals("Needs 31 Magic", low.getSub());
+		assertEquals(MapIcons.BAD, low.getSubColor());
+		assertNull(MapIcons.nearestTeleports(castle, shown, progress(1, 99, QuestState.NOT_STARTED)).get(0).getSub());
+		// one the player has hidden is left out
+		MapSpot lumbridge = MapIcons.teleports().stream().filter(spot -> spot.getX() == 3222 && spot.getY() == 3218)
+			.findFirst().get();
+		assertNotEquals("Lumbridge Teleport", MapIcons.nearestTeleports(castle,
+			settings(Collections.singleton(lumbridge.getKey()), false, false, false), Progress.NONE).get(0).getText());
+		// under the ground, only the teleports that land there
+		for (SideList.Row row : MapIcons.nearestTeleports(new WorldPoint(3222, 9618, 0), shown, Progress.NONE))
+		{
+			assertEquals(row.getText(), MapArea.UNDERGROUND, MapArea.of(row.getPoint().getY()));
+		}
 	}
 
 	@Test

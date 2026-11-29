@@ -511,6 +511,34 @@ final class MapIcons
 		return Look.NORMAL;
 	}
 
+	/**
+	 * The ten teleports nearest a tile, on that tile's own map, nearest first, as list rows: the teleport, how many
+	 * tiles off in a straight line, and in red what a spell the player cannot cast yet needs (owner, 2026-11-29: a
+	 * right click option "Nearest teleport" with "how many tiles away they are"). A click on a row moves the map to
+	 * where the teleport lands. One the player has hidden is left out.
+	 */
+	static List<SideList.Row> nearestTeleports(WorldPoint from, MapSettings settings, Progress progress)
+	{
+		List<MapSpot> near = new ArrayList<>(TELEPORTS);
+		near.removeIf(spot -> MapArea.of(spot.getY()) != MapArea.of(from.getY()) || look(spot, settings, progress) == null);
+		near.sort(java.util.Comparator.comparingInt(spot -> tiles(spot, from)));
+		List<SideList.Row> rows = new ArrayList<>();
+		for (MapSpot spot : near.subList(0, Math.min(10, near.size())))
+		{
+			Quest quest = requiredQuest(spot.getTeleport());
+			rows.add(new SideList.Row(name(spot, progress), tiles(spot, from) + " tiles",
+				look(spot, settings, progress) != Look.LOCKED ? null : "Needs " + spot.getTeleport().getMagicLevel()
+					+ " Magic" + (quest == null ? "" : "; " + quest.getName()), BAD,
+				new WorldPoint(spot.getX(), spot.getY(), spot.getPlane()), null));
+		}
+		return rows;
+	}
+
+	private static int tiles(MapSpot spot, WorldPoint from)
+	{
+		return Math.max(Math.abs(spot.getX() - from.getX()), Math.abs(spot.getY() - from.getY()));
+	}
+
 	/** True for a shortcut above the player's Agility or a teleport spell they can't cast. Needs the player's levels. */
 	static boolean isLocked(MapSpot spot, Progress progress)
 	{

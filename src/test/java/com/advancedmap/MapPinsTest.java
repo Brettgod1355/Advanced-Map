@@ -502,8 +502,8 @@ public class MapPinsTest
 		MapPainter.Selection open = plugin.selection();
 		assertEquals("the menu's tile is where the pin is drawn", drawn, open.getPoint());
 		List<MapPainter.MenuEntry> entries = MapPainter.menuEntries(open, plugin.settings, pin);
-		assertEquals(MapPainter.Action.ADD_MARKER, entries.get(0).getAction());
-		Rectangle add = MapPainter.menuEntryBounds(MapPainter.menuBounds(open, "Your house", entries, 800, 600), 0);
+		assertEquals(MapPainter.Action.ADD_MARKER, entries.get(1).getAction());
+		Rectangle add = MapPainter.menuEntryBounds(MapPainter.menuBounds(open, "Your house", entries, 800, 600), 1);
 		plugin.pressMenu(add.x + 5, add.y + 5, 800, 600);
 		assertEquals("so its row and search result stay on the surface", drawn, plugin.editor().result("").getPoint());
 		assertEquals("a report still names the city's own tile", "3239, 6076, Ground floor",
