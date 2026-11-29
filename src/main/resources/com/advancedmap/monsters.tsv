@@ -727,7 +727,7 @@ Tentacle (Abyssal Sire)	255	31	Typeless Melee	Aggressive
 Tern	22	3	Stab				
 Terror dog	82-87	11-15	Crush	Aggressive	40	Vannaka	
 Terrorbird	34	3	Stab			Turael, Spria	
-The Hueycoatl	250-2500	13-25	Melee, Magic, Ranged, Typeless	Aggressive			Earth spells 60%
+The Hueycoatl	250-2500	14 (head), 13 (body), 25 (tail)	Melee, Magic, Ranged, Typeless	Aggressive			Earth spells 60%
 The Inadequacy	180	18 (Melee), 20+ (Ranged)	Crush, Ranged	Aggressive			
 The Kendal	50	9	Crush	Aggressive			
 The Leviathan	720-2700	50 (Melee orb & Bite), 24 (Ranged orb), 32 (Magic orb), 60 (Smoke Blast)	Melee, Ranged, Magic	Aggressive		Konar, Nieve, Duradel	
@@ -849,5 +849,5 @@ Zombie pirate (Braindeath Island)	52	6	Crush	Aggressive		Turael, Spria, Mazchna	
 Zombie pirate (Harmony Island)	52	6	Crush	Aggressive		Turael, Spria, Mazchna	Fire spells 50%
 Zombie rat	5	1	Stab			Turael, Spria	Fire spells 50%
 Zombie swab	50	6	Crush			Turael, Spria, Mazchna	Fire spells 50%
-Zulrah	500	30-41	Ranged, Typeless, Magic	Aggressive Venomous		Konar, Nieve, Duradel	Fire spells 50%
+Zulrah	500	41 (Serpentine), 30 (Magma), 41 (Tanzanite)	Ranged, Typeless, Magic	Aggressive Venomous		Konar, Nieve, Duradel	Fire spells 50%
 Zygomite	65-75	7 (Melee), 6 (Ranged)	Magical melee, Magical ranged		57	Chaeldar, Konar, Nieve, Duradel	Fire spells 40%

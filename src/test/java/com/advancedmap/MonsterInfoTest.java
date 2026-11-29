@@ -101,6 +101,24 @@ public class MonsterInfoTest
 	}
 
 	@Test
+	public void aBossWithSeveralFormsNamesEachOnesMaxHit()
+	{
+		// owner, 2026-11-29: Zulrah read "Max hit 30-41", the lowest and highest of its three forms; shown Dharok's
+		// "29 (normal), 57 (at 1 Hitpoints)", he asked for "more details like this". The wiki gives one hit a form
+		MonsterInfo.load();
+		assertEquals("41 (Serpentine), 30 (Magma), 41 (Tanzanite)", MonsterInfo.of("Zulrah").getMaxHit());
+		assertEquals("14 (head), 13 (body), 25 (tail)", MonsterInfo.of("The Hueycoatl").getMaxHit());
+		// and the wiki's own words stay where it has them
+		assertEquals("29 (normal), 57 (at 1 Hitpoints)", MonsterInfo.of("Dharok the Wretched").getMaxHit());
+		// no boss of the wiki's lists is left with a bare range
+		for (String boss : new String[]{"Zulrah", "The Hueycoatl", "Vorkath", "Nex", "Yama", "The Nightmare",
+			"Kree'arra", "King Black Dragon", "Vardorvis", "Doom of Mokhaiotl", "Sol Heredit", "TzTok-Jad"})
+		{
+			assertFalse(boss, MonsterInfo.of(boss).getMaxHit().matches("\\d+-\\d+"));
+		}
+	}
+
+	@Test
 	public void aNameWithAnApostropheMakesAWorkingLink()
 	{
 		assertEquals("https://oldschool.runescape.wiki/w/Kree%27arra", MonsterInfo.wikiUrl("Kree'arra"));
