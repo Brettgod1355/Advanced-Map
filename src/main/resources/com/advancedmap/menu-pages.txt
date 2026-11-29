@@ -1,5 +1,5 @@
 # The fixed text of the map's menu pages, read by MapHelp. Text here costs no Plugin Hub tokens; Java strings do.
-#   = NAME     starts a page (HELP, BUILDING, WHATS_NEW, IMPROVE, REDRAW)
+#   = NAME     starts a page (WELCOME, HELP, BUILDING, WHATS_NEW, IMPROVE, REDRAW)
 #   ## text    a heading
 #   - text     an item of a list, drawn on its own line after a dash (What's new: one change each)
 #   text       a paragraph, one line each
@@ -65,10 +65,21 @@ The pop out button at the top right (a window with an arrow leaving it) moves th
 ## Menu
 The three lines at the top left open the menu: a welcome (how far the map is built), this help, lists of your markers and of the icons you hid, the plugin's settings, what's new in this version, where to send ideas and bug reports, and building the map again. Escape closes what is open, one step at a time.
 
+# The Welcome page, under the build's progress: short and to the point (owner, 2026-11-29). The detail is BUILDING,
+# which the Help page shows after HELP.
+= WELCOME
+
+## About the map
+The first time, Advanced Map builds the map on your computer from the game data your client already has. Nothing is downloaded.
+- It takes about 5 to 10 minutes in the background; you can play and use the map meanwhile
+- Places not built yet look blank or blurry until their turn comes
+- Once built, the map takes a few seconds to load the first time you open it each session, then it is almost instant
+- After a game update, only what changed is built again
+
 = BUILDING
 
 ## Once, then almost instant
-The first time, Advanced Map builds the map on this computer from the game data your client already has, and saves it (about 60 MB). This happens once: from then on the map opens almost instantly, on every character and RuneLite profile on this computer. Nothing is downloaded. After a game update, or a plugin update that draws the map differently, the saved map is rebuilt in the background the same way; the map you have stays on screen meanwhile.
+The first time, Advanced Map builds the map on this computer from the game data your client already has, and saves it (about 60 MB). This happens once: from then on the map takes a few seconds to load the first time you open it after starting the client and is almost instant after that, on every character and RuneLite profile on this computer. Nothing is downloaded. After a game update, or a plugin update that draws the map differently, the saved map is rebuilt in the background the same way; the map you have stays on screen meanwhile.
 
 ## How the map is built
 In the background from the moment the client starts, one region after another: the ground near you first, then farther out, then the floors above. It uses spare processor time, so the game comes first, and takes about 5 to 10 minutes for the whole world. You can play and use the map meanwhile: places not built yet are blank or blurry, and their icons are missing from the map and the search. The sidebar tab shows how far along it is.

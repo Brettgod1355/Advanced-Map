@@ -453,7 +453,7 @@ final class MapMenu
 		{
 			case WELCOME:
 				status(out, (Build) state, column);
-				text(out, "BUILDING", column);
+				text(out, "WELCOME", column);
 				break;
 			case HELP:
 				text(out, "HELP", column);
