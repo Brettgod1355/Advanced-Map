@@ -203,6 +203,7 @@ choose with Filters on the map itself.
 |---|---|---|
 | Open or close the map | Ctrl+M | The key that opens and closes the map |
 | Show clue or quest spot | Not set | The key that opens the map on your clue scroll's spot or Quest Helper's next step: the nearest first, press again for the next |
+| Route with | Shortest Path | The plugin "Route here" asks |
 | World map orb menu entry | On | "Open Advanced Map" in the world map orb's right-click menu, when the left click is the game's |
 | World map orb opens Advanced Map | On | A left click on the orb opens this map; the game's own map stays in the orb's menu |
 | Sidebar button | On | The sidebar tab with the open button and the saving progress |
@@ -219,7 +220,6 @@ choose with Filters on the map itself.
 | Your house and boats | On | The pins at your house's portal and your boats' docks |
 | Place names | On | Kingdom, town and place names |
 | Floor numbers | Ground, 2, 3, 4 | How floors above the ground are numbered (or Ground, 1, 2, 3) |
-| Route with | Shortest Path | The plugin "Route here" asks |
 
 The **Icons** section holds "Hide completed quests", "Mark what you can't use yet", "Icon size", "Monster size",
 "Ground item size", "Transport names" and your marker's look (crosshair, dot, pin or X), color and size;
