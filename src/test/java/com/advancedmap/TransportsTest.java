@@ -220,6 +220,26 @@ public class TransportsTest
 	}
 
 	@Test
+	public void theBoatAtZulAndraGoesToZulrahsShrineAndNotBack()
+	{
+		// owner, 2026-11-29, with the two tiles off the map's menu: "have these be the transport location and have it
+		// point to the 2nd one"
+		WorldPoint dock = new WorldPoint(2213, 3057, 0);
+		WorldPoint shrine = new WorldPoint(2268, 3068, 0);
+		List<Transports.Destination> to = Transports.from(MapSpot.icon(dock.getX(), dock.getY(), 0, 1, 1104));
+		assertEquals(1, to.size());
+		assertEquals(shrine, to.get(0).getPoint());
+		assertEquals("Zulrah's shrine", to.get(0).label());
+		// the dock gets its icon as a place to board, named for the boat; the shrine is no place to board
+		assertTrue(Transports.boardingSpots().contains(dock));
+		assertEquals("Sacrificial boat", NamedIcons.at(dock.getX(), dock.getY(), 0).getName());
+		for (WorldPoint boarding : Transports.boardingSpots())
+		{
+			assertTrue(boarding.toString(), boarding.distanceTo2D(shrine) > Transports.NAME_REACH);
+		}
+	}
+
+	@Test
 	public void elkoyLeadsThroughTheTreeGnomeVillageMazeBothWays() throws Exception
 	{
 		// owner, 2026-11-15: "a true transport that works both ways"; followed out and back in, twice each, for the

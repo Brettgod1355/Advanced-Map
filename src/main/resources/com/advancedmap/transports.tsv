@@ -850,3 +850,8 @@ P	Log raft	2509	3493	0	2512	3481	0
 # showing"). Both icons are in added-icons.tsv.
 P	Elkoy	2504	3192	0	2515	3159	0	Tree Gnome Village
 P	Elkoy	2515	3159	0	2504	3192	0	Outside the maze
+# The sacrificial boat from Zul-Andra's dock to Zulrah's shrine, one way (the fight is left by teleport or death):
+# both tiles the owner's, read off the map's own tile menu in game (2026-11-29: "have these be the transport
+# location and have it point to the 2nd one"), not in Shortest Path's lists. The dock's icon is the one every
+# place to board gets where the game's map shows none near: its only icons within 24 tiles are two fishing spots.
+P	Sacrificial boat	2213	3057	0	2268	3068	0	Zulrah's shrine
