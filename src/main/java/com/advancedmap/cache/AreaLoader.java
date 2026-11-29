@@ -58,9 +58,9 @@ public class AreaLoader
 		{
 			def.spriteId = in.readBigSmart2();
 		}
-		else if (opcode == 2)
+		else if (opcode == 2 || opcode == 18 || opcode == 25)
 		{
-			def.field3294 = in.readBigSmart2();
+			in.readBigSmart2();
 		}
 		else if (opcode == 3)
 		{
@@ -70,123 +70,40 @@ public class AreaLoader
 		{
 			def.textColor = in.read24BitInt();
 		}
-		else if (opcode == 5)
+		else if (opcode == 5 || opcode == 23)
 		{
-			in.read24BitInt();
+			in.skip(3);
 		}
 		else if (opcode == 6)
 		{
 			def.textScale = in.readUnsignedByte();
 		}
-		else if (opcode == 7)
+		else if (opcode == 7 || opcode == 8 || opcode >= 28 && opcode <= 30)
 		{
-			int var3 = in.readUnsignedByte();
-			if ((var3 & 1) == 0)
-			{
-				;
-			}
-
-			if ((var3 & 2) == 2)
-			{
-				;
-			}
+			in.skip(1);
 		}
-		else if (opcode == 8)
+		else if (opcode >= 10 && opcode <= 14 || opcode == 17)
 		{
-			in.readUnsignedByte();
-		}
-		else if (opcode >= 10 && opcode <= 14)
-		{
-			def.field3298[opcode - 10] = in.readString();
+			in.readString();
 		}
 		else if (opcode == 15)
 		{
-			int var3 = in.readUnsignedByte();
-			def.field3300 = new int[var3 * 2];
-
-			int var4;
-			for (var4 = 0; var4 < var3 * 2; ++var4)
-			{
-				def.field3300[var4] = in.readShort();
-			}
-
-			in.readInt();
-			var4 = in.readUnsignedByte();
-			def.field3292 = new int[var4];
-
-			int var5;
-			for (var5 = 0; var5 < def.field3292.length; ++var5)
-			{
-				def.field3292[var5] = in.readInt();
-			}
-
-			def.field3309 = new byte[var3];
-
-			for (var5 = 0; var5 < var3; ++var5)
-			{
-				def.field3309[var5] = in.readByte();
-			}
+			// a shape: that many pairs of points, an int, a counted list of ints, then a byte for each pair
+			int pairs = in.readUnsignedByte();
+			in.skip(pairs * 4 + 4);
+			in.skip(in.readUnsignedByte() * 4 + pairs);
 		}
 		else if (opcode == 16)
 		{
-
-		}
-		else if (opcode == 17)
-		{
-			def.field3308 = in.readString();
-		}
-		else if (opcode == 18)
-		{
-			in.readBigSmart2();
+			// a switch with nothing after it
 		}
 		else if (opcode == 19)
 		{
 			def.category = in.readUnsignedShort();
 		}
-		else if (opcode == 21)
+		else if (opcode == 21 || opcode == 22 || opcode == 24)
 		{
-			in.readInt();
-		}
-		else if (opcode == 22)
-		{
-			in.readInt();
-		}
-		else if (opcode == 23)
-		{
-			in.readUnsignedByte();
-			in.readUnsignedByte();
-			in.readUnsignedByte();
-		}
-		else if (opcode == 24)
-		{
-			in.readShort();
-			in.readShort();
-		}
-		else if (opcode == 25)
-		{
-			in.readBigSmart2();
-		}
-		else if (opcode == 28)
-		{
-			in.readUnsignedByte();
-		}
-		else if (opcode == 29)
-		{
-			in.skip(1);
-//			class257[] var6 = new class257[]
-//			{
-//				class257.field3538, class257.field3539, class257.field3540
-//			};
-//			this.field3299 = (class257) Item.method1751(var6, var1.readUnsignedByte());
-		}
-		else if (opcode == 30)
-		{
-			in.skip(1);
-//			class239[] var7 = new class239[]
-//			{
-//				class239.field3273, class239.field3275, class239.field3271
-//			};
-//			this.field3306 = (class239) Item.method1751(var7, var1.readUnsignedByte());
+			in.skip(4);
 		}
 		else
 		{

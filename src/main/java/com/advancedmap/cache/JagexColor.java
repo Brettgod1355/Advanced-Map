@@ -26,14 +26,6 @@ package com.advancedmap.cache;
 
 public final class JagexColor
 {
-	public static final double BRIGHTNESS_MAX = .6;
-	public static final double BRIGHTNESS_HIGH = .7;
-	public static final double BRIGHTNESS_LOW = .8;
-	public static final double BRIGHTNESS_MIN = .9;
-
-	private static final double HUE_OFFSET = (.5 / 64.D);
-	private static final double SATURATION_OFFSET = (.5 / 8.D);
-
 	private JagexColor()
 	{
 	}
@@ -74,60 +66,6 @@ public final class JagexColor
 	public static int unpackLuminanceFull(int hsl)
 	{
 		return (hsl & 0xFF);
-	}
-
-	public static int HSLtoRGB(short hsl, double brightness)
-	{
-		double hue = (double) unpackHue(hsl) / 64.D + HUE_OFFSET;
-		double saturation = (double) unpackSaturation(hsl) / 8.D + SATURATION_OFFSET;
-		double luminance = (double) unpackLuminance(hsl) / 128.D;
-
-		// This is just a standard hsl to rgb transform
-		// the only difference is the offsets above and the brightness transform below
-		double chroma = (1.D - Math.abs((2.D * luminance) - 1.D)) * saturation;
-		double x = chroma * (1 - Math.abs(((hue * 6.D) % 2.D) - 1.D));
-		double lightness = luminance - (chroma / 2);
-
-		double r = lightness, g = lightness, b = lightness;
-		switch ((int) (hue * 6.D))
-		{
-			case 0:
-				r += chroma;
-				g += x;
-				break;
-			case 1:
-				g += chroma;
-				r += x;
-				break;
-			case 2:
-				g += chroma;
-				b += x;
-				break;
-			case 3:
-				b += chroma;
-				g += x;
-				break;
-			case 4:
-				b += chroma;
-				r += x;
-				break;
-			default:
-				r += chroma;
-				b += x;
-				break;
-		}
-
-		int rgb = ((int) (r * 256.0D) << 16)
-			| ((int) (g * 256.0D) << 8)
-			| (int) (b * 256.0D);
-
-		rgb = adjustForBrightness(rgb, brightness);
-
-		if (rgb == 0)
-		{
-			rgb = 1;
-		}
-		return rgb;
 	}
 
 	public static int HSLtoRGBFull(int hsl)
@@ -180,21 +118,6 @@ public final class JagexColor
 			rgb = 1;
 		}
 		return rgb;
-	}
-
-	public static int adjustForBrightness(int rgb, double brightness)
-	{
-		double r = (double) (rgb >> 16) / 256.0D;
-		double g = (double) (rgb >> 8 & 255) / 256.0D;
-		double b = (double) (rgb & 255) / 256.0D;
-
-		r = Math.pow(r, brightness);
-		g = Math.pow(g, brightness);
-		b = Math.pow(b, brightness);
-
-		return ((int) (r * 256.0D) << 16)
-			| ((int) (g * 256.0D) << 8)
-			| (int) (b * 256.0D);
 	}
 
 	public static int getRGBFull(int hsl)

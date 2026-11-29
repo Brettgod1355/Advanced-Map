@@ -24,19 +24,12 @@
  */
 package com.advancedmap.cache;
 
-import lombok.Data;
-import lombok.experimental.Accessors;
 import lombok.extern.slf4j.Slf4j;
 
-@Accessors(chain = true)
-@Data
 @Slf4j
 public class ObjectLoader
 {
-	public static final int REV_220_OBJ_ARCHIVE_REV = 1673;
-
-	private boolean rev220SoundData = true;
-	private EntityOpsLoader entityOpsLoader = new EntityOpsLoader();
+	private final EntityOpsLoader entityOpsLoader = new EntityOpsLoader();
 
 	public ObjectDefinition load(int id, byte[] b)
 	{
@@ -65,7 +58,10 @@ public class ObjectLoader
 		return def;
 	}
 
-	/** Reads one attribute; false for an opcode this loader does not know. */
+	/**
+	 * Reads one attribute; false for an opcode this loader does not know. What the map has no use for (an object's
+	 * colors, sounds, animation and model sizes) is read past, to stay in step.
+	 */
 	private boolean processOp(int opcode, ObjectDefinition def, InputStream is)
 	{
 		if (opcode == 1)
@@ -140,156 +136,52 @@ public class ObjectLoader
 				def.setObjectModels(objectModels);
 			}
 		}
-		else if (opcode == 14)
-		{
-			def.setSizeX(is.readUnsignedByte());
-		}
 		else if (opcode == 15)
 		{
 			def.setSizeY(is.readUnsignedByte());
 		}
-		else if (opcode == 17)
+		else if (opcode == 17 || opcode == 18 || opcode >= 21 && opcode <= 23 || opcode == 27 || opcode == 62
+			|| opcode == 64 || opcode == 73 || opcode == 74 || opcode == 89 || opcode == 90 || opcode == 94)
 		{
-			def.setInteractType(0);
-			def.setBlocksProjectile(false);
+			// a switch with nothing after it
 		}
-		else if (opcode == 18)
+		else if (opcode == 14 || opcode == 28 || opcode == 29 || opcode == 39 || opcode == 69 || opcode == 75
+			|| opcode == 81 || opcode == 91 || opcode == 95 || opcode == 96)
 		{
-			def.setBlocksProjectile(false);
+			is.skip(1);
+		}
+		else if (opcode == 24 || opcode == 42 || opcode >= 65 && opcode <= 67 || opcode == 71)
+		{
+			is.skip(2);
 		}
 		else if (opcode == 19)
 		{
 			def.setWallOrDoor(is.readUnsignedByte());
 		}
-		else if (opcode == 21)
-		{
-			def.setContouredGround(0);
-		}
-		else if (opcode == 22)
-		{
-			def.setMergeNormals(true);
-		}
-		else if (opcode == 23)
-		{
-			def.setModelClipped(true);
-		}
-		else if (opcode == 24)
-		{
-			def.setAnimationID(is.readUnsignedShort());
-			if (def.getAnimationID() == 0xFFFF)
-			{
-				def.setAnimationID(-1);
-			}
-		}
-		else if (opcode == 27)
-		{
-			def.setInteractType(1);
-		}
-		else if (opcode == 28)
-		{
-			def.setDecorDisplacement(is.readUnsignedByte());
-		}
-		else if (opcode == 29)
-		{
-			def.setAmbient(is.readByte());
-		}
 		else if (opcode >= 30 && opcode < 35)
 		{
 			entityOpsLoader.decodeOp(def.getOps(), is, opcode - 30);
 		}
-		else if (opcode == 39)
+		else if (opcode == 40 || opcode == 41)
 		{
-			def.setContrast(is.readByte() * 25);
-		}
-		else if (opcode == 40)
-		{
-			int length = is.readUnsignedByte();
-			short[] recolorToFind = new short[length];
-			short[] recolorToReplace = new short[length];
-
-			for (int index = 0; index < length; ++index)
-			{
-				recolorToFind[index] = is.readShort();
-				recolorToReplace[index] = is.readShort();
-			}
-
-			def.setRecolorToFind(recolorToFind);
-			def.setRecolorToReplace(recolorToReplace);
-		}
-		else if (opcode == 41)
-		{
-			int length = is.readUnsignedByte();
-			short[] retextureToFind = new short[length];
-			short[] textureToReplace = new short[length];
-
-			for (int index = 0; index < length; ++index)
-			{
-				retextureToFind[index] = is.readShort();
-				textureToReplace[index] = is.readShort();
-			}
-
-			def.setRetextureToFind(retextureToFind);
-			def.setTextureToReplace(textureToReplace);
-		}
-		else if (opcode == 42)
-		{
-			def.setFullRecolor((short) is.readUnsignedShort());
+			// pairs of colors or textures
+			is.skip(4 * is.readUnsignedByte());
 		}
 		else if (opcode == 61)
 		{
 			def.setCategory(is.readUnsignedShort());
 		}
-		else if (opcode == 62)
-		{
-			def.setRotated(true);
-		}
-		else if (opcode == 64)
-		{
-			def.setShadow(false);
-		}
-		else if (opcode == 65)
-		{
-			def.setModelSizeX(is.readUnsignedShort());
-		}
-		else if (opcode == 66)
-		{
-			def.setModelSizeHeight(is.readUnsignedShort());
-		}
-		else if (opcode == 67)
-		{
-			def.setModelSizeY(is.readUnsignedShort());
-		}
 		else if (opcode == 68)
 		{
 			def.setMapSceneID(is.readUnsignedShort());
-		}
-		else if (opcode == 69)
-		{
-			def.setBlockingMask(is.readByte());
 		}
 		else if (opcode == 70)
 		{
 			def.setOffsetX(is.readUnsignedShort());
 		}
-		else if (opcode == 71)
-		{
-			def.setOffsetHeight(is.readUnsignedShort());
-		}
 		else if (opcode == 72)
 		{
 			def.setOffsetY(is.readUnsignedShort());
-		}
-		else if (opcode == 73)
-		{
-			def.setObstructsGround(true);
-		}
-		else if (opcode == 74)
-		{
-			def.setHollow(true);
-		}
-		else if (opcode == 75)
-		{
-			def.setSupportsItems(is.readUnsignedByte());
 		}
 		else if (opcode == 77)
 		{
@@ -325,51 +217,18 @@ public class ObjectLoader
 		}
 		else if (opcode == 78)
 		{
-			def.setAmbientSoundId(is.readUnsignedShort());
-			def.setAmbientSoundDistance(is.readUnsignedByte());
-			if (rev220SoundData)
-			{
-				def.setAmbientSoundRetain(is.readUnsignedByte());
-			}
+			// a sound, how far it carries and whether it is kept
+			is.skip(4);
 		}
 		else if (opcode == 79)
 		{
-			def.setAmbientSoundChangeTicksMin(is.readUnsignedShort());
-			def.setAmbientSoundChangeTicksMax(is.readUnsignedShort());
-			def.setAmbientSoundDistance(is.readUnsignedByte());
-			if (rev220SoundData)
-			{
-				def.setAmbientSoundRetain(is.readUnsignedByte());
-			}
-			int length = is.readUnsignedByte();
-			int[] ambientSoundIds = new int[length];
-
-			for (int index = 0; index < length; ++index)
-			{
-				ambientSoundIds[index] = is.readUnsignedShort();
-			}
-
-			def.setAmbientSoundIds(ambientSoundIds);
-		}
-		else if (opcode == 81)
-		{
-			def.setContouredGround(is.readUnsignedByte() * 256);
+			// several sounds: two delays, how far they carry and whether they are kept, then the sounds
+			is.skip(6);
+			is.skip(2 * is.readUnsignedByte());
 		}
 		else if (opcode == 82)
 		{
 			def.setMapAreaId(is.readUnsignedShort());
-		}
-		else if (opcode == 89)
-		{
-			def.setRandomizeAnimStart(true);
-		}
-		else if (opcode == 90)
-		{
-			def.setDeferAnimChange(true);
-		}
-		else if (opcode == 91)
-		{
-			def.setSoundDistanceFadeCurve(is.readUnsignedByte());
 		}
 		else if (opcode == 92)
 		{
@@ -412,22 +271,8 @@ public class ObjectLoader
 		}
 		else if (opcode == 93)
 		{
-			def.setSoundFadeInCurve(is.readUnsignedByte());
-			def.setSoundFadeInDuration(is.readUnsignedShort());
-			def.setSoundFadeOutCurve(is.readUnsignedByte());
-			def.setSoundFadeOutDuration(is.readUnsignedShort());
-		}
-		else if (opcode == 94)
-		{
-			def.setUnknown1(true);
-		}
-		else if (opcode == 95)
-		{
-			def.setSoundVisibility(is.readUnsignedByte());
-		}
-		else if (opcode == 96)
-		{
-			def.setRaise(is.readUnsignedByte());
+			// how a sound fades in and out
+			is.skip(6);
 		}
 		else if (opcode == 100)
 		{
@@ -443,7 +288,7 @@ public class ObjectLoader
 		}
 		else if (opcode == 249)
 		{
-			def.setParams(is.readParams());
+			is.readParams();
 		}
 		else
 		{
@@ -468,11 +313,6 @@ public class ObjectLoader
 			{
 				def.setWallOrDoor(1);
 			}
-		}
-
-		if (def.getSupportsItems() == -1)
-		{
-			def.setSupportsItems(def.getInteractType() != 0 ? 1 : 0);
 		}
 	}
 }

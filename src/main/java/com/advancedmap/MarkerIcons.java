@@ -61,7 +61,6 @@ final class MarkerIcons
 		new Color(0xE8423A), new Color(0xF28C28), new Color(0xF2D13A), new Color(0x4CC255), new Color(0x3CC8D8),
 		new Color(0x3F7FE8), new Color(0x9B5CE6), new Color(0xEC6FB3), new Color(0xF2F2F2)
 	};
-	static final String[] COLOR_NAMES = {"Red", "Orange", "Yellow", "Green", "Cyan", "Blue", "Purple", "Pink", "White"};
 
 	private static final Color OUTLINE = new Color(0x1A1A1A);
 	private static final Color DARK = new Color(0, 0, 0, 150);

@@ -69,7 +69,6 @@ public class MapLoader
 						}
 						else if (attribute <= 49)
 						{
-							tile.attrOpcode = attribute;
 							tile.overlayId = in.readShort();
 							tile.overlayPath = (byte) ((attribute - 2) / 4);
 							tile.overlayRotation = (byte) (attribute - 2 & 3);

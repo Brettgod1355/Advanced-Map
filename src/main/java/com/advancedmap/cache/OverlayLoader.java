@@ -58,7 +58,7 @@ public class OverlayLoader
 			}
 			else if (opcode == 5)
 			{
-				def.setHideUnderlay(false);
+				// a switch the map has no use for
 			}
 			else if (opcode == 7)
 			{
