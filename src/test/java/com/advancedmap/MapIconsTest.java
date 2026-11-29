@@ -115,6 +115,45 @@ public class MapIconsTest
 	}
 
 	@Test
+	public void aMinigamesBoxSaysWhatItIsAndWhatItGives() throws Exception
+	{
+		// owner, 2026-11-29: "have what the rewards of the minigames are listed in the info box and maybe a short
+		// description"; by the name the box shows, so every icon of a minigame says the same
+		new MapSearch().load();
+		MapSpot assault = MapSpot.icon(2531, 3569, 0, 0, IconGroup.MINIGAME);
+		assertEquals("Barbarian Assault", MapIcons.name(assault, Progress.NONE));
+		List<String> lines = new java.util.ArrayList<>();
+		for (MapIcons.Line line : MapIcons.info(assault, Progress.NONE, false, FloorNumbers.GROUND_IS_FIRST))
+		{
+			lines.add(line.getText());
+		}
+		assertEquals("A team of five fights ten waves of Penance", lines.get(0));
+		assertTrue(lines.toString(), lines.contains("Granite body, Pet penance queen"));
+		// its tile still closes the box, and an icon with no row has no more lines than before
+		assertEquals("2531, 3569", lines.get(lines.size() - 1));
+		assertEquals(1, MapIcons.info(MapSpot.icon(3222, 3218, 0, 0, IconGroup.MINIGAME), Progress.NONE, false,
+			FloorNumbers.GROUND_IS_FIRST).size());
+		// the table itself: a name and its lines in every row (the box reads both without asking), each line
+		// short enough for a narrow box, and every name one the map gives a minigame
+		java.util.Set<String> minigames = new java.util.HashSet<>();
+		for (String[] place : DataFiles.rows("places.tsv"))
+		{
+			minigames.add(place[1]);
+		}
+		List<String[]> notes = DataFiles.rows("icon-notes.tsv");
+		assertFalse(notes.isEmpty());
+		for (String[] row : notes)
+		{
+			assertEquals(String.join("|", row), 2, row.length);
+			assertTrue(row[0], minigames.contains(row[0]));
+			for (String line : row[1].split(";"))
+			{
+				assertTrue(row[0] + ": " + line, !line.trim().isEmpty() && line.length() <= 46);
+			}
+		}
+	}
+
+	@Test
 	public void theKalphiteLairsCreviceIsFoundWhereTheMapDrawsItAndNeedsTheEliteDiary()
 	{
 		// RuneLite places it where the game's own world map draws the lair (3214, 9508); Advanced Map draws the lair on

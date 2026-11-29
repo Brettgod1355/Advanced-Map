@@ -1,0 +1,14 @@
+# What an icon's info box says besides its name, read by MapIcons: the name the box shows, then the lines, with ";"
+# between them. Every icon whose box has that name shows them, so one row serves all of a minigame's icons. Lines
+# are kept short: the box is as wide as its longest line. Text here costs no Plugin Hub tokens.
+# Minigames (owner, 2026-11-29: "have what the rewards of the minigames are listed in the info box and maybe a short
+# description"): what it is, what it needs, its main rewards, written for the map from the facts on each one's OSRS
+# Wiki page (read 2026-11-07; CC BY-NC-SA 3.0, see THIRD_PARTY_NOTICES.md). The names are places.tsv's.
+# name, lines
+Barbarian Assault	A team of five fights ten waves of Penance;Needs nothing; higher combat helps;Rewards: Fighter torso, Penance gloves and;skirt, the four role hats, Runner boots,;Granite body, Pet penance queen
+Tempoross	Fishing boss: fish, load the cannons and;douse fires until the storm is subdued;Needs 35 Fishing;Rewards: Fishing xp, Spirit angler outfit,;Tome of water, Fish barrel, Tackle box,;Dragon harpoon, Big harpoonfish, Tiny tempor
+Wintertodt	Firemaking boss: keep the braziers lit;until the Wintertodt is subdued;Needs 50 Firemaking;Rewards: Firemaking xp, supply crates,;Pyromancer outfit, Tome of fire, Bruma torch,;Phoenix pet
+Guardians of the Rift	Runecraft minigame: craft runes to power;the Great Guardian and seal the rift;Needs 27 Runecraft and Temple of the Eye;Rewards: Runecraft xp, Raiments of the Eye,;Abyssal lantern, Abyssal needle, dyes,;talismans, Abyssal protector pet
+Pest Control Novice	Defend the Void Knight and destroy the four;portals, 5 to 25 players;Needs combat 40 (Novice), 70 (Intermediate),;100 (Veteran);Rewards: commendation points for experience;and Void Knight equipment
+Pest Control Intermediate	Defend the Void Knight and destroy the four;portals, 5 to 25 players;Needs combat 40 (Novice), 70 (Intermediate),;100 (Veteran);Rewards: commendation points for experience;and Void Knight equipment
+Pest Control Veteran	Defend the Void Knight and destroy the four;portals, 5 to 25 players;Needs combat 40 (Novice), 70 (Intermediate),;100 (Veteran);Rewards: commendation points for experience;and Void Knight equipment

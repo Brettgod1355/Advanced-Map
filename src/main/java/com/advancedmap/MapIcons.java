@@ -171,6 +171,13 @@ final class MapIcons
 	 * file, so another costs no tokens.
 	 */
 	private static final List<String[]> ADDED = DataFiles.rows("added-icons.tsv");
+	/**
+	 * What an icon's box says besides, by the name the box shows, from {@code icon-notes.tsv}: the name, then its lines
+	 * with ";" between them. A minigame's description, what it needs and its rewards (owner, 2026-11-29), which
+	 * every icon of that minigame then shows. In a data file, so another costs no tokens; a test keeps every row
+	 * to its two fields.
+	 */
+	private static final List<String[]> NOTES = DataFiles.rows("icon-notes.tsv");
 	/** The game's icon kinds and the map area of each one's picture, once read. */
 	private volatile Map<Integer, Integer> kindAreas;
 	/** The added icons, made once the kinds' names are known; null until then. */
@@ -726,6 +733,16 @@ final class MapIcons
 					lines.add(new Line(need.getLabel(), PLAIN));
 				}
 				levelLine(lines, need.getSkill(), need.getLevel(), progress);
+			}
+		}
+		for (String[] row : NOTES)
+		{
+			if (row[0].equals(name(spot, progress)))
+			{
+				for (String note : row[1].split(";"))
+				{
+					lines.add(new Line(note, PLAIN));
+				}
 			}
 		}
 		if (DOCKING_POINT.equalsIgnoreCase(category) || PORT.equalsIgnoreCase(category))
