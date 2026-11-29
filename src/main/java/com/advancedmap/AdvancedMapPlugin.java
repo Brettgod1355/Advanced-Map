@@ -2166,9 +2166,16 @@ public class AdvancedMapPlugin extends Plugin
 		else if (icon != null)
 		{
 			Shops.Shop shop = Shops.of(icon.getSpot());
+			List<SideList.Row> notes = MapIcons.notes(icon.getSpot(), progress);
 			if (shop != null)
 			{
 				showShop(shop);
+			}
+			else if (!notes.isEmpty())
+			{
+				// a minigame's box on the right, as a boss's is, with its Wiki button under it (owner, 2026-11-29)
+				sideList.open(MapIcons.name(icon.getSpot(), progress), notes, icon.getSpot(), null, new SideList.Row("Wiki",
+					null, null, null, null, new MonsterInfo.WikiPage(MapIcons.wikiUrl(icon.getSpot(), progress))));
 			}
 		}
 	}

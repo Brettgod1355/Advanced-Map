@@ -649,7 +649,7 @@ final class MapPainter
 		if (spawn != null)
 		{
 			SpawnMarks.Mark mark = spawn.getMark();
-			drawClickPreview(g, view, window, mark, () -> SpawnMarks.label(mark), () -> SpawnMarks.rows(mark));
+			drawClickPreview(g, view, window, mark, () -> SpawnMarks.label(mark), () -> SpawnMarks.rows(mark), false);
 			drawTag(g, view, spawn.getBounds(), spawnLabel);
 		}
 		if (box && !menuOpen)
@@ -1191,7 +1191,7 @@ final class MapPainter
 		if (!destinations.isEmpty())
 		{
 			drawClickPreview(g, view, window, spot, () -> MapIcons.name(spot, progress),
-				() -> AdvancedMapPlugin.transportRows(from, destinations));
+				() -> AdvancedMapPlugin.transportRows(from, destinations), false);
 		}
 		else
 		{
@@ -1201,9 +1201,15 @@ final class MapPainter
 				shopAt = Shops.of(spot);
 			}
 			Shops.Shop shop = shopAt;
+			List<SideList.Row> notes = MapIcons.notes(spot, progress);
 			if (shop != null)
 			{
-				drawClickPreview(g, view, window, shop, shop::getName, () -> SideList.shopRows(shop));
+				drawClickPreview(g, view, window, shop, shop::getName, () -> SideList.shopRows(shop), false);
+			}
+			else if (!notes.isEmpty())
+			{
+				// a minigame: what it is, needs and gives, with its Wiki button as a click keeps it
+				drawClickPreview(g, view, window, spot, () -> MapIcons.name(spot, progress), () -> notes, true);
 			}
 		}
 	}
@@ -1217,7 +1223,7 @@ final class MapPainter
 	 * per icon.
 	 */
 	private void drawClickPreview(Graphics2D g, MapViewport.View view, boolean window, Object owner,
-		java.util.function.Supplier<String> title, java.util.function.Supplier<List<SideList.Row>> rows)
+		java.util.function.Supplier<String> title, java.util.function.Supplier<List<SideList.Row>> rows, boolean wiki)
 	{
 		Object open = sideList.isOpen() ? sideList.owner() : null;
 		// the marker box sits where this list would: the name being typed stays in view
@@ -1232,7 +1238,7 @@ final class MapPainter
 			boolean monster = owner instanceof SpawnMarks.Mark && ((SpawnMarks.Mark) owner).isMonster();
 			clickPreview.open(title.get(), rows.get(), owner,
 				monster ? new SideList.Row("All spots", null, null, null, null, null) : null,
-				monster ? new SideList.Row("Wiki", null, null, null, null, null) : null);
+				monster || wiki ? new SideList.Row("Wiki", null, null, null, null, null) : null);
 			previewed = owner;
 		}
 		Map<Button, Rectangle> buttons = buttons(view.width, view.height, window);

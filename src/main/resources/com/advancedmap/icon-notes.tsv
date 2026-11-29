@@ -1,78 +1,79 @@
-# What an icon's info box says besides its name, read by MapIcons: the name the box shows, then the lines, with ";"
-# between them. Every icon whose box has that name shows them, so one row serves all of a minigame's icons. Lines
-# are kept short: the box is as wide as its longest line. Text here costs no Plugin Hub tokens.
+# What the list on the right says of an icon, read by MapIcons: the name its box shows, then the list's rows, with
+# ";" between them. A row is as long as it likes (the list wraps it); one from "#" on is a heading. Every icon
+# whose box has that name shows them, so one row here serves all of a minigame's icons. Text here costs no Plugin
+# Hub tokens.
 # Minigames (owner, 2026-11-29: "have what the rewards of the minigames are listed in the info box and maybe a short
 # description"): what it is, what it needs, its main rewards, written for the map from the facts on each one's OSRS
 # Wiki page (read 2026-11-07 and 2026-11-29; CC BY-NC-SA 3.0, see THIRD_PARTY_NOTICES.md). The names are
 # places.tsv's. Made by the notes' research/gen/minigame_notes.py, which checks each named reward against its page.
 # name, lines
-Aldarin Vineyard	Fill a grape barrel with ripe grapes for;the vineyard's foreman;Needs Children of the Sun;Rewards: 5 noted grapes a barrel
-Animation Room	Warriors' Guild: animate a suit of armour;and fight it;Needs Attack + Strength of 130, or 99 in one;Rewards: Warrior guild tokens, which let;you fight the cyclopes for defenders
-Arceuus Library	Find the books the library's customers;ask for;Rewards: Book of arcane knowledge, for;Magic or Runecraft xp
-Barbarian Assault	A team of five fights ten waves of Penance;Needs nothing, though higher combat helps;Rewards: Fighter torso, Penance gloves and;skirt, the four role hats, Runner boots,;Granite body, Pet penance queen
-Barrows	Kill the six Barrows brothers, then loot;the chest in the tunnels below;Rewards: Barrows equipment, runes,;bolt racks
-Blast Furnace	Smelt bars in bulk with half the coal;Needs 60 Smithing, or pay a fee;Rewards: Smithing xp, bars
-Blast Mine	Blast ore out of the rock with dynamite;Needs 43 Mining;Rewards: Mining and Firemaking xp, ores
-Brimhaven Agility Arena	Cross the arena to the flashing ticket;dispenser, for 200 coins a visit;Rewards: Brimhaven vouchers for Agility;xp, Pirate's hook, Graceful recolour
-Burgh de Rott Ramble	Escort a traveller from Paterdomus to;Burgh de Rott through Morytania;Needs In Aid of the Myreque;Rewards: reward tokens for tomes of;experience, ore, herbs and other supplies
-Burthorpe Games Room	Board games against another player:;Draughts, Runelink, Runesquares, Runeversi;No rewards beyond your ranking
-Camdozaal Vault	60 seconds in a maze of barriers to open;lockboxes;Needs Below Ice Mountain;Rewards: what the lockboxes hold, better;the deeper they are
-Castle Wars	Two teams fight to capture each other's;flag;Rewards: Castle wars tickets for;decorative armour, capes, hoods and halos
-Castle Wars Portal	Two teams fight to capture each other's;flag;Rewards: Castle wars tickets for;decorative armour, capes, hoods and halos
-Catapult Room	Warriors' Guild: block the catapult's shots;with the right stance;Needs Attack + Strength of 130, or 99 in one;Rewards: Warrior guild tokens
-Chompy bird hunting	Bait and shoot chompy birds with an ogre;bow;Needs Big Chompy Bird Hunting;Rewards: Chompy bird hats by kill count
-Clan Wars	Safe battles between two chat-channels,;and a free-for-all portal to practise in;No rewards
-Creature Creation	Create hybrid monsters at the altars and;kill them;Needs Tower of Life;Rewards: their drops, among them Herblore;secondaries
-Dorgesh-Kaan market trading	Sell surface foods to the Dorgeshuun's;gourmets;Needs Death to the Dorgeshuun;Rewards: coins
-Dummy Room	Warriors' Guild: hit each dummy with the;attack style it calls for;Needs Attack + Strength of 130, or 99 in one;Rewards: Warrior guild tokens
-Emir's Arena	Ranked one-on-one duels on a separate;world, against players of your skill;Rewards: reward points for the Scroll of;Imbuing, Wristbands of the Arena, Calamity;armour, Centurion cuirass
-Fishing Trawler	Keep Murphy's trawler afloat for five;minutes;Needs 15 Fishing for a share of the catch;Rewards: raw fish, Angler's outfit
-Fortis Colosseum	Up to twelve waves, the last against;Sol Heredit;Rewards: Dizana's quiver, Sunfire fanatic;armour, Tonalztics of Ralos, Echo crystal,;Smol Heredit
-Games Zone	Eight tables for the Burthorpe Games Room's;board games against another player;No rewards
-Giants' Foundry	Forge giant weapons for Kovac;Needs Sleeping Giants;Rewards: Smithing xp, reputation for the;Smiths' Uniform, Colossal blade,;Double ammo mould
-Gnome Ball	Score five goals against the gnomes;Rewards: Ranged and Agility xp
-Gnome Restaurant	Cook gnome food and deliver it before it;goes cold;Rewards: Gnome scarf, Gnome goggles,;Grand seed pod, Mint cake
-Golem crafting	Craft, power and clothe sunstone golems;for the people of Auchrie;Needs Fallen From Grace and 60 Crafting;Rewards: Crafting xp
-Guardians of the Rift	Runecraft minigame: craft runes to power;the Great Guardian and seal the rift;Needs 27 Runecraft and Temple of the Eye;Rewards: Runecraft xp, Raiments of the Eye,;Abyssal lantern, Abyssal needle, dyes,;talismans, Abyssal protector pet
-Hallowed Sepulchre	An Agility run through five floors of;traps, against the clock;Needs 52 Agility and Sins of the Father;Rewards: Agility xp, hallowed marks for;Dark graceful, Hallowed crystal shards,;Strange old lockpick, Ring of endurance
-Impetuous Impulses	Catch implings in the maze of Puro-Puro;Needs 17 Hunter for the first impling;Rewards: what each impling was carrying
-Inferno	69 waves alone, the last against;TzKal-Zuk;Needs a fire cape given to TzHaar-Ket-Keh;Rewards: Infernal cape, Tokkul,;Jal-nib-rek pet
-Knight Waves Training Ground	Beat eight Knights of the Round Table one;after another;Needs King's Ransom;Rewards: the Chivalry and Piety prayers,;combat xp
-Last Man Standing	Battle royale for 4 to 24 players, with;supplied gear;Rewards: points for the Swift blade,;Trouver parchment, Rune pouch note, upgrade;kits and dark bow paints
-Mage Arena	Fight the battle mages to charge the god;spells;Needs the Mage Arena I miniquest;Rewards: use of Saradomin Strike, Claws of;Guthix and Flames of Zamorak elsewhere
-Mage Training Arena	Four rooms of spell practice for pizazz;points;Rewards: Infinity robes, Master wand,;Mage's book, Bones to Peaches
-Mahogany Homes	Building and repair contracts in Falador,;Varrock, East Ardougne and Hosidius;Rewards: Construction xp, carpenter points;for the Carpenter's outfit, Amy's saw,;Plank sack, Hosidius blueprints
-Mastering Mixology	Mix potions to order for the Alchemical;Society;Needs 60 Herblore and Children of the Sun;Rewards: Herblore xp, resin for the;Prescription goggles, Alchemist's amulet,;Potion storage, Reagent pouch
-Moons of Peril	Three nagua bosses beneath Cam Torum,;fought one by one;Needs Perilous Moons;Rewards: Blood moon, Blue moon and Eclipse;moon armour and weapons
-Nightmare Zone	Fight quest bosses you have beaten again,;in a dream;Needs five of those quests done;Rewards: points for item imbues, herb;boxes, absorption and overload potions
-Pest Control Intermediate	Defend the Void Knight and destroy the four;portals, 5 to 25 players;Needs combat 40 (Novice), 70 (Intermediate),;100 (Veteran);Rewards: commendation points for experience;and Void Knight equipment
-Pest Control Novice	Defend the Void Knight and destroy the four;portals, 5 to 25 players;Needs combat 40 (Novice), 70 (Intermediate),;100 (Veteran);Rewards: commendation points for experience;and Void Knight equipment
-Pest Control Veteran	Defend the Void Knight and destroy the four;portals, 5 to 25 players;Needs combat 40 (Novice), 70 (Intermediate),;100 (Veteran);Rewards: commendation points for experience;and Void Knight equipment
-Pete Kayer's Challenges	Safe challenges that teach the mechanics;of fighting other players;Needs nothing: the gear is supplied
-Pyramid Plunder	Five minutes to loot the eight rooms of;Jalsavrah Pyramid;Needs 21 Thieving and Icthlarin's Little;Helper started;Rewards: Thieving xp, artefacts to sell,;Pharaoh's sceptre
-Ranging Guild	Shoot the targets of the guild's range;Needs 40 Ranged;Rewards: Ranged xp, archery tickets for;the ticket exchange
-Rat Pits	Your cat races another player's to kill;rats, on a bet of 100 to 20,000 coins;Needs Ratcatchers partly done;Rewards: the winnings
-Rogues' Den	A maze of traps and puzzles;Needs 50 Agility and 50 Thieving;Rewards: Rogue equipment
-Shades of Mort'ton	Rebuild the temple, then cremate shade;remains on pyres;Needs Shades of Mort'ton;Rewards: Firemaking and Prayer xp, keys;for the shade chests, Zealot's robes
-Shayzien Combat Ring	Melee duels against soldiers of rising;tiers;Rewards: Shayzien armour, a tier at a time
-Shot Put Room	Warriors' Guild: throw the shot as far as;you can;Needs Attack + Strength of 130, or 99 in one;and 50 Strength for this room;Rewards: Strength xp, Warrior guild tokens
-Sorceress's Garden	Sneak past the guards to pick sq'irks or;herbs;Needs Prince Ali Rescue;Rewards: Thieving and Farming xp,;sq'irkjuice
-Soul Wars	Two teams weaken and kill each other's;Avatar;Needs total level 500 and combat 40;Rewards: Zeal Tokens for xp and Spoils;of war
-Tackle Organized Crime	Help Shayzien soldiers raid gang meetings;Ask Captain Ginea where the next one is;Rewards: intelligence, handed in for;training manuals that give combat xp
-Tai Bwo Wannai Cleanup	Clear jungle and mend the village fence;for the villagers' favour;Needs Jungle Potion;Rewards: trading sticks, a chance of a;gout tuber
-Tears of Guthix	Collect blue tears and avoid green ones,;once every seven days;Needs Tears of Guthix;Rewards: xp in your lowest skill
-Temple Trekking	Escort a traveller from Burgh de Rott to;Paterdomus through Morytania;Needs In Aid of the Myreque;Rewards: reward tokens for tomes of;experience, ore, herbs and other supplies
-Tempoross	Fishing boss: fish, load the cannons and;douse fires until the storm is subdued;Needs 35 Fishing;Rewards: Fishing xp, Spirit angler outfit,;Tome of water, Fish barrel, Tackle box,;Dragon harpoon, Big harpoonfish, Tiny tempor
-The Gauntlet	Gather and craft against the clock, then;fight the Crystalline Hunllef;Needs Song of the Elves;Rewards: Crystal shards, Crystal weapon;and armour seeds, Enhanced crystal weapon;seed, Youngllef, Gauntlet cape
-The Mess	Cook for the Shayzien soldiers, whatever;they like best at the time;Needs 20 Cooking;Rewards: Cooking xp
-Tithe Farm	Plant, water and harvest special seeds;for points;Needs 34 Farming;Rewards: Farming xp, Farmer's outfit,;Seed box, Gricoller's can, Herb sack,;Auto-weed
-Totem Fletching	Build, carve and decorate the totems of;Auburn Valley;Needs 20 Fletching and the Vale Totems;miniquest;Rewards: Fletching xp, vale offerings,;vale research points
-Trouble Brewing	Two teams race to brew the most rum;Needs Cabin Fever and 40 Cooking;Rewards: pieces of eight for pirate;clothing, The stuff, teleporting rum
-TzHaar Fight Cave	63 waves alone, the last against;TzTok-Jad;Rewards: Fire cape, Tokkul, a chance of;the TzRek-Jad pet
-TzHaar Fight Pit	Safe free-for-all: the last player;standing is champion;Rewards: Tokkul for the champion
-TzHaar-Ket-Rak's Challenges	Fight JalTok-Jads, one to six at a time;The third and later need the Inferno done;Rewards: Tokkul, and after all six the;JalRek-Jad look for the TzRek-Jad pet
-Underwater Agility and Thieving	Swim the obstacles and loot chests off;Fossil Island;Needs Bone Voyage;Rewards: Agility and Thieving xp, tears;for the Merfolk trident, fossils, seaweed;spores
-Volcanic Mine	Team mining inside the Fossil Island;Volcano;Needs 50 Mining and 30 numulite a visit;Rewards: Mining xp, ore fragments, points;for Volcanic mine teleports, Ash covered;tome, Large water container
-Werewolf Skullball	Kick the skull through the goals of the;course;Needs 25 Agility, Creature of;Fenkenstrain and a Ring of Charos;Rewards: Agility xp
-Wintertodt	Firemaking boss: keep the braziers lit;until the Wintertodt is subdued;Needs 50 Firemaking;Rewards: Firemaking xp, supply crates,;Pyromancer outfit, Tome of fire, Bruma torch,;Phoenix pet
-Zalcano	Mine, smith and imbue tephra to break her;stone armour, then mine her down;Needs Song of the Elves;Rewards: Crystal shards, Crystal tool;seed, Zalcano shard, Smolcano, ores
+Aldarin Vineyard	Fill a grape barrel with ripe grapes for the vineyard's foreman;Needs Children of the Sun;#Rewards;5 noted grapes a barrel
+Animation Room	Warriors' Guild: animate a suit of armour and fight it;Needs Attack + Strength of 130, or 99 in one;#Rewards;Warrior guild tokens, which let you fight the cyclopes for defenders
+Arceuus Library	Find the books the library's customers ask for;#Rewards;Book of arcane knowledge, for Magic or Runecraft xp
+Barbarian Assault	A team of five fights ten waves of Penance;Needs nothing, though higher combat helps;#Rewards;Fighter torso, Penance gloves and skirt, the four role hats, Runner boots, Granite body, Pet penance queen
+Barrows	Kill the six Barrows brothers, then loot the chest in the tunnels below;#Rewards;Barrows equipment, runes, bolt racks
+Blast Furnace	Smelt bars in bulk with half the coal;Needs 60 Smithing, or pay a fee;#Rewards;Smithing xp, bars
+Blast Mine	Blast ore out of the rock with dynamite;Needs 43 Mining;#Rewards;Mining and Firemaking xp, ores
+Brimhaven Agility Arena	Cross the arena to the flashing ticket dispenser, for 200 coins a visit;#Rewards;Brimhaven vouchers for Agility xp, Pirate's hook, Graceful recolour
+Burgh de Rott Ramble	Escort a traveller from Paterdomus to Burgh de Rott through Morytania;Needs In Aid of the Myreque;#Rewards;Reward tokens for tomes of experience, ore, herbs and other supplies
+Burthorpe Games Room	Board games against another player: Draughts, Runelink, Runesquares, Runeversi;No rewards beyond your ranking
+Camdozaal Vault	60 seconds in a maze of barriers to open lockboxes;Needs Below Ice Mountain;#Rewards;What the lockboxes hold, better the deeper they are
+Castle Wars	Two teams fight to capture each other's flag;#Rewards;Castle wars tickets for decorative armour, capes, hoods and halos
+Castle Wars Portal	Two teams fight to capture each other's flag;#Rewards;Castle wars tickets for decorative armour, capes, hoods and halos
+Catapult Room	Warriors' Guild: block the catapult's shots with the right stance;Needs Attack + Strength of 130, or 99 in one;#Rewards;Warrior guild tokens
+Chompy bird hunting	Bait and shoot chompy birds with an ogre bow;Needs Big Chompy Bird Hunting;#Rewards;Chompy bird hats by kill count
+Clan Wars	Safe battles between two chat-channels, and a free-for-all portal to practise in;No rewards
+Creature Creation	Create hybrid monsters at the altars and kill them;Needs Tower of Life;#Rewards;Their drops, among them Herblore secondaries
+Dorgesh-Kaan market trading	Sell surface foods to the Dorgeshuun's gourmets;Needs Death to the Dorgeshuun;#Rewards;Coins
+Dummy Room	Warriors' Guild: hit each dummy with the attack style it calls for;Needs Attack + Strength of 130, or 99 in one;#Rewards;Warrior guild tokens
+Emir's Arena	Ranked one-on-one duels on a separate world, against players of your skill;#Rewards;Reward points for the Scroll of Imbuing, Wristbands of the Arena, Calamity armour, Centurion cuirass
+Fishing Trawler	Keep Murphy's trawler afloat for five minutes;Needs 15 Fishing for a share of the catch;#Rewards;Raw fish, Angler's outfit
+Fortis Colosseum	Up to twelve waves, the last against Sol Heredit;#Rewards;Dizana's quiver, Sunfire fanatic armour, Tonalztics of Ralos, Echo crystal, Smol Heredit
+Games Zone	Eight tables for the Burthorpe Games Room's board games against another player;No rewards
+Giants' Foundry	Forge giant weapons for Kovac;Needs Sleeping Giants;#Rewards;Smithing xp, reputation for the Smiths' Uniform, Colossal blade, Double ammo mould
+Gnome Ball	Score five goals against the gnomes;#Rewards;Ranged and Agility xp
+Gnome Restaurant	Cook gnome food and deliver it before it goes cold;#Rewards;Gnome scarf, Gnome goggles, Grand seed pod, Mint cake
+Golem crafting	Craft, power and clothe sunstone golems for the people of Auchrie;Needs Fallen From Grace and 60 Crafting;#Rewards;Crafting xp
+Guardians of the Rift	Runecraft minigame: craft runes to power the Great Guardian and seal the rift;Needs 27 Runecraft and Temple of the Eye;#Rewards;Runecraft xp, Raiments of the Eye, Abyssal lantern, Abyssal needle, dyes, talismans, Abyssal protector pet
+Hallowed Sepulchre	An Agility run through five floors of traps, against the clock;Needs 52 Agility and Sins of the Father;#Rewards;Agility xp, hallowed marks for Dark graceful, Hallowed crystal shards, Strange old lockpick, Ring of endurance
+Impetuous Impulses	Catch implings in the maze of Puro-Puro;Needs 17 Hunter for the first impling;#Rewards;What each impling was carrying
+Inferno	69 waves alone, the last against TzKal-Zuk;Needs a fire cape given to TzHaar-Ket-Keh;#Rewards;Infernal cape, Tokkul, Jal-nib-rek pet
+Knight Waves Training Ground	Beat eight Knights of the Round Table one after another;Needs King's Ransom;#Rewards;The Chivalry and Piety prayers, combat xp
+Last Man Standing	Battle royale for 4 to 24 players, with supplied gear;#Rewards;Points for the Swift blade, Trouver parchment, Rune pouch note, upgrade kits and dark bow paints
+Mage Arena	Fight the battle mages to charge the god spells;Needs the Mage Arena I miniquest;#Rewards;Use of Saradomin Strike, Claws of Guthix and Flames of Zamorak elsewhere
+Mage Training Arena	Four rooms of spell practice for pizazz points;#Rewards;Infinity robes, Master wand, Mage's book, Bones to Peaches
+Mahogany Homes	Building and repair contracts in Falador, Varrock, East Ardougne and Hosidius;#Rewards;Construction xp, carpenter points for the Carpenter's outfit, Amy's saw, Plank sack, Hosidius blueprints
+Mastering Mixology	Mix potions to order for the Alchemical Society;Needs 60 Herblore and Children of the Sun;#Rewards;Herblore xp, resin for the Prescription goggles, Alchemist's amulet, Potion storage, Reagent pouch
+Moons of Peril	Three nagua bosses beneath Cam Torum, fought one by one;Needs Perilous Moons;#Rewards;Blood moon, Blue moon and Eclipse moon armour and weapons
+Nightmare Zone	Fight quest bosses you have beaten again, in a dream;Needs five of those quests done;#Rewards;Points for item imbues, herb boxes, absorption and overload potions
+Pest Control Intermediate	Defend the Void Knight and destroy the four portals, 5 to 25 players;Needs combat 40 (Novice), 70 (Intermediate), 100 (Veteran);#Rewards;Commendation points for experience and Void Knight equipment
+Pest Control Novice	Defend the Void Knight and destroy the four portals, 5 to 25 players;Needs combat 40 (Novice), 70 (Intermediate), 100 (Veteran);#Rewards;Commendation points for experience and Void Knight equipment
+Pest Control Veteran	Defend the Void Knight and destroy the four portals, 5 to 25 players;Needs combat 40 (Novice), 70 (Intermediate), 100 (Veteran);#Rewards;Commendation points for experience and Void Knight equipment
+Pete Kayer's Challenges	Safe challenges that teach the mechanics of fighting other players;Needs nothing: the gear is supplied
+Pyramid Plunder	Five minutes to loot the eight rooms of Jalsavrah Pyramid;Needs 21 Thieving and Icthlarin's Little Helper started;#Rewards;Thieving xp, artefacts to sell, Pharaoh's sceptre
+Ranging Guild	Shoot the targets of the guild's range;Needs 40 Ranged;#Rewards;Ranged xp, archery tickets for the ticket exchange
+Rat Pits	Your cat races another player's to kill rats, on a bet of 100 to 20,000 coins;Needs Ratcatchers partly done;#Rewards;The winnings
+Rogues' Den	A maze of traps and puzzles;Needs 50 Agility and 50 Thieving;#Rewards;Rogue equipment
+Shades of Mort'ton	Rebuild the temple, then cremate shade remains on pyres;Needs Shades of Mort'ton;#Rewards;Firemaking and Prayer xp, keys for the shade chests, Zealot's robes
+Shayzien Combat Ring	Melee duels against soldiers of rising tiers;#Rewards;Shayzien armour, a tier at a time
+Shot Put Room	Warriors' Guild: throw the shot as far as you can;Needs Attack + Strength of 130, or 99 in one and 50 Strength for this room;#Rewards;Strength xp, Warrior guild tokens
+Sorceress's Garden	Sneak past the guards to pick sq'irks or herbs;Needs Prince Ali Rescue;#Rewards;Thieving and Farming xp, sq'irkjuice
+Soul Wars	Two teams weaken and kill each other's Avatar;Needs total level 500 and combat 40;#Rewards;Zeal Tokens for xp and Spoils of war
+Tackle Organized Crime	Help Shayzien soldiers raid gang meetings;Ask Captain Ginea where the next one is;#Rewards;Intelligence, handed in for training manuals that give combat xp
+Tai Bwo Wannai Cleanup	Clear jungle and mend the village fence for the villagers' favour;Needs Jungle Potion;#Rewards;Trading sticks, a chance of a gout tuber
+Tears of Guthix	Collect blue tears and avoid green ones, once every seven days;Needs Tears of Guthix;#Rewards;Xp in your lowest skill
+Temple Trekking	Escort a traveller from Burgh de Rott to Paterdomus through Morytania;Needs In Aid of the Myreque;#Rewards;Reward tokens for tomes of experience, ore, herbs and other supplies
+Tempoross	Fishing boss: fish, load the cannons and douse fires until the storm is subdued;Needs 35 Fishing;#Rewards;Fishing xp, Spirit angler outfit, Tome of water, Fish barrel, Tackle box, Dragon harpoon, Big harpoonfish, Tiny tempor
+The Gauntlet	Gather and craft against the clock, then fight the Crystalline Hunllef;Needs Song of the Elves;#Rewards;Crystal shards, Crystal weapon and armour seeds, Enhanced crystal weapon seed, Youngllef, Gauntlet cape
+The Mess	Cook for the Shayzien soldiers, whatever they like best at the time;Needs 20 Cooking;#Rewards;Cooking xp
+Tithe Farm	Plant, water and harvest special seeds for points;Needs 34 Farming;#Rewards;Farming xp, Farmer's outfit, Seed box, Gricoller's can, Herb sack, Auto-weed
+Totem Fletching	Build, carve and decorate the totems of Auburn Valley;Needs 20 Fletching and the Vale Totems miniquest;#Rewards;Fletching xp, vale offerings, vale research points
+Trouble Brewing	Two teams race to brew the most rum;Needs Cabin Fever and 40 Cooking;#Rewards;Pieces of eight for pirate clothing, The stuff, teleporting rum
+TzHaar Fight Cave	63 waves alone, the last against TzTok-Jad;#Rewards;Fire cape, Tokkul, a chance of the TzRek-Jad pet
+TzHaar Fight Pit	Safe free-for-all: the last player standing is champion;#Rewards;Tokkul for the champion
+TzHaar-Ket-Rak's Challenges	Fight JalTok-Jads, one to six at a time;The third and later need the Inferno done;#Rewards;Tokkul, and after all six the JalRek-Jad look for the TzRek-Jad pet
+Underwater Agility and Thieving	Swim the obstacles and loot chests off Fossil Island;Needs Bone Voyage;#Rewards;Agility and Thieving xp, tears for the Merfolk trident, fossils, seaweed spores
+Volcanic Mine	Team mining inside the Fossil Island Volcano;Needs 50 Mining and 30 numulite a visit;#Rewards;Mining xp, ore fragments, points for Volcanic mine teleports, Ash covered tome, Large water container
+Werewolf Skullball	Kick the skull through the goals of the course;Needs 25 Agility, Creature of Fenkenstrain and a Ring of Charos;#Rewards;Agility xp
+Wintertodt	Firemaking boss: keep the braziers lit until the Wintertodt is subdued;Needs 50 Firemaking;#Rewards;Firemaking xp, supply crates, Pyromancer outfit, Tome of fire, Bruma torch, Phoenix pet
+Zalcano	Mine, smith and imbue tephra to break her stone armour, then mine her down;Needs Song of the Elves;#Rewards;Crystal shards, Crystal tool seed, Zalcano shard, Smolcano, ores

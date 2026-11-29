@@ -187,19 +187,37 @@ public class MapIconsTest
 		new MapSearch().load();
 		MapSpot assault = MapSpot.icon(2531, 3569, 0, 0, IconGroup.MINIGAME);
 		assertEquals("Barbarian Assault", MapIcons.name(assault, Progress.NONE));
-		List<String> lines = new java.util.ArrayList<>();
-		for (MapIcons.Line line : MapIcons.info(assault, Progress.NONE, false, FloorNumbers.GROUND_IS_FIRST))
+		// in the list on the right, as a boss's details are, not in the box beside the icon (owner, 2026-11-29: "I was
+		// hoping the info for minigames would be more of an info box at the top right corner like how bosses are")
+		List<SideList.Row> rows = MapIcons.notes(assault, Progress.NONE);
+		assertEquals(4, rows.size());
+		assertEquals("A team of five fights ten waves of Penance", rows.get(0).getText());
+		assertEquals("Needs nothing, though higher combat helps", rows.get(1).getText());
+		assertEquals("Rewards", rows.get(2).getText());
+		assertTrue(rows.get(2).isHeading());
+		assertFalse(rows.get(3).isHeading());
+		assertTrue(rows.get(3).getText(), rows.get(3).getText().startsWith("Fighter torso, Penance gloves and skirt")
+			&& rows.get(3).getText().endsWith("Granite body, Pet penance queen"));
+		// a long row wraps to the list's width, and no row moves the map or opens anything
+		assertTrue(rows.get(3).textLines().size() > 1);
+		for (SideList.Row row : rows)
 		{
-			lines.add(line.getText());
+			assertNull(row.getPoint());
 		}
-		assertEquals("A team of five fights ten waves of Penance", lines.get(0));
-		assertTrue(lines.toString(), lines.contains("Granite body, Pet penance queen"));
-		// its tile still closes the box, and an icon with no row has no more lines than before
-		assertEquals("2531, 3569", lines.get(lines.size() - 1));
-		assertEquals(1, MapIcons.info(MapSpot.icon(3222, 3218, 0, 0, IconGroup.MINIGAME), Progress.NONE, false,
-			FloorNumbers.GROUND_IS_FIRST).size());
-		// the table itself: a name and its lines in every row (the box reads both without asking), each line
-		// short enough for a narrow box, and every name one the map gives a minigame
+		// the box beside the icon keeps its name and tile only
+		assertEquals(1, MapIcons.info(assault, Progress.NONE, false, FloorNumbers.GROUND_IS_FIRST).size());
+		// an icon with no row has no list
+		assertTrue(MapIcons.notes(MapSpot.icon(3222, 3218, 0, 0, IconGroup.MINIGAME), Progress.NONE).isEmpty());
+		// the click that keeps the list gives it the Wiki button a boss's has (owner: "has a wiki button at the
+		// bottom of it"), and pointing at the icon shows it the same
+		String plugin = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(
+			"src/main/java/com/advancedmap/AdvancedMapPlugin.java")), java.nio.charset.StandardCharsets.UTF_8);
+		assertTrue(plugin.contains("new MonsterInfo.WikiPage(MapIcons.wikiUrl(icon.getSpot(), progress))"));
+		String painter = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(
+			"src/main/java/com/advancedmap/MapPainter.java")), java.nio.charset.StandardCharsets.UTF_8);
+		assertTrue(painter.contains("() -> MapIcons.name(spot, progress), () -> notes, true);"));
+		// the table itself: a name and its rows in every row (the list reads both without asking), and every name
+		// one the map gives a minigame
 		java.util.Set<String> minigames = new java.util.HashSet<>();
 		for (String[] place : DataFiles.rows("places.tsv"))
 		{
@@ -213,7 +231,7 @@ public class MapIconsTest
 			assertTrue(row[0], minigames.contains(row[0]));
 			for (String line : row[1].split(";"))
 			{
-				assertTrue(row[0] + ": " + line, !line.trim().isEmpty() && line.length() <= 46);
+				assertTrue(row[0] + ": " + line, !line.trim().isEmpty() && !line.equals("#"));
 			}
 		}
 	}

@@ -773,16 +773,6 @@ final class MapIcons
 				levelLine(lines, need.getSkill(), need.getLevel(), progress);
 			}
 		}
-		for (String[] row : NOTES)
-		{
-			if (row[0].equals(name(spot, progress)))
-			{
-				for (String note : row[1].split(";"))
-				{
-					lines.add(new Line(note, PLAIN));
-				}
-			}
-		}
 		if (DOCKING_POINT.equalsIgnoreCase(category) || PORT.equalsIgnoreCase(category))
 		{
 			// where a boat docks here and what that needs, which the game's map leaves out
@@ -815,6 +805,29 @@ final class MapIcons
 	 * otherwise (owner, 2026-11-08: a wiki link on every icon). A teleport by an item or object searches for that alone,
 	 * as "Goblin village sphere: Goblin Village" is no page but "Goblin village sphere" is (owner, 2026-11-10).
 	 */
+	/**
+	 * What the list on the right says of an icon, from icon-notes.tsv by the name its box shows: a minigame's
+	 * description, what it needs and its rewards, each a row that wraps; a part from "#" on is a heading. Empty for an
+	 * icon with no row there (owner, 2026-11-29: "more of an info box at the top right corner like how bosses are").
+	 */
+	static List<SideList.Row> notes(MapSpot spot, Progress progress)
+	{
+		List<SideList.Row> rows = new ArrayList<>();
+		String name = name(spot, progress);
+		for (String[] row : NOTES)
+		{
+			if (row[0].equals(name))
+			{
+				for (String note : row[1].split(";"))
+				{
+					rows.add(note.startsWith("#") ? SideList.Row.heading(note.substring(1))
+						: new SideList.Row(note, null, null, null, null, null));
+				}
+			}
+		}
+		return rows;
+	}
+
 	static String wikiUrl(MapSpot spot, Progress progress)
 	{
 		// a monster or ground item by its own name, never the named icon it stands beside
