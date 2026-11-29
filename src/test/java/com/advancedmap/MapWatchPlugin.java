@@ -67,6 +67,7 @@ public class MapWatchPlugin extends Plugin
 	private final MapWatch.Log found = new MapWatch.Log();
 	private final MapWatch.Stuck stuck = new MapWatch.Stuck();
 	private final MapWatch.Fps fps = new MapWatch.Fps();
+	private final MapWatch.Load load = new MapWatch.Load();
 	private final MapWatch.Memory memory = new MapWatch.Memory();
 	private Map<String, List<WorldPoint>> monsters = Collections.emptyMap();
 	private Map<String, List<WorldPoint>> items = Collections.emptyMap();
@@ -329,6 +330,29 @@ public class MapWatchPlugin extends Plugin
 		{
 			// its items are there a tick later
 			shopOpened = true;
+		}
+	}
+
+	/** Every client tick (20 ms): a load of a second or two would be lost between game ticks. */
+	@Subscribe
+	public void onClientTick(net.runelite.api.events.ClientTick tick)
+	{
+		AdvancedMapPlugin map = map();
+		RegionImages images = map == null ? null : map.images;
+		if (images == null)
+		{
+			return;
+		}
+		boolean open = map.isMapOpen() || map.isWindowOpen();
+		MapViewport.View view = map.viewport().view(800, 600);
+		String[] loaded = load.add(open && images.isBusy(), System.currentTimeMillis(), String.format(
+			java.util.Locale.ROOT, "%.2f px a tile on %s floor %d, %d pictures in", view.zoom, map.area(), map.plane(),
+			images.changes()));
+		if (loaded != null)
+		{
+			// every one is said, not only the first in a while: each load is its own measurement
+			found.note(loaded, System.currentTimeMillis());
+			log.debug("map watch: {} | {} | {}", loaded[0], loaded[1], loaded[2]);
 		}
 	}
 

@@ -579,6 +579,36 @@ final class MapWatch
 		}
 	}
 
+	/**
+	 * How long the pictures a view asked for took to arrive, each time the open map had to wait half a second or more
+	 * for some (owner, 2026-11-29: a built map "still takes a few seconds to fully load for the first time when
+	 * viewing the full screen map"; reading the whole surface's saved pictures takes a quarter of a second in a test,
+	 * so this says what the client really does).
+	 */
+	static final class Load
+	{
+		static final long WORTH_SAYING = 500L;
+		private long since = -1;
+		private String view = "";
+
+		String[] add(boolean busy, long now, String looking)
+		{
+			if (busy)
+			{
+				if (since < 0)
+				{
+					since = now;
+					view = looking;
+				}
+				return null;
+			}
+			long took = since < 0 ? 0 : now - since;
+			since = -1;
+			return took < WORTH_SAYING ? null : finding("load", "map open",
+				"pictures took " + took + " ms to arrive, asked for at " + view + ", now " + looking);
+		}
+	}
+
 	/** The frame rate with the map open against with it closed, one finding for each time the map is opened. */
 	static final class Fps
 	{
