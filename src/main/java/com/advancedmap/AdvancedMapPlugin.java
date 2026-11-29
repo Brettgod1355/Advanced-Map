@@ -3328,6 +3328,11 @@ public class AdvancedMapPlugin extends Plugin
 				// a hidden icon is to be unhidden: close enough in for it to be drawn, a monster or ground item too
 				goTo(row.getPoint(), row.getTarget() == HIDDEN_LIST
 					? Math.max(SpawnMarks.ZOOM, MapIcons.ICON_ZOOM) : 0);
+				if (row.getTarget() == MapIcons.NEAREST)
+				{
+					// ringed, as a search result is, until the map is moved
+					messages.put(SearchSpots.layer(SEARCH_LAYER, Collections.singletonList(row.getPoint())));
+				}
 			}
 			if (row.getTarget() instanceof Shops.Shop)
 			{

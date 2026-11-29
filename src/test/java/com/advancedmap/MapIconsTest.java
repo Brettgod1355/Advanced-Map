@@ -55,7 +55,7 @@ public class MapIconsTest
 	}
 
 	@Test
-	public void theNearestTeleportsAreListedNearestFirstWithHowFarTheyAre()
+	public void theNearestTeleportsAreListedNearestFirstWithHowFarTheyAre() throws Exception
 	{
 		// owner, 2026-11-29: a right click option "Nearest teleport" with "a list of nearby teleports and how many
 		// tiles away they are and clicking on them on the list would show where they are"
@@ -88,7 +88,29 @@ public class MapIconsTest
 			.findFirst().get();
 		assertNotEquals("Lumbridge Teleport", MapIcons.nearestTeleports(castle,
 			settings(Collections.singleton(lumbridge.getKey()), false, false, false), Progress.NONE).get(0).getText());
-		// under the ground, only the teleports that land there
+		// and where a transport lands (owner, 2026-11-29: "fairy rings, spirit trees and charter ships"), named as
+		// its icon's box names it
+		Transports.load();
+		SideList.Row ring = MapIcons.nearestTeleports(new WorldPoint(2996, 3114, 0), shown, Progress.NONE).get(0);
+		assertEquals("Fairy ring AIQ", ring.getText());
+		assertEquals("0 tiles", ring.getNote());
+		assertEquals("Spirit tree: Tree Gnome Village", MapIcons.nearestTeleports(new WorldPoint(2542, 3170, 0), shown,
+			Progress.NONE).get(0).getText());
+		// a charter port once, though every other port sails to it
+		List<SideList.Row> port = MapIcons.nearestTeleports(new WorldPoint(3038, 3192, 0), shown, Progress.NONE);
+		assertEquals(10, port.size());
+		assertEquals(1, port.stream().filter(row -> row.getText().equals("Charter ship: Port Sarim")).count());
+		assertEquals(port.size(), new java.util.HashSet<>(port).size());
+		// a click on any of these rows rings its spot on the map, as a search result is ringed (owner: "a brief
+		// highlight of it on the map"): the rows say they are of this list, and the plugin rings those
+		for (SideList.Row row : port)
+		{
+			assertSame(MapIcons.NEAREST, row.getTarget());
+		}
+		String plugin = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(
+			"src/main/java/com/advancedmap/AdvancedMapPlugin.java")), java.nio.charset.StandardCharsets.UTF_8);
+		assertTrue(plugin.contains("if (row.getTarget() == MapIcons.NEAREST)"));
+		// under the ground, only the teleports and transports that land there
 		for (SideList.Row row : MapIcons.nearestTeleports(new WorldPoint(3222, 9618, 0), shown, Progress.NONE))
 		{
 			assertEquals(row.getText(), MapArea.UNDERGROUND, MapArea.of(row.getPoint().getY()));

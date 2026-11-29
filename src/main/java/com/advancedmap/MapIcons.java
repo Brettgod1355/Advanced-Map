@@ -511,32 +511,40 @@ final class MapIcons
 		return Look.NORMAL;
 	}
 
+	/** The target of a row of {@link #nearestTeleports}: a click on it rings its spot. */
+	static final Object NEAREST = new Object();
+
 	/**
-	 * The ten teleports nearest a tile, on that tile's own map, nearest first, as list rows: the teleport, how many
-	 * tiles off in a straight line, and in red what a spell the player cannot cast yet needs (owner, 2026-11-29: a
-	 * right click option "Nearest teleport" with "how many tiles away they are"). A click on a row moves the map to
-	 * where the teleport lands. One the player has hidden is left out.
+	 * The ten teleports and transport stops nearest a tile, on that tile's own map, nearest first, as list rows: its
+	 * name, how many tiles off in a straight line, and in red what a spell the player cannot cast yet needs (owner,
+	 * 2026-11-29: a right click option "Nearest teleport" with "how many tiles away they are", then "fairy rings,
+	 * spirit trees and charter ships" too). A click on a row moves the map to where it lands and rings the spot
+	 * ({@link #NEAREST} tells the plugin the row is one of these). A teleport the player has hidden is left out.
 	 */
 	static List<SideList.Row> nearestTeleports(WorldPoint from, MapSettings settings, Progress progress)
 	{
-		List<MapSpot> near = new ArrayList<>(TELEPORTS);
-		near.removeIf(spot -> MapArea.of(spot.getY()) != MapArea.of(from.getY()) || look(spot, settings, progress) == null);
-		near.sort(java.util.Comparator.comparingInt(spot -> tiles(spot, from)));
 		List<SideList.Row> rows = new ArrayList<>();
-		for (MapSpot spot : near.subList(0, Math.min(10, near.size())))
+		for (MapSpot spot : TELEPORTS)
 		{
-			Quest quest = requiredQuest(spot.getTeleport());
-			rows.add(new SideList.Row(name(spot, progress), tiles(spot, from) + " tiles",
-				look(spot, settings, progress) != Look.LOCKED ? null : "Needs " + spot.getTeleport().getMagicLevel()
-					+ " Magic" + (quest == null ? "" : "; " + quest.getName()), BAD,
-				new WorldPoint(spot.getX(), spot.getY(), spot.getPlane()), null));
+			if (look(spot, settings, progress) != null)
+			{
+				Quest quest = requiredQuest(spot.getTeleport());
+				WorldPoint to = new WorldPoint(spot.getX(), spot.getY(), spot.getPlane());
+				rows.add(new SideList.Row(name(spot, progress), to.distanceTo2D(from) + " tiles",
+					look(spot, settings, progress) != Look.LOCKED ? null : "Needs " + spot.getTeleport().getMagicLevel()
+						+ " Magic" + (quest == null ? "" : "; " + quest.getName()), BAD, to, NEAREST));
+			}
 		}
-		return rows;
-	}
-
-	private static int tiles(MapSpot spot, WorldPoint from)
-	{
-		return Math.max(Math.abs(spot.getX() - from.getX()), Math.abs(spot.getY() - from.getY()));
+		// and where a fairy ring, a spirit tree, a ship or any other transport lands (owner, 2026-11-29)
+		for (Transports.Destination stop : Transports.landings())
+		{
+			rows.add(new SideList.Row(stop.title(), stop.getPoint().distanceTo2D(from) + " tiles", null, null,
+				stop.getPoint(), NEAREST));
+		}
+		rows.removeIf(row -> MapArea.of(row.getPoint().getY()) != MapArea.of(from.getY()));
+		rows.sort(java.util.Comparator.comparingInt(row -> row.getPoint().distanceTo2D(from)));
+		// a ship's port is listed once, though every other port sails to it
+		return rows.stream().distinct().limit(10).collect(java.util.stream.Collectors.toList());
 	}
 
 	/** True for a shortcut above the player's Agility or a teleport spell they can't cast. Needs the player's levels. */

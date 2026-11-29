@@ -74,6 +74,12 @@ final class Transports
 			this(point, kind, name, "", "");
 		}
 
+		/** Its name with its kind: "Fairy ring DKR", "Spirit tree: Grand Exchange". */
+		String title()
+		{
+			return "Fairy ring".equals(kind) ? "Fairy ring " + name : kind + ": " + name;
+		}
+
 		Destination(WorldPoint point, String kind, String name, String fare, String needs)
 		{
 			this.point = point;
@@ -296,6 +302,21 @@ final class Transports
 		}
 	}
 
+	/** Every place a transport lands: each network's stops, and where each boat, ship and the like goes. */
+	static List<Destination> landings()
+	{
+		List<Destination> out = new ArrayList<>();
+		data.networks.values().forEach(out::addAll);
+		for (Station station : data.stations)
+		{
+			if (station.destinations != null)
+			{
+				out.addAll(station.destinations);
+			}
+		}
+		return out;
+	}
+
 	/** A stop's name as shown: without its menu key or trailing stop, a fairy ring code without spaces. */
 	static String clean(String name)
 	{
@@ -402,7 +423,7 @@ final class Transports
 		{
 			return null;
 		}
-		return "Fairy ring".equals(stop.kind) ? "Fairy ring " + stop.name : stop.kind + ": " + stop.name;
+		return stop.title();
 	}
 
 	/** What RuneLite's list calls a transport icon ("Minecart to Keldagrim"), or null. */
