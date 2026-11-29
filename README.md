@@ -145,6 +145,8 @@ on this computer, two clients at once included; turn off "Share markers between 
   monster for its stats and every drop on the right and dots on its spawns in that area, or at an item for its
   spots there; a click keeps them. Under a monster's list, **All spots** shows every place it lives (Back returns)
   and **Wiki** opens its page. Right-click either to hide it or open its wiki page.
+  A boss fought in an instance or behind a door (Zulrah, the Barrows brothers, TzTok-Jad, the Nightmare and
+  others) has its mark where you go in to fight it.
 - **Multi-combat areas** (off by default, ticked at the top of the Filters list): tinted red with a solid edge
   when zoomed in, in the Wilderness and everywhere else.
 - **Farming patches**: a dot on each patch icon, green ready, yellow growing, red diseased or dead, gray empty;

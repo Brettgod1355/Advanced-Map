@@ -23,6 +23,8 @@ More data from the same RuneLite release (BSD 2-Clause), kept as tables in `src/
   written out once by a tool run against the 1.13.4 client; no RuneLite code is included), and where each farming site
   is from the world map plugin's `FarmingPatchLocation`. How `Farming.java` estimates when a patch is ready follows
   Time Tracking's `FarmingTracker` (`predictPatch`, `getTickTime`), written anew.
+- `spawns.tsv`: the tiles of the six Barrows brothers, their mounds in the Barrows plugin's `BarrowsBrothers`
+  (release 1.13.8).
 - `slayer-tasks.tsv`: the Slayer plugin's `Task` names and the other monsters each covers. `SlayerTask.java` matches
   monsters the way that plugin does (`targetNamePattern`: whole words, the task's name without its last "s"),
   written anew. Changes: the task's name is also matched with its last "s" and without a leading "The", for the
@@ -226,9 +228,9 @@ the rest of the project under the BSD 2-Clause License. So are the pictures a pl
 
 ## Monster pictures (Jagex's artwork, from the Old School RuneScape Wiki)
 
-`src/main/resources/com/advancedmap/monsters/` holds one picture for each monster the map shows (821). They are
+`src/main/resources/com/advancedmap/monsters/` holds one picture for each monster the map shows (849). They are
 the monster images from the [Old School RuneScape Wiki](https://oldschool.runescape.wiki/), each the main image of
-the monster's page there, downloaded once on 2026-11-14 (Nex's on 2026-11-15). The images are Jagex's artwork, which the wiki uses with
+the monster's page there, downloaded once on 2026-11-14 (Nex's on 2026-11-15, 28 bosses' on 2026-11-29). The images are Jagex's artwork, which the wiki uses with
 Jagex's permission; they are not covered by the wiki's CC BY-NC-SA licence and are not under this project's BSD
 license. They are included under Jagex's
 [Fan Content Policy](https://legal.jagex.com/docs/policies/fan-content-policy):

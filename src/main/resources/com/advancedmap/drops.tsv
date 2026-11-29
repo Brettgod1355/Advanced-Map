@@ -265,6 +265,7 @@ Afflicted	C	Grimy cadantine	1/178.1
 Afflicted	C	Grimy dwarf weed	1/237.4
 Afflicted	C	Grimy lantadyme	1/237.4
 Afflicted	C	Zombie champion scroll	1/5,000
+Ahrim the Blighted	C	Brimstone key	1/100
 Air elemental	C	Coins x12	36/128
 Air elemental	C	Air rune x15	13/128
 Air elemental	C	Nature rune x2	9/128
@@ -2094,6 +2095,7 @@ Borrokar	C	Grimy cadantine	1/1,638.4
 Borrokar	C	Grimy dwarf weed	1/2,184.5
 Borrokar	C	Grimy lantadyme	1/2,184.5
 Bouncer	A	Vile ashes	Always
+Branda the Fire Queen	A	Desiccated page x10-19	Always
 Bree	A	Bones	Always
 Bree	R	Saradomin sword	3/16,129
 Bree	R	Godsword shard 1	1/1,524
@@ -2592,6 +2594,54 @@ Callisto	C	Grimy dwarf weed x45 (noted)	1/126
 Callisto	C	Grimy ranarr weed x45 (noted)	1/126
 Callisto	C	Grimy snapdragon x45 (noted)	1/126
 Callisto	C	Grimy toadflax x100 (noted)	1/126
+Calvar'ion	A	Big bones	Always
+Calvar'ion	S	Vet'ion Jr.	1/2,800
+Calvar'ion	S	Voidwaker blade	1/912
+Calvar'ion	S	Ring of the gods	1/716
+Calvar'ion	S	Skull of Vet'ion	1/618
+Calvar'ion	R	Curved bone	1/5,012.5
+Calvar'ion	R	Long bone	1/400
+Calvar'ion	R	Dragon 2h sword	1/358
+Calvar'ion	R	Dragon pickaxe	1/358
+Calvar'ion	C	Coins x12000	21/128
+Calvar'ion	C	Rune pickaxe	12/128
+Calvar'ion	C	Ranging potion(2) x2-3	1/18
+Calvar'ion	C	Super combat potion(2) x2-3	1/18
+Calvar'ion	C	Blood rune x180	7/128
+Calvar'ion	C	Chaos rune x220	7/128
+Calvar'ion	C	Death rune x120	7/128
+Calvar'ion	C	Gold ore x200 (noted)	6/128
+Calvar'ion	C	Dark crab x8	5/128
+Calvar'ion	C	Limpwurt root x19 (noted)	5/128
+Calvar'ion	C	Magic logs x60 (noted)	5/128
+Calvar'ion	C	Oak plank x220 (noted)	5/128
+Calvar'ion	C	Sanfew serum(4) x6 (noted)	5/128
+Calvar'ion	C	Super restore(4) x3	5/128
+Calvar'ion	C	Wine of Zamorak x35 (noted)	5/128
+Calvar'ion	C	Steel cannonball x180	4/128
+Calvar'ion	C	Supercompost x60 (noted)	4/128
+Calvar'ion	C	Uncut ruby x17 (noted)	4/128
+Calvar'ion	C	Ancient staff	3/128
+Calvar'ion	C	Dragon bones x60 (noted)	3/128
+Calvar'ion	C	Rune 2h sword	3/128
+Calvar'ion	C	Uncut diamond x7 (noted)	3/128
+Calvar'ion	C	Mort myre fungus x120 (noted)	2/128
+Calvar'ion	C	Uncut dragonstone	2/128
+Calvar'ion	C	Dark fishing bait x280	1/128
+Calvar'ion	C	Looting bag	1/3
+Calvar'ion	C	Blighted anglerfish x5-6	1/18
+Calvar'ion	C	Blighted karambwan x5-6	1/18
+Calvar'ion	C	Blighted super restore(3) x3-4	1/18
+Calvar'ion	C	Blighted super restore(4) x3-4	1/18
+Calvar'ion	C	Slayer's enchantment	1/30
+Calvar'ion	C	Larran's key	1/65
+Calvar'ion	C	Brimstone key	1/68
+Calvar'ion	C	Clue scroll (elite)	1/100
+Calvar'ion	C	Grimy ranarr weed x60 (noted)	1/128
+Calvar'ion	C	Magic seed	1/128
+Calvar'ion	C	Palm tree seed	1/128
+Calvar'ion	C	Yew seed	1/128
+Calvar'ion	C	Skeleton champion scroll	1/5,000
 Camp dweller	A	Bones	Always
 Catablepon	A	Bones	Always
 Catablepon	C	Coins x44	12/101
@@ -4061,6 +4111,8 @@ Deadly red spider	C	Clue scroll (beginner)	1/128
 Deadly red spider	C	Slayer's enchantment	1/292
 Deadly red spider	C	Larran's key	1/734
 Death wing	C	Clue scroll (beginner)	Rare
+Demonic Brutus	A	Brutus slippers	Always
+Demonic Brutus	S	Beef	1/400
 Demonic gorilla	A	Malicious ashes	Always
 Demonic gorilla	S	Heavy frame	1/1,500
 Demonic gorilla	S	Monkey tail	1/1,500
@@ -4229,6 +4281,7 @@ Deviant spectre	C	Snape grass seed x3	1/436
 Deviant spectre	C	Dwarf weed seed	1/622.9
 Deviant spectre	C	Torstol seed	1/968.9
 Deviant spectre	C	Reward casket (elite)	Clue step
+Dharok the Wretched	C	Brimstone key	1/97
 Dire Wolf	A	Wolf bones	Always
 Dire Wolf	C	Wolf bone	1/4
 Dire Wolf Alpha	A	Wolf bones	Always
@@ -4281,6 +4334,36 @@ Donny the lad	C	Slayer's enchantment	1/291
 Donny the lad	C	Grimy dwarf weed	1/364.1
 Donny the lad	C	Grimy lantadyme	1/364.1
 Donny the lad	C	Larran's key	1/734
+Doom of Mokhaiotl	A	Demon tear x50	Always
+Doom of Mokhaiotl	S	Mokhaiotl cloth	1/2,500
+Doom of Mokhaiotl	S	Eye of Ayak (uncharged)	1/2,000
+Doom of Mokhaiotl	S	Avernic treads	1/1,350
+Doom of Mokhaiotl	S	Dom	1/1,000
+Doom of Mokhaiotl	C	Demon tear x100-300	7/104
+Doom of Mokhaiotl	C	Mokhaiotl waystone x1-2	7/104
+Doom of Mokhaiotl	C	Aether catalyst x151-400	5/104
+Doom of Mokhaiotl	C	Chaos rune x50-70	5/104
+Doom of Mokhaiotl	C	Coal x15-50 (noted)	5/104
+Doom of Mokhaiotl	C	Death rune x50-70	5/104
+Doom of Mokhaiotl	C	Dragon dart tip x30-90	5/104
+Doom of Mokhaiotl	C	Dragon med helm x1 (noted)	5/104
+Doom of Mokhaiotl	C	Earth rune x500-1000	5/104
+Doom of Mokhaiotl	C	Fire rune x500-1000	5/104
+Doom of Mokhaiotl	C	Gold ore x20-60 (noted)	5/104
+Doom of Mokhaiotl	C	Mystic earth staff x1 (noted)	5/104
+Doom of Mokhaiotl	C	Onyx bolts x5-15	5/104
+Doom of Mokhaiotl	C	Rune pickaxe x1-3 (noted)	5/104
+Doom of Mokhaiotl	C	Runite ore x3-6 (noted)	5/104
+Doom of Mokhaiotl	C	Steel cannonball x200-600	5/104
+Doom of Mokhaiotl	C	Sun-kissed bones x18-75	5/104
+Doom of Mokhaiotl	C	Raw shark x20-35 (noted)	10/312
+Doom of Mokhaiotl	C	Shark lure x40-70	5/312
+Doom of Mokhaiotl	C	Dragon platelegs x2-4 (noted)	1/104
+Doom of Mokhaiotl	C	Tooth half of key (moon key)	1/104
+Doom of Mokhaiotl	C	Celastrus seed	3/104
+Doom of Mokhaiotl	C	Spirit seed	3/104
+Doom of Mokhaiotl	C	Ranarr seed x1-3	2/104
+Doom of Mokhaiotl	C	Clue scroll (elite)	1/75
 Doomion	A	Amulet of Doomion	Always
 Doomion	A	Vile ashes	Always
 Drake	A	Drake bones	Always
@@ -4448,6 +4531,51 @@ Duke Sucellus	C	Clue scroll (medium)	1/160
 Dungeon rat	A	Bones	Always
 Dungeon rat	A	Giant rat bone	Always
 Dungeon rat	A	Rat's tail	Always
+Dusk	A	Granite dust x50-100	Always
+Dusk	S	Jar of Stone	1/5,000
+Dusk	S	Noon	1/3,000
+Dusk	S	Black tourmaline core	1/1,000
+Dusk	S	Granite hammer	1/750
+Dusk	S	Granite gloves	1/500
+Dusk	S	Granite ring	1/500
+Dusk	S	Granite maul	1/250
+Dusk	S	Adamant boots	1/142
+Dusk	C	Coins x10000-20000	10/142
+Dusk	C	Mushroom potato x4-6	10/142
+Dusk	C	Chaos rune x100-150	8/142
+Dusk	C	Saradomin brew(4) x2	8/142
+Dusk	C	Gold ore x40-50 (noted)	7/142
+Dusk	C	Adamantite bar x25-40 (noted)	6/142
+Dusk	C	Gold bar x35-50 (noted)	6/142
+Dusk	C	Magic potion(2)	6/142
+Dusk	C	Mithril bar x35-45 (noted)	6/142
+Dusk	C	Ranging potion(2)	6/142
+Dusk	C	Rune pickaxe	6/142
+Dusk	C	Super combat potion(2)	6/142
+Dusk	C	Coal x180-250 (noted)	5/142
+Dusk	C	Coins x25000	5/142
+Dusk	C	Crystal key	5/142
+Dusk	C	Death rune x90-130	5/142
+Dusk	C	Dragon dart tip x15-25	5/142
+Dusk	C	Rune full helm	5/142
+Dusk	C	Rune platelegs	5/142
+Dusk	C	Prayer potion(4) x1-2	4/142
+Dusk	C	Rune 2h sword	4/142
+Dusk	C	Runite ore x3-6 (noted)	4/142
+Dusk	C	Diamond bolt tips x100-150	3/142
+Dusk	C	Rune battleaxe	3/142
+Dusk	C	Runite bar x3-5 (noted)	3/142
+Dusk	C	Dragonstone bolt tips x20-40	2/142
+Dusk	C	Onyx bolt tips x10-15	2/142
+Dusk	C	Raw shark x20 (noted)	1.5/142
+Dusk	C	Shark lure x40	1.5/142
+Dusk	C	Dragon arrowtips x50-150	1/142
+Dusk	C	Dragon longsword	1/142
+Dusk	C	Dragon med helm	1/142
+Dusk	C	Raw sea turtle x20 (noted)	1/142
+Dusk	C	Soul rune x20-40	1/142
+Dusk	C	Brimstone key	1/44
+Dusk	C	Clue scroll (elite)	1/230
 Dust devil	A	Bones	Always
 Dust devil	R	Dragon chainbody	1/32,768
 Dust devil	R	Dust battlestaff	1/4,000
@@ -4751,6 +4879,7 @@ Elder custodian stalker	C	Broken antler	4/124
 Elder custodian stalker	C	Raw beef	4/124
 Elder custodian stalker	C	Alchemist's signet	2/124
 Elder custodian stalker	C	Huasca seed x2-3	1/124
+Eldric the Ice King	A	Desiccated page x10-19	Always
 Elf Archer	A	Bones	Always
 Elf Archer	C	Coins x44	29/128
 Elf Archer	C	Coins x180	10/128
@@ -6738,6 +6867,7 @@ Gunthor the brave	C	Tin ore	1/128
 Gunthor the brave	C	Clue scroll (beginner)	1/30
 Gunthor the brave	C	Clue scroll (easy)	1/128
 Gunthor the brave	C	Key (medium)	Clue step
+Guthan the Infested	C	Brimstone key	1/97
 H.A.M. Guard	A	Bones	Always
 H.A.M. Guard	S	Ham cloak	1/110
 H.A.M. Guard	S	Ham hood	1/110
@@ -6945,6 +7075,43 @@ Hermit crab	C	Casket	1/128
 Hermit crab	C	Elkhorn frag	6/1,280
 Hermit crab	C	Clue scroll (easy)	Unknown
 Hero	A	Bones	Always
+Hespori	S	Tangleroot	1/5,375
+Hespori	C	Bottomless compost bucket	1/35
+Hespori	C	Attas seed x1-2	1/3
+Hespori	C	Iasor seed x1-2	1/3
+Hespori	C	Kronos seed x1-2	1/3
+Hespori	C	White lily seed x8-18	5/80
+Hespori	C	Maple seed x2-4	4/80
+Hespori	C	Teak seed x2-5	4/80
+Hespori	C	Avantoe seed x2-5	3/80
+Hespori	C	Cadantine seed x2-5	3/80
+Hespori	C	Dwarf weed seed x2-5	3/80
+Hespori	C	Irit seed x2-8	3/80
+Hespori	C	Kwuarm seed x2-5	3/80
+Hespori	C	Lantadyme seed x2-5	3/80
+Hespori	C	Mahogany seed x1-3	3/80
+Hespori	C	Palm tree seed x1-3	3/80
+Hespori	C	Papaya tree seed x1-3	3/80
+Hespori	C	Pineapple seed x3-6	3/80
+Hespori	C	Toadflax seed x2-5	3/80
+Hespori	C	Willow seed x2-5	3/80
+Hespori	C	Cactus seed x4-14	2/80
+Hespori	C	Celastrus seed	2/80
+Hespori	C	Dragonfruit tree seed	2/80
+Hespori	C	Limpwurt seed x6-14	2/80
+Hespori	C	Poison ivy seed x8-16	2/80
+Hespori	C	Potato cactus seed x4-14	2/80
+Hespori	C	Ranarr seed x1-2	2/80
+Hespori	C	Snapdragon seed	2/80
+Hespori	C	Snape grass seed x6-16	2/80
+Hespori	C	Torstol seed	2/80
+Hespori	C	Watermelon seed x10-20	2/80
+Hespori	C	Whiteberry seed x10-16	2/80
+Hespori	C	Wildblood seed x10-20	2/80
+Hespori	C	Yew seed	2/80
+Hespori	C	Magic seed	1/80
+Hespori	C	Redwood tree seed	1/80
+Hespori	C	Spirit seed	1/80
 Highwayman	A	Black cape	Always
 Highwayman	A	Bones	Always
 Highwayman	C	Iron bolts x2-12	5/100
@@ -8237,6 +8404,7 @@ Kalphite Worker	C	Grimy cadantine	1/585.1
 Kalphite Worker	C	Grimy dwarf weed	1/780.2
 Kalphite Worker	C	Grimy lantadyme	1/780.2
 Kalphite Worker	C	Brimstone key	1/1,136
+Karil the Tainted	C	Brimstone key	1/100
 Khazard Guard	A	Bones	Always
 Khazard Ogre	R	Curved bone	1/5,012.5
 Khazard Ogre	R	Long bone	1/400
@@ -9275,6 +9443,14 @@ Mad Angel	C	Dragon battleaxe	2/150
 Mad Angel	C	Dragon med helm	2/150
 Mad Angel	C	Ardeaglais teleport x2	1/25
 Mad Angel	C	Clue scroll (medium)	1/25
+Maggot King	S	Maggot egg (writhing)	1/1,500
+Maggot King	S	Maggot egg (wriggling)	3/1,500
+Maggot King	S	Maggot egg (pulsating)	6/1,500
+Maggot King	C	Maggot egg (base)	300/1,500
+Maggot King	C	Maggot egg (sickly)	150/1,500
+Maggot King	C	Maggot egg (warm)	33/1,500
+Maggot King	C	Dull ancient medal	Uncommon
+Maggot King	C	Stymphike tartare x2-4	Uncommon
 Magic axe	A	Iron battleaxe	Always
 Magic axe	R	Rune battleaxe	1/500
 Magic axe	C	Iron battleaxe	475/500
@@ -11014,6 +11190,45 @@ Phantom Muspah	C	Spirit seed x3	1/1,468.8
 Phantom Muspah	C	Dragonfruit tree seed x3	1/1,958.3
 Phantom Muspah	C	Celastrus seed x3	1/2,937.5
 Phantom Muspah	C	Redwood tree seed x3	1/2,937.5
+Phosani's Nightmare	A	Big bones	Always
+Phosani's Nightmare	S	Jar of Dreams	1/4,000
+Phosani's Nightmare	S	Eldritch orb	1/1,600
+Phosani's Nightmare	S	Harmonised orb	1/1,600
+Phosani's Nightmare	S	Volatile orb	1/1,600
+Phosani's Nightmare	S	Little Nightmare	1/1,400
+Phosani's Nightmare	S	Inquisitor's mace	31/35,000
+Phosani's Nightmare	S	Inquisitor's great helm	1/700
+Phosani's Nightmare	S	Inquisitor's hauberk	1/700
+Phosani's Nightmare	S	Inquisitor's plateskirt	1/700
+Phosani's Nightmare	S	Nightmare staff	69/35,000
+Phosani's Nightmare	S	Parasitic egg	1/200
+Phosani's Nightmare	C	Bass x16-29	6/100
+Phosani's Nightmare	C	Shark x13-26	6/100
+Phosani's Nightmare	C	Mithril ore x165-305 (noted)	5/100
+Phosani's Nightmare	C	Prayer potion(3) x8-15	5/100
+Phosani's Nightmare	C	Sanfew serum(3) x6-12	5/100
+Phosani's Nightmare	C	Saradomin brew(3) x8-15	5/100
+Phosani's Nightmare	C	Zamorak brew(3) x8-15	5/100
+Phosani's Nightmare	C	Adamantite ore x40-95 (noted)	4/100
+Phosani's Nightmare	C	Blood rune x343-765	4/100
+Phosani's Nightmare	C	Coal x220-458 (noted)	4/100
+Phosani's Nightmare	C	Cosmic rune x247-420	4/100
+Phosani's Nightmare	C	Death rune x165-305	4/100
+Phosani's Nightmare	C	Gold ore x165-305 (noted)	4/100
+Phosani's Nightmare	C	Magic logs x40-95 (noted)	4/100
+Phosani's Nightmare	C	Nature rune x165-305	4/100
+Phosani's Nightmare	C	Slepey tablet	1/25
+Phosani's Nightmare	C	Soul rune x110-228	4/100
+Phosani's Nightmare	C	Steel cannonball x137-382	4/100
+Phosani's Nightmare	C	Rune arrow x412-957	3/100
+Phosani's Nightmare	C	Uncut emerald x33-75 (noted)	3/100
+Phosani's Nightmare	C	Uncut ruby x27-60 (noted)	3/100
+Phosani's Nightmare	C	Coins x41417-74500	2/100
+Phosani's Nightmare	C	Runite ore x11-26 (noted)	2/100
+Phosani's Nightmare	C	Grimy cadantine x13-26 (noted)	4/100
+Phosani's Nightmare	C	Grimy torstol x13-26 (noted)	4/100
+Phosani's Nightmare	C	Snapdragon seed x5-10	3/100
+Phosani's Nightmare	C	Clue scroll (elite)	1/35
 Phrin Shade	A	Phrin remains	Always
 Pirate	A	Bones	Always
 Pirate	C	Coins x4	29/128
@@ -11696,6 +11911,57 @@ Revenant knight	C	Ancient statuette	1/4,000
 Revenant knight	C	Ancient effigy	1/8,000
 Revenant knight	C	Ancient medallion	1/8,000
 Revenant knight	C	Ancient relic	1/8,000
+Revenant maledictus	A	Revenant ether x2-24	Always
+Revenant maledictus	R	Ancient crystal	1/2,666.67
+Revenant maledictus	R	Ancient emblem	1/1,333.33
+Revenant maledictus	R	Dragon med helm	1/615.38
+Revenant maledictus	C	Bracelet of ethereum (uncharged)	1/6.63
+Revenant maledictus	C	Adamantite bar x4-6	1/16.58
+Revenant maledictus	C	Coal x30-60 (noted)	1/16.58
+Revenant maledictus	C	Battlestaff x4	1/19.9
+Revenant maledictus	C	Blood rune x50-100	1/19.9
+Revenant maledictus	C	Death rune x30-60	1/19.9
+Revenant maledictus	C	Law rune x20-45	1/19.9
+Revenant maledictus	C	Black dragonhide x4	1/24.87
+Revenant maledictus	C	Runite ore x2-4	1/24.87
+Revenant maledictus	C	Yew logs x20-40 (noted)	1/24.87
+Revenant maledictus	C	Dragonstone bolt tips x20-40	1/33.17
+Revenant maledictus	C	Mahogany plank x8-16 (noted)	1/33.17
+Revenant maledictus	C	Onyx bolt tips x3-6	1/33.17
+Revenant maledictus	C	Runite bar x2-3	1/33.17
+Revenant maledictus	C	Magic logs x8-16 (noted)	1/49.75
+Revenant maledictus	C	Rune full helm x2	1/49.75
+Revenant maledictus	C	Rune kiteshield x2	1/49.75
+Revenant maledictus	C	Rune platebody x2	1/49.75
+Revenant maledictus	C	Rune platelegs x2	1/49.75
+Revenant maledictus	C	Rune warhammer x2	1/49.75
+Revenant maledictus	C	Dragon dagger x2	1/99.5
+Revenant maledictus	C	Dragon longsword x2	1/99.5
+Revenant maledictus	C	Uncut dragonstone x2-5	1/99.5
+Revenant maledictus	C	Dragon platelegs x1-2	1/198.99
+Revenant maledictus	C	Dragon plateskirt x1-2	1/198.99
+Revenant maledictus	C	Looting bag	1/3
+Revenant maledictus	C	Blighted entangle sack x1-10	1/5.75
+Revenant maledictus	C	Blighted anglerfish x1-2	1/7.67
+Revenant maledictus	C	Blighted manta ray x1-2	1/7.67
+Revenant maledictus	C	Blighted ancient ice sack x1-10	1/11.5
+Revenant maledictus	C	Blighted karambwan x1-2	1/11.5
+Revenant maledictus	C	Blighted teleport spell sack x1-10	1/11.5
+Revenant maledictus	C	Blighted vengeance sack x1-10	1/11.5
+Revenant maledictus	C	Revenant cave teleport x1-5	1/19.9
+Revenant maledictus	C	Blighted super restore(4)	1/23
+Revenant maledictus	C	Revenant cave teleport	1/23
+Revenant maledictus	C	Blighted manta ray x10-15	1/24.87
+Revenant maledictus	C	Blighted super restore(4) x1-3	1/33.17
+Revenant maledictus	C	Larran's key	1/89
+Revenant maledictus	C	Slayer's enchantment	1/196
+Revenant maledictus	C	Ancient totem	1/2,000
+Revenant maledictus	C	Magic seed x2-6	1/2,000
+Revenant maledictus	C	Yew seed x2-6	1/2,000
+Revenant maledictus	C	Ancient statuette	1/4,000
+Revenant maledictus	C	Ancient effigy	1/8,000
+Revenant maledictus	C	Ancient medallion	1/8,000
+Revenant maledictus	C	Ancient relic	1/8,000
 Revenant ork	A	Revenant ether x2-22	Always
 Revenant ork	R	Ancient crystal	1/2,933.33
 Revenant ork	R	Ancient emblem	1/1,466.67
@@ -12500,6 +12766,47 @@ Shadow warrior	C	Grimy cadantine	1/227.6
 Shadow warrior	C	Grimy dwarf weed	1/303.4
 Shadow warrior	C	Grimy lantadyme	1/303.4
 Shantay Guard	A	Bones	Always
+Shellbane gryphon	A	Big bones	Always
+Shellbane gryphon	A	Gryphon feather x7-10	Always
+Shellbane gryphon	S	Gull (pet)	1/3,000
+Shellbane gryphon	S	Jar of Feathers	1/2,000
+Shellbane gryphon	R	Curved bone	1/5,012.5
+Shellbane gryphon	R	Long bone	1/400
+Shellbane gryphon	C	Raw swordfish	14/128
+Shellbane gryphon	C	Gryphon feather x35-50	11/128
+Shellbane gryphon	C	Rune claws	10/128
+Shellbane gryphon	C	Shark lure x3-5	10/128
+Shellbane gryphon	C	Sweetcorn	10/128
+Shellbane gryphon	C	Watermelon	10/128
+Shellbane gryphon	C	Adamant cannonball x35-50	8/128
+Shellbane gryphon	C	Rune scimitar	8/128
+Shellbane gryphon	C	Rune cannonball x20-30	6/128
+Shellbane gryphon	C	Raw sea turtle	4/128
+Shellbane gryphon	C	Basket	3/128
+Shellbane gryphon	C	Belle's folly (tarnished)	1/75
+Shellbane gryphon	C	Elkhorn frag	1/128
+Shellbane gryphon	C	Pillar frag	1/128
+Shellbane gryphon	C	Potato seed x1-4	1/17.1
+Shellbane gryphon	C	Onion seed x1-3	1/34.1
+Shellbane gryphon	C	Tomato seed x1-2	1/37.2
+Shellbane gryphon	C	Brimstone key	1/58
+Shellbane gryphon	C	Cabbage seed x1-3	1/68.3
+Shellbane gryphon	C	Grimy kwuarm	1/71.2
+Shellbane gryphon	C	Sweetcorn seed x1-2	1/74.5
+Shellbane gryphon	C	Grimy guam leaf	1/85.3
+Shellbane gryphon	C	Grimy cadantine	1/89
+Shellbane gryphon	C	Grimy dwarf weed	1/92
+Shellbane gryphon	C	Grimy marrentill	1/113.8
+Shellbane gryphon	C	Grimy lantadyme	1/118.7
+Shellbane gryphon	C	Strawberry seed	1/148.9
+Shellbane gryphon	C	Grimy tarromin	1/151.7
+Shellbane gryphon	C	Grimy harralander	1/195
+Shellbane gryphon	C	Clue scroll (elite)	1/200
+Shellbane gryphon	C	Grimy ranarr weed	1/248.2
+Shellbane gryphon	C	Snape grass seed	1/297.9
+Shellbane gryphon	C	Watermelon seed	1/297.9
+Shellbane gryphon	C	Grimy irit leaf	1/341.3
+Shellbane gryphon	C	Grimy avantoe	1/455.1
 Shipyard worker	A	Bones	Always
 Sir Carl	A	Bones	Always
 Sir Carl	A	Paladin's badge (Sir Carl)	Always
@@ -13570,6 +13877,51 @@ Spider	C	Slayer's enchantment	1/319
 Spider	C	Larran's key	1/1,972
 Spider (Ape Atoll)	C	Clue scroll (beginner)	Rare
 Spider (Ungael)	C	Clue scroll (beginner)	Rare
+Spindel	A	Big bones	Always
+Spindel	S	Venenatis spiderling	1/2,800
+Spindel	S	Voidwaker gem	1/912
+Spindel	S	Treasonous ring	1/716
+Spindel	S	Fangs of Venenatis	1/618
+Spindel	R	Dragon 2h sword	1/358
+Spindel	R	Dragon pickaxe	1/358
+Spindel	C	Strange fruit	1/5
+Spindel	C	Coins x14000	21/128
+Spindel	C	Rune pickaxe	12/128
+Spindel	C	Ranging potion(2) x2-3	5/54
+Spindel	C	Super combat potion(2) x2-3	5/54
+Spindel	C	Uncut diamond x7 (noted)	8/128
+Spindel	C	Blood rune x150	7/128
+Spindel	C	Chaos rune x180	7/128
+Spindel	C	Death rune x220	7/128
+Spindel	C	Gold ore x180 (noted)	6/128
+Spindel	C	Dark crab x8	5/128
+Spindel	C	Diamond bolts (e) x60	5/128
+Spindel	C	Limpwurt root x18 (noted)	5/128
+Spindel	C	Magic logs x60 (noted)	5/128
+Spindel	C	Onyx bolt tips x35	5/128
+Spindel	C	Rune knife x30	5/128
+Spindel	C	Super restore(4) x3	5/128
+Spindel	C	Steel cannonball x200	4/128
+Spindel	C	Supercompost x60 (noted)	4/128
+Spindel	C	Antidote++(4) x6 (noted)	3/128
+Spindel	C	Red spiders' eggs x250 (noted)	3/128
+Spindel	C	Rune 2h sword	3/128
+Spindel	C	Uncut dragonstone	2/128
+Spindel	C	Dark fishing bait x200	1/128
+Spindel	C	Uncut ruby x14 (noted)	1/128
+Spindel	C	Unicorn horn x60 (noted)	1/128
+Spindel	C	Looting bag	1/3
+Spindel	C	Blighted anglerfish x5-6	5/54
+Spindel	C	Blighted karambwan x5-6	5/54
+Spindel	C	Blighted super restore(3) x3-4	5/54
+Spindel	C	Blighted super restore(4) x3-4	5/54
+Spindel	C	Slayer's enchantment	1/30
+Spindel	C	Larran's key	1/58
+Spindel	C	Brimstone key	1/60
+Spindel	C	Clue scroll (elite)	1/100
+Spindel	C	Grimy snapdragon x40 (noted)	1/128
+Spindel	C	Magic seed	1/128
+Spindel	C	Palm tree seed	1/128
 Spined kraken	S	Mahogany repair kit	1/109
 Spined kraken	R	Inky paint	1/2,500
 Spined kraken	C	Spined kraken tentacle	1/2
@@ -14292,6 +14644,45 @@ The Leviathan	C	Clue scroll (easy)	1/160
 The Leviathan	C	Clue scroll (elite)	1/160
 The Leviathan	C	Clue scroll (hard)	1/160
 The Leviathan	C	Clue scroll (medium)	1/160
+The Mimic	A	Mahogany plank	Always
+The Nightmare	A	Big bones	Always
+The Nightmare	A	Bones	Always
+The Nightmare	S	Jar of Dreams	1/1,900
+The Nightmare	S	Eldritch orb	1/960
+The Nightmare	S	Harmonised orb	1/960
+The Nightmare	S	Volatile orb	1/960
+The Nightmare	S	Little Nightmare	1/800
+The Nightmare	S	Inquisitor's mace	1/750
+The Nightmare	S	Inquisitor's great helm	1/420
+The Nightmare	S	Inquisitor's hauberk	1/420
+The Nightmare	S	Inquisitor's plateskirt	1/420
+The Nightmare	S	Nightmare staff	1/300
+The Nightmare	C	Bass x1-18	6/100
+The Nightmare	C	Shark x1-16	6/100
+The Nightmare	C	Prayer potion(3) x1-10	5/100
+The Nightmare	C	Sanfew serum(3) x1-8	5/100
+The Nightmare	C	Saradomin brew(3) x1-10	5/100
+The Nightmare	C	Zamorak brew(3) x1-10	5/100
+The Nightmare	C	Adamantite ore x40-95 (noted)	4/100
+The Nightmare	C	Blood rune x16-440	4/100
+The Nightmare	C	Coal x15-264 (noted)	4/100
+The Nightmare	C	Cosmic rune x11-242	4/100
+The Nightmare	C	Death rune x7-176	4/100
+The Nightmare	C	Gold ore x9-176 (noted)	4/100
+The Nightmare	C	Magic logs x1-55 (noted)	4/100
+The Nightmare	C	Mithril ore x11-176 (noted)	4/100
+The Nightmare	C	Nature rune x8-176	4/100
+The Nightmare	C	Soul rune x8-132	4/100
+The Nightmare	C	Steel cannonball x6-220	4/100
+The Nightmare	C	Rune arrow x31-547	3/100
+The Nightmare	C	Uncut emerald x2-44 (noted)	3/100
+The Nightmare	C	Uncut ruby x27-60 (noted)	3/100
+The Nightmare	C	Coins x2291-43958	2/100
+The Nightmare	C	Runite ore x1-16 (noted)	2/100
+The Nightmare	C	Grimy cadantine x1-16 (noted)	4/100
+The Nightmare	C	Grimy torstol x1-16 (noted)	4/100
+The Nightmare	C	Snapdragon seed x1-7	3/100
+The Nightmare	C	Clue scroll (elite)	1/190
 The Shaikahan	A	Shaikahan bones	Always
 The Whisperer	A	Ancient blood ornament kit	Always
 The Whisperer	S	Wisp	1/2,000
@@ -14559,6 +14950,7 @@ Tiger shark	C	Fishy salvage	2/100
 Tiger shark	C	Elkhorn frag	12/1,000
 Tiger shark	C	Pillar frag	6/1,000
 Tiger shark	C	Clue scroll (hard)	Rare
+Torag the Corrupted	C	Brimstone key	1/97
 Tormented Demon	A	Infernal ashes	Always
 Tormented Demon	S	Burning claw	499/250,000
 Tormented Demon	S	Tormented synapse	1/500
@@ -15157,6 +15549,8 @@ TzHaar-Xil	C	Tokkul x1-32	72/128
 TzHaar-Xil	C	Uncut sapphire	16/512
 TzHaar-Xil	C	Uncut emerald	8/512
 TzHaar-Xil	C	Uncut ruby	4/512
+TzKal-Zuk	C	Jal-Nib-Rek	1/100
+TzTok-Jad	S	TzRek-Jad	1/200
 Ugthanki	A	Bones	Always
 Ugthanki	A	Raw ugthanki meat	Always
 Undead Druid	A	Bones	Always
@@ -15530,6 +15924,7 @@ Vera	C	Grimy kwuarm	1/6,553.6
 Vera	C	Grimy cadantine	1/8,192
 Vera	C	Grimy dwarf weed	1/10,922.7
 Vera	C	Grimy lantadyme	1/10,922.7
+Verac the Defiled	C	Brimstone key	1/97
 Vet'ion	A	Big bones	Always
 Vet'ion	A	Bones	Always
 Vet'ion	S	Vet'ion Jr.	1/1,500
@@ -16347,6 +16742,41 @@ Yak	A	Bones	Always
 Yak	A	Hair	Always
 Yak	A	Raw yak meat	Always
 Yak	A	Yak-hide	Always
+Yama	S	Yami	1/2,500
+Yama	S	Oathplate chest	1/600
+Yama	S	Oathplate helm	1/600
+Yama	S	Oathplate legs	1/600
+Yama	S	Soulflame horn	2/600
+Yama	C	Dossier	1/12.1
+Yama	C	Pineapple pizza x3-4	7.5/95.11
+Yama	C	Prayer potion(3) x2	7.5/95.11
+Yama	C	Super combat potion(1)	7.5/95.11
+Yama	C	Super restore mix(2) x2	7.5/95.11
+Yama	C	Wild pie x3-4	7.5/95.11
+Yama	C	Zamorak mix(2)	7.5/95.11
+Yama	C	Aether catalyst x850	7/95.11
+Yama	C	Diabolic worms x90	7/95.11
+Yama	C	Oathplate shards x12	1/17.07
+Yama	C	Barrel of demonic tallow (full)	5/95.11
+Yama	C	Rune chainbody x8 (noted)	5/95.11
+Yama	C	Battlestaff x40 (noted)	4/95.11
+Yama	C	Blood rune x400	3/95.11
+Yama	C	Diamond x40 (noted)	3/95.11
+Yama	C	Emerald x40 (noted)	3/95.11
+Yama	C	Law rune x150	3/95.11
+Yama	C	Ruby x40 (noted)	3/95.11
+Yama	C	Rune platebody x8 (noted)	3/95.11
+Yama	C	Forgotten lockbox	1/33
+Yama	C	Dragon platelegs	2/95.11
+Yama	C	Dragon plateskirt	2/95.11
+Yama	C	Smoke rune x350	2/95.11
+Yama	C	Soul rune x500	2/95.11
+Yama	C	Soul rune x1000	2/95.11
+Yama	C	Fire rune x40000	1/95.11
+Yama	C	Onyx bolt tips x150	1/95.11
+Yama	C	Wrath rune x800	1/95.11
+Yama	C	Chasm teleport scroll x6	4/95.11
+Yama	C	Clue scroll (elite)	1/30
 Yuri	A	Wolf bones	Always
 Yuri	R	Blamish oil	1/512
 Yuri	R	Eye of newt	2/512
@@ -16962,6 +17392,55 @@ Zombie swab	C	Grimy cadantine	1/136.5
 Zombie swab	C	Grimy dwarf weed	1/182
 Zombie swab	C	Grimy lantadyme	1/182
 Zombie swab	C	Zombie champion scroll	1/5,000
+Zulrah	A	Zulrah's scales x100-299	Always
+Zulrah	S	Magma mutagen	1/13,107
+Zulrah	S	Tanzanite mutagen	1/13,107
+Zulrah	S	Pet Snakeling	1/4,000
+Zulrah	S	Jar of Swamp	1/3,000
+Zulrah	S	Magic fang	1/1,024
+Zulrah	S	Serpentine visage	1/1,024
+Zulrah	S	Tanzanite fang	1/1,024
+Zulrah	S	Uncut onyx	1/1,024
+Zulrah	S	Dragon halberd	2/249
+Zulrah	S	Dwarf weed x30 (noted)	2/249
+Zulrah	S	Snapdragon x10 (noted)	2/249
+Zulrah	S	Toadflax x25 (noted)	2/249
+Zulrah	S	Torstol x10 (noted)	2/249
+Zulrah	C	Chaos rune x400	12/249
+Zulrah	C	Death rune x250	12/249
+Zulrah	C	Law rune x200	12/249
+Zulrah	C	Runite ore x2 (noted)	11/249
+Zulrah	C	Snakeskin x35 (noted)	11/249
+Zulrah	C	Battlestaff x10 (noted)	10/249
+Zulrah	C	Flax x1000 (noted)	10/249
+Zulrah	C	Pure essence x1500 (noted)	10/249
+Zulrah	C	Yew logs x35 (noted)	10/249
+Zulrah	C	Antidote++(4) x10 (noted)	9/249
+Zulrah	C	Adamantite bar x20 (noted)	8/249
+Zulrah	C	Coal x200 (noted)	8/249
+Zulrah	C	Dragon bones x12 (noted)	8/249
+Zulrah	C	Dragonstone bolt tips x12	8/249
+Zulrah	C	Mahogany logs x50 (noted)	8/249
+Zulrah	C	Coconut x20 (noted)	6/249
+Zulrah	C	Grapes x250 (noted)	6/249
+Zulrah	C	Swamp tar x1000	5/249
+Zulrah	C	Zulrah's scales x500	5/249
+Zulrah	C	Raw shark x35 (noted)	4.5/249
+Zulrah	C	Shark lure x70	4.5/249
+Zulrah	C	Manta ray x35 (noted)	3/249
+Zulrah	C	Dragon med helm	2/249
+Zulrah	C	Zul-andra teleport x4	15/249
+Zulrah	C	Calquat tree seed x2	6/249
+Zulrah	C	Palm tree seed	6/249
+Zulrah	C	Papaya tree seed x3	6/249
+Zulrah	C	Brimstone key	1/50
+Zulrah	C	Magic seed	4/249
+Zulrah	C	Clue scroll (elite)	1/75
+Zulrah	C	Dwarf weed seed x2	2/249
+Zulrah	C	Snapdragon seed	2/249
+Zulrah	C	Toadflax seed x2	2/249
+Zulrah	C	Torstol seed	2/249
+Zulrah	C	Spirit seed	1/249
 Zygomite	A	Ashes	Always
 Zygomite	C	Coins x64	39/143
 Zygomite	C	Nature rune x2	30/143

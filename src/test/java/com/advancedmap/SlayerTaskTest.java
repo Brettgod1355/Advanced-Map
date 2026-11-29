@@ -12,6 +12,7 @@ import org.junit.BeforeClass;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
@@ -41,8 +42,37 @@ public class SlayerTaskTest
 		assertEquals(Arrays.asList("The Leviathan"), names("The Leviathan"));
 		// tasks named for several monsters, none of them by the task's words
 		assertEquals(Arrays.asList("Dagannoth Prime", "Dagannoth Rex", "Dagannoth Supreme"), names("Dagannoth Kings"));
-		assertEquals(Arrays.asList("TzHaar-Hur", "TzHaar-Ket", "TzHaar-Mej", "TzHaar-Xil"), names("Tzhaar"));
+		// with the two the wiki gives no tile for, on the map since 1.4 where their caves are entered
+		assertEquals(Arrays.asList("TzHaar-Hur", "TzHaar-Ket", "TzHaar-Mej", "TzHaar-Xil", "TzKal-Zuk", "TzTok-Jad"),
+			names("Tzhaar"));
 		assertEquals(4, SlayerTask.spawns("The Abyssal Sire").size());
+	}
+
+	@Test
+	public void theBossesPlacedByHandAreOnTheMapAndTheirTasksCoverThem()
+	{
+		// owner, 2026-11-29: the bosses the wiki gives no tile for (fought in an instance, or behind a door) are put
+		// where they are entered or fought, "all except for raids and the skilling bosses"
+		String[] bosses = {"Zulrah", "Branda the Fire Queen", "Eldric the Ice King", "Doom of Mokhaiotl",
+			"Maggot King", "The Nightmare", "Phosani's Nightmare", "Yama", "Demonic Brutus", "The Mimic", "Hespori",
+			"Ahrim the Blighted", "Dharok the Wretched", "Guthan the Infested", "Karil the Tainted",
+			"Torag the Corrupted", "Verac the Defiled", "Revenant maledictus", "Calvar'ion", "Spindel",
+			"Shellbane gryphon", "Dusk", "Dawn", "Crystalline Hunllef", "Corrupted Hunllef", "TzTok-Jad", "TzKal-Zuk",
+			"Sol Heredit"};
+		assertEquals(28, bosses.length);
+		for (String boss : bosses)
+		{
+			long marks = Spawns.all().stream().filter(c -> c.isMonster() && c.getName().equals(boss)).count();
+			assertEquals(boss, 1, marks);
+			// each with the wiki's picture of it, as every monster on the map has
+			assertNotNull(boss, SlayerTask.class.getResource("monsters/" + boss + ".png"));
+		}
+		assertEquals(Arrays.asList("Zulrah"), names("Zulrah"));
+		assertEquals(Arrays.asList("TzTok-Jad"), names("TzTok-Jad"));
+		assertEquals(Arrays.asList("Dawn", "Dusk"), names("The Grotesque Guardians"));
+		// the six brothers, none of them named by a word of their task: the table names them
+		assertEquals(Arrays.asList("Ahrim the Blighted", "Dharok the Wretched", "Guthan the Infested",
+			"Karil the Tainted", "Torag the Corrupted", "Verac the Defiled"), names("Barrows Brothers"));
 	}
 
 	@Test

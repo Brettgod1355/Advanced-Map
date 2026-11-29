@@ -540,6 +540,18 @@ public class MapSearchTest
 		assertEquals("K'ril Tsutsaroth", names("zamorak").get(0));
 		assertEquals("K'ril Tsutsaroth", names("kril").get(0));
 		assertEquals("Nex", names("nex").get(0));
+		// the bosses placed by hand in 1.4 (owner, 2026-11-29), by name and by what players call them
+		assertEquals("Zulrah", names("zulrah").get(0));
+		assertEquals("Yama", names("yama").get(0));
+		assertEquals("TzTok-Jad", names("jad").get(0));
+		assertEquals("TzKal-Zuk", names("zuk").get(0));
+		assertTrue(names("royal titans").subList(0, 2).containsAll(Arrays.asList("Branda the Fire Queen",
+			"Eldric the Ice King")));
+		assertTrue(names("grotesque guardians").subList(0, 2).containsAll(Arrays.asList("Dusk", "Dawn")));
+		assertTrue(names("hunllef").subList(0, 2).containsAll(Arrays.asList("Crystalline Hunllef",
+			"Corrupted Hunllef")));
+		assertTrue(names("barrows brothers").subList(0, 6).contains("Dharok the Wretched"));
+		assertTrue(names("nightmare").contains("The Nightmare") && names("phosani").contains("Phosani's Nightmare"));
 		// "raid" finds all four raids first
 		List<String> raids = names("raid");
 		for (String raid : Arrays.asList("Chambers of Xeric", "Theatre of Blood", "Tombs of Amascut",

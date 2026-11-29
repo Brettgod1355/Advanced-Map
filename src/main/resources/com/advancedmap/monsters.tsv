@@ -12,6 +12,7 @@ Abyssal walker	95	13	Crush	Aggressive
 Acidic Araxyte	58	15	Ranged	Aggressive Venomous	92	Turael, Spria, Nieve, Duradel	Fire spells 50%
 Adamant dragon	295	29 (Melee), 20 (Ranged), 20 (Magic), 50 (Dragonfire), 25 (Poison special)	Slash, Ranged, Magic, Dragonfire	Aggressive		Konar, Nieve, Duradel	Earth spells 50%
 Afflicted	24-30	3-4	Crush	Aggressive			
+Ahrim the Blighted	100	20	Magic	Aggressive		Konar, Nieve, Duradel	Air spells 50%
 Air elemental	30	3	Stab				Air spells 30%
 Air wizard	25	1	Magic				
 Al Kharid warrior	19	2	Slash				
@@ -103,6 +104,7 @@ Body Golem	60	7	Slash				Earth spells 35%
 Boris	60	2	Crush				
 Borrokar	50	6	Crush				
 Bouncer	116	13	Stab	Aggressive		Vannaka, Chaeldar, Nieve, Duradel, Krystilia	
+Branda the Fire Queen	600	26 (Melee), 12 (Wall)	Crush	Aggressive		Vannaka, Chaeldar, Nieve, Duradel	Water spells 50%
 Bree	162	16	Ranged	Aggressive			
 Breoca	10	1	Crush				
 Brine rat	50	9	Stab		47	Turael, Spria, Vannaka, Chaeldar, Konar, Nieve	
@@ -120,6 +122,7 @@ Bull shark	81	5	Slash
 Bunny	5	0	Crush				
 Butterfly ray	83	4	Slash				
 Callisto	1000	55 (Crush), 31 (Ranged), 50 (Special)	Crush, Magic, Ranged	Aggressive		Turael, Spria, Mazchna, Konar, Nieve, Duradel, Krystilia	Fire spells 30%
+Calvar'ion	150	26	Slash, Magic	Aggressive		Turael, Spria, Mazchna, Konar, Nieve, Duradel, Krystilia	
 Camp dweller	25-30	3-5	Crush				
 Carnivorous chinchompa	1	1	Crush				
 Catablepon	40-70	5-7	Stab, Magic	Aggressive		Mazchna	
@@ -154,6 +157,7 @@ Commander Zilyana	255	27 (melee), 20 (magic)	Crush, Magic	Aggressive		Konar, Nie
 Confused barbarian	124	15	Crush				
 Confusion beast	28-64	5-6	Slash, Crush, Stab	Aggressive Poisonous			
 Corporeal Beast	2000	33 (Melee), 65 (Magic), 51 (Stomp)	Crush, Magic	Aggressive			Earth spells 10%
+Corrupted Hunllef	1000	68	Magic, Ranged	Aggressive			
 Cow	8	1	Crush			Turael, Spria	
 Cow calf	6	1	Crush			Turael, Spria	
 Crab	18-19	3	Crush			Mazchna, Vannaka, Chaeldar	Earth spells 20%
@@ -163,6 +167,7 @@ Crazy archaeologist	225	14 (standard), 24 (special)	Ranged, Crush	Aggressive		Ko
 Crocodile	62	6	Slash	Aggressive		Vannaka	Earth spells 40%
 Crypt rat	35	3	Stab	Aggressive		Turael, Spria	
 Crypt spider	60	6	Stab	Aggressive		Turael, Spria	Fire spells 50%
+Crystalline Hunllef	600	50+	Magic, Ranged	Aggressive			
 Cuffs	7	1	Crush				
 Culinaromancer	150	25 (Magic), 11 (Crush)	Melee, Magic	Aggressive			
 Cyclops	75-150	6-8	Crush	Aggressive		Mazchna, Vannaka	
@@ -181,19 +186,23 @@ Damien Leucurte	217	20	Ranged, Magic	Aggressive Poisonous		Mazchna, Vannaka, Cha
 Dark beast	220	17 (melee), 8 (magic)	Crush, Magic	Aggressive	90	Konar, Nieve, Duradel, Mortimer	Earth spells 60%
 Dark warrior	17-165	2-18	Slash	Aggressive		Krystilia	
 Dark wizard	12-25	2-6	Magic	Aggressive			
+Dawn	450	15	Slash, Ranged, Magic (special)		75	Vannaka, Chaeldar, Konar, Nieve, Duradel, Mortimer	Earth spells 70%
 Deadly red spider	35	3	Stab	Aggressive		Turael, Spria, Krystilia	Fire spells 40%
 Death wing	80	8 (approx)	Stab	Aggressive		Turael, Spria, Mazchna	Air spells 20%
+Demonic Brutus	750	43 (Melee), 56+ (Special)	Crush	Aggressive			Earth spells 25%
 Demonic gorilla	380	31 (normal), 40 (special attack)	Crush, Ranged, Magic	Aggressive		Turael, Spria, Chaeldar, Steve, Duradel	Water spells 35%
 Deranged archaeologist	200	25 (melee), 25 (range), 56 (special direct hit), 18+ (special indirect hit)	Ranged, Crush	Aggressive		Konar, Nieve, Duradel	
 Desert Lizard	25	3	Crush	Aggressive	22	Turael, Spria, Mazchna	
 Desert Wolf	34	3	Slash	Aggressive		Turael, Spria, Mazchna	
 Deviant spectre	190	8, 14 (without Nose peg)	Magic	Aggressive	60	Vannaka, Chaeldar, Konar, Nieve, Duradel, Mortimer	Air spells 30%
+Dharok the Wretched	100	29 (normal), 57 (at 1 Hitpoints)	Slash	Aggressive		Konar, Nieve, Duradel	Air spells 50%
 Dire Wolf	10-85	3-8	Ranged, Stab	Aggressive		Turael, Spria, Mazchna	
 Dire Wolf Alpha	100	12	Stab	Aggressive		Turael, Spria, Mazchna	
 Dire bat	90	6	Typeless Stab	Aggressive			Air spells 40%
 Disciple of Iban	20	2	Crush				
 Dolphin	45	2	Slash				
 Donny the lad	37	4	Slash			Krystilia	
+Doom of Mokhaiotl	525-675	47  60 (charge)	Melee, Magic, Ranged	Aggressive Venomous			
 Doomion	87	9	Slash	Aggressive			
 Drake	225	15 (Ranged), 15 (Ranged melee), 32 (Dragonfire)	Ranged, Ranged melee, Dragonfire	Aggressive	84	Konar, Nieve, Duradel, Mortimer	Water spells 50%
 Druid	30	4 (Crush), 5 (Magic)	Crush, Magic				
@@ -202,6 +211,7 @@ Duck	3	0	Stab			Turael, Spria
 Duckling	3	0	Stab			Turael, Spria	
 Duke Sucellus	330-1697	56 (Melee), 48 (Magic), 101 (Gaze)	Magic, Crush	Aggressive		Konar, Nieve, Duradel	
 Dungeon rat	12	2	Stab			Turael, Spria	
+Dusk	450	15 (melee) 33 (special attack)	Slash, Ranged		75	Vannaka, Chaeldar, Konar, Nieve, Duradel, Mortimer	Earth spells 40%
 Dust devil	105-130	8, 16 (without Facemask)	Ranged melee		65	Vannaka, Chaeldar, Konar, Nieve, Duradel, Krystilia, Mortimer	Air spells 35%
 Dwarf	10-26	2-3	Stab, Crush			Turael, Spria	
 Dwarf gang member	25-40	4-7	Crush			Turael, Spria	
@@ -218,6 +228,7 @@ Eduard	60	2	Crush
 Einar	1	1	Crush				
 Elder Chaos druid	150	17	Magic	Aggressive		Krystilia	
 Elder custodian stalker	250	10 (melee), 5 (special attack)	Crush, Magic (Bleed)	Aggressive	76	Chaeldar, Nieve, Mortimer	Fire spells 30%
+Eldric the Ice King	600	26 (Melee), 12 (Wall)	Crush	Aggressive		Vannaka	Fire spells 50%
 Elf Archer	105	11	Ranged			Vannaka, Chaeldar, Nieve, Duradel	
 Elf Warrior	105	10	Stab			Vannaka, Chaeldar, Nieve, Duradel	
 Elite Black Knight	90	13	Slash	Aggressive			
@@ -344,6 +355,7 @@ Guard Bandit	27	3	Stab	Aggressive		Krystilia
 Guard dog	49	5	Crush			Turael, Spria, Mazchna	
 Guardian of Armadyl	40-50	6	Slash				
 Gunthor the brave	35	4	Slash	Aggressive			
+Guthan the Infested	100	24	Crush	Aggressive		Konar, Nieve, Duradel	Air spells 50%
 H.A.M. Guard	15-30	2-3	Crush				
 Halla (Miscellania)	1	1	Crush				
 Hammerhead shark	125	7	Slash	Aggressive			
@@ -355,6 +367,7 @@ Hellhound	116-150	11-13	Stab	Aggressive		Vannaka, Chaeldar, Konar, Nieve, Durade
 Hengel	7	1	Crush				
 Hermit crab	75	1	Crush				
 Hero	82	9	Slash				
+Hespori	300	8x2 (Ranged), 14 (Magic), 40+ (special)	Ranged, Magic	Aggressive Poisonous			Fire spells 100%
 Highwayman	13	1	Stab	Aggressive			
 Hill Giant	35	4	Crush	Aggressive		Mazchna, Vannaka, Krystilia	Earth spells 25%
 Hobgoblin	29-52	3-5	Crush, Stab	Aggressive		Mazchna, Vannaka	
@@ -410,6 +423,7 @@ Kalphite Soldier	90	8	Crush	Aggressive Poisonous		Turael, Spria, Mazchna, Vannak
 Kalphite Worker	40	3	Crush			Turael, Spria, Mazchna, Vannaka, Chaeldar, Konar, Nieve, Duradel	Fire spells 40%
 Kalrag	78	9	Stab	Aggressive			
 Karamjan tiger shark	25	3	Slash				
+Karil the Tainted	100	20	Ranged	Aggressive		Konar, Nieve, Duradel	Air spells 50%
 Keef	180	47	Crush	Aggressive			
 Kharazi monodon	60	7	Ranged				
 Khazard Guard	25	3	Slash				
@@ -455,6 +469,7 @@ Lucien	17	2	Stab
 Lynx	25-30	3	Slash				
 Lynx Tamer	22	3	Crush				
 Mad Angel	565-755	31	Melee, Magic				Earth spells 15%
+Maggot King	1500	46 (Magic / Ranged), ~55 (Melee lunge)	Ranged, Magic, Melee	Aggressive Poisonous		Konar, Nieve, Duradel	Fire spells 80%
 Magic axe	44	5	Slash	Aggressive		Krystilia	
 Mammoth	130	7	Stab	Aggressive		Krystilia	
 Man	7	1	Crush				
@@ -537,6 +552,7 @@ Penance Runner	5	0
 Penda	10	1	Crush				
 Penguin (monster)	4	1	Stab			Turael, Spria	Fire spells 25%
 Phantom Muspah	75-850	61 (Ranged), 72 (Magic)	Typeless, Stab, Ranged, Magic	Aggressive		Konar, Nieve, Duradel	Air spells 65%
+Phosani's Nightmare	3200	73 (melee), 80 (magic/ranged), ~85 (dash)	Slash, Ranged, Magic	Aggressive			
 Phrin Shade	56	6	Crush	Aggressive		Mazchna, Vannaka	Air spells 40%
 Pirate	20-52	3-6	Slash			Krystilia	
 Pirate (Thieving)	38	6	Slash				
@@ -574,6 +590,7 @@ Revenant hellhound	80	14	Stab, Ranged, Magic	Aggressive		Turael, Spria, Mazchna,
 Revenant hobgoblin	72	8	Slash, Ranged, Magic	Aggressive		Turael, Spria, Mazchna, Krystilia	Air spells 30%
 Revenant imp	10	2	Stab, Ranged, Magic	Aggressive		Turael, Spria, Mazchna, Krystilia	Air spells 30%
 Revenant knight	143	27	Slash, Ranged, Magic	Aggressive		Turael, Spria, Mazchna, Krystilia	Air spells 30%
+Revenant maledictus	1250	30	Ranged, Magic	Aggressive		Turael, Spria, Mazchna, Krystilia	
 Revenant ork	105	20	Slash, Ranged, Magic	Aggressive		Turael, Spria, Mazchna, Krystilia	Air spells 30%
 Revenant pyrefiend	48	5	Crush, Ranged, Magic	Aggressive		Turael, Spria, Mazchna, Krystilia	Air spells 30%
 Riyl Shade	76	6	Crush	Aggressive		Mazchna, Vannaka	Air spells 40%
@@ -615,6 +632,7 @@ Shadow spider	55	5	Stab	Aggressive		Turael, Spria, Krystilia	Fire spells 40%
 Shadow warrior	67	6	Slash	Aggressive		Vannaka, Chaeldar	
 Shantay Guard	32	3	Stab	Aggressive			
 Shark (Sailing alpha)	60	4	Slash				
+Shellbane gryphon	400	22  64 (whirlwinds)  30 (knockback)	Melee, Ranged	Aggressive	51	Vannaka, Chaeldar, Konar, Nieve, Duradel, Mortimer	Air spells 50%
 Shipyard worker	10	2	Crush				
 Sir Bedivere	90	14	Crush	Aggressive			
 Sir Carl	57	8	Slash				
@@ -660,6 +678,7 @@ Snake (Ape Atoll)	36	10	Crush	Aggressive Poisonous
 Snake (Mos Le'Harmless)	25	3	Stab	Aggressive Poisonous			
 Snake (desert)	6	1	Stab				
 Sofiya	60	2	Crush				
+Sol Heredit	1500	44 (Typeless AOE), 44 (Grapple), 15-25-35 (Triple Parry 1), 15-30-45 (Triple Parry 2)	Various	Aggressive			
 Soldier (Burthorpe)	50	6	Slash				
 Soldier (Shayzien)	22	3	Crush				
 Soldier (Yanille)	22	4	Slash				
@@ -675,6 +694,7 @@ Speedy Keith	37	4	Slash			Krystilia
 Spider	2-22	0-6	Stab			Turael, Spria, Krystilia	Fire spells 50%
 Spider (Ape Atoll)	2	1	Slash	Aggressive Poisonous		Turael, Spria, Krystilia	Fire spells 50%
 Spider (Ungael)	4	6	Stab	Aggressive Venomous		Turael, Spria	Fire spells 50%
+Spindel	515	14 (Melee), 31 (Ranged), 24 (Magic)	Stab, Magic, Ranged	Aggressive		Turael, Spria, Konar, Nieve, Duradel, Kuradal, Krystilia	Fire spells 25%
 Spined kraken	177	14	Magic	Aggressive			Earth spells 50%
 Spinolyp	100	10	Ranged magic, Ranged	Aggressive Poisonous			
 Spiritual mage	75-125	17-38	Magic	Aggressive	83	Vannaka, Chaeldar, Nieve, Duradel, Krystilia	Air spells 30%
@@ -711,6 +731,8 @@ The Hueycoatl	250-2500	13-25	Melee, Magic, Ranged, Typeless	Aggressive			Earth s
 The Inadequacy	180	18 (Melee), 20+ (Ranged)	Crush, Ranged	Aggressive			
 The Kendal	50	9	Crush	Aggressive			
 The Leviathan	720-2700	50 (Melee orb & Bite), 24 (Ranged orb), 32 (Magic orb), 60 (Smoke Blast)	Melee, Ranged, Magic	Aggressive		Konar, Nieve, Duradel	
+The Mimic	230	23	Crush, Magic				
+The Nightmare	2400	50/60 (Melee), 33/39 (Ranged and Magic), Increased by 20% if using incorrect protection prayer	Slash, Ranged, Magic				
 The Shaikahan	100	9	Slash	Aggressive			
 The Whisperer	660-2700	42 (x2) (Melee), 40 (Ranged), 36 (Magic), 45 (Screech), 50 (Soul Siphon)	All	Aggressive		Konar, Nieve, Duradel	Earth spells 60%
 Thermonuclear smoke devil	240	8	Magical ranged (100% prayer penetration)		93	Konar, Nieve, Duradel, Mortimer	Air spells 20%
@@ -722,6 +744,7 @@ Thrower Troll	95	6	Ranged	Aggressive		Vannaka, Chaeldar, Konar, Nieve, Duradel	E
 Thrower troll (Trollheim)	95	10	Ranged	Aggressive		Vannaka, Chaeldar, Konar, Nieve, Duradel	Earth spells 20%
 Thug	18	2	Stab	Aggressive			
 Tiger shark	174	9	Slash	Aggressive			
+Torag the Corrupted	100	23	Crush	Aggressive		Konar, Nieve, Duradel	Air spells 50%
 Tormented Demon	600	*31 (auto) *45 (special)	All			Chaeldar, Nieve, Kuradal	Water spells 30%
 Tormented Warrior	90	10	Stab				
 Tortoise	100-120	10-11	Crush, Magic, Ranged				Earth spells 20%
@@ -742,6 +765,8 @@ TzHaar-Hur	80	7	Crush			Chaeldar, Nieve, Duradel	Water spells 40%
 TzHaar-Ket	140-200	15-19	Crush			Chaeldar, Nieve, Duradel	Water spells 40%
 TzHaar-Mej	100	13 Magic, 9 Melee	Magic, Crush			Chaeldar, Nieve, Duradel	Water spells 40%
 TzHaar-Xil	120	11	Crush, Ranged			Chaeldar, Nieve, Duradel	Water spells 40%
+TzKal-Zuk	1200	148	Typeless Magic, Typeless Ranged	Aggressive		Chaeldar, Nieve, Duradel	Water spells 40%
+TzTok-Jad	250	97 (Melee), 97 (Ranged), 95 (Magic)	Stab, Magic, Ranged	Aggressive		Chaeldar, Nieve, Duradel	Water spells 40%
 Ugthanki	45	4	Stab	Aggressive			
 Undead Druid	140	22 (Magic), 11 (Melee)	Crush, Magic	Aggressive		Turael, Spria, Mazchna	Fire spells 50%
 Undead chicken	3	0	Stab			Turael, Spria, Mazchna	Fire spells 50%
@@ -761,6 +786,7 @@ Veiled kraken	225	19	Crush	Aggressive
 Venator	345	21	Stab, Ranged		74	Mazchna, Vannaka, Chaeldar, Konar, Nieve, Duradel, Mortimer	
 Venenatis	850	21 (Melee), 35 (Ranged), 30 (Magic)	Stab, Magic, Ranged	Aggressive		Turael, Spria, Konar, Nieve, Duradel, Krystilia	Fire spells 40%
 Vera	60	2	Crush				
+Verac the Defiled	100	23 (Stab), 15 (Protect from Melee)	Stab	Aggressive		Konar, Nieve, Duradel, Kuradal	Air spells 50%
 Vet'ion	255	44	Slash, Magic	Aggressive		Turael, Spria, Mazchna, Konar, Nieve, Duradel, Krystilia	
 Void Knight (Pest Control)	200	0 (Does not attack)					
 Vorkath	460-750	30 (Magic), 32 (Ranged), 32 (Melee), 80 (Dragonfire), 121 (Dragonfire Bomb/Special), 41 (Rapid Fire/Special)	Slash, Magic, Ranged, Dragonfire	Venomous		Turael, Spria, Mazchna, Vannaka, Chaeldar, Konar, Nieve, Duradel	Fire spells 40%
@@ -797,6 +823,7 @@ Wyrm	120	13 (Magic), 10 (Melee)	Magic, Slash		62	Chaeldar, Konar, Nieve, Duradel
 Wyrmling	65	5	Slash		62	Chaeldar, Konar, Nieve, Duradel, Mortimer	Earth spells 50%
 Yadviga	60	2	Crush				
 Yak	50	2	Crush				
+Yama	2500	46 (auto-attacks), 162 (Meteor Strike), 80 (Shadow Stomp)	Melee (Slash), Ranged, Magic	Aggressive Poisonous			Water spells 50%
 Young impling	10	N/A					
 Yuri	60	2	Crush				
 Zakl'n Gritch	150	21	Ranged	Aggressive		Vannaka, Chaeldar	Water spells 40%
@@ -822,4 +849,5 @@ Zombie pirate (Braindeath Island)	52	6	Crush	Aggressive		Turael, Spria, Mazchna	
 Zombie pirate (Harmony Island)	52	6	Crush	Aggressive		Turael, Spria, Mazchna	Fire spells 50%
 Zombie rat	5	1	Stab			Turael, Spria	Fire spells 50%
 Zombie swab	50	6	Crush			Turael, Spria, Mazchna	Fire spells 50%
+Zulrah	500	30-41	Ranged, Typeless, Magic	Aggressive Venomous		Konar, Nieve, Duradel	Fire spells 50%
 Zygomite	65-75	7 (Melee), 6 (Ranged)	Magical melee, Magical ranged		57	Chaeldar, Konar, Nieve, Duradel	Fire spells 40%

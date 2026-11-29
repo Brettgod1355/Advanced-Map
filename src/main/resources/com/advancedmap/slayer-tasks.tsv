@@ -1,6 +1,6 @@
 # Slayer tasks and the other monsters each covers, from RuneLite 1.13.4's Slayer plugin (Task); BSD 2-Clause,
-# see THIRD_PARTY_NOTICES.md. The three kings of "Dagannoth Kings" and the four TzHaar of "Tzhaar" are Advanced Map's
-# additions: no word of those tasks' names is one of their monsters'. A target that starts with "-" is Advanced Map's
+# see THIRD_PARTY_NOTICES.md. The three kings of "Dagannoth Kings", the four TzHaar of "Tzhaar" and the six of
+# "Barrows Brothers" are Advanced Map's additions: no word of those tasks' names is one of their monsters'. A target that starts with "-" is Advanced Map's
 # too: a monster left out by its exact name, whose words match but which is not the task's (Sailing's sea krakens).
 # task name, other target names (;-separated)
 Aberrant spectres	Spectre
@@ -14,7 +14,7 @@ Araxytes	Araxxor
 Aviansies	Kree'arra;Flight Kilisa;Flockleader Geerin;Wingman Skree
 Bandits	Bandit;Black Heather;Donny the Lad;Speedy Keith
 Banshees	
-Barrows Brothers	
+Barrows Brothers	Ahrim the Blighted;Dharok the Wretched;Guthan the Infested;Karil the Tainted;Torag the Corrupted;Verac the Defiled
 Basilisks	
 Bats	Death wing
 Bears	Callisto;Artio
