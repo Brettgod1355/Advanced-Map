@@ -62,6 +62,8 @@ public class SavedMapFirstTest
 		final long hash;
 		/** One region per place: a new one for every tile the renderer asks about took a second of a redraw. */
 		private final Map<Integer, Region> regions = new ConcurrentHashMap<>();
+		/** How often the game's data was asked for a region: each is a wait for the client thread in the game. */
+		final java.util.concurrent.atomic.AtomicInteger reads = new java.util.concurrent.atomic.AtomicInteger();
 
 		Source(boolean ready, long hash)
 		{
@@ -76,6 +78,7 @@ public class SavedMapFirstTest
 			{
 				throw new CacheNotReadyException();
 			}
+			reads.incrementAndGet();
 			return regions.computeIfAbsent(regionX << 8 | regionY, id -> new Region(regionX, regionY));
 		}
 
@@ -209,6 +212,49 @@ public class SavedMapFirstTest
 		BufferedImage image = await(images(new Source(false, 0)));
 		assertNotNull("the saved picture shows", image);
 		assertEquals(0xFF336699, image.getRGB(5, 5));
+	}
+
+	/**
+	 * A floor compared with the game's data once is read back from disk without asking for that data again. It was
+	 * asked every time: a few milliseconds' wait for the client thread a floor, so the whole surface zoomed out right
+	 * after the first build took 5.2 seconds for 1,341 pictures (owner's dev client, 2026-11-29), and 1.9 again for
+	 * the 390 a look at the underground had pushed out of memory.
+	 */
+	@Test
+	public void aFloorCheckedThisSessionIsReadBackWithoutAskingTheGameAgain() throws Exception
+	{
+		Source game = new Source(true, SAVED);
+		RegionImages images = images(game);
+		// shown from disk, then checked against the game's data behind it
+		assertEquals(256, awaitFull(images).getWidth());
+		for (int i = 0; i < 100 && game.reads.get() == 0; i++)
+		{
+			TimeUnit.MILLISECONDS.sleep(20);
+		}
+		executor.submit(() -> { }).get(10, TimeUnit.SECONDS);
+		int reads = game.reads.get();
+		assertTrue("the check read the game's data", reads > 0);
+		// the map closes: the full-size picture is let go, and asked for again when it opens
+		images.trim();
+		BufferedImage again = awaitFull(images);
+		assertEquals(0xFF336699, again.getRGB(5, 5));
+		executor.submit(() -> { }).get(10, TimeUnit.SECONDS);
+		assertEquals("read from disk alone", reads, game.reads.get());
+	}
+
+	/** The full-size picture itself, not a smaller one standing in for it. */
+	private static BufferedImage awaitFull(RegionImages images) throws Exception
+	{
+		for (int i = 0; i < 200; i++)
+		{
+			BufferedImage image = await(images);
+			if (image != null && image.getWidth() == 256)
+			{
+				return image;
+			}
+			TimeUnit.MILLISECONDS.sleep(20);
+		}
+		throw new AssertionError("no full-size picture");
 	}
 
 	@Test

@@ -89,6 +89,8 @@ class RegionImages
 	private final Set<Integer> checked = ConcurrentHashMap.newKeySet();
 	/** Floors waiting to be checked. */
 	private final Set<Integer> checking = ConcurrentHashMap.newKeySet();
+	/** What the game's data of each floor read this session hashes to: the saved picture of that hash is the right one. */
+	private final Map<Integer, Long> current = new ConcurrentHashMap<>();
 	/**
 	 * The hash each floor shown from disk was saved from, until it is checked: the store's may be another by then (the
 	 * preparer built the floor again meanwhile), while the picture on screen is still the old one.
@@ -535,6 +537,18 @@ class RegionImages
 	private Drawn draw(int key, Level level)
 	{
 		MapStore saved = store;
+		// compared with the game's data already this session (built by the preparer, or shown and checked): the picture
+		// saved from that data is read back without asking the client thread for the data again. That wait, a few
+		// milliseconds a floor, made a far view right after the first build take five seconds (owner, 2026-11-29)
+		Long known = current.get(key);
+		if (saved != null && known != null)
+		{
+			Drawn again = loadSaved(saved, key, known, level);
+			if (again != null)
+			{
+				return again;
+			}
+		}
 		if (saved != null && !checked.contains(key))
 		{
 			// what was saved shows at once, without reading the game's data first; it is checked against that data
@@ -691,6 +705,7 @@ class RegionImages
 				iconsFound.add(id);
 			}
 			long hash = region == null ? 0 : source.regionHash(id >> 8, id & 0xFF);
+			current.put(key, hash);
 			// what the picture on screen was saved from, not what the store holds now
 			Long savedHash = shownFrom.remove(key);
 			checked.add(key);
@@ -755,6 +770,7 @@ class RegionImages
 			iconsFound.add(id);
 		}
 		long hash = source.regionHash(id >> 8, id & 0xFF);
+		current.put(key, hash);
 		MapStore saved = store;
 		if (plane == 0 && saved != null)
 		{
