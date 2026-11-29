@@ -63,3 +63,5 @@ Elkoy	2504	3192	0	Elkoy
 Elkoy	2515	3159	0	Elkoy
 # the sacrificial boat at Zul-Andra's dock (owner, 2026-11-29; its icon comes with its row in transports.tsv)
 Sacrificial boat	2213	3057	0	Zul-Andra
+# the tunnel to the Royal Titans (owner, 2026-11-29; its icon comes with its row in transports.tsv)
+Royal Titans entrance	2949	9574	0	Royal_Titans

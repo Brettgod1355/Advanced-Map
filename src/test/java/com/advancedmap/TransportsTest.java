@@ -240,6 +240,20 @@ public class TransportsTest
 	}
 
 	@Test
+	public void theTunnelInTheIceDungeonLeadsToTheRoyalTitans()
+	{
+		// owner, 2026-11-29, with the tile off the map's menu: "royal titans entrance"; the two Titans and their
+		// place's name are on the tiles he chose the same day
+		WorldPoint tunnel = new WorldPoint(2949, 9574, 0);
+		List<Transports.Destination> to = Transports.from(MapSpot.icon(tunnel.getX(), tunnel.getY(), 0, 1, 1104));
+		assertEquals(1, to.size());
+		assertEquals(new WorldPoint(2911, 9567, 0), to.get(0).getPoint());
+		assertEquals("Royal Titans", to.get(0).label());
+		assertTrue(Transports.boardingSpots().contains(tunnel));
+		assertEquals("Royal Titans entrance", NamedIcons.at(tunnel.getX(), tunnel.getY(), 0).getName());
+	}
+
+	@Test
 	public void elkoyLeadsThroughTheTreeGnomeVillageMazeBothWays() throws Exception
 	{
 		// owner, 2026-11-15: "a true transport that works both ways"; followed out and back in, twice each, for the

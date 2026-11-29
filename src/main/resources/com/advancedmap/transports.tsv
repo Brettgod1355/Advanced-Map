@@ -855,3 +855,9 @@ P	Elkoy	2515	3159	0	2504	3192	0	Outside the maze
 # location and have it point to the 2nd one"), not in Shortest Path's lists. The dock's icon is the one every
 # place to board gets where the game's map shows none near: its only icons within 24 tiles are two fishing spots.
 P	Sacrificial boat	2213	3057	0	2268	3068	0	Zulrah's shrine
+# The tunnel to the Royal Titans in the Asgarnian Ice Dungeon (the game's "Tunnel", object 55986, a tile south-west
+# of this one): the owner's tile off the map's menu in game (2026-11-29: "royal titans entrance"), to the place
+# named "Royal Titans" by label-names.tsv, where Branda and Eldric are marked. Not in Shortest Path's lists; the
+# fight is an instance, so there is no row back. Its icon is the one a place to board gets where the game's map
+# shows no transport icon within 24 tiles.
+P	Tunnel	2949	9574	0	2911	9567	0	Royal Titans
