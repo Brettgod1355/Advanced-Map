@@ -425,6 +425,13 @@ public class MapIconsTest
 		assertFalse(has(icons.visible(in, MapArea.SURFACE, 0, on, Progress.NONE), bank));
 		assertTrue(has(icons.visible(in, MapArea.SURFACE, 2, on, Progress.NONE), bank));
 		assertFalse(has(icons.visible(in, MapArea.SURFACE, 1, on, Progress.NONE), bank));
+		// the floors come apart at Zoom 15 (owner, 2026-11-29: "move the cutoff to level 15"; at Zoom 12 the bank was
+		// gone from the ground while the whole castle was 90 pixels wide)
+		MapViewport.View zoom14 = new MapViewport.View(3208, 3220, MapViewport.zoomOf(14), 800, 600);
+		assertTrue(has(icons.visible(zoom14, MapArea.SURFACE, 0, on, Progress.NONE), bank));
+		MapViewport.View zoom15 = new MapViewport.View(3208, 3220, MapViewport.zoomOf(15), 800, 600);
+		assertFalse(has(icons.visible(zoom15, MapArea.SURFACE, 0, on, Progress.NONE), bank));
+		assertTrue(has(icons.visible(zoom15, MapArea.SURFACE, 2, on, Progress.NONE), bank));
 	}
 
 	@Test

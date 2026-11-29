@@ -994,7 +994,7 @@ public class MapPainterTest
 	{
 		WorldPoint upstairs = new WorldPoint(3428, 3543, 1);
 		MapLayer dots = SearchSpots.layer(AdvancedMapPlugin.SEARCH_LAYER, Collections.singletonList(upstairs));
-		MapViewport.View near = new MapViewport.View(3423.5, 3542.5, 4, 800, 600);
+		MapViewport.View near = new MapViewport.View(3423.5, 3542.5, 8, 800, 600);
 		assertEquals(0, drawnBy(dots, near, MapArea.SURFACE, 0)[0]);
 		assertTrue(drawnBy(dots, near, MapArea.SURFACE, 1)[0] > 20);
 		assertEquals(0, drawnBy(dots, near, MapArea.SURFACE, 2)[0]);

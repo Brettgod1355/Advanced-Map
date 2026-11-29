@@ -348,7 +348,7 @@ public class MapPinsTest
 			plugin.settings = MapPainterTest.settings(RoutingPlugin.NONE);
 			plugin.pins().setOthers(Collections.singletonList(AdvancedMapPlugin.pinOf(point)));
 			// the ground floor of the surface, zoomed in to where floors are apart
-			plugin.viewport().setZoom(4);
+			plugin.viewport().setZoom(8);
 			assertEquals(MapArea.SURFACE, plugin.area());
 			assertEquals(0, plugin.plane());
 			MapViewport.View view = plugin.viewport().view(800, 600);
@@ -373,7 +373,7 @@ public class MapPinsTest
 		near.newViews();
 		near.settings = MapPainterTest.settings(RoutingPlugin.NONE);
 		near.pins().setOthers(Collections.singletonList(AdvancedMapPlugin.pinOf(above)));
-		near.viewport().setZoom(4);
+		near.viewport().setZoom(8);
 		near.goTo(new WorldPoint(upstairs.getX() - 20, upstairs.getY() - 10, 0));
 		MapPins.Shown inView = near.pins().visible(near.viewport().view(800, 600), near.area(), 0, 100, false).get(0);
 		assertFalse(inView.isAtEdge());
@@ -400,14 +400,14 @@ public class MapPinsTest
 		// one kept at the edge that a click does not jump to stays on its own floor and map: nothing would take
 		// the player there
 		far.setOthers(Collections.singletonList(new MapPins.Pin(upstairs, picture, null, "Far", "", null, true, null)));
-		assertTrue(far.visible(new MapViewport.View(3222.5, 3218.5, 4, 800, 600), MapArea.SURFACE, 0, 100, false)
+		assertTrue(far.visible(new MapViewport.View(3222.5, 3218.5, 8, 800, 600), MapArea.SURFACE, 0, 100, false)
 			.isEmpty());
 
 		// a pin that is not kept at the edge stays on its own floor and map
 		MapPins pins = new MapPins();
 		pins.setOthers(Arrays.asList(new MapPins.Pin(upstairs, picture, null, "Far", "", null, false, null),
 			new MapPins.Pin(underground, picture, null, "Far", "", null, false, null)));
-		assertTrue(pins.visible(new MapViewport.View(2900.5, 3500.5, 4, 800, 600), MapArea.SURFACE, 0, 100, false)
+		assertTrue(pins.visible(new MapViewport.View(2900.5, 3500.5, 8, 800, 600), MapArea.SURFACE, 0, 100, false)
 			.isEmpty());
 	}
 

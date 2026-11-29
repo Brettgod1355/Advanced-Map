@@ -35,9 +35,11 @@ final class MapIcons
 	static volatile double ICON_ZOOM = 1.25;
 	/**
 	 * Zoomed in this far, each icon shows on its own floor only (Lumbridge Castle's bank on the floor it is on, not on
-	 * the ground); further out, the ground shows every floor's icons, as the game's own map does.
+	 * the ground); further out, the ground shows every floor's icons, as the game's own map does. From Zoom 15 in
+	 * (owner, 2026-11-29: at Zoom 12 it "hides to soon when zooming in and out of lummy castle"): Zoom 14 is 4.86
+	 * pixels a tile and Zoom 15 is 6.1.
 	 */
-	static final double OWN_FLOOR_ZOOM = 3;
+	static final double OWN_FLOOR_ZOOM = 6;
 	/** Size of a teleport's mark, and the most a game icon is assumed to be, in pixels. */
 	static final int TELEPORT_SIZE = 15;
 
