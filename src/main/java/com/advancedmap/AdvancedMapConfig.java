@@ -168,17 +168,6 @@ public interface AdvancedMapConfig extends Config
 	}
 
 	@ConfigItem(
-		keyName = "sidebarButton",
-		name = "Sidebar button",
-		description = "Show Advanced Map's tab in the sidebar, with a button that opens the map and how much is saved.",
-		position = 1
-	)
-	default boolean sidebarButton()
-	{
-		return true;
-	}
-
-	@ConfigItem(
 		keyName = "popOut",
 		name = "Open in its own window",
 		description = "Open the map in a window of its own instead of over the game, to keep beside the game's own"

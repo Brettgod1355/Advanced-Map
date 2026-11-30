@@ -287,7 +287,7 @@ final class MapPreparer
 	/** The next region whose icons to find, listing the regions first. */
 	private Integer nextIconRegion()
 	{
-		// the listing waits for the client thread: outside the monitor, which the sidebar's refresh takes each second
+		// the listing waits for the client thread: outside the monitor, which the Welcome page's count takes
 		List<Integer> regions = iconTodo == null ? source.regionIds() : null;
 		if (regions != null)
 		{
@@ -321,7 +321,7 @@ final class MapPreparer
 	/** The next floor of a region to prepare, listing them first and sorting again when the player has moved. */
 	private Integer next(MapStore store)
 	{
-		// the listing waits for the client thread: outside the monitor, which the sidebar's refresh takes each second
+		// the listing waits for the client thread: outside the monitor, which the Welcome page's count takes
 		List<Integer> regions = listed ? null : source.regionIds();
 		long tables = 0;
 		if (regions != null)

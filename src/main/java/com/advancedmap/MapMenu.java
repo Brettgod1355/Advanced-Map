@@ -144,7 +144,7 @@ final class MapMenu
 	private static final Color LIT = new Color(255, 255, 255, 34);
 	private static final Color BAR = new Color(90, 170, 90);
 
-	/** What the sidebar tab says of the saved map, for the "Build the map again" page. */
+	/** How much of the map is saved, for the "Build the map again" page. */
 	private final Supplier<String> savedStatus;
 	private final Supplier<Build> build;
 	private volatile boolean open;

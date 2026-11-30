@@ -13,7 +13,7 @@ places, shops, items and monsters, and icons you can point at for their details.
   world shows on the map at once. Nothing is downloaded and nothing is sent anywhere.
 - **Out of the way while you play.** The game keeps going around the box: a click beside it walks, banks or fights
   as usual. The box and the pop-out window each open where you left them, at the size you left them, from the world
-  map orb, Ctrl+M or the sidebar.
+  map orb or Ctrl+M.
 - **Find anything.** "d scim", "kbd", "ardy", "lobster", "cks", "bank": places, dungeon entrances, what shops
   sell, monsters, fishing and hunter spots, fairy ring codes and kinds of icon, nearest to you first.
 - **Know before you go.** Point at a dungeon's entrance for a small map of where you come out and every monster
@@ -27,7 +27,6 @@ Install **Advanced Map** from RuneLite's Plugin Hub, then open the map in any of
 
 - **Ctrl+M** (change the key in the settings). Ctrl+M again or the close button close it, and so does Escape
   while the pointer is on the map.
-- The **Advanced Map** tab in RuneLite's sidebar: a button to open the map and how far the map is built.
 - Click the **world map orb** by the minimap. The game's own world map stays in the orb's right-click menu, and
   "World map orb opens Advanced Map" off in the settings gives the orb back to it.
 
@@ -211,7 +210,6 @@ choose with Filters on the map itself.
 | Route with | Shortest Path | The plugin "Route here" asks |
 | World map orb menu entry | On | "Open Advanced Map" in the world map orb's right-click menu, when the left click is the game's |
 | World map orb opens Advanced Map | On | A left click on the orb opens this map; the game's own map stays in the orb's menu |
-| Sidebar button | On | The sidebar tab with the open button and the saving progress |
 | Open in its own window | Off | Opens the map popped out instead of over the game |
 | Open where you left it | On | Once moved, the map opens where you left it until the round button takes it back to you; off, it always opens on you |
 | Info on hover | On | Shows an icon's details when the pointer rests on it; off, a click shows them |
@@ -244,8 +242,7 @@ multi-combat overlays show from (monsters and ground items from 12 at the furthe
 - **What it keeps on your computer**, in RuneLite's plugin data folder: the built map (about 60 MB for the whole
   world), so it opens at once, one small file per marker, and a small file of what it remembers about this computer
   (the version last run, whether the Welcome page has opened).
-- **What opens your browser**, each only when you click it: the GitHub and Discord buttons on the sidebar tab and in
-  the map's menu, "Help improve the map" (Discord, GitHub issues), "What's new" (the release notes on GitHub),
+- **What opens your browser**, each only when you click it: "Help improve the map" in the map's menu (Discord, GitHub issues), "What's new" (the release notes on GitHub),
   "Report a problem here" (a new GitHub issue) and "Open its wiki page" on any icon.
 
 ## Good to know
@@ -253,7 +250,7 @@ multi-combat overlays show from (monsters and ground items from 12 at the furthe
 - **The first time.** From the moment the client starts, the map builds the regions it has not saved yet in the
   background, nearest you first, using spare processor time: about 5 to 10 minutes for the whole world, once per
   computer, shared by every account and profile. Until then places not built yet are blank or blurry, and the map
-  says "Building the map... N to go" at the top left; the sidebar tab shows the same count. Afterwards the map opens
+  says "Building the map... N to go" at the top left; the Welcome page in its menu shows the same count. Afterwards the map opens
   almost instantly, and a region is built again only when a game update changes it: as you look at it, or all of
   them in the background after an update that changes the whole map's look.
 - **Memory.** While the map is open it keeps the pictures it has drawn at hand, so moving back over them is

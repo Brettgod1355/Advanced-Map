@@ -56,9 +56,7 @@ import net.runelite.client.input.MouseManager;
 import net.runelite.client.plugins.Plugin;
 import net.runelite.client.plugins.PluginDescriptor;
 import net.runelite.client.plugins.PluginManager;
-import net.runelite.client.ui.ClientToolbar;
 import net.runelite.client.ui.JagexColors;
-import net.runelite.client.ui.NavigationButton;
 import net.runelite.client.ui.overlay.OverlayManager;
 import net.runelite.client.ui.overlay.worldmap.WorldMapPoint;
 import net.runelite.client.ui.overlay.worldmap.WorldMapPointManager;
@@ -77,6 +75,9 @@ import net.runelite.client.util.LinkBrowser;
 )
 public class AdvancedMapPlugin extends Plugin
 {
+	/** The community and the code, where the menu's pages and a problem's report lead. */
+	static final String DISCORD_URL = "https://discord.gg/c85DK83jWx";
+	static final String GITHUB_URL = "https://github.com/Brettgod1355/Advanced-Map";
 	/** Where the map opens when there is no player to center on (the login screen). */
 	static final WorldPoint LUMBRIDGE = new WorldPoint(3222, 3218, 0);
 	/** Where the underground map opens when the player is not underground (Edgeville Dungeon). */
@@ -115,9 +116,6 @@ public class AdvancedMapPlugin extends Plugin
 
 	@Inject
 	private net.runelite.client.ui.ClientUI clientUI;
-
-	@Inject
-	private ClientToolbar clientToolbar;
 
 	@Inject
 	private EventBus eventBus;
@@ -184,7 +182,6 @@ public class AdvancedMapPlugin extends Plugin
 	// open to the package for the development client's map watch
 	RegionImages images;
 	private MapPreparer preparer;
-	private AdvancedMapPanel panel;
 	private MapMessages messages;
 	private ShortestPathRoute shortestPathRoute;
 	private MapPainter painter;
@@ -192,7 +189,6 @@ public class AdvancedMapPlugin extends Plugin
 	private MapInput input;
 	private HotkeyListener hotkey;
 	private HotkeyListener targetKey;
-	private NavigationButton button;
 	/** Open over the game view. */
 	private volatile boolean mapOpen;
 	/** Open in its own window; the window itself is touched on the Swing thread only. */
@@ -202,7 +198,7 @@ public class AdvancedMapPlugin extends Plugin
 	private volatile boolean orbMenu;
 	/** Between startUp and shutDown: a task queued for the client thread before a stop finds nothing to work on. */
 	private volatile boolean started;
-	/** The saved map could not be opened this run: the sidebar and the Welcome page say so instead of "not ready". */
+	/** The saved map could not be opened this run: the Welcome page says so instead of "not ready". */
 	private volatile boolean storeFailed;
 	private MapWindow window;
 	/** Where the player stands, kept by the client thread for the window to draw. */
@@ -363,24 +359,11 @@ public class AdvancedMapPlugin extends Plugin
 				}
 			}
 		};
-		// a tab in the sidebar: a button with no panel would go in the client's title bar instead
-		panel = new AdvancedMapPanel(this);
-		button = NavigationButton.builder()
-			.tooltip("Advanced Map")
-			.icon(MapIcon.draw(16))
-			.priority(7)
-			.panel(panel)
-			.build();
-
 		overlayManager.add(overlay);
 		hearMouseFirst();
 		keyManager.registerKeyListener(input);
 		keyManager.registerKeyListener(hotkey);
 		keyManager.registerKeyListener(targetKey);
-		if (config.sidebarButton())
-		{
-			clientToolbar.addNavigation(button);
-		}
 		welcomedThisRun = false;
 		StateFile remembered;
 		try
@@ -489,15 +472,6 @@ public class AdvancedMapPlugin extends Plugin
 			clientThread.invokeLater(() -> postState(false));
 		}
 		// startUp may have stopped part way (it threw): undo only what it got to
-		if (button != null)
-		{
-			clientToolbar.removeNavigation(button);
-		}
-		AdvancedMapPanel stoppedPanel = panel;
-		if (stoppedPanel != null)
-		{
-			SwingUtilities.invokeLater(stoppedPanel::stop);
-		}
 		if (preparer != null)
 		{
 			preparer.stop();
@@ -550,7 +524,6 @@ public class AdvancedMapPlugin extends Plugin
 		pins.setOthers(Collections.emptyList());
 		images = null;
 		preparer = null;
-		panel = null;
 		messages = null;
 		painter = null;
 		overlay = null;
@@ -558,7 +531,6 @@ public class AdvancedMapPlugin extends Plugin
 		hotkey = null;
 		targetKey = null;
 		shown = null;
-		button = null;
 	}
 
 	@Subscribe
@@ -1473,18 +1445,6 @@ public class AdvancedMapPlugin extends Plugin
 			farmingRead = 0;
 			slayerShown = slayerShown == null ? null : "";
 		}
-		if (!"sidebarButton".equals(event.getKey()))
-		{
-			return;
-		}
-		if (config.sidebarButton())
-		{
-			clientToolbar.addNavigation(button);
-		}
-		else
-		{
-			clientToolbar.removeNavigation(button);
-		}
 	}
 
 	/** True while the map is open over the game view (not in its own window). */
@@ -1796,7 +1756,7 @@ public class AdvancedMapPlugin extends Plugin
 		MapPreparer currentPreparer = preparer;
 		if (current == null || current.store() == null || currentPreparer == null || currentPreparer.isHalted())
 		{
-			// halted: the notice would count floors that cannot be built now; the sidebar and Welcome say why
+			// halted: the notice would count floors that cannot be built now; the Welcome page says why
 			return 0;
 		}
 		return Math.max(0, currentPreparer.remaining());
@@ -1814,7 +1774,7 @@ public class AdvancedMapPlugin extends Plugin
 			mapBuilt && !deleted);
 	}
 
-	/** For the sidebar: how much of the map is saved on this computer. */
+	/** For the "Build the map again" page: how much of the map is saved on this computer. */
 	String savedMapStatus()
 	{
 		RegionImages current = images;
@@ -2595,10 +2555,10 @@ public class AdvancedMapPlugin extends Plugin
 				}
 				return true;
 			case GITHUB:
-				LinkBrowser.browse(AdvancedMapPanel.GITHUB_URL);
+				LinkBrowser.browse(GITHUB_URL);
 				return true;
 			case DISCORD:
-				LinkBrowser.browse(AdvancedMapPanel.DISCORD_URL);
+				LinkBrowser.browse(DISCORD_URL);
 				return true;
 			case BUTTON1:
 			case BUTTON2:
@@ -2634,10 +2594,10 @@ public class AdvancedMapPlugin extends Plugin
 				}
 				break;
 			case WHATS_NEW:
-				LinkBrowser.browse(AdvancedMapPanel.GITHUB_URL + "/releases");
+				LinkBrowser.browse(GITHUB_URL + "/releases");
 				break;
 			case IMPROVE:
-				LinkBrowser.browse(first ? AdvancedMapPanel.DISCORD_URL : AdvancedMapPanel.GITHUB_URL + "/issues");
+				LinkBrowser.browse(first ? DISCORD_URL : GITHUB_URL + "/issues");
 				break;
 			case REDRAW:
 				if (first)
@@ -3084,7 +3044,7 @@ public class AdvancedMapPlugin extends Plugin
 		try
 		{
 			String enc = java.nio.charset.StandardCharsets.UTF_8.name();
-			return AdvancedMapPanel.GITHUB_URL + "/issues/new?title=" + java.net.URLEncoder.encode("Map: " + spotText,
+			return GITHUB_URL + "/issues/new?title=" + java.net.URLEncoder.encode("Map: " + spotText,
 				enc) + "&body=" + java.net.URLEncoder.encode("Where: " + spotText + "\nAdvanced Map " + WhatsNew.VERSION
 				+ "\n\nWhat is wrong or missing:\n\n\nA picture of the map is on your clipboard: paste it here"
 				+ " (Ctrl+V).\n", enc);

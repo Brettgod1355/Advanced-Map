@@ -401,15 +401,4 @@ public class PluginStateTest
 		assertTrue(source.contains("GameCache.of(client, () -> gameState)"));
 		assertTrue(source.contains("clueSpot = !clueRead ? null"));
 	}
-
-	@Test
-	public void theSidePanelNamesTheHotkeyAndEscapeAloneWithNoneSet()
-	{
-		// scan, 2026-11-28: with the hotkey cleared the panel read "Not set also opens and closes it"
-		assertEquals("Escape closes it.", AdvancedMapPanel.keyLine(net.runelite.client.config.Keybind.NOT_SET));
-		net.runelite.client.config.Keybind key = new net.runelite.client.config.Keybind(java.awt.event.KeyEvent.VK_M,
-			java.awt.event.InputEvent.CTRL_DOWN_MASK);
-		assertEquals(key + " also opens and closes it, and Escape closes it.", AdvancedMapPanel.keyLine(key));
-		assertTrue(key.toString(), key.toString().endsWith("M"));
-	}
 }

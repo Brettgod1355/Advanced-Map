@@ -88,7 +88,7 @@ When first installed, Advanced Map builds the map on your computer from the game
 The first time, Advanced Map builds the map on this computer from the game data your client already has, and saves it (about 60 MB). This happens once: from then on the map loads within a second when you first open it and is almost instant after that, on every character and RuneLite profile on this computer. Nothing is downloaded. After a game update, or a plugin update that draws the map differently, the saved map is rebuilt in the background the same way; the map you have stays on screen meanwhile.
 
 ## How the map is built
-In the background from the moment the client starts, one region after another: the ground near you first, then farther out, then the floors above. It uses spare processor time, so the game comes first, and takes about 5 to 10 minutes for the whole world. You can play and use the map meanwhile: places not built yet are blank or blurry, and their icons are missing from the map and the search. The sidebar tab shows how far along it is.
+In the background from the moment the client starts, one region after another: the ground near you first, then farther out, then the floors above. It uses spare processor time, so the game comes first, and takes about 5 to 10 minutes for the whole world. You can play and use the map meanwhile: places not built yet are blank or blurry, and their icons are missing from the map and the search. The Welcome page in the menu shows how far along it is.
 
 ## Game updates and plugin updates
 Game updates need nothing from you. The map, its place names and the game's own map icons come from your client, so when an update changes the world (a new island, a moved wall), the regions it changed are built again the first time you look at them, and new ones in the background. Shops and what they sell, prices, monsters with their stats and drops, items on the ground, and teleport and transport details come from the OSRS Wiki with the plugin: they change when the Plugin Hub updates Advanced Map, which RuneLite does by itself when it starts.
@@ -104,6 +104,7 @@ Game updates need nothing from you. The map, its place names and the game's own 
 - Right-click the map and choose Nearest teleport: the ten teleports and transports that land closest
 - "Route with" is at the top of the settings and no longer offers GPS, whose route the map could not draw
 - A building's upstairs icons stay on the ground view until Zoom 15: they used to vanish at Zoom 12
+- The sidebar tab is gone: open the map from the world map orb or with its key; the menu has the rest
 - Fixed: banks and passages you have yet to build or unlock are told apart again, after a game update
 ## Version 1.3 - 11/28/26
 - This update will rebuild your map in the background to make improvements

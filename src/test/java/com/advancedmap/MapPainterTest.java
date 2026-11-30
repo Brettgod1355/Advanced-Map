@@ -401,7 +401,7 @@ public class MapPainterTest
 			new WorldPoint(3100, 3900, 0)), Progress.NONE, FloorNumbers.GROUND_IS_FIRST,
 			SearchSpots.placeName(new WorldPoint(3100, 3900, 0), java.util.Collections.emptyList())));
 		String url = AdvancedMapPlugin.reportUrl("3222, 3218, Floor 2, near Lumbridge");
-		assertTrue(url, url.startsWith(AdvancedMapPanel.GITHUB_URL + "/issues/new?title=Map%3A+3222%2C+3218%2C+Floor+2"));
+		assertTrue(url, url.startsWith(AdvancedMapPlugin.GITHUB_URL + "/issues/new?title=Map%3A+3222%2C+3218%2C+Floor+2"));
 		assertTrue(url, url.contains("&body=Where%3A+3222") && url.contains("Advanced+Map+" + WhatsNew.VERSION));
 		// a marker's own menu has none: it is the player's
 		MapPins.Pin pin = new MapPins.Pin(new WorldPoint(3222, 3218, 0), null, new MapPins.Marker("m", new WorldPoint(
