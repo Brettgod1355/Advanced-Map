@@ -32,7 +32,7 @@ public class MapIconsTest
 {
 	private static final int QUEST_ICON = 715;
 
-	private static MapSettings settings(Set<String> hidden, boolean hideCompleted, boolean showHidden, boolean iconsOff)
+	static MapSettings settings(Set<String> hidden, boolean hideCompleted, boolean showHidden, boolean iconsOff)
 	{
 		return new MapSettings(EnumSet.allOf(IconGroup.class), hidden, Collections.emptySet(), hideCompleted, true,
 			iconsOff, showHidden, true, true, RoutingPlugin.SHORTEST_PATH, FloorNumbers.GROUND_IS_FIRST, 100, true, true, true, true, 100, 100, PlayerMarker.CROSSHAIR, java.awt.Color.BLUE, 100, false);
@@ -177,6 +177,20 @@ public class MapIconsTest
 		assertEquals(MapIcons.Look.NORMAL, MapIcons.look(spot, shown, progress(spot.getShortcut().getLevel(), 1,
 			QuestState.NOT_STARTED)));
 		assertEquals(MapIcons.Look.NORMAL, MapIcons.look(spot, shown, Progress.NONE));
+	}
+
+	@Test
+	public void eachFishingSpotOfTheColonySaysMonkfish() throws Exception
+	{
+		// owner, 2026-11-30, of the icons at 2329, 3701 and 2348, 3702, whose boxes said only "Fishing spot":
+		// "these are both monkfish fishing spots". RuneLite's list has the colony once, at 2308, 3700
+		new MapSearch().load();
+		for (int[] tile : new int[][]{{2308, 3700}, {2329, 3701}, {2348, 3702}})
+		{
+			MapSearch.SkillSpot spot = MapSearch.skillNear(true, tile[0], tile[1], 0);
+			assertNotNull(tile[0] + ", " + tile[1], spot);
+			assertEquals(Collections.singletonList("Monkfish"), spot.getWhat());
+		}
 	}
 
 	@Test

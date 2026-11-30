@@ -1654,6 +1654,12 @@ final class MapPainter
 				: new MenuEntry(Action.HIDE, "Hide this icon"));
 			entries.add(new MenuEntry(Action.WIKI, "Open its wiki page"));
 		}
+		else if (pin != null)
+		{
+			// another plugin's marker, or the house's or a boat's pin, hidden as an icon is (owner, 2026-11-30)
+			entries.add(settings.getHidden().contains(pin.key()) ? new MenuEntry(Action.UNHIDE, "Unhide this icon")
+				: new MenuEntry(Action.HIDE, "Hide this icon"));
+		}
 
 		RoutingPlugin routing = settings.getRouting();
 		if (routing != null && routing != RoutingPlugin.NONE)

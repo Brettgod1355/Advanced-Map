@@ -635,6 +635,12 @@ public class AdvancedMapPlugin extends Plugin
 		{
 			others.addAll(yourPlaces());
 		}
+		MapSettings current = settings;
+		if (!current.isShowHidden())
+		{
+			// one hidden with a right-click is gone until "Show hidden icons" brings it back to be unhidden
+			others.removeIf(pin -> current.getHidden().contains(pin.key()));
+		}
 		pins.setOthers(others);
 		String account = account();
 		pins.setFilter(config.shareMarkers(), account);
@@ -2004,10 +2010,9 @@ public class AdvancedMapPlugin extends Plugin
 				pins.select(null);
 				break;
 			case HIDE:
-				setHidden(on.getSpot(), true);
-				break;
 			case UNHIDE:
-				setHidden(on.getSpot(), false);
+				// an icon's own key, or the pin's when it is another plugin's marker
+				setHidden(on.getSpot() != null ? on.getSpot().getKey() : pin.key(), action == MapPainter.Action.HIDE);
 				break;
 			case ROUTE:
 				route(on.getPoint());
@@ -3158,7 +3163,8 @@ public class AdvancedMapPlugin extends Plugin
 			rows.add(new SideList.Row(MapIcons.name(spot, progress), tilesAway(point(spot), from),
 				SearchSpots.name(point(spot), labels), null, point(spot), HIDDEN_LIST));
 		}
-		int notFound = hidden.size() - spots.size();
+		// another plugin's hidden marker ("p...") is no icon to find: "Show hidden icons" shows it where it is
+		int notFound = (int) hidden.stream().filter(key -> !key.startsWith("p")).count() - spots.size();
 		if (notFound > 0)
 		{
 			rows.add(note(notFound + " more not found yet: they are listed as the map finds their places' icons."));
@@ -3560,9 +3566,9 @@ public class AdvancedMapPlugin extends Plugin
 		}
 	}
 
-	private void setHidden(MapSpot spot, boolean hide)
+	private void setHidden(String icon, boolean hide)
 	{
-		String key = AdvancedMapConfig.HIDDEN_PREFIX + spot.getKey();
+		String key = AdvancedMapConfig.HIDDEN_PREFIX + icon;
 		if (hide)
 		{
 			configManager.setConfiguration(AdvancedMapConfig.GROUP, key, true);

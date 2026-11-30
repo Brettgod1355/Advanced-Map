@@ -16,6 +16,7 @@ import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
@@ -483,7 +484,7 @@ public class MapPinsTest
 	}
 
 	@Test
-	public void aMarkerAddedOnAPinInPrifddinasIsSavedWhereTheMapDrawsIt()
+	public void aMarkerAddedOnAPinInPrifddinasIsSavedWhereTheMapDrawsIt() throws Exception
 	{
 		AdvancedMapPlugin plugin = new AdvancedMapPlugin();
 		plugin.newViews();
@@ -502,8 +503,37 @@ public class MapPinsTest
 		MapPainter.Selection open = plugin.selection();
 		assertEquals("the menu's tile is where the pin is drawn", drawn, open.getPoint());
 		List<MapPainter.MenuEntry> entries = MapPainter.menuEntries(open, plugin.settings, pin);
-		assertEquals(MapPainter.Action.ADD_MARKER, entries.get(1).getAction());
-		Rectangle add = MapPainter.menuEntryBounds(MapPainter.menuBounds(open, "Your house", entries, 800, 600), 1);
+		// a pin that is not the player's own marker can be hidden as an icon can (owner, 2026-11-30, of the Sailing
+		// plugin's charting spots: "can we have a right click option to hide icons from others plugins'?", "Hide just
+		// this one for now"): by its name and tile, since another plugin's marker has no id of its own
+		assertEquals(MapPainter.Action.HIDE, entries.get(0).getAction());
+		assertEquals("Hide this icon", entries.get(0).getText());
+		assertEquals("pYour house@3239,6076,0", pin.key());
+		List<MapPainter.MenuEntry> hidden = MapPainter.menuEntries(open, MapIconsTest.settings(
+			Collections.singleton(pin.key()), true, false, false), pin);
+		assertEquals(MapPainter.Action.UNHIDE, hidden.get(0).getAction());
+		// another at the same tile, or the same name elsewhere, is another pin
+		assertNotEquals(pin.key(), new MapPins.Pin(pin.getPoint(), pin.getImage(), null, "Your boat", "", null, false,
+			null).key());
+		assertNotEquals(pin.key(), new MapPins.Pin(drawn, pin.getImage(), null, "Your house", "", null, false,
+			null).key());
+		// the player's own marker keeps its own entries: it is removed, not hidden
+		MapPins.Pin own = new MapPins.Pin(drawn, null, new MapPins.Marker("m1", drawn, MarkerIcons.Design.values()[0], 0, "Mine", ""), "Mine",
+			"Your marker", null, false, null);
+		for (MapPainter.MenuEntry entry : MapPainter.menuEntries(open, plugin.settings, own))
+		{
+			assertNotEquals(MapPainter.Action.HIDE, entry.getAction());
+		}
+		// hidden ones leave the map when the markers are next read, unless hidden icons are shown; and are no icon
+		// the Hidden icons list waits to find
+		String source = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(
+			"src/main/java/com/advancedmap/AdvancedMapPlugin.java")), java.nio.charset.StandardCharsets.UTF_8);
+		assertTrue(source.contains("others.removeIf(pin -> current.getHidden().contains(pin.key()));"));
+		List<SideList.Row> rows = AdvancedMapPlugin.hiddenRows(Collections.singleton(pin.key()),
+			Collections.emptyList(), drawn, Collections.emptyList(), Progress.NONE);
+		assertEquals(1, rows.size());
+		assertEquals(MapPainter.Action.ADD_MARKER, entries.get(2).getAction());
+		Rectangle add = MapPainter.menuEntryBounds(MapPainter.menuBounds(open, "Your house", entries, 800, 600), 2);
 		plugin.pressMenu(add.x + 5, add.y + 5, 800, 600);
 		assertEquals("so its row and search result stay on the surface", drawn, plugin.editor().result("").getPoint());
 		assertEquals("a report still names the city's own tile", "3239, 6076, Ground floor",

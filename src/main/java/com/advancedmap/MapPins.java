@@ -63,6 +63,15 @@ final class MapPins
 		boolean snap;
 		/** The point of another plugin's picture that stands on the tile (an arrow's tip); null for its middle. */
 		net.runelite.api.Point anchor;
+
+		/**
+		 * What a hidden pin is kept as among the hidden icons: its name and tile, another plugin's marker having no
+		 * id of its own. An icon's key starts with another letter.
+		 */
+		String key()
+		{
+			return "p" + name + "@" + point.getX() + "," + point.getY() + "," + point.getPlane();
+		}
 	}
 
 	@Value
