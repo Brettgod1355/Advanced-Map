@@ -57,7 +57,7 @@ Install **Advanced Map** from RuneLite's Plugin Hub, then press **Ctrl+M** or cl
 <!-- ANIMATION B4: Point at a dungeon entrance for its preview, click in, back button out. 6 seconds, loops. -->
 <img src="docs/images/dungeon-preview.webp" alt="Dungeon preview" width="100%">
 
-**Know before you go**<br>A dungeon’s entrance shows a small map of where you come out and every monster inside.
+**Dungeon preview**<br>A dungeon’s entrance shows a small map of where you come out and every monster inside. Click to go there; your mouse’s back button takes you back to where you were.
 
 </td>
 <td width="50%" valign="top">
