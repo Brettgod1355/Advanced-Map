@@ -2125,7 +2125,13 @@ public class AdvancedMapPlugin extends Plugin
 		WorldPoint leads = icon == null ? null : leadsTo(icon.getSpot());
 		if (leads != null)
 		{
+			// not centered there: the spot it leads to is put where the icon clicked was on the screen, so the view
+			// does not slide and the mouse is on the way back (owner, 2026-11-30: "instead of centering when you
+			// click to open a dungeon, can it keep the same perspective?")
+			JumpHistory.Place was = lookingAt();
 			goTo(leads);
+			viewports.get(area).restore(leads.getX() + was.centerX - icon.getSpot().getX(),
+				leads.getY() + was.centerY - icon.getSpot().getY(), was.zoom);
 			messages.put(MapSearch.ring(TILE_LAYER, leads, null));
 			selection = null;
 			return;

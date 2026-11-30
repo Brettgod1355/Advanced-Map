@@ -106,7 +106,7 @@ Game updates need nothing from you. The map, its place names and the game's own 
 - A building's upstairs icons stay on the ground view until Zoom 15: they used to vanish at Zoom 12
 - The sidebar tab is gone: open the map from the world map orb or with its key; the menu has the rest
 - Right-click another plugin's marker to hide it, as you can hide an icon; Show hidden icons brings it back
-- Click a dungeon's entrance or exit: the spot where you come out is ringed, as a search result is
+- Click a dungeon's entrance or exit: the spot where you come out is ringed, and lands where you clicked instead of the middle
 - Fixed: banks and passages you have yet to build or unlock are told apart again, after a game update
 ## Version 1.3 - 11/28/26
 - This update will rebuild your map in the background to make improvements
