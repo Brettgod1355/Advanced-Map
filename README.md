@@ -227,7 +227,8 @@ monster gives only once, during a quest, are left out of its list.
 
 - **Dungeon preview**: point at a dungeon's entrance for its name, a small map of where you come out, and every
   monster inside, down its ladders and ropes to the lower floors too. Click the entrance to go in, at the zoom
-  you were at; the mouse's back button takes you out again. The Kalphite Lair, the Kalphite Queen's chamber and the
+  you were at: the spot you come out on is ringed and lands where you clicked, so the map does not slide. The
+  mouse's back button takes you back to where you were. The Kalphite Lair, the Kalphite Queen's chamber and the
   Motherlode Mine can be clicked into and out of as well.
 
 - **Floors**: the floors below the one shown are drawn darkened underneath, so you can see where you are. Zoomed
