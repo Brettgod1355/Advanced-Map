@@ -3461,18 +3461,17 @@ public class AdvancedMapPlugin extends Plugin
 			}
 		}
 		MapFilters list = filters;
-		if (list == null || !list.isOpen())
-		{
-			return false;
-		}
 		java.awt.Rectangle button = MapPainter.buttons(width, height, window).get(MapPainter.Button.FILTERS);
 		MapFilters.Layout layout = MapFilters.layout(button, height);
-		if (!layout.getPanel().contains(x, y))
+		if (list != null && list.isOpen() && layout.getPanel().contains(x, y))
 		{
-			return false;
+			list.scroll(notches, layout, list.entries(progress).size());
+			return true;
 		}
-		list.scroll(notches, layout, list.entries(progress).size());
-		return true;
+		// the wheel is the map's: it zooms, and the ring goes as it does on a drag (owner, 2026-11-30: "Remove on
+		// zoom")
+		unring();
+		return false;
 	}
 
 	/** A key typed while the Filters list is open: into its search box. */
@@ -3533,18 +3532,23 @@ public class AdvancedMapPlugin extends Plugin
 		viewports.get(area).centerOn(at.getX(), at.getY());
 	}
 
+	/** A searched or linked tile's ring stays only until the map is moved, zoomed or closed. */
+	private void unring()
+	{
+		MapMessages layers = messages;
+		if (layers != null)
+		{
+			layers.remove(TILE_LAYER);
+		}
+	}
+
 	/** Starts or stops the map following the player; dragging the map or going somewhere stops it. */
 	void setFollowing(boolean on)
 	{
 		following = on;
 		// stopped by a drag or a jump: the map was moved off the player, and opens there again
 		moved = !on;
-		// a searched tile's ring stays only until the map moves
-		MapMessages layers = messages;
-		if (layers != null)
-		{
-			layers.remove(TILE_LAYER);
-		}
+		unring();
 		MapPainter drawing = painter;
 		if (drawing != null)
 		{
@@ -3944,11 +3948,7 @@ public class AdvancedMapPlugin extends Plugin
 	{
 		closeMenuLists();
 		giveKeysBack();
-		MapMessages layers = messages;
-		if (layers != null)
-		{
-			layers.remove(TILE_LAYER);
-		}
+		unring();
 		// a window closed with the button down never sees the release: hover boxes and tips would stay off
 		setDragging(false);
 		RegionImages current = images;
