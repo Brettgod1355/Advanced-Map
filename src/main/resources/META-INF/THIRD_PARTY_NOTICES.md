@@ -312,7 +312,8 @@ it is aggressive or poisonous, Slayer level, the Slayer masters who assign it, w
 quantity and rate) are adapted from the same wiki's Bucket tables `infobox_monster` and `dropsline`, read on
 2026-10-28, under the same license and credit. Changes: one line a monster, the versions of a monster merged
 (hitpoints and max hit as a range), weakness taken as its lowest defence bonus and its elemental weakness; the rare
-drop table's own rows left out, and the drops put in an order of Advanced Map's: always, the rare ones only a few
+drop table's own rows left out, as are drops given only during a quest (found with the same wiki's item table
+and the monsters' pages, read 2026-11-30), and the drops put in an order of Advanced Map's: always, the rare ones only a few
 monsters drop, the other rare ones, then the rest most common first. The Wiki button under a monster's list opens its
 wiki page in the browser; nothing is fetched.
 
