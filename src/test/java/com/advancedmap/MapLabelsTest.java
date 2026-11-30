@@ -92,10 +92,13 @@ public class MapLabelsTest
 			MapLabels.PLACE_COLOR), twin);
 		// all thirteen random event areas and the Royal Titans' place (owner, 2026-11-29: "add label here "Royal
 		// Titans" try to have it centered in the dark area between the lava and ice"), after the game's labels,
-		// and none of them taken for a rename
-		assertEquals(15, labels.all().size());
+		// and the Frost dragons' cave in the Grimstone Dungeon (owner, 2026-11-30: "add a label here "Frost
+		// Dragons""), and none of them taken for a rename
+		assertEquals(16, labels.all().size());
 		assertTrue(labels.all().contains(new MapLabels.Label(java.util.Arrays.asList("Royal", "Titans"), 2911, 9567,
 			MapLabels.PLACE, MapLabels.PLACE_COLOR)));
+		assertTrue(labels.all().contains(new MapLabels.Label(java.util.Collections.singletonList("Frost Dragons"),
+			2894, 10461, MapLabels.PLACE, MapLabels.PLACE_COLOR)));
 		// an added name is a place of its own, not what the places near it are called: the Blast Furnace's shops, 34
 		// tiles from "Gravedigger", are not "near Gravedigger"
 		assertTrue(MapLabels.isAdded(twin));
@@ -105,7 +108,7 @@ public class MapLabelsTest
 		MapLabels.Label lower = new MapLabels.Label(java.util.Collections.singletonList("Lower level"), 3745, 5698,
 			MapLabels.PLACE, java.awt.Color.YELLOW);
 		labels.set(java.util.Collections.singletonList(lower));
-		assertEquals(15, labels.all().size());
+		assertEquals(16, labels.all().size());
 		assertEquals("Motherlode Mine", String.join(" ", labels.all().get(0).getLines()));
 		// the search has it like any place name
 		MapSearch search = new MapSearch();
