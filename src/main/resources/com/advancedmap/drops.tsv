@@ -1,6 +1,7 @@
 # Every drop of each monster, from the OSRS Wiki's dropsline bucket (2026-10-28). CC BY-NC-SA 3.0, see
 # THIRD_PARTY_NOTICES.md. Made by the notes' research/gen/monster_drops.py; in the order shown. Groups: A always,
 # S only a few monsters drop it, R rare (1/256 or rarer), C the rest. monster, group, item, rate
+# One-time quest drops are left out (owner, 2026-11-30): the notes' research/gen/quest_drops.py.
 Aberrant spectre	R	Mystic robe bottom (dark)	1/512
 Aberrant spectre	C	Steel axe	3/128
 Aberrant spectre	C	Adamant platelegs	1/128
@@ -344,7 +345,6 @@ Albatross	C	Hemp seed	24/500
 Albatross	C	Cotton seed	16/500
 Albatross	C	Clue scroll (hard)	1/120
 Albino bat	A	Bat bones	Always
-Albino bat	A	Giant bat wing	Always
 Alchemical Hydra	A	Hydra bones x2	Always
 Alchemical Hydra	S	Ikkle Hydra	1/3,000
 Alchemical Hydra	S	Jar of Chemicals	1/2,000
@@ -972,11 +972,9 @@ Armoured kraken	C	Torstol seed	1/1,751
 Armoured kraken	C	Whiteberry seed	1/1,831
 Armoured kraken	C	Rosewood seed	1/2,380
 Armoured zombie (Defender of Varrock)	A	Bones	Always
-Armoured zombie (Defender of Varrock)	C	Zombie bone	1/4
 Armoured zombie (Defender of Varrock)	C	Zombie champion scroll	1/5,000
 Armoured zombie (Zemouregal's Base)	A	Bones	Always
 Armoured zombie (Zemouregal's Base)	S	Broken zombie axe	1/800
-Armoured zombie (Zemouregal's Base)	C	Zombie bone	1/4
 Armoured zombie (Zemouregal's Base)	C	Coins x50-400	31/128
 Armoured zombie (Zemouregal's Base)	C	Pure essence x20-50 (noted)	12/128
 Armoured zombie (Zemouregal's Base)	C	Adamant arrow x12	8/128
@@ -1009,7 +1007,6 @@ Armoured zombie (Zemouregal's Base)	C	Zombie champion scroll	1/5,000
 Armoured zombie (Zemouregal's Fort)	A	Bones	Always
 Armoured zombie (Zemouregal's Fort)	S	Broken zombie axe	1/600
 Armoured zombie (Zemouregal's Fort)	S	Broken zombie helmet	1/600
-Armoured zombie (Zemouregal's Fort)	C	Zombie bone	1/4
 Armoured zombie (Zemouregal's Fort)	C	Coins x200-600	30/128
 Armoured zombie (Zemouregal's Fort)	C	Pure essence x20-50 (noted)	11/128
 Armoured zombie (Zemouregal's Fort)	C	Rune arrow x12	8/128
@@ -1040,7 +1037,6 @@ Armoured zombie (Zemouregal's Fort)	C	Grimy dwarf weed	1/121.4
 Armoured zombie (Zemouregal's Fort)	C	Grimy lantadyme	1/121.4
 Armoured zombie (Zemouregal's Fort)	C	Zombie champion scroll	1/5,000
 Arrg	A	Bones	Always
-Arrg	C	Troll bone	1/4
 Arrg	C	Coins x35	29/128
 Arrg	C	Coins x100	10/128
 Arrg	C	Earth rune x60	8/128
@@ -1182,7 +1178,6 @@ Baby black dragon	A	Babydragon bones	Always
 Baby black dragon	C	Brimstone key	1/157
 Baby blue dragon	A	Babydragon bones	Always
 Baby blue dragon	R	Tooth half of key (moon key)	1/1,066
-Baby blue dragon	C	Baby dragon bone	1/4
 Baby blue dragon	C	Frozen tear x6	1/100
 Baby blue dragon	C	Scaly blue dragonhide	1/200
 Baby blue dragon	C	Brimstone key	1/640
@@ -1207,7 +1202,6 @@ Balfrug Kreeyath	C	Steel dart x95-100	8/127
 Balfrug Kreeyath	C	Tuna potato x2	8/127
 Balfrug Kreeyath	C	Wine of Zamorak x5-10 (noted)	8/127
 Balfrug Kreeyath	C	Steel arrow x95-100	7/127
-Balfrug Kreeyath	C	Frozen key piece (Zamorak)	1/20
 Balfrug Kreeyath	C	Super attack(3)	2/127
 Balfrug Kreeyath	C	Super strength(3)	2/127
 Balfrug Kreeyath	C	Coins x1300-1400	124/16,129
@@ -1402,7 +1396,6 @@ Bark Blamish Snail	A	Lean snail	Always
 Basilisk	A	Bones	Always
 Basilisk	R	Basilisk head	1/2,000
 Basilisk	R	Mystic hat (light)	1/512
-Basilisk	C	Basilisk bone	1/4
 Basilisk	C	Coins x44	29/128
 Basilisk	C	Coins x200	17/128
 Basilisk	C	Water rune x75	8/128
@@ -1438,7 +1431,6 @@ Basilisk Knight	R	Curved bone	1/5,012.5
 Basilisk Knight	R	Basilisk head	1/1,000
 Basilisk Knight	R	Long bone	1/400
 Basilisk Knight	R	Mystic hat (light)	1/256
-Basilisk Knight	C	Basilisk bone	1/4
 Basilisk Knight	C	Coins x500-2500	7/52
 Basilisk Knight	C	Astral rune x15-35	6/52
 Basilisk Knight	C	Law rune x20-30	6/52
@@ -1462,21 +1454,17 @@ Basilisk Knight	C	Grimy torstol	1/92.44
 Basilisk Knight	C	Clue scroll (hard)	1/192
 Basilisk Knight	C	Reward casket (elite)	Clue step
 Bat	A	Bat bones	Always
-Bat	C	Bat wing	1/4
 Battle mage	A	Bones	Always
 Battle mage	C	Looting bag	1/3
 Bear Cub	A	Bear fur	Always
-Bear Cub	A	Bear ribs	Always
 Bear Cub	A	Bones	Always
 Bear Cub	A	Raw bear meat	Always
 Bear Cub	C	Ensouled bear head	1/25
 Bear Cub	C	Clue scroll (beginner)	1/90
 Bedabin Nomad Fighter	A	Bones	Always
 Berry	A	Big bones	Always
-Berry	A	Cell key 2	Always
 Berry	R	Curved bone	1/5,012.5
 Berry	R	Long bone	1/400
-Berry	C	Troll bone	1/4
 Berry	C	Coins x35	29/128
 Berry	C	Coins x100	10/128
 Berry	C	Earth rune x60	8/128
@@ -1583,8 +1571,6 @@ Berserk barbarian spirit	C	Grimy lantadyme	1/1,092.3
 Big Snake	A	Bones	Always
 Big Snake	A	Snake corpse	Always
 Big Wolf	A	Wolf bones	Always
-Big Wolf	C	Wolf bone	1/4
-Big frog	A	Big frog leg	Always
 Big frog	A	Bones	Always
 Big frog	C	Clue scroll (beginner)	1/70
 Billy Goat	A	Bones	Always
@@ -1801,7 +1787,6 @@ Black Knight Titan	C	Dwarf weed seed	1/59,259
 Black Knight Titan	C	Torstol seed	1/88,888
 Black Knight Titan	C	Key (medium)	Clue step
 Black bear	A	Bear fur	Always
-Black bear	A	Bear ribs	Always
 Black bear	A	Bones	Always
 Black bear	A	Raw bear meat	Always
 Black bear	C	Ensouled bear head	1/25
@@ -1845,7 +1830,6 @@ Black demon	C	Grimy dwarf weed	1/237.4
 Black demon	C	Grimy lantadyme	1/237.4
 Black dragon	A	Black dragonhide	Always
 Black dragon	A	Dragon bones	Always
-Black dragon	A	Dragon token	Always
 Black dragon	R	Draconic visage	1/10,000
 Black dragon	C	Coins x196	40/128
 Black dragon	C	Adamant javelin x30	20/128
@@ -1878,13 +1862,11 @@ Black jaguar	A	Jaguar fur	Always
 Black jaguar	C	Clue scroll (medium)	Rare
 Black knight (Port Sarim jail)	A	Bones	Always
 Black unicorn	A	Bones	Always
-Black unicorn	A	Unicorn bone	Always
 Black unicorn	A	Unicorn horn	Always
 Black unicorn	C	Looting bag	1/5
 Black unicorn	C	Ensouled unicorn head	1/35
 Black unicorn Foal	A	Bones	Always
 Blessed giant rat	A	Bones	Always
-Blessed giant rat	A	Giant rat bone	Always
 Blood Blamish Snail	A	Blamish red shell (round)	Always
 Blood Blamish Snail	A	Fat snail	Always
 Blood Reaver	A	Malicious ashes	Always
@@ -2109,7 +2091,6 @@ Bree	C	Steel dart x95-100	8/127
 Bree	C	Summer pie	8/127
 Bree	C	Unicorn horn x6 (noted)	8/127
 Bree	C	Snape grass x5 (noted)	7/127
-Bree	C	Frozen key piece (Saradomin)	1/20
 Bree	C	Coins x1400-1500	124/16,129
 Bree	C	Coins x1300-1400	9/1,524
 Bree	C	Grimy ranarr weed x1 (noted)	8/127
@@ -2147,7 +2128,6 @@ Breoca	C	Grimy lantadyme	1/237.4
 Brine rat	A	Bones	Always
 Brine rat	A	Raw rat meat	Always
 Brine rat	S	Brine sabre	1/512
-Brine rat	C	Rat bone	1/4
 Brine rat	C	Coins	21/128
 Brine rat	C	Death rune x7	18/128
 Brine rat	C	Coins x2	16/128
@@ -2392,7 +2372,6 @@ Brutus	C	Clue scroll (easy)	1/40
 Bryophyta	A	Giant bones	Always
 Bryophyta	R	Curved bone	1/5,012.5
 Bryophyta	R	Long bone	1/400
-Bryophyta	C	Moss giant bone	1/4
 Bryophyta	C	Coins x37	19/128
 Bryophyta	C	Coins x119	10/128
 Bryophyta	C	Coins x2	8/128
@@ -2484,7 +2463,6 @@ Bull shark	C	Pillar frag	6/1,000
 Bull shark	C	Clue scroll (medium)	1/100
 Bunny	A	Bones	Always
 Bunny	A	Raw rabbit	Always
-Bunny	C	Rabbit bone	1/4
 Butterfly ray	C	Butterfly ray fin	1/2
 Butterfly ray	C	Butterfly ray skin	1/10
 Butterfly ray	C	Bucket of sand x10-15 (noted)	6/149
@@ -2745,7 +2723,6 @@ Cave crawler	C	Strawberry seed	1/315.1
 Cave crawler	C	Snape grass seed	1/630.2
 Cave crawler	C	Watermelon seed	1/630.2
 Cave goblin (monster)	A	Bones	Always
-Cave goblin (monster)	C	Cave goblin skull	1/4
 Cave goblin (monster)	C	Coins x15	6/50
 Cave goblin (monster)	C	Body rune x7	5/50
 Cave goblin (monster)	C	Coins x20	5/50
@@ -2761,7 +2738,6 @@ Cave goblin (monster)	C	Clue scroll (beginner)	1/64
 Cave goblin (monster)	C	Clue scroll (easy)	1/128
 Cave goblin (monster)	C	Goblin champion scroll	1/5,000
 Cave goblin guard	A	Bones	Always
-Cave goblin guard	C	Cave goblin skull	1/4
 Cave goblin guard	C	Bone club	20/128
 Cave goblin guard	C	Bone spear	20/128
 Cave goblin guard	C	Coins x12	20/128
@@ -2770,7 +2746,6 @@ Cave goblin guard	C	Oil lantern	20/128
 Cave goblin guard	C	Tinderbox	20/128
 Cave goblin guard	C	Goblin champion scroll	1/5,000
 Cave goblin miner	A	Bones	Always
-Cave goblin miner	C	Cave goblin skull	1/4
 Cave goblin miner	C	Coins x6	20/128
 Cave goblin miner	C	Iron ore x7	20/128
 Cave goblin miner	C	Mining helmet	20/128
@@ -3276,7 +3251,6 @@ Colonel Radick	C	Nature rune x2	1/128
 Colonel Radick	C	Steel arrow x8	1/128
 Colonel Radick	C	Steel med helm	1/128
 Commander Zilyana	A	Bones	Always
-Commander Zilyana	A	Frozen key piece (Saradomin)	Always
 Commander Zilyana	S	Pet Zilyana	1/5,000
 Commander Zilyana	S	Armadyl crossbow	1/508
 Commander Zilyana	S	Saradomin hilt	1/508
@@ -3399,7 +3373,6 @@ Crazy archaeologist	C	Brimstone key	1/80
 Crazy archaeologist	C	Clue scroll (hard)	1/128
 Crocodile	A	Bones	Always
 Crypt rat	A	Bones	Always
-Crypt rat	C	Rat bone	1/4
 Cuffs	A	Bones	Always
 Cuffs	C	Coins x3	38/128
 Cuffs	C	Coins x10	23/128
@@ -3686,7 +3659,6 @@ Dad	A	Big bones	Always
 Dad	R	Curved bone	1/5,012.5
 Dad	R	Long bone	1/400
 Dagannoth	A	Bones	Always
-Dagannoth	C	Dagannoth ribs	1/4
 Dagannoth	C	Coins x56	29/128
 Dagannoth	C	Lobster pot	12/128
 Dagannoth	C	Coins x25	9/128
@@ -3735,7 +3707,6 @@ Dagannoth (Waterbirth Island)	S	Warrior helm	1/2,048
 Dagannoth (Waterbirth Island)	R	Chaos talisman	1/597.3
 Dagannoth (Waterbirth Island)	R	Nature talisman	1/597.3
 Dagannoth (Waterbirth Island)	R	Cosmic talisman	1/448
-Dagannoth (Waterbirth Island)	C	Dagannoth ribs	1/4
 Dagannoth (Waterbirth Island)	C	Seaweed x1-10	30/128
 Dagannoth (Waterbirth Island)	C	Coins x1-140	10/128
 Dagannoth (Waterbirth Island)	C	Opal bolt tips x1-20	10/128
@@ -3809,7 +3780,6 @@ Dagannoth Prime	R	Earth talisman	1/896
 Dagannoth Prime	R	Fire talisman	1/896
 Dagannoth Prime	R	Mind talisman	1/896
 Dagannoth Prime	R	Water talisman	1/896
-Dagannoth Prime	C	Dagannoth ribs	1/4
 Dagannoth Prime	C	Earth battlestaff	10/128
 Dagannoth Prime	C	Earth talisman x25-75 (noted)	10/128
 Dagannoth Prime	C	Shark x5	10/128
@@ -3874,7 +3844,6 @@ Dagannoth Rex	R	Earth talisman	1/896
 Dagannoth Rex	R	Fire talisman	1/896
 Dagannoth Rex	R	Mind talisman	1/896
 Dagannoth Rex	R	Water talisman	1/896
-Dagannoth Rex	C	Dagannoth ribs	1/4
 Dagannoth Rex	C	Steel kiteshield	17/128
 Dagannoth Rex	C	Mithril warhammer	11/128
 Dagannoth Rex	C	Coins x100-1209	10/128
@@ -3919,7 +3888,6 @@ Dagannoth Supreme	R	Earth talisman	1/896
 Dagannoth Supreme	R	Fire talisman	1/896
 Dagannoth Supreme	R	Mind talisman	1/896
 Dagannoth Supreme	R	Water talisman	1/896
-Dagannoth Supreme	C	Dagannoth ribs	1/4
 Dagannoth Supreme	C	Coins x500-1110	10/128
 Dagannoth Supreme	C	Mithril knife x25-50	10/128
 Dagannoth Supreme	C	Red d'hide vambraces	7/128
@@ -3960,11 +3928,9 @@ Dagannoth Supreme	C	Snape grass seed x3	1/996.6
 Dagannoth Supreme	C	Dwarf weed seed	1/1,423.7
 Dagannoth Supreme	C	Torstol seed	1/2,214.6
 Dagannoth fledgeling	A	Bones	Always
-Dagannoth fledgeling	C	Dagannoth ribs	1/4
 Dagannoth fledgeling	C	Brimstone key	1/280
 Dagannoth spawn	A	Bones	Always
 Dagannoth spawn	C	Feather x2	38/128
-Dagannoth spawn	C	Dagannoth ribs	1/4
 Dagannoth spawn	C	Coins x16	10/128
 Dagannoth spawn	C	Coins x25	10/128
 Dagannoth spawn	C	Fishing bait x3	10/128
@@ -4239,7 +4205,6 @@ Desert Lizard	C	Strawberry seed x2	1/623
 Desert Lizard	C	Watermelon seed x2	1/1,303
 Desert Lizard	C	Snape grass seed x2	1/1,792
 Desert Wolf	A	Wolf bones	Always
-Desert Wolf	C	Wolf bone	1/4
 Deviant spectre	R	Mystic robe bottom (dark)	1/512
 Deviant spectre	C	Adamantite ore	5/128
 Deviant spectre	C	Battlestaff	5/128
@@ -4283,7 +4248,6 @@ Deviant spectre	C	Torstol seed	1/968.9
 Deviant spectre	C	Reward casket (elite)	Clue step
 Dharok the Wretched	C	Brimstone key	1/97
 Dire Wolf	A	Wolf bones	Always
-Dire Wolf	C	Wolf bone	1/4
 Dire Wolf Alpha	A	Wolf bones	Always
 Dire bat	A	Bat bones	Always
 Disciple of Iban	A	Bones	Always
@@ -4364,7 +4328,6 @@ Doom of Mokhaiotl	C	Celastrus seed	3/104
 Doom of Mokhaiotl	C	Spirit seed	3/104
 Doom of Mokhaiotl	C	Ranarr seed x1-3	2/104
 Doom of Mokhaiotl	C	Clue scroll (elite)	1/75
-Doomion	A	Amulet of Doomion	Always
 Doomion	A	Vile ashes	Always
 Drake	A	Drake bones	Always
 Drake	S	Drake's claw	1/2,560
@@ -4485,7 +4448,6 @@ Drunken man	C	Grimy dwarf weed	1/237.4
 Drunken man	C	Grimy lantadyme	1/237.4
 Drunken man	C	Key (medium)	Clue step
 Duke Sucellus	A	Ancient blood ornament kit	Always
-Duke Sucellus	A	Odd key	Always
 Duke Sucellus	S	Baron	1/2,500
 Duke Sucellus	S	Eye of the Duke	1/720
 Duke Sucellus	S	Magus vestige	1/720
@@ -4529,8 +4491,6 @@ Duke Sucellus	C	Clue scroll (elite)	1/160
 Duke Sucellus	C	Clue scroll (hard)	1/160
 Duke Sucellus	C	Clue scroll (medium)	1/160
 Dungeon rat	A	Bones	Always
-Dungeon rat	A	Giant rat bone	Always
-Dungeon rat	A	Rat's tail	Always
 Dust devil	A	Bones	Always
 Dust devil	R	Dragon chainbody	1/32,768
 Dust devil	R	Dust battlestaff	1/4,000
@@ -5044,7 +5004,6 @@ Emissary Chosen	C	Grimy lantadyme	1/364.1
 Enclave guard	A	Big bones	Always
 Enclave guard	R	Curved bone	1/5,012.5
 Enclave guard	R	Long bone	1/400
-Enclave guard	C	Ogre ribs	1/4
 Enclave guard	C	Mushroom spore	1/243.5
 Enclave guard	C	Ensouled ogre head	1/30
 Enclave guard	C	Limpwurt seed	1/51.5
@@ -5129,15 +5088,11 @@ Ent	C	Willow logs x1 (noted), 2 (noted)	Varies
 Ent	C	Yew logs x1 (noted), 2 (noted)	Varies
 Ent	C	Slayer's enchantment	1/236
 Entrana firebird	A	Bones	Always
-Entrana firebird	A	Fire feather	Always
 Evil Chicken	A	Bones	Always
 Evil Chicken	A	Feather x3-242	Always
 Evil Chicken	A	Raw chicken	Always
-Experiment	A	Cavern key	Always
 Experiment No.2	A	Bones	Always
-Experiment No.2	A	Shrunk ogleroot	Always
 Experiment No.2	S	Mole claw	1/128
-Experiment No.2	C	Experiment bone	1/4
 Experiment No.2	C	Coins x1-75	18/128
 Experiment No.2	C	Earth rune x1-20	10/128
 Experiment No.2	C	Water rune x1-14	10/128
@@ -5224,7 +5179,6 @@ Feral Vampyre	C	Cadantine seed	1/1,765.1
 Feral Vampyre	C	Lantadyme seed	1/2,353.4
 Feral Vampyre	C	Dwarf weed seed	1/3,530.1
 Feral Vampyre	C	Torstol seed	1/7,060.2
-Fever spider	A	Fever spider body	Always
 Fever spider	C	Coins x200-600	8/36
 Fever spider	C	Bass x1-2	7/36
 Fever spider	C	Limpwurt root	4/36
@@ -5261,7 +5215,6 @@ Fire giant	S	Strength potion(2)	1/128
 Fire giant	R	Curved bone	1/5,012.5
 Fire giant	R	Long bone	1/400
 Fire giant	C	Coins x60	40/128
-Fire giant	C	Fire giant bone	1/4
 Fire giant	C	Fire rune x150	10/128
 Fire giant	C	Chaos rune x5	7/128
 Fire giant	C	Coins x15	7/128
@@ -5347,7 +5300,6 @@ Flight Kilisa	C	Mushroom potato x3	8/127
 Flight Kilisa	C	Smoke rune x10-15	8/127
 Flight Kilisa	C	Steel dart x91-101	8/127
 Flight Kilisa	C	Steel arrow x91-101	7/127
-Flight Kilisa	C	Frozen key piece (Armadyl)	1/20
 Flight Kilisa	C	Coins x1000-1100	124/16,129
 Flight Kilisa	C	Coins x1000-1100	9/1,524
 Flight Kilisa	C	Grimy kwuarm x1 (noted)	8/127
@@ -5368,7 +5320,6 @@ Flockleader Geerin	C	Mushroom potato x3	8/127
 Flockleader Geerin	C	Smoke rune x10-15	8/127
 Flockleader Geerin	C	Steel dart x91-101	8/127
 Flockleader Geerin	C	Steel arrow x91-101	7/127
-Flockleader Geerin	C	Frozen key piece (Armadyl)	1/20
 Flockleader Geerin	C	Coins x1000-1100	124/16,129
 Flockleader Geerin	C	Coins x1000-1100	9/1,524
 Flockleader Geerin	C	Grimy kwuarm x1 (noted)	8/127
@@ -5412,7 +5363,6 @@ Forgotten Soul	C	Grimy dwarf weed	1/124.1
 Forgotten Soul	C	Grimy lantadyme	1/124.1
 Fortress Guard	A	Bones	Always
 Fox	A	Bones	Always
-Fox	C	Copper's crimson collar	Common
 Freidir	A	Bones	Always
 Freidir	R	Blamish oil	1/512
 Freidir	R	Fremennik blade	1/512
@@ -5639,7 +5589,6 @@ Gemstone Crab	C	Uncut emerald	2/32
 Gemstone Crab	C	Uncut ruby	2/32
 Gemstone Crab	C	Uncut diamond	1/32
 General Graardor	A	Big bones	Always
-General Graardor	A	Frozen key piece (Bandos)	Always
 General Graardor	S	Pet General Graardor	1/5,000
 General Graardor	S	Bandos hilt	1/508
 General Graardor	R	Curved bone	1/5,012.5
@@ -5740,9 +5689,7 @@ Ghast	C	Grimy dwarf weed	1/165.5
 Ghast	C	Grimy lantadyme	1/165.5
 Ghost	C	Looting bag	1/7
 Ghost (Grave of Scorpius)	C	Clue scroll (beginner)	Unknown
-Ghost (Melzar's Maze)	A	Key (orange)	Always
 Ghoul	A	Bones	Always
-Ghoul	C	Ghoul bone	1/4
 Ghoul	C	Ghoul champion scroll	1/5,000
 Giant Mole	A	Big bones	Always
 Giant Mole	A	Mole claw	Always
@@ -5826,11 +5773,9 @@ Giant Rock Crab	C	Snape grass seed x3	1/6,976
 Giant Rock Crab	C	Dwarf weed seed	1/9,965.7
 Giant Rock Crab	C	Torstol seed	1/15,502.2
 Giant bat	A	Bat bones	Always
-Giant bat	A	Giant bat wing	Always
 Giant bat	C	Looting bag	1/5
 Giant bat (Brine Rat Cavern)	A	Bat bones	Always
 Giant crypt rat	A	Bones	Always
-Giant crypt rat	A	Giant rat bone	Always
 Giant frog	A	Big bones	Always
 Giant frog	R	Curved bone	1/5,012.5
 Giant frog	R	Long bone	1/400
@@ -5859,7 +5804,6 @@ Giant lobster	C	Empty oyster x3	1/128
 Giant lobster	C	Oyster pearl	1/128
 Giant lobster	C	Spinach roll	1/128
 Giant rat	A	Bones	Always
-Giant rat	A	Giant rat bone	Always
 Giant rat	A	Raw rat meat	Always
 Giant rat	C	Looting bag	1/15
 Giant rat	C	Clue scroll (beginner)	1/128
@@ -5963,7 +5907,6 @@ Gnome woman	A	Bones	Always
 Goat	A	Bones	Always
 Goat	A	Goat horn	Always
 Goblin	A	Bones	Always
-Goblin	A	Goblin skull	Always
 Goblin	S	Brass necklace	1/128
 Goblin	C	Coins x15	28/128
 Goblin	C	Hammer	15/128
@@ -5988,7 +5931,6 @@ Goblin	C	Clue scroll (easy)	1/128
 Goblin	C	Goblin champion scroll	1/5,000
 Goblin (Goblin Village)	C	Red goblin mail	10/128
 Goblin (God Wars Dungeon)	A	Bones	Always
-Goblin (God Wars Dungeon)	A	Goblin skull	Always
 Goblin (God Wars Dungeon)	C	Coins	34/128
 Goblin (God Wars Dungeon)	C	Coins x3	13/128
 Goblin (God Wars Dungeon)	C	Goblin mail	10/128
@@ -6028,7 +5970,6 @@ Goblin (God Wars Dungeon)	C	Grimy dwarf weed	1/2,730.7
 Goblin (God Wars Dungeon)	C	Grimy lantadyme	1/2,730.7
 Goblin (God Wars Dungeon)	C	Goblin champion scroll	1/5,000
 Goblin (Vault of War)	A	Bones	Always
-Goblin (Vault of War)	A	Goblin skull	Always
 Goblin (Vault of War)	C	Coins x8	34/128
 Goblin (Vault of War)	C	Energy potion(2)	13/128
 Goblin (Vault of War)	C	Goblin mail	10/128
@@ -6067,7 +6008,6 @@ Goblin (Vault of War)	C	Grimy dwarf weed	1/2,730.7
 Goblin (Vault of War)	C	Grimy lantadyme	1/2,730.7
 Goblin (Vault of War)	C	Goblin champion scroll	1/5,000
 Goblin guard	A	Bones	Always
-Goblin guard	A	Goblin skull	Always
 Goblin guard	S	Brass necklace	1/128
 Goblin guard	C	Coins x15	28/128
 Goblin guard	C	Hammer	15/128
@@ -6091,10 +6031,8 @@ Goblin guard	C	Clue scroll (beginner)	1/64
 Goblin guard	C	Clue scroll (easy)	1/128
 Goblin guard	C	Goblin champion scroll	1/5,000
 Gorad	A	Big bones	Always
-Gorad	A	Ogre tooth	Always
 Gorad	R	Curved bone	1/5,012.5
 Gorad	R	Long bone	1/400
-Gorad	C	Ogre ribs	1/4
 Gorad	C	Mushroom spore	1/243.5
 Gorad	C	Ensouled ogre head	1/30
 Gorad	C	Limpwurt seed	1/51.5
@@ -6320,7 +6258,6 @@ Grimy Lizard	C	Krandorian seed x2	1/2,268
 Grimy Lizard	C	Torstol seed	1/3,100.4
 Grimy Lizard	C	Wildblood seed	1/4,458
 Grizzly bear	A	Bear fur	Always
-Grizzly bear	A	Bear ribs	Always
 Grizzly bear	A	Bones	Always
 Grizzly bear	A	Raw bear meat	Always
 Grizzly bear	C	Looting bag	1/7
@@ -6329,7 +6266,6 @@ Grizzly bear	C	Clue scroll (beginner)	1/90
 Grizzly bear	C	Slayer's enchantment	1/299
 Grizzly bear	C	Larran's key	1/1,144
 Grizzly bear cub	A	Bear fur	Always
-Grizzly bear cub	A	Bear ribs	Always
 Grizzly bear cub	A	Bones	Always
 Grizzly bear cub	A	Raw bear meat	Always
 Grizzly bear cub	C	Ensouled bear head	1/25
@@ -6347,7 +6283,6 @@ Growler	C	Steel dart x95-100	8/127
 Growler	C	Summer pie	8/127
 Growler	C	Unicorn horn x6 (noted)	8/127
 Growler	C	Snape grass x5 (noted)	7/127
-Growler	C	Frozen key piece (Saradomin)	1/20
 Growler	C	Coins x1400-1500	124/16,129
 Growler	C	Coins x1300-1400	9/1,524
 Growler	C	Grimy ranarr weed x1 (noted)	8/127
@@ -6513,7 +6448,6 @@ Guard (Burthorpe)	C	Mithril ore	1/128
 Guard (Burthorpe)	C	Nature rune x4	1/128
 Guard (Burthorpe)	C	Clue scroll (medium)	1/128
 Guard (Cave goblin)	A	Bones	Always
-Guard (Cave goblin)	C	Cave goblin skull	1/4
 Guard (Cave goblin)	C	Bone club	20/128
 Guard (Cave goblin)	C	Bone spear	20/128
 Guard (Cave goblin)	C	Coins x12	20/128
@@ -7176,7 +7110,6 @@ Hobgoblin	C	Grimy dwarf weed	1/780.2
 Hobgoblin	C	Grimy lantadyme	1/780.2
 Hobgoblin	C	Snape grass seed x2	1/896
 Hobgoblin	C	Hobgoblin champion scroll	1/5,000
-Holthion	A	Amulet of Holthion	Always
 Holthion	A	Vile ashes	Always
 Hoop Snake	A	Bones	Always
 Hoop Snake	R	Unidentified rare fossil	3/3,500
@@ -7287,7 +7220,6 @@ Ice giant	R	Tooth half of key (moon key)	1/1,026
 Ice giant	R	Mushroom spore	1/578.2
 Ice giant	R	Long bone	1/400
 Ice giant	C	Coins x117	32/128
-Ice giant	C	Ice giant ribs	1/4
 Ice giant	C	Coins x53	12/128
 Ice giant	C	Coins x196	10/128
 Ice giant	C	Coins x5	8/128
@@ -7661,7 +7593,6 @@ Ice warrior	C	Lantadyme seed	1/2,484.1
 Ice warrior	C	Dwarf weed seed	1/3,726.2
 Ice warrior	C	Torstol seed	1/7,452.4
 Ice wolf	A	Wolf bones	Always
-Ice wolf	C	Wolf bone	1/4
 Icefiend	R	Tooth half of key (moon key)	1/1,373
 Icefiend	C	Frozen tear x5	1/150
 Icelord	A	Big bones	Always
@@ -7935,9 +7866,7 @@ Iron dragon	C	Rune battleaxe	1/128
 Iron dragon	C	Rune med helm	1/128
 Iron dragon	C	Brimstone key	1/83
 Iron dragon	C	Clue scroll (hard)	1/128
-Irvig Senay	A	Hunk of crystal	Always
 Jackal	A	Bones	Always
-Jackal	C	Jackal bone	1/4
 Jaguar	A	Bones	Always
 Jaguar	A	Jaguar fur	Always
 Jaguar	C	Clue scroll (medium)	Rare
@@ -8035,7 +7964,6 @@ Jennella	C	Grimy dwarf weed	1/2,184.5
 Jennella	C	Grimy lantadyme	1/2,184.5
 Jogre	A	Jogre bones	Always
 Jogre	R	Mushroom spore	1/310.8
-Jogre	C	Jogre bone	1/4
 Jogre	C	Bronze spear	30/129
 Jogre	C	Trading sticks x22	27/129
 Jogre	C	Nature rune x2	10/129
@@ -8089,7 +8017,6 @@ Jogre	C	Dwarf weed seed	1/4,506.4
 Jogre	C	Jogre champion scroll	1/5,000
 Jogre	C	Torstol seed	1/9,012.8
 Jonny the Beard	A	Bones	Always
-Jonny the Beard	A	Intel report	Always
 Joseph	A	Wolf bones	Always
 Joseph	R	Blamish oil	1/512
 Joseph	R	Eye of newt	2/512
@@ -8134,7 +8061,6 @@ Joseph	C	Grimy cadantine	1/8,192
 Joseph	C	Grimy dwarf weed	1/10,922.7
 Joseph	C	Grimy lantadyme	1/10,922.7
 Jungle Wolf	A	Wolf bones	Always
-Jungle Wolf	C	Wolf bone	1/4
 Jungle horror	A	Bones	Always
 Jungle horror	C	Iron ore	27/129
 Jungle horror	C	Iron warhammer	18/129
@@ -8188,7 +8114,6 @@ Juvenile custodian stalker	C	Broken antler	11/160
 Juvenile custodian stalker	C	Death rune x10-26	10/160
 Juvenile custodian stalker	C	Swordfish x2-3	8/160
 Juvenile custodian stalker	C	Raw beef	4/160
-K'ril Tsutsaroth	A	Frozen key piece (Zamorak)	Always
 K'ril Tsutsaroth	A	Infernal ashes	Always
 K'ril Tsutsaroth	S	Pet K'ril Tsutsaroth	1/5,000
 K'ril Tsutsaroth	S	Staff of the Dead	1/508
@@ -8364,10 +8289,8 @@ Khazard Guard	A	Bones	Always
 Khazard Ogre	R	Curved bone	1/5,012.5
 Khazard Ogre	R	Long bone	1/400
 Khazard commander	A	Bones	Always
-Khazard commander	A	Orb of Protection	Always
 Khazard trooper	A	Bones	Always
 Khazard warlord	A	Bones	Always
-Khazard warlord	A	Orbs of Protection	Always
 Killerwatt	A	Ashes	Always
 Killerwatt	S	Soda ash x4	1/139
 Killerwatt	R	Mystic fire staff	1/512
@@ -8519,7 +8442,6 @@ Knight of Varlamore	C	Snape grass seed x2	1/2,520
 Kraka	A	Big bones	Always
 Kraka	R	Curved bone	1/5,012.5
 Kraka	R	Long bone	1/400
-Kraka	C	Troll bone	1/4
 Kraka	C	Coins x40	29/128
 Kraka	C	Coins x135	25/128
 Kraka	C	Coins x190	10/128
@@ -8595,7 +8517,6 @@ Kraken	C	Torstol seed x2	1/128
 Kraken	C	Clue scroll (elite)	1/500
 Kree'arra	A	Big bones	Always
 Kree'arra	A	Feather x1-16	Always
-Kree'arra	A	Frozen key piece (Armadyl)	Always
 Kree'arra	S	Pet Kree'arra	1/5,000
 Kree'arra	S	Armadyl hilt	1/508
 Kree'arra	R	Curved bone	1/5,012.5
@@ -8922,7 +8843,6 @@ Lesser demon	C	Grimy cadantine	1/4,096
 Lesser demon	C	Lesser demon champion scroll	1/5,000
 Lesser demon	C	Grimy dwarf weed	1/5,461.3
 Lesser demon	C	Grimy lantadyme	1/5,461.3
-Lesser demon (Melzar's Maze)	A	Key (green)	Always
 Lesser demon (Melzar's Maze)	A	Vile ashes	Always
 Lev	A	Wolf bones	Always
 Lev	R	Blamish oil	1/512
@@ -9014,7 +8934,6 @@ Lizard	A	Big bones	Always
 Lizard	R	Curved bone	1/5,012.5
 Lizard	R	Mystic gloves (light)	1/512
 Lizard	R	Long bone	1/400
-Lizard	C	Desert lizard bone	1/4
 Lizard	C	Fire rune x5	30/128
 Lizard	C	Iron ore	22/128
 Lizard	C	Fire rune x42	14/128
@@ -9664,10 +9583,8 @@ Mature custodian stalker	C	Raw beef	4/107
 Mature custodian stalker	C	Huasca seed	1/107
 Me	A	Bones	Always
 Melzar the Mad	A	Bones	Always
-Melzar the Mad	A	Key (magenta)	Always
 Menaphite Thug	A	Bones	Always
 Mercenary Captain	A	Bones	Always
-Mercenary Captain	A	Metal key	Always
 Milla	A	Wolf bones	Always
 Milla	R	Blamish oil	1/512
 Milla	R	Eye of newt	2/512
@@ -9781,7 +9698,6 @@ Mogre	S	Fishbowl	1/128
 Mogre	R	Curved bone	1/5,012.5
 Mogre	R	Long bone	1/400
 Mogre	R	Mushroom spore	1/355.8
-Mogre	C	Mogre bone	1/4
 Mogre	C	Fishing bait x5	30/128
 Mogre	C	Raw swordfish	20/128
 Mogre	C	Fishing bait x15	10/128
@@ -9901,7 +9817,6 @@ Monk of Zamorak (Paterdomus)	C	Zamorak monk bottom	1/20
 Monk of Zamorak (Paterdomus)	C	Zamorak monk top	1/20
 Monkey (monster)	A	Monkey bones	Always
 Monkey (monster)	A	Monkey corpse	Always
-Monkey (monster)	A	Monkey paw	Always
 Monkey (monster)	C	Ensouled monkey head	1/35
 Monkey Archer	A	Small ninja monkey bones	Always
 Monkey Archer	C	Ensouled monkey head	1/35
@@ -9909,7 +9824,6 @@ Monkey Guard	A	Bearded gorilla bones	Always
 Monkey Guard	A	Gorilla bones	Always
 Monkey Guard	C	Ensouled monkey head	1/35
 Monkey Zombie	A	Large zombie monkey bones	Always
-Monkey Zombie	A	Monkey paw	Always
 Monkey Zombie	A	Small zombie monkey bones	Always
 Monkey Zombie	C	Zombie champion scroll	1/5,000
 Moonlight Cockatrice	A	Bones	Always
@@ -9964,7 +9878,6 @@ Moss Giant (Iorwerth Dungeon)	A	Big bones	Always
 Moss Giant (Iorwerth Dungeon)	S	Mossy key	1/120
 Moss Giant (Iorwerth Dungeon)	R	Curved bone	1/5,012.5
 Moss Giant (Iorwerth Dungeon)	R	Long bone	1/400
-Moss Giant (Iorwerth Dungeon)	C	Moss giant bone	1/4
 Moss Giant (Iorwerth Dungeon)	C	Coins x60	19/128
 Moss Giant (Iorwerth Dungeon)	C	Coins x100-1000	10/128
 Moss Giant (Iorwerth Dungeon)	C	Coins x20	8/128
@@ -10029,7 +9942,6 @@ Moss Giant (Iorwerth Dungeon)	C	Dwarf weed seed	1/1,916.3
 Moss Giant (Iorwerth Dungeon)	C	Torstol seed	1/3,832.7
 Moss Giant (Iorwerth Dungeon)	C	Giant champion scroll	1/5,000
 Moss Guardian	A	Big bones	Always
-Moss Guardian	A	Consecration seed	Always
 Moss Guardian	R	Curved bone	1/5,012.5
 Moss Guardian	R	Long bone	1/400
 Moss giant	A	Big bones	Always
@@ -10037,7 +9949,6 @@ Moss giant	S	Mossy key	1/150
 Moss giant	R	Curved bone	1/5,012.5
 Moss giant	R	Long bone	1/400
 Moss giant	C	Coins x5	35/128
-Moss giant	C	Moss giant bone	1/4
 Moss giant	C	Coins x37	19/128
 Moss giant	C	Coins x2	11/128
 Moss giant	C	Coins x119	10/128
@@ -10107,7 +10018,6 @@ Moss giant	C	Giant champion scroll	1/5,000
 Mountain troll	A	Big bones	Always
 Mountain troll	R	Curved bone	1/5,012.5
 Mountain troll	R	Long bone	1/400
-Mountain troll	C	Troll bone	1/4
 Mountain troll	C	Coins x35	29/128
 Mountain troll	C	Coins x100	10/128
 Mountain troll	C	Earth rune x60	8/128
@@ -10165,14 +10075,11 @@ Mountain troll	C	Lantadyme seed	1/2,353.4
 Mountain troll	C	Dwarf weed seed	1/3,530.1
 Mountain troll	C	Torstol seed	1/7,060.2
 Mounted terrorbird gnome	A	Bones	Always
-Mourner	A	Bloody mourner top	Always
 Mourner	A	Bones	Always
 Mourner	A	Gas mask	Always
 Mourner	A	Mourner boots	Always
 Mourner	A	Mourner cloak	Always
 Mourner	A	Mourner gloves	Always
-Mourner	A	Mourner letter	Always
-Mourner	A	Ripped mourner trousers	Always
 Mouse	A	Bones	Always
 Mouse	C	Coins x12-131	3/4
 Mouse	C	Cheese	1/4
@@ -10660,7 +10567,6 @@ Ochre Blamish Snail	A	Thin snail	Always
 Ogre	A	Big bones	Always
 Ogre	R	Curved bone	1/5,012.5
 Ogre	R	Long bone	1/400
-Ogre	C	Ogre ribs	1/4
 Ogre	C	Ecumenical key	1/60
 Ogre	C	Mushroom spore	1/243.5
 Ogre	C	Looting bag	1/3
@@ -10692,7 +10598,6 @@ Ogre	C	Torstol seed	1/7,060.2
 Ogre chieftain	A	Big bones	Always
 Ogre chieftain	R	Curved bone	1/5,012.5
 Ogre chieftain	R	Long bone	1/400
-Ogre chieftain	C	Ogre ribs	1/4
 Ogre chieftain	C	Mushroom spore	1/243.5
 Ogre chieftain	C	Ensouled ogre head	1/30
 Ogre chieftain	C	Limpwurt seed	1/51.5
@@ -10724,7 +10629,6 @@ Ogress Shaman	S	Shaman mask	1/1,200
 Ogress Shaman	R	Curved bone	1/5,012.5
 Ogress Shaman	R	Mushroom spore	1/838.4
 Ogress Shaman	R	Long bone	1/400
-Ogress Shaman	C	Ogre ribs	1/4
 Ogress Shaman	C	Coins x500-1000	9/116
 Ogress Shaman	C	Chaos rune x15-30	7/116
 Ogress Shaman	C	Law rune x8-15	7/116
@@ -10780,7 +10684,6 @@ Ogress Warrior	S	Shaman mask	1/1,200
 Ogress Warrior	R	Curved bone	1/5,012.5
 Ogress Warrior	R	Mushroom spore	1/838.4
 Ogress Warrior	R	Long bone	1/400
-Ogress Warrior	C	Ogre ribs	1/4
 Ogress Warrior	C	Coins x500-1000	9/116
 Ogress Warrior	C	Chaos rune x15-30	7/116
 Ogress Warrior	C	Law rune x8-15	7/116
@@ -10915,7 +10818,6 @@ Osprey	C	Flax seed	20/500
 Osprey	C	Hemp seed	12/500
 Osprey	C	Cotton seed	8/500
 Osprey	C	Clue scroll (medium)	1/200
-Othainian	A	Amulet of Othanian	Always
 Othainian	A	Vile ashes	Always
 Otherworldly being	S	Mackerel	1/128
 Otherworldly being	C	Coins x15	59/128
@@ -10939,7 +10841,6 @@ Otherworldly being	C	Grimy cadantine	1/409.6
 Otherworldly being	C	Grimy dwarf weed	1/546.1
 Otherworldly being	C	Grimy lantadyme	1/546.1
 Outlaw	A	Bones	Always
-Outlaw	A	Rat's paper	Always
 Outlaw	C	Rope	46/128
 Outlaw	C	Coins x10	32/128
 Outlaw	C	Fishing bait	15/128
@@ -10995,7 +10896,6 @@ Palmer	A	Bones	Always
 Pee Hat	A	Big bones	Always
 Pee Hat	R	Curved bone	1/5,012.5
 Pee Hat	R	Long bone	1/400
-Pee Hat	C	Troll bone	1/4
 Pee Hat	C	Coins x40	29/128
 Pee Hat	C	Coins x135	25/128
 Pee Hat	C	Coins x190	10/128
@@ -11344,17 +11244,11 @@ Pyrelord	C	Steel boots	1/128
 Pyrelord	C	Clue scroll (medium)	1/104
 Rabbit	A	Bones	Always
 Rabbit	A	Raw rabbit	Always
-Rabbit	C	Rabbit bone	1/4
 Rabbit (Prifddinas)	A	Crystal grail	Always
-Rabbit (Prifddinas)	C	Rabbit bone	1/4
 Radat	A	Bones	Always
 Ragnvald	A	Bones	Always
 Ram	A	Bones	Always
-Ram	A	Ram skull	Always
-Ranalph Devere	A	Lump of crystal	Always
 Rannveig	A	Bones	Always
-Rat	A	Rat's tail	Always
-Rat	C	Rat bone	1/4
 Rat	C	Looting bag	1/15
 Red dragon	A	Dragon bones	Always
 Red dragon	A	Red dragonhide	Always
@@ -12025,7 +11919,6 @@ Riyl Shade	A	Riyl remains	Always
 Rock (Troll)	A	Big bones	Always
 Rock (Troll)	R	Curved bone	1/5,012.5
 Rock (Troll)	R	Long bone	1/400
-Rock (Troll)	C	Troll bone	1/4
 Rock (Troll)	C	Coins x40	29/128
 Rock (Troll)	C	Coins x135	25/128
 Rock (Troll)	C	Coins x190	10/128
@@ -12275,7 +12168,6 @@ Salarin the twisted	C	Grimy cadantine	1/105
 Salarin the twisted	C	Grimy dwarf weed	1/140
 Salarin the twisted	C	Grimy lantadyme	1/140
 Salarin the twisted	C	Clue scroll (elite)	1/500
-San Tojalon	A	Chunk of crystal	Always
 Sand Crab	C	Coins x4	29/128
 Sand Crab	C	Oyster x2	12/128
 Sand Crab	C	Oyster	9/128
@@ -12458,7 +12350,6 @@ Scorpia's offspring (monster)	C	Ensouled scorpion head	1/25
 Scorpia's offspring (monster)	C	Clue scroll (beginner)	1/100
 Scorpia's offspring (monster)	C	Slayer's enchantment	1/319
 Scorpia's offspring (monster)	C	Larran's key	1/1,367
-Scorpion	A	Book page 1	Always
 Scorpion	C	Looting bag	1/10
 Scorpion	C	Ensouled scorpion head	1/25
 Scorpion	C	Clue scroll (beginner)	1/100
@@ -12572,7 +12463,6 @@ Sea Snake Young	C	Lantadyme seed	1/3,193.9
 Sea Snake Young	C	Dwarf weed seed	1/4,790.9
 Sea Snake Young	C	Torstol seed	1/9,581.7
 Seagull	A	Bones	Always
-Seagull	C	Seagull wing	1/4
 Seagull (Icyene Graveyard)	A	Bones	Always
 Seagull (Icyene Graveyard)	A	Feather	Always
 Sergeant (Shayzien)	A	Bones	Always
@@ -12636,7 +12526,6 @@ Sergeant Grimspike	C	Nature rune x15-20	8/127
 Sergeant Grimspike	C	Shark x2	8/127
 Sergeant Grimspike	C	Steel dart x95-100	8/127
 Sergeant Grimspike	C	Steel arrow x95-100	7/127
-Sergeant Grimspike	C	Frozen key piece (Bandos)	1/20
 Sergeant Grimspike	C	Combat potion(3)	2/127
 Sergeant Grimspike	C	Super strength(3)	2/127
 Sergeant Grimspike	C	Coins x1400-1500	125/16,256
@@ -12659,7 +12548,6 @@ Sergeant Steelwill	C	Nature rune x15-20	8/127
 Sergeant Steelwill	C	Shark x2	8/127
 Sergeant Steelwill	C	Steel dart x95-100	8/127
 Sergeant Steelwill	C	Steel arrow x95-100	7/127
-Sergeant Steelwill	C	Frozen key piece (Bandos)	1/20
 Sergeant Steelwill	C	Combat potion(3)	2/127
 Sergeant Steelwill	C	Super strength(3)	2/127
 Sergeant Steelwill	C	Coins x1400-1500	125/16,256
@@ -12682,7 +12570,6 @@ Sergeant Strongstack	C	Nature rune x15-20	8/127
 Sergeant Strongstack	C	Shark x2	8/127
 Sergeant Strongstack	C	Steel dart x95-100	8/127
 Sergeant Strongstack	C	Steel arrow x95-100	7/127
-Sergeant Strongstack	C	Frozen key piece (Bandos)	1/20
 Sergeant Strongstack	C	Combat potion(3)	2/127
 Sergeant Strongstack	C	Super strength(3)	2/127
 Sergeant Strongstack	C	Coins x1400-1500	125/16,256
@@ -12764,7 +12651,6 @@ Shellbane gryphon	C	Grimy irit leaf	1/341.3
 Shellbane gryphon	C	Grimy avantoe	1/455.1
 Shipyard worker	A	Bones	Always
 Sir Carl	A	Bones	Always
-Sir Carl	A	Paladin's badge (Sir Carl)	Always
 Sir Carl	C	Coins x48	40/128
 Sir Carl	C	Coins x15	19/128
 Sir Carl	C	Coins x2	18/128
@@ -12791,7 +12677,6 @@ Sir Carl	C	Grimy cadantine	1/512
 Sir Carl	C	Grimy dwarf weed	1/682.7
 Sir Carl	C	Grimy lantadyme	1/682.7
 Sir Harry	A	Bones	Always
-Sir Harry	A	Paladin's badge (Sir Harry)	Always
 Sir Harry	C	Coins x48	40/128
 Sir Harry	C	Coins x15	19/128
 Sir Harry	C	Coins x2	18/128
@@ -12818,7 +12703,6 @@ Sir Harry	C	Grimy cadantine	1/512
 Sir Harry	C	Grimy dwarf weed	1/682.7
 Sir Harry	C	Grimy lantadyme	1/682.7
 Sir Jerro	A	Bones	Always
-Sir Jerro	A	Paladin's badge (Sir Jerro)	Always
 Sir Jerro	C	Coins x48	40/128
 Sir Jerro	C	Coins x15	19/128
 Sir Jerro	C	Coins x2	18/128
@@ -13025,7 +12909,6 @@ Skeleton (Lucien's camp)	C	Lantadyme seed	1/660,000
 Skeleton (Lucien's camp)	C	Dwarf weed seed	1/1,100,000
 Skeleton (Lucien's camp)	C	Torstol seed	1/1,650,000
 Skeleton (Melzar's Maze)	A	Bones	Always
-Skeleton (Melzar's Maze)	A	Key (yellow)	Always
 Skeleton (Melzar's Maze)	C	Coins x2	Common
 Skeleton (Melzar's Maze)	C	Coins x3	Common
 Skeleton (Melzar's Maze)	C	Coins x4	Common
@@ -13280,7 +13163,6 @@ Skeleton brute	C	Grimy dwarf weed	1/1,092.3
 Skeleton brute	C	Grimy lantadyme	1/1,092.3
 Skeleton brute	C	Skeleton champion scroll	1/5,000
 Skeleton fremennik	A	Bones	Always
-Skeleton fremennik	A	Key (Olaf's Quest)	Always
 Skeleton fremennik	C	Coins x80	25/128
 Skeleton fremennik	C	Coins x20	23/128
 Skeleton fremennik	C	Coins x50	8/128
@@ -13423,7 +13305,6 @@ Skeleton warlord	C	Grimy lantadyme	1/1,092.3
 Skeleton warlord	C	Skeleton champion scroll	1/5,000
 Skogre	A	Ogre coffin key	Always
 Skogre	A	Zogre bones	Always
-Skogre	C	Zogre bone	1/4
 Skogre	C	Skeleton champion scroll	1/5,000
 Skogre	C	Zombie champion scroll	1/5,000
 Skotizo	A	Infernal ashes	Always
@@ -13543,12 +13424,9 @@ Smoke devil	C	Grimy dwarf weed	1/303.4
 Smoke devil	C	Grimy lantadyme	1/303.4
 Smoke devil	C	Clue scroll (elite)	1/750
 Snake	A	Bones	Always
-Snake	C	Snake spine	1/4
 Snake (Ape Atoll)	A	Bones	Always
-Snake (Ape Atoll)	C	Snake spine	1/4
 Snake (Mos Le'Harmless)	A	Snake hide	Always
 Snake (desert)	A	Bones	Always
-Snake (desert)	C	Snake spine	1/4
 Sofiya	A	Wolf bones	Always
 Sofiya	R	Blamish oil	1/512
 Sofiya	R	Eye of newt	2/512
@@ -13694,13 +13572,8 @@ Soldier (tier 5)	A	Shayzien boots (5)	Always
 Soldier (tier 5)	A	Shayzien gloves (5)	Always
 Soldier (tier 5)	A	Shayzien greaves (5)	Always
 Soldier (tier 5)	A	Shayzien helm (5)	Always
-Sorebones	A	Bell jar x3	Always
 Sorebones	A	Bones	Always
-Sorebones	A	Brain tongs	Always
-Sorebones	A	Cranial clamp	Always
-Sorebones	A	Skull staple x30	Always
 Sorebones	S	Braindeath 'rum'	1/128
-Sorebones	C	Zombie bone	1/4
 Sorebones	C	Fishing bait x10	22/128
 Sorebones	C	Coins x38	21/128
 Sorebones	C	Coins x30	10/128
@@ -14076,7 +13949,6 @@ Starlight	C	Steel dart x95-100	8/127
 Starlight	C	Summer pie	8/127
 Starlight	C	Unicorn horn x6 (noted)	8/127
 Starlight	C	Snape grass x5 (noted)	7/127
-Starlight	C	Frozen key piece (Saradomin)	1/20
 Starlight	C	Coins x1400-1500	124/16,129
 Starlight	C	Coins x1300-1400	9/1,524
 Starlight	C	Grimy ranarr weed x1 (noted)	8/127
@@ -14111,7 +13983,6 @@ Steel dragon	C	Clue scroll (elite)	1/500
 Stick	A	Big bones	Always
 Stick	R	Curved bone	1/5,012.5
 Stick	R	Long bone	1/400
-Stick	C	Troll bone	1/4
 Stick	C	Coins x40	29/128
 Stick	C	Coins x135	25/128
 Stick	C	Coins x190	10/128
@@ -14265,7 +14136,6 @@ Suqah	A	Suqah hide	Always
 Suqah	R	Curved bone	1/5,012.5
 Suqah	R	Long bone	1/400
 Suqah	C	Suqah tooth	69/129
-Suqah	C	A special tiara	1/2
 Suqah	C	Grimy guam leaf	30/129
 Suqah	C	Grimy marrentill	25/129
 Suqah	C	Clue scroll (hard)	1/129
@@ -14519,7 +14389,6 @@ Terror dog	C	Grimy cadantine	1/273.1
 Terror dog	C	Grimy dwarf weed	1/364.1
 Terror dog	C	Grimy lantadyme	1/364.1
 Terrorbird	A	Bones	Always
-Terrorbird	C	Terrorbird wing	1/4
 The Hueycoatl	A	Big bones	Always
 The Hueycoatl	S	Huberte	1/400
 The Hueycoatl	S	Dragon hunter wand	1/105
@@ -14553,7 +14422,6 @@ The Hueycoatl	C	Ranarr seed x1-20	2/68
 The Hueycoatl	C	Toadflax seed x2-40	2/68
 The Hueycoatl	C	Torstol seed x1-20	2/68
 The Hueycoatl	C	Clue scroll (hard)	1/50
-The Kendal	A	Bearhead	Always
 The Kendal	A	Bones	Always
 The Leviathan	A	Ancient blood ornament kit	Always
 The Leviathan	S	Lil'viathan	1/2,500
@@ -14796,7 +14664,6 @@ Thorhild	A	Bones	Always
 Thrower Troll	A	Big bones	Always
 Thrower Troll	R	Curved bone	1/5,012.5
 Thrower Troll	R	Long bone	1/400
-Thrower Troll	C	Troll bone	1/4
 Thrower Troll	C	Coins x35	29/128
 Thrower Troll	C	Coins x100	10/128
 Thrower Troll	C	Earth rune x60	8/128
@@ -15175,10 +15042,8 @@ Tribeswoman	C	Grimy cadantine	1/401.5
 Tribeswoman	C	Grimy dwarf weed	1/535.3
 Tribeswoman	C	Grimy lantadyme	1/535.3
 Troll general	A	Big bones	Always
-Troll general	A	Prison key (Troll Stronghold)	Always
 Troll general	R	Curved bone	1/5,012.5
 Troll general	R	Long bone	1/400
-Troll general	C	Troll bone	1/4
 Troll general	C	Coins x40	29/128
 Troll general	C	Coins x135	25/128
 Troll general	C	Coins x190	10/128
@@ -15283,7 +15148,6 @@ Tstanon Karlak	C	Steel dart x95-100	8/127
 Tstanon Karlak	C	Tuna potato x2	8/127
 Tstanon Karlak	C	Wine of Zamorak x5-10 (noted)	8/127
 Tstanon Karlak	C	Steel arrow x95-100	7/127
-Tstanon Karlak	C	Frozen key piece (Zamorak)	1/20
 Tstanon Karlak	C	Super attack(3)	2/127
 Tstanon Karlak	C	Super strength(3)	2/127
 Tstanon Karlak	C	Coins x1300-1400	124/16,129
@@ -15333,10 +15197,8 @@ Turoth	C	Snape grass seed x3	1/390.6
 Turoth	C	Dwarf weed seed	1/558
 Turoth	C	Torstol seed	1/868
 Twig	A	Big bones	Always
-Twig	A	Cell key 1	Always
 Twig	R	Curved bone	1/5,012.5
 Twig	R	Long bone	1/400
-Twig	C	Troll bone	1/4
 Twig	C	Coins x35	29/128
 Twig	C	Coins x100	10/128
 Twig	C	Earth rune x60	8/128
@@ -15592,12 +15454,10 @@ Undead chicken	C	Feather x15	32/128
 Undead cow	A	Bones	Always
 Undead cow	A	Cowhide	Always
 Undead cow	A	Raw beef (undead)	Always
-Undead cow	C	Undead cow ribs	1/4
 Undead one	A	Bones	Always
 Undead one	C	Skeleton champion scroll	1/5,000
 Undead one	C	Zombie champion scroll	1/5,000
 Unicorn	A	Bones	Always
-Unicorn	A	Unicorn bone	Always
 Unicorn	A	Unicorn horn	Always
 Unicorn	C	Ensouled unicorn head	1/35
 Unicorn Foal	A	Bones	Always
@@ -15661,7 +15521,6 @@ Vampyre kraken	C	Dwarf weed seed	1/1,167.9
 Vampyre kraken	C	Torstol seed	1/1,816.7
 Vampyre kraken	C	Rosewood seed	1/2,400
 Vardorvis	A	Ancient blood ornament kit	Always
-Vardorvis	A	Temple key (Desert Treasure II)	Always
 Vardorvis	S	Butch	1/3,000
 Vardorvis	S	Executioner's axe head	1/1,088
 Vardorvis	S	Ultor vestige	1/1,088
@@ -16000,7 +15859,6 @@ Vorkath	C	Dragonfruit tree seed	1/2,083.3
 Vorkath	C	Celastrus seed	1/3,125
 Vorkath	C	Redwood tree seed	1/3,125
 Vulture	A	Bones	Always
-Vulture	C	Vulture wing	1/4
 Vyrewatch	A	Vampyre dust	Always
 Vyrewatch	R	Mushroom spore	1/4,032
 Vyrewatch	R	Jade bolt tips x4-10	3/5,376
@@ -16251,7 +16109,6 @@ Warped Jelly	C	Dark totem middle	1/360
 Warped Jelly	C	Dark totem top	1/360
 Warped Terrorbird	A	Bones	Always
 Warped Terrorbird	R	Warped sceptre (uncharged)	1/320
-Warped Terrorbird	C	Terrorbird wing	1/4
 Warped Terrorbird	C	Coins x600-800	8/64
 Warped Terrorbird	C	Air rune x80-120	6/64
 Warped Terrorbird	C	Earth rune x80-100	6/64
@@ -16423,7 +16280,6 @@ Waterfiend	C	Dwarf weed seed	1/2,491.4
 Waterfiend	C	Torstol seed	1/3,875.6
 Weaponsmaster	A	Bones	Always
 Werewolf	A	Wolf bones	Always
-Werewolf	C	Werewolf bone	1/4
 Werewolf	C	Fur	100/512
 Werewolf	C	Grey wolf fur	100/512
 Werewolf	C	Coins x10	80/512
@@ -16507,7 +16363,6 @@ White jaguar	A	Bones	Always
 White jaguar	A	Jaguar fur	Always
 White jaguar	C	Clue scroll (medium)	Rare
 White wolf	A	Wolf bones	Always
-White wolf	C	Wolf bone	1/4
 White wolf	C	Looting bag	1/3
 Wild dog	A	Bones	Always
 Wild dog	C	Ensouled dog head	1/25
@@ -16527,7 +16382,6 @@ Wingman Skree	C	Mushroom potato x3	8/127
 Wingman Skree	C	Smoke rune x10-15	8/127
 Wingman Skree	C	Steel dart x91-101	8/127
 Wingman Skree	C	Steel arrow x91-101	7/127
-Wingman Skree	C	Frozen key piece (Armadyl)	1/20
 Wingman Skree	C	Coins x1000-1100	124/16,129
 Wingman Skree	C	Coins x1000-1100	9/1,524
 Wingman Skree	C	Grimy kwuarm x1 (noted)	8/127
@@ -16561,7 +16415,6 @@ Wizard	C	Coins x30	1/128
 Wizard	C	Law rune x2	1/128
 Wizard	C	Key (medium)	Clue step
 Wolf	A	Wolf bones	Always
-Wolf	C	Wolf bone	1/4
 Wolf	C	Looting bag	1/6
 Wolf	C	Clue scroll (beginner)	Rare
 Woman	A	Bones	Always
@@ -16597,7 +16450,6 @@ Woman	C	Grimy dwarf weed	1/237.4
 Woman	C	Grimy lantadyme	1/237.4
 Woman (East Ardougne)	A	Bones	Always
 Woman (West Ardougne)	A	Bones	Always
-Wormbrain	A	Map part (Lozar)	Always
 Wyrm	A	Wyrm bones	Always
 Wyrm	S	Dragon harpoon	1/10,000
 Wyrm	S	Dragon sword	1/10,000
@@ -16788,7 +16640,6 @@ Zakl'n Gritch	C	Steel dart x95-100	8/127
 Zakl'n Gritch	C	Tuna potato x2	8/127
 Zakl'n Gritch	C	Wine of Zamorak x5-10 (noted)	8/127
 Zakl'n Gritch	C	Steel arrow x95-100	7/127
-Zakl'n Gritch	C	Frozen key piece (Zamorak)	1/20
 Zakl'n Gritch	C	Super attack(3)	2/127
 Zakl'n Gritch	C	Super strength(3)	2/127
 Zakl'n Gritch	C	Coins x1300-1400	124/16,129
@@ -16861,7 +16712,6 @@ Zamorak warrior	C	Adamant longsword	1/50
 Zamorak warrior	C	Rune scimitar	1/50
 Zogre	A	Ogre coffin key	Always
 Zogre	A	Zogre bones	Always
-Zogre	C	Zogre bone	1/4
 Zogre	C	Zombie champion scroll	1/5,000
 Zoja	A	Wolf bones	Always
 Zoja	R	Blamish oil	1/512
@@ -16909,7 +16759,6 @@ Zoja	C	Grimy lantadyme	1/10,922.7
 Zombie	A	Bones	Always
 Zombie	C	Fishing bait x5	37/128
 Zombie	C	Coins x10	36/128
-Zombie	C	Zombie bone	1/4
 Zombie	C	Iron arrow x5	7/128
 Zombie	C	Body rune x6	5/128
 Zombie	C	Mind rune x5	5/128
@@ -16940,7 +16789,6 @@ Zombie	C	Zombie champion scroll	1/5,000
 Zombie (Entrana Dungeon)	A	Bones	Always
 Zombie (Entrana Dungeon)	C	Bronze axe	50/128
 Zombie (Entrana Dungeon)	C	Fishing bait x5	46/128
-Zombie (Entrana Dungeon)	C	Zombie bone	1/4
 Zombie (Entrana Dungeon)	C	Air rune x13	4/128
 Zombie (Entrana Dungeon)	C	Bronze arrow x8	4/128
 Zombie (Entrana Dungeon)	C	Bronze med helm	4/128
@@ -16962,7 +16810,6 @@ Zombie (Entrana Dungeon)	C	Grimy dwarf weed	1/1,365.3
 Zombie (Entrana Dungeon)	C	Grimy lantadyme	1/1,365.3
 Zombie (Entrana Dungeon)	C	Zombie champion scroll	1/5,000
 Zombie (Kourend)	A	Bones	Always
-Zombie (Kourend)	C	Zombie bone	1/4
 Zombie (Kourend)	C	Fishing bait x7	26/128
 Zombie (Kourend)	C	Coins x18	21/128
 Zombie (Kourend)	C	Coins x10	10/128
@@ -16994,8 +16841,6 @@ Zombie (Kourend)	C	Grimy dwarf weed	1/182
 Zombie (Kourend)	C	Grimy lantadyme	1/182
 Zombie (Kourend)	C	Zombie champion scroll	1/5,000
 Zombie (Melzar's Maze)	A	Bones	Always
-Zombie (Melzar's Maze)	A	Key (blue)	Always
-Zombie (Melzar's Maze)	C	Zombie bone	1/4
 Zombie (Melzar's Maze)	C	Zombie champion scroll	1/5,000
 Zombie (Sepulchre of Death)	A	Big bones	Always
 Zombie (Sepulchre of Death)	R	Curved bone	1/5,012.5
@@ -17123,7 +16968,6 @@ Zombie (Stronghold of Security)	C	Grimy lantadyme	1/1,066.7
 Zombie (Stronghold of Security)	C	Zombie champion scroll	1/5,000
 Zombie (Tarn's Lair)	A	Bones	Always
 Zombie (Tarn's Lair)	S	Steel sq shield	1/128
-Zombie (Tarn's Lair)	C	Zombie bone	1/4
 Zombie (Tarn's Lair)	C	Steel platelegs	8/128
 Zombie (Tarn's Lair)	C	Bowl of water	5/128
 Zombie (Tarn's Lair)	C	Bronze battleaxe	5/128
@@ -17173,12 +17017,10 @@ Zombie (Tarn's Lair)	C	Grimy dwarf weed	1/1,820.4
 Zombie (Tarn's Lair)	C	Grimy lantadyme	1/1,820.4
 Zombie (Tarn's Lair)	C	Zombie champion scroll	1/5,000
 Zombie (Temple Trekking)	A	Bronze axe	Always
-Zombie (Temple Trekking)	C	Zombie bone	1/4
 Zombie (Temple Trekking)	C	Zombie champion scroll	1/5,000
 Zombie (Wilderness)	A	Bones	Always
 Zombie (Wilderness)	C	Dark fishing bait x3	42/128
 Zombie (Wilderness)	C	Fishing bait x3	42/128
-Zombie (Wilderness)	C	Zombie bone	1/4
 Zombie (Wilderness)	C	Dark fishing bait x4	25/128
 Zombie (Wilderness)	C	Fishing bait x4	25/128
 Zombie (Wilderness)	C	Coins x10	19/128
@@ -17217,7 +17059,6 @@ Zombie pirate	A	Bones	Always
 Zombie pirate	R	Dragon dagger	1/378
 Zombie pirate	R	Dragon longsword	1/378
 Zombie pirate	R	Dragon scimitar	1/378
-Zombie pirate	C	Zombie bone	1/4
 Zombie pirate	C	Zombie pirate key	16/378
 Zombie pirate	C	Coins x1000-8000	12/378
 Zombie pirate	C	Gold ore x5-15 (noted)	12/378
@@ -17246,7 +17087,6 @@ Zombie pirate	C	Larran's key	1/1,109
 Zombie pirate	C	Zombie champion scroll	1/5,000
 Zombie pirate	C	Teleport anchoring scroll	1/20,000
 Zombie pirate (Braindeath Island)	A	Bones	Always
-Zombie pirate (Braindeath Island)	C	Zombie bone	1/4
 Zombie pirate (Braindeath Island)	C	Coins x18	21/128
 Zombie pirate (Braindeath Island)	C	Fishing bait x7	21/128
 Zombie pirate (Braindeath Island)	C	Coins x10	10/128
@@ -17280,7 +17120,6 @@ Zombie pirate (Braindeath Island)	C	Grimy lantadyme	1/182
 Zombie pirate (Braindeath Island)	C	Zombie champion scroll	1/5,000
 Zombie pirate (Harmony Island)	A	Bones	Always
 Zombie pirate (Harmony Island)	S	Braindeath 'rum'	1/128
-Zombie pirate (Harmony Island)	C	Zombie bone	1/4
 Zombie pirate (Harmony Island)	C	Fishing bait x10	22/128
 Zombie pirate (Harmony Island)	C	Coins x38	21/128
 Zombie pirate (Harmony Island)	C	Coins x30	10/128
@@ -17312,10 +17151,7 @@ Zombie pirate (Harmony Island)	C	Grimy dwarf weed	1/182
 Zombie pirate (Harmony Island)	C	Grimy lantadyme	1/182
 Zombie pirate (Harmony Island)	C	Zombie champion scroll	1/5,000
 Zombie rat	A	Bones	Always
-Zombie rat	A	Giant rat bone	Always
-Zombie rat	A	Key (red)	Always
 Zombie swab	A	Bones	Always
-Zombie swab	C	Zombie bone	1/4
 Zombie swab	C	Coins x18	21/128
 Zombie swab	C	Fishing bait x7	21/128
 Zombie swab	C	Coins x10	10/128

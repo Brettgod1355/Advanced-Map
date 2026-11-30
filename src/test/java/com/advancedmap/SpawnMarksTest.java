@@ -110,7 +110,18 @@ public class SpawnMarksTest
 		List<String> texts = new java.util.ArrayList<>();
 		monster.forEach(row -> texts.add(row.getText()));
 		assertTrue(texts.indexOf("2 spawns here") < texts.indexOf("Always"));
-		assertTrue(texts.contains("Goblin skull"));
+		assertTrue(texts.contains("Bones"));
+		// a drop only a quest gives is not a goblin's drop (owner, 2026-11-30, of the Black dragon's "Always: Dragon
+		// token": "part of a quest and only one time. Please go through and remove one time quest drops"): the
+		// skull is Rag and Bone Man I's
+		assertFalse(texts.contains("Goblin skull"));
+		List<String> dragon = new java.util.ArrayList<>();
+		MonsterInfo.drops("Black dragon").forEach(row -> dragon.add(row.getText()));
+		assertTrue(dragon.toString(), dragon.contains("Dragon bones") && !dragon.contains("Dragon token"));
+		// what anyone gets on any kill stays, quest item or not
+		List<String> queen = new java.util.ArrayList<>();
+		MonsterInfo.drops("Ice Queen").forEach(row -> queen.add(row.getText()));
+		assertTrue(queen.toString(), queen.contains("Ice gloves"));
 		assertEquals("2 spots here", SpawnMarks.rows(egg).get(0).getText());
 	}
 
