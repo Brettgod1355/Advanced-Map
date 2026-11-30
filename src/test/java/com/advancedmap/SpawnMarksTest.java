@@ -350,6 +350,31 @@ public class SpawnMarksTest
 	}
 
 	@Test
+	public void aPictureCanBeMovedOffTheSpawnInItsAreasMiddle() throws java.io.IOException
+	{
+		// owner, 2026-11-30: the Frost dragon's picture, from the Grimstone Dungeon's west cave to the tile he chose
+		// in its east one. picture-tiles.tsv names the spawn the picture would be on, so spawns that change and
+		// move that middle fail here instead of putting the picture back unseen
+		List<SpawnMarks.Mark> dragons = new java.util.ArrayList<>();
+		try (java.io.InputStream in = Spawns.class.getResourceAsStream("spawns.tsv"))
+		{
+			for (List<SpawnMarks.Mark> marks : SpawnMarks.build(Spawns.parse(in), Collections.emptyMap()).values())
+			{
+				for (SpawnMarks.Mark mark : marks)
+				{
+					if (mark.getName().equals("Frost dragon"))
+					{
+						dragons.add(mark);
+					}
+				}
+			}
+		}
+		assertEquals(1, dragons.size());
+		assertEquals(new WorldPoint(2899, 10465, 0), dragons.get(0).getPoint());
+		assertEquals("its spawns are as they were", 20, dragons.get(0).getTiles().size());
+	}
+
+	@Test
 	public void aPictureIsDrawnOnAPaleDiscRingedForWhatItIs()
 	{
 		// owner, 2026-11-28: monsters and ground items "can kinda blend into the map": bare pictures, nothing behind

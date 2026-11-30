@@ -154,8 +154,8 @@ final class SpawnMarks
 			{
 				for (List<WorldPoint> area : SearchSpots.groups(creature.getTiles(), creature.getFloors()))
 				{
-					add(out, new Mark(creature.getName(), creature.getLevels(), Integer.MIN_VALUE,
-						SearchSpots.middle(area), Collections.unmodifiableList(area)));
+					add(out, new Mark(creature.getName(), creature.getLevels(), Integer.MIN_VALUE, at(area),
+						Collections.unmodifiableList(area)));
 				}
 			}
 			else if (creature.isItem())
@@ -164,12 +164,32 @@ final class SpawnMarks
 				int id = itemIds.getOrDefault(creature.getName(), -1);
 				for (List<WorldPoint> area : SearchSpots.groups(creature.getTiles(), creature.getFloors()))
 				{
-					add(out, new Mark(creature.getName(), "", id, SearchSpots.middle(area),
-						Collections.unmodifiableList(area)));
+					add(out, new Mark(creature.getName(), "", id, at(area), Collections.unmodifiableList(area)));
 				}
 			}
 		}
 		return out;
+	}
+
+	/**
+	 * Pictures moved off the spawn the map would put them on, from {@code picture-tiles.tsv}: that tile, the tile
+	 * instead (owner, 2026-11-30: the Frost dragon's, from the dungeon's west cave to its east).
+	 */
+	private static final Map<WorldPoint, WorldPoint> MOVED = new HashMap<>();
+
+	static
+	{
+		for (String[] row : DataFiles.rows("picture-tiles.tsv"))
+		{
+			MOVED.put(MapSearch.tile(row[0]), MapSearch.tile(row[1]));
+		}
+	}
+
+	/** The tile an area's picture sits on: the spawn in its middle, unless the list moves it from there. */
+	private static WorldPoint at(List<WorldPoint> area)
+	{
+		WorldPoint middle = SearchSpots.middle(area);
+		return MOVED.getOrDefault(middle, middle);
 	}
 
 	private static void add(Map<Integer, List<Mark>> index, Mark mark)

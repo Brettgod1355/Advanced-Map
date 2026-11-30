@@ -1,0 +1,5 @@
+# Monsters' and ground items' pictures moved off the spawn the map would put them on, read by SpawnMarks. The map
+# puts an area's picture on the spawn nearest the middle of its spawns; a row names that tile and the tile the
+# picture goes on instead, each as x y, or x y floor. Text here costs no Plugin Hub tokens.
+# the tile it would be on, the tile instead, what and why
+2872 10463	2899 10465	Frost dragon, Grimstone Dungeon: from the west cave to the east one, the tile the owner chose off the map's menu (2026-11-30)
