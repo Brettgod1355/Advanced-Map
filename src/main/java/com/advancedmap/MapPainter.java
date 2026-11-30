@@ -854,43 +854,72 @@ final class MapPainter
 			}
 			g.setFont(labelFont(size));
 			FontMetrics metrics = g.getFontMetrics();
-			for (MapLabels.Label label : labels)
+			// the kingdoms' and seas' names that found their place taken: given another try once the rest are down
+			List<MapLabels.Label> late = new ArrayList<>();
+			for (int pass = 0; pass < 2; pass++)
 			{
-				if (label.getSize() != size || MapArea.of(label.getY()) != area)
+				for (MapLabels.Label label : pass == 0 ? labels : late)
 				{
-					continue;
-				}
-				int cx = (int) Math.round(view.screenX(label.getX() + 0.5));
-				int cy = (int) Math.round(view.screenY(label.getY() + 0.5));
-				if (cx < -LABEL_REACH || cx > view.width + LABEL_REACH || cy < -LABEL_REACH || cy > view.height + LABEL_REACH)
-				{
-					// far off the screen: not worth measuring (the whole map's names are measured otherwise)
-					continue;
-				}
-				int width = 0;
-				for (String line : label.getLines())
-				{
-					width = Math.max(width, metrics.stringWidth(line));
-				}
-				int height = metrics.getHeight() * label.getLines().size();
-				Rectangle box = new Rectangle(cx - width / 2 - 2, cy - height / 2 - 2, width + 4, height + 4);
-				if (!box.intersects(0, 0, view.width, view.height) || overlaps(box, taken))
-				{
-					continue;
-				}
-				taken.add(box);
-				int y = box.y + 2 + metrics.getAscent();
-				for (String line : label.getLines())
-				{
-					int x = cx - metrics.stringWidth(line) / 2;
-					g.setColor(Color.BLACK);
-					g.drawString(line, x + 1, y + 1);
-					g.drawString(line, x - 1, y + 1);
-					g.drawString(line, x + 1, y - 1);
-					g.drawString(line, x - 1, y - 1);
-					g.setColor(label.getColor());
-					g.drawString(line, x, y);
-					y += metrics.getHeight();
+					if (label.getSize() != size || MapArea.of(label.getY()) != area)
+					{
+						continue;
+					}
+					int cx = (int) Math.round(view.screenX(label.getX() + 0.5));
+					int cy = (int) Math.round(view.screenY(label.getY() + 0.5));
+					if (cx < -LABEL_REACH || cx > view.width + LABEL_REACH || cy < -LABEL_REACH || cy > view.height + LABEL_REACH)
+					{
+						// far off the screen: not worth measuring (the whole map's names are measured otherwise)
+						continue;
+					}
+					int width = 0;
+					for (String line : label.getLines())
+					{
+						width = Math.max(width, metrics.stringWidth(line));
+					}
+					int height = metrics.getHeight() * label.getLines().size();
+					Rectangle home = new Rectangle(cx - width / 2 - 2, cy - height / 2 - 2, width + 4, height + 4);
+					if (pass == 1)
+					{
+						// with room to its sides where it lands: right beside another it reads as one name with it
+						home.grow(8, 0);
+					}
+					Rectangle box = home;
+					// a kingdom or a sea whose name would cover another's moves aside, up to 24 pixels, before it is left
+					// out: far out, "Unquiet Ocean" went unnamed for 10 pixels of "The Great Conch", and a zoom level in
+					// "Western Ocean" for 12 of "Tirannwn" (owner, 2026-11-30). Only once every name that fits where it
+					// belongs is down, so that none of those loses its place to one that moved
+					for (int i = 0; pass == 1 && i < 54 && overlaps(box, taken); i++)
+					{
+						int step = 4 + i / 9 * 4;
+						box = new Rectangle(home.x + (i % 3 - 1) * step, home.y + (i / 3 % 3 - 1) * step, home.width,
+							home.height);
+					}
+					if (!box.intersects(0, 0, view.width, view.height))
+					{
+						continue;
+					}
+					if (overlaps(box, taken))
+					{
+						if (pass == 0 && size == MapLabels.KINGDOM)
+						{
+							late.add(label);
+						}
+						continue;
+					}
+					taken.add(box);
+					int y = box.y + 2 + metrics.getAscent();
+					for (String line : label.getLines())
+					{
+						int x = box.x + box.width / 2 - metrics.stringWidth(line) / 2;
+						g.setColor(Color.BLACK);
+						g.drawString(line, x + 1, y + 1);
+						g.drawString(line, x - 1, y + 1);
+						g.drawString(line, x + 1, y - 1);
+						g.drawString(line, x - 1, y - 1);
+						g.setColor(label.getColor());
+						g.drawString(line, x, y);
+						y += metrics.getHeight();
+					}
 				}
 			}
 		}

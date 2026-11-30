@@ -1189,6 +1189,64 @@ public class MapPainterTest
 		assertTrue("and another text while building again: " + rebuild, rebuild > 100);
 	}
 
+	/** How many pixels of a picture are exactly one color: a label's own, its outline being black. */
+	private static int pixels(BufferedImage image, Color color)
+	{
+		int count = 0;
+		for (int y = 0; y < image.getHeight(); y++)
+		{
+			for (int x = 0; x < image.getWidth(); x++)
+			{
+				count += image.getRGB(x, y) == color.getRGB() ? 1 : 0;
+			}
+		}
+		return count;
+	}
+
+	private static BufferedImage labelled(MapViewport.View view, MapLabels.Label... labels)
+	{
+		BufferedImage image = new BufferedImage(view.width, view.height, BufferedImage.TYPE_INT_RGB);
+		Graphics2D g = image.createGraphics();
+		MapPainter.drawLabels(g, view, MapArea.SURFACE, java.util.Arrays.asList(labels), java.util.Collections.emptyList());
+		g.dispose();
+		return image;
+	}
+
+	/**
+	 * Owner, 2026-11-30, with pictures of the whole surface: "unquiet ocean not visible at zoom 1", "western ocean not
+	 * visible at zoom 2". Each was left out for a dozen pixels of the name beside it (The Great Conch's, Tirannwn's,
+	 * at the game's own tiles for them). A kingdom's or a sea's name now moves aside first.
+	 */
+	@Test
+	public void aKingdomsOrSeasNameMovesAsideBeforeItIsLeftOut()
+	{
+		Color land = new Color(0xFF981F);
+		Color sea = new Color(0x00FFFF);
+		MapLabels.Label tirannwn = new MapLabels.Label(java.util.Collections.singletonList("Tirannwn"), 2240, 3264,
+			MapLabels.KINGDOM, land);
+		MapLabels.Label ocean = new MapLabels.Label(java.util.Arrays.asList("Western", "Ocean"), 1996, 3331,
+			MapLabels.KINGDOM, sea);
+		MapViewport.View zoom2 = new MapViewport.View(2100, 3300, MapViewport.zoomOf(2), 900, 600);
+		BufferedImage both = labelled(zoom2, tirannwn, ocean);
+		assertTrue("the land's name", pixels(both, land) > 100);
+		assertTrue("and the sea's beside it", pixels(both, sea) > 100);
+		// moved, not drawn across the other: as many pixels of each as when it is alone
+		assertEquals(pixels(labelled(zoom2, tirannwn), land), pixels(both, land));
+		assertEquals(pixels(labelled(zoom2, ocean), sea), pixels(both, sea));
+		// with no room within reach it is still left out: two names on one tile
+		MapLabels.Label onIt = new MapLabels.Label(java.util.Arrays.asList("Western", "Ocean"), 2240, 3264,
+			MapLabels.KINGDOM, sea);
+		assertEquals(0, pixels(labelled(zoom2, tirannwn, onIt), sea));
+		// a town's name stays on its town: beside a name already there it is left out, as before
+		MapViewport.View close = new MapViewport.View(3222, 3218, 2, 500, 400);
+		MapLabels.Label lumbridge = new MapLabels.Label(java.util.Collections.singletonList("Lumbridge"), 3222, 3218,
+			MapLabels.TOWN, land);
+		MapLabels.Label castle = new MapLabels.Label(java.util.Collections.singletonList("Castle"), 3230, 3218,
+			MapLabels.TOWN, sea);
+		assertEquals(0, pixels(labelled(close, lumbridge, castle), sea));
+		assertTrue(pixels(labelled(close, castle), sea) > 20);
+	}
+
 	@Test
 	public void noPlaceNameIsDrawnUnderTheBottomBarOrASpaceAlreadyTaken()
 	{
