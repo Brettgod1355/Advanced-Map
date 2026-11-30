@@ -2,37 +2,119 @@
 
 [![Plugin Hub installs](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fbrettgod1355.github.io%2Fhub-installs%2Fdata%2Fbadges.json&query=%24.counts%5B%27advanced-map%27%5D&label=installs&color=dc8a00)](https://brettgod1355.github.io/hub-installs/)
 
-A world map for [RuneLite](https://runelite.net/) that shows the whole world at once and lets you zoom in to a single
-tile. Open it in a box over the game that you can move and size, fill the game view with it, or pop it out into its
-own window for a second screen. It's drawn on your computer from the game's own map data, with a fuzzy search over
-places, shops, items and monsters, and icons you can point at for their details.
+**A world map for RuneLite that shows the whole world at once, zooms in to a single tile, and finds anything on it.**
+Drawn on your computer from the game's own data. Nothing is downloaded and nothing is sent anywhere.
 
-![The whole world on Advanced Map, maximized over the game](docs/images/hero.webp)
+<!-- VIDEO B1: The one-minute tour. One take: open the map with Ctrl+M, zoom from the whole world into a town, search "lobster" and click a result, point at a monster for its drops, point at a dungeon entrance and click in, pop the map out. 45 to 60 seconds. This is the only thing many visitors will watch.
+     To add it: edit this file on github.com and drag the .mp4 onto this line; GitHub puts a player here. -->
 
-- **Always current.** The map is drawn from the game data your client already has, so a game update that changes the
-  world shows on the map at once. Nothing is downloaded and nothing is sent anywhere.
-- **Out of the way while you play.** The game keeps going around the box: a click beside it walks, banks or fights
-  as usual. The box and the pop-out window each open where you left them, at the size you left them, from the world
-  map orb or Ctrl+M.
-- **Find anything.** "d scim", "kbd", "ardy", "lobster", "cks", "bank": places, dungeon entrances, what shops
-  sell, monsters, fishing and hunter spots, fairy ring codes and kinds of icon, nearest to you first.
-- **Know before you go.** Point at a dungeon's entrance for a small map of where you come out and every monster
-  inside; point at a quest, a shortcut or a teleport for what it needs.
+Install **Advanced Map** from RuneLite's Plugin Hub, then press **Ctrl+M** or click the **world map orb**.
 
-![Zooming from the whole world down to the Grand Exchange](docs/images/zoom.webp)
+<details>
+<summary><b>Good to know: first install + game updates</b></summary>
 
-## Getting started
+- **The first time.** From the moment the client starts, the map builds the regions it has not saved yet in the
+  background, nearest you first, using spare processor time: a few minutes for the whole world, once per
+  computer, shared by every account and profile. Until then places not built yet are blank or blurry, and the map
+  says "Building the map... N to go" at the top left; the Welcome page in its menu shows the same count. Once
+  built, the map loads within a second, and a region is built again only when a game update changes it: as you
+  look at it, or all of them in the background after an update that changes the whole map's look.
+- **After a game update**, new and changed areas, buildings and the game's own map icons show at once, since they
+  are drawn from your client. New shops, monsters and their drops show in the search once the plugin is updated, and
+  a brand-new quest's started or finished state once RuneLite knows the quest.
+- **Memory.** While the map is open it keeps the pictures it has drawn at hand, so moving back over them is
+  instant; closing it lets go of all but the smallest ones (about 32 MB at most), which a reopening needs first.
+- **Key Remapping**: with RuneLite's Key Remapping plugin on, the letters it remaps are still typed into the search,
+  but Enter on a result also unlocks the game's chat, as that plugin does for any Enter. Press Escape or click the
+  chat to lock it again.
 
-Install **Advanced Map** from RuneLite's Plugin Hub, then open the map in any of these ways:
+</details>
 
-- **Ctrl+M** (change the key in the settings). Ctrl+M again or the close button close it, and so does Escape
-  while the pointer is on the map.
-- Click the **world map orb** by the minimap. The game's own world map stays in the orb's right-click menu, and
-  "World map orb opens Advanced Map" off in the settings gives the orb back to it.
+## What it does
 
-The map opens on your character, on the surface or the underground map, whichever you are on.
+<table>
+<tr>
+<td width="50%" valign="top">
 
-## Controls
+<!-- ANIMATION B2: Type "d scim": the results list fills, click a shop, its stock opens. 6 seconds, loops. -->
+<img src="docs/images/search.webp" alt="Search" width="100%">
+
+**Find anything**<br>Places, shops and what they sell, monsters, fishing spots, fairy ring codes, even coordinates. Loose spelling and nicknames work.
+
+</td>
+<td width="50%" valign="top">
+
+<!-- ANIMATION B3: Point at a monster picture: stats and drops slide in on the right. 6 seconds, loops. -->
+<img src="docs/images/monsters.webp" alt="Monsters and drops" width="100%">
+
+**Monsters, drops and ground items**<br>Zoomed in, every monster and ground item is on the map as its own picture, with stats and every drop a point away.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+<!-- ANIMATION B4: Point at a dungeon entrance for its preview, click in, back button out. 6 seconds, loops. -->
+<img src="docs/images/dungeon-preview.webp" alt="Dungeon preview" width="100%">
+
+**Know before you go**<br>A dungeon’s entrance shows a small map of where you come out and every monster inside.
+
+</td>
+<td width="50%" valign="top">
+
+<!-- ANIMATION B5: Point at a charter ship: lines fan out to every port with the fares listed. 5 seconds, loops. -->
+<img src="docs/images/transport-lines.webp" alt="Transport lines" width="100%">
+
+**See where it goes**<br>Ships, canoes, spirit trees and fairy rings draw lines to where they go, with fares and what the trip needs.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+<!-- PICTURE B6: The map in a small box in a corner of the game view while the character fights or banks beside it. -->
+<img src="docs/images/over-the-game.webp" alt="Over the game" width="100%">
+
+**Out of the way**<br>A box you can move and size, the whole game view, or its own window. The game keeps going around it.
+
+</td>
+<td width="50%" valign="top">
+
+<!-- PICTURE B7: A handful of your own markers in different pictures and colors. -->
+<img src="docs/images/markers.webp" alt="Your markers" width="100%">
+
+**Make it yours**<br>Your own markers, your marker’s look, which icons show and from which zoom level.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+<!-- PICTURE B10: A minigame's icon pointed at (Barbarian Assault or Tempoross): its box at the top right with what it is, what it needs, its rewards and the Wiki button. -->
+<img src="docs/images/minigames.webp" alt="A minigame's details" width="100%">
+
+**Bosses and minigames**<br>Every boss stands where you go in to fight it, and a minigame’s icon says what it is, what it needs and what it gives.
+
+</td>
+<td width="50%" valign="top">
+
+<!-- ANIMATION B11: Right-click a spot, choose Nearest teleport: the list of ten opens, click a row, the map goes there and the spot is ringed. 6 seconds, loops. -->
+<img src="docs/images/nearest-teleport.webp" alt="Nearest teleport" width="100%">
+
+**Get there**<br>Right-click any spot for the ten teleports and transports that land closest to it.
+
+</td>
+</tr>
+</table>
+
+**What's new:** every version's changes are in the [release notes on GitHub](https://github.com/Brettgod1355/Advanced-Map/releases).
+
+## Everything in detail
+
+Click a line to open it.
+
+<details>
+<summary><b>Controls</b></summary>
 
 | To | Do |
 |---|---|
@@ -45,6 +127,7 @@ The map opens on your character, on the surface or the underground map, whicheve
 | Switch surface / underground | Click the floor's name between those arrows |
 | See what an icon is | Rest the pointer on it; click it to keep its box open |
 | Add a marker, route somewhere, hide an icon | Right-click the spot or the icon |
+| Find the nearest teleport or transport | Right-click a spot and choose "Nearest teleport" |
 | Choose which icons show, show monsters and ground items, mark your Slayer task, tint multi-combat areas | The Filters button at the top left |
 | Open the menu: help, settings, what's new, where to write | The three lines at the top left |
 | Search | Click the search box at the top and type; Enter or a click on a result goes there |
@@ -58,15 +141,17 @@ While the box is open the game goes on around it: a click beside the box is the 
 the pointer over the game (closing the bank, say), unless you are typing in the search box. While you type in the
 search box, the F-keys still open the game's tabs.
 
-## What's on the map
+</details>
 
-### Search
+<details>
+<summary><b>Search</b></summary>
+
+<!-- VIDEO B8: Searching in depth. The same as the search clip above but slower and with the "Search in" list opened and a kind unticked. 30 seconds.
+     To add it: edit this file on github.com and drag the .mp4 onto this line; GitHub puts a player here. -->
 
 The box at the top finds places, dungeon and minigame entrances, everything shops sell, monsters and NPCs, matched
 loosely the way the Grand Exchange does ("d scim" and "dragon sim" both find the dragon scimitar, "kbd" the King
 Black Dragon). Places come first, the bigger first, and nicknames work ("ardy", "fally", "zeah").
-
-<img src="docs/images/search.webp" alt="Typing lobster: the results grouped into monsters, items and fishing spots" width="640">
 
 - **A place** moves the map there.
 - **An item** lists the shops that sell it and the price, nearest first. Items that lie on the ground (a knife on a
@@ -77,6 +162,8 @@ Black Dragon). Places come first, the bigger first, and nicknames work ("ardy", 
   then the rest), and a Wiki button kept under the list.
 - **Fairy ring codes** ("cks"), **fishing spots by catch** ("lobster"), **hunter areas by creature**
   ("chinchompa") and **kinds of icon** ("bank", "anvil", "altar": every one, nearest first) are found too.
+- **Coordinates** go to that tile: "3222, 3218", with or without the comma, and a third number for the floor
+  ("3222 3218 1").
 
 Shops are found through what they sell; turn on "Search finds shops by name" to list them by name as well.
 
@@ -86,66 +173,89 @@ spots, your markers). Untick a kind to leave it out of the results; "Search ever
 lines light up while something is left out, and a search that finds nothing says how many kinds are off. The choice
 is kept between sessions.
 
-### Icons
+</details>
+
+<details>
+<summary><b>Icons, shops and transports</b></summary>
 
 Banks, quests, shops, shortcuts, teleports and every other icon of the game's map, each with details on hover or
 click: a quest's difficulty and the levels it needs, a shortcut's Agility level, a spell's Magic level and quest.
+A shortcut or a rope that needs an achievement diary says which one, green once it is done and red until.
 Where the game's map only says what kind of place it is, this one says what is there: a mining site's rocks, a
 fishing spot's catch, a hunter area's creature and Hunter level, a rare tree's kind, and each minigame's name.
-
-<img src="docs/images/icon-details.webp" alt="A mining site's details: its copper, tin and iron rocks" width="420">
 
 - Agility shortcuts and teleport spells you can't use yet are grayed out with a red mark, and finished quests are
   left out (both can be turned off).
 - Banks the game's map leaves out get an icon too (the Culinaromancer's Chest in Lumbridge Castle's cellar, the
   Lovakengj blast mine's other chests ...). Bank chests you build yourself and banks a quest opens stay grayed out
   until you have built or opened them; click one for what it needs.
-- **Shops**: click one, general stores included, for what it sells and for how much.
+- **Shops**: point at one, general stores included, for what it sells and for how much; click it to keep the list
+  open. Shops the game's map leaves out get an icon too (the Blast Furnace's ore seller and armour store).
 - **Teleports** each show their own icon (a spell its spellbook's, jewellery and other items their item), including
   the item and minigame teleports RuneLite's own list leaves out.
 - **Transports**: point at a charter ship, a canoe, a spirit tree, a Wilderness obelisk, a lever or another
-  transport for lines to where it goes; click it to keep them and list each place with the fare and what the trip
-  needs. Fairy ring codes and spirit tree destinations show beside them when zoomed in.
+  transport for lines to where it goes and a list of each place with the fare and what the trip needs; click it to
+  keep them. Fairy ring codes and spirit tree destinations show beside them when zoomed in.
 - **Docking points and ports** name their place and the Sailing level docking there needs, green when you have it.
-- **Minigames the game's map leaves out** get an icon of their own, such as Tempoross at the Sea Spirit Dock.
-
-<img src="docs/images/transport-lines.webp" alt="Lumbridge's canoe station with lines to where its canoes go" width="480">
+- **Minigames**: point at a minigame's icon for what it is, what it needs and its main rewards, in the box at the
+  top right with a Wiki button under it; click the icon to keep the box. Minigames the game's map leaves out
+  get an icon of their own, such as Tempoross at the Sea Spirit Dock.
 
 - **Filters** at the top left lists every kind of icon, grouped (Banks, Quests, Shops ...) and searchable: tick or
   untick a whole group or a single kind. Right-click any one icon to hide just that one; "Show hidden icons" brings
   them back faded so they can be unhidden.
 
-### Dungeons and floors
+</details>
+
+<details>
+<summary><b>Monsters and ground items</b></summary>
+
+On by default (unticked at the top of the Filters list). zoomed in close, one
+icon for each area a monster lives in or an item lies in, each drawn as its own picture. Point at a
+monster for its stats and every drop on the right and dots on its spawns in that area, or at an item for its
+spots there; a click keeps them. Under a monster's list, **All spots** shows every place it lives (Back returns)
+and **Wiki** opens its page. Right-click either to hide it or open its wiki page.
+
+A boss fought in an instance or behind a door (Zulrah, the Barrows brothers, TzTok-Jad, the Nightmare and
+others) has its mark where you go in to fight it. A boss with several forms names each one's max hit. Drops a
+monster gives only once, during a quest, are left out of its list.
+
+</details>
+
+<details>
+<summary><b>Dungeons and floors</b></summary>
 
 - **Dungeon preview**: point at a dungeon's entrance for its name, a small map of where you come out, and every
-  monster inside, down its ladders and ropes to the lower floors too. Click the entrance to go in.
-
-  <img src="docs/images/dungeon-preview.webp" alt="Edgeville Dungeon's preview: its map and every monster inside" width="520">
+  monster inside, down its ladders and ropes to the lower floors too. Click the entrance to go in, at the zoom
+  you were at; the mouse's back button takes you out again. The Kalphite Lair, the Kalphite Queen's chamber and the
+  Motherlode Mine can be clicked into and out of as well.
 
 - **Floors**: the floors below the one shown are drawn darkened underneath, so you can see where you are. Zoomed
-  out, the ground floor shows every floor's icons, as the game's map does; zoomed in, each icon is on its own floor.
+  out, the ground floor shows every floor's icons, as the game's map does; from Zoom 15 in, each icon is on its own
+  floor.
 - **Prifddinas** is drawn inside its walls in Tirannwn, with its icons, teleports and transports, although the game
   keeps the city on a map of its own.
 
-### Your own markers
+</details>
 
-Right-click anywhere and choose "Add marker here", give it a name and pick one of 12 pictures and 9 colors.
+<details>
+<summary><b>Your own markers</b></summary>
+
+Right-click anywhere and choose "Add marker here", give it a name and pick one of 13 pictures and 9 colors.
 Right-click a marker to edit or remove it; the search finds markers too. Markers are shared by every account you play
 on this computer, two clients at once included; turn off "Share markers between accounts" to keep each account's own.
 
-<img src="docs/images/markers.webp" alt="Markers around Varrock and the box for a new one" width="560">
+</details>
 
-### Extra layers
+<details>
+<summary><b>Extra layers: Wilderness lines, multi-combat, farming, Slayer task</b></summary>
+
+<!-- PICTURE B9: The Wilderness with the level 20 and 30 lines and the multi-combat tint. -->
+<img src="docs/images/multi-combat.webp" alt="Wilderness lines and multi-combat" width="100%">
 
 - **Wilderness teleport limits**: zoomed in, red dashed lines show where the Wilderness passes level 20 and level
   30, above which most teleports stop working.
-- **Monsters and ground items** (on by default, unticked at the top of the Filters list): zoomed in close, one
-  icon for each area a monster lives in or an item lies in, each item drawn as its own picture. Point at a
-  monster for its stats and every drop on the right and dots on its spawns in that area, or at an item for its
-  spots there; a click keeps them. Under a monster's list, **All spots** shows every place it lives (Back returns)
-  and **Wiki** opens its page. Right-click either to hide it or open its wiki page.
-  A boss fought in an instance or behind a door (Zulrah, the Barrows brothers, TzTok-Jad, the Nightmare and
-  others) has its mark where you go in to fight it.
+
 - **Multi-combat areas** (off by default, ticked at the top of the Filters list): tinted red with a solid edge
   when zoomed in, in the Wilderness and everywhere else.
 - **Farming patches**: a dot on each patch icon, green ready, yellow growing, red diseased or dead, gray empty;
@@ -157,15 +267,16 @@ on this computer, two clients at once included; turn off "Share markers between 
 - **Other plugins' markers**: a clue scroll's spot, Quest Helper's next step and other plugins' world map markers
   show on this map as well. A clue's or Quest Helper's icon waits at the map's edge while its spot is out of view,
   on another floor or on the other map (surface or underground), clear of the map's buttons: click it and the map
-  goes to the spot, on its floor. While one is active, a right click on the world map orb lists "Open Advanced
-  Map: Clue Scroll" (or Quest Helper), which opens the map there; with none active the menu is as it was. One
-  key, set under "Show clue or quest spot", does the same: the nearest spot first,
-  and the next when pressed again.
+  goes to the spot, on its floor. A clue's own window has a globe in its bottom right corner that opens the map
+  on its spot. While one is active, a right click on the world map orb lists "Open Advanced Map: Clue Scroll"
+  (or Quest Helper), which opens the map there; with none active the menu is as it was. One key, set under
+  "Show clue or quest spot", does the same: the nearest spot first, and the next when pressed again.
 - **Arrow to you**: when you are out of view, an arrow at the map's edge points to you with how many tiles away.
 
-<img src="docs/images/multi-combat.webp" alt="The Wilderness with multi-combat areas tinted and the level 20 and 30 teleport limits" width="640">
+</details>
 
-### Routes
+<details>
+<summary><b>Routes and the nearest teleport</b></summary>
 
 Right-click anywhere on the map, or on an icon, and choose "Route here" to have
 [Shortest Path](https://runelite.net/plugin-hub/show/shortest-path) show the way, with its route drawn on the map
@@ -176,12 +287,15 @@ charter ships and the rest) that land closest to that spot, nearest first, each 
 in a straight line. Click one to go to where it lands, ringed on the map. A spell you cannot cast yet says in red
 what it needs.
 
-## The menu
+</details>
+
+<details>
+<summary><b>The menu</b></summary>
 
 The three lines at the top left open a menu down the left side of the map; each entry opens a page beside it, and
 Escape closes the page, then the menu.
 
-- **Welcome**: how far the map is built, and how it is built and kept up to date. It opens by itself the first
+- **Welcome**: how far the map is built, and in a few lines how it is built and kept up to date. It opens by itself the first
   time you open the map, and once each time the client starts while the map is still first being built.
 - **How the map works**: this help, inside the map.
 - **Your markers**: every marker you made, nearest first, in the list on the right; click one to go there.
@@ -198,7 +312,10 @@ Escape closes the page, then the menu.
 
 The GitHub and Discord buttons at the bottom of the menu open the project's pages in your browser.
 
-## Settings
+</details>
+
+<details>
+<summary><b>Settings</b></summary>
 
 Every setting is in Advanced Map's entry in RuneLite's configuration panel. Which kinds of icon show is easiest to
 choose with Filters on the map itself.
@@ -230,39 +347,10 @@ the sizes scale monsters, ground items and your marker on their own. The **Zoom*
 furthest out, to 22, the closest) that icons, town and place names, monsters and ground items, and the Wilderness and
 multi-combat overlays show from (monsters and ground items from 12 at the furthest), and "Show zoom level" puts the level you are at beside the coordinates. Which kinds of icon show, your Slayer task and the multi-combat areas are ticked in Filters on the map.
 
-## Privacy and what it uses
+</details>
 
-- **The map is drawn from your own client's game data.** Nothing is downloaded, at startup or ever, and the plugin
-  makes no network connections.
-- **Shops, prices, monster spawns, stats and drops** come from the Old School RuneScape Wiki, bundled with the
-  plugin when it is built (see Credits). They are updated with each release of the plugin.
-- **What it reads in the client**: your position, levels, quest states and what you have unlocked (for the locked
-  marks and the finished quests), and, read only, what RuneLite's Time Tracking and Slayer plugins have saved. It
-  changes nothing of theirs.
-- **What it keeps on your computer**, in RuneLite's plugin data folder: the built map (about 60 MB for the whole
-  world), so it opens at once, one small file per marker, and a small file of what it remembers about this computer
-  (the version last run, whether the Welcome page has opened).
-- **What opens your browser**, each only when you click it: "Help improve the map" in the map's menu (Discord, GitHub issues), "What's new" (the release notes on GitHub),
-  "Report a problem here" (a new GitHub issue) and "Open its wiki page" on any icon.
-
-## Good to know
-
-- **The first time.** From the moment the client starts, the map builds the regions it has not saved yet in the
-  background, nearest you first, using spare processor time: about 5 to 10 minutes for the whole world, once per
-  computer, shared by every account and profile. Until then places not built yet are blank or blurry, and the map
-  says "Building the map... N to go" at the top left; the Welcome page in its menu shows the same count. Afterwards the map opens
-  almost instantly, and a region is built again only when a game update changes it: as you look at it, or all of
-  them in the background after an update that changes the whole map's look.
-- **Memory.** While the map is open it keeps the pictures it has drawn at hand, so moving back over them is
-  instant; closing it lets go of all but the smallest ones (about 32 MB at most), which a reopening needs first.
-- **After a game update**, new and changed areas, buildings and the game's own map icons show at once, since they
-  are drawn from your client. New shops, monsters and their drops show in the search once the plugin is updated, and
-  a brand-new quest's started or finished state once RuneLite knows the quest.
-- **Key Remapping**: with RuneLite's Key Remapping plugin on, the letters it remaps are still typed into the search,
-  but Enter on a result also unlocks the game's chat, as that plugin does for any Enter. Press Escape or click the
-  chat to lock it again.
-
-## For plugin authors
+<details>
+<summary><b>For plugin authors</b></summary>
 
 Other plugins can draw lines and markers on the map through RuneLite's `PluginMessage`, in world coordinates
 (`WorldPoint`). Namespace `advancedmap`:
@@ -287,6 +375,24 @@ eventBus.post(new PluginMessage("advancedmap", "layer", layer));
 ```
 
 Plugins that put markers on RuneLite's world map through `WorldMapPointManager` show on this map without any change.
+
+</details>
+
+## Privacy
+
+- **The map is drawn from your own client's game data.** Nothing is downloaded, at startup or ever, and the plugin
+  makes no network connections.
+- **Shops, prices, monster spawns, stats and drops** come from the Old School RuneScape Wiki, bundled with the
+  plugin when it is built (see Credits). They are updated with each release of the plugin.
+- **What it reads in the client**: your position, levels, quest states and what you have unlocked (for the locked
+  marks and the finished quests), and, read only, what RuneLite's Time Tracking and Slayer plugins have saved. It
+  changes nothing of theirs.
+- **What it keeps on your computer**, in RuneLite's plugin data folder: the built map (about 60 MB for the whole
+  world), so it opens at once, one small file per marker, and a small file of what it remembers about this computer
+  (the version last run, whether the Welcome page has opened).
+- **What opens your browser**, each only when you click it: the GitHub and Discord buttons in the map's menu,
+  "Help improve the map" (Discord, GitHub issues), "What's new" (the release notes on GitHub),
+  "Report a problem here" (a new GitHub issue) and "Open its wiki page" on any icon.
 
 ## Feedback
 
