@@ -77,7 +77,8 @@ final class Transports
 		/** Its name with its kind: "Fairy ring DKR", "Spirit tree: Grand Exchange". */
 		String title()
 		{
-			return "Fairy ring".equals(kind) ? "Fairy ring " + name : kind + ": " + name;
+			// a boat's landing has no name of its own in the list: "Boat", not "Boat: "
+			return name.isEmpty() ? kind : "Fairy ring".equals(kind) ? "Fairy ring " + name : kind + ": " + name;
 		}
 
 		Destination(WorldPoint point, String kind, String name, String fare, String needs)

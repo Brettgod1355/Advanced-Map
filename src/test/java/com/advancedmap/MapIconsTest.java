@@ -100,6 +100,13 @@ public class MapIconsTest
 		List<SideList.Row> port = MapIcons.nearestTeleports(new WorldPoint(3038, 3192, 0), shown, Progress.NONE);
 		assertEquals(10, port.size());
 		assertEquals(1, port.stream().filter(row -> row.getText().equals("Charter ship: Port Sarim")).count());
+		// a landing the list has no name for is its kind alone: by the Tithe Farm three rows read "Boat:" (the owner's
+		// recording for the README, 2026-11-30)
+		for (SideList.Row row : MapIcons.nearestTeleports(new WorldPoint(1792, 3511, 0), shown, Progress.NONE))
+		{
+			assertFalse(row.getText(), row.getText().endsWith(":") || row.getText().endsWith(": "));
+		}
+		assertEquals("Boat", new Transports.Destination(new WorldPoint(1, 1, 0), "Boat", "").title());
 		assertEquals(port.size(), new java.util.HashSet<>(port).size());
 		// a click on any of these rows rings its spot on the map, as a search result is ringed (owner: "a brief
 		// highlight of it on the map"): the rows say they are of this list, and the plugin rings those
