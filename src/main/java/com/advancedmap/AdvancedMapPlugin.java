@@ -2118,8 +2118,15 @@ public class AdvancedMapPlugin extends Plugin
 			showSpawns(spawn.getMark());
 			return;
 		}
-		if (icon != null && (followLink(icon.getSpot()) || followTransport(icon.getSpot())))
+		// a dungeon's entrance or exit (a spot in the game's map links) or a transport that goes to one place on the
+		// other map: the map moves to where it leads, on that map and floor, as the game's own map does, and that
+		// spot is ringed as a search result is (owner, 2026-11-30: "a circle around the entrance that its linked to
+		// where you would end up at", "use this ring")
+		WorldPoint leads = icon == null ? null : leadsTo(icon.getSpot());
+		if (leads != null)
 		{
+			goTo(leads);
+			messages.put(MapSearch.ring(TILE_LAYER, leads, null));
 			selection = null;
 			return;
 		}
@@ -2245,21 +2252,6 @@ public class AdvancedMapPlugin extends Plugin
 		return rows;
 	}
 
-	/**
-	 * A click on a dungeon's entrance or exit (a spot in the game's map links) moves the map to where it leads, on
-	 * that map and floor, as the game's own map does. False when the icon is no link.
-	 */
-	private boolean followLink(MapSpot spot)
-	{
-		WorldPoint to = linkDestination(spot);
-		if (to == null)
-		{
-			return false;
-		}
-		goTo(to);
-		return true;
-	}
-
 	/** Where a dungeon's entrance or exit (a spot in the game's map links) leads, or null when the icon is no link. */
 	WorldPoint linkDestination(MapSpot spot)
 	{
@@ -2286,18 +2278,6 @@ public class AdvancedMapPlugin extends Plugin
 	{
 		WorldPoint to = linkDestination(spot);
 		return to != null ? to : Transports.elsewhere(spot);
-	}
-
-	/** A click on a transport that goes to one place on the other map moves the map there. False otherwise. */
-	private boolean followTransport(MapSpot spot)
-	{
-		WorldPoint to = Transports.elsewhere(spot);
-		if (to == null)
-		{
-			return false;
-		}
-		goTo(to);
-		return true;
 	}
 
 	/**
