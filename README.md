@@ -80,10 +80,10 @@ Install **Advanced Map** from RuneLite's Plugin Hub, then press **Ctrl+M** or cl
 </td>
 <td width="50%" valign="top">
 
-<!-- PICTURE B7: A handful of your own markers in different pictures and colors. -->
-<img src="docs/images/markers.webp" alt="Your markers" width="100%">
+<!-- LOOP B7: The settings beside the map, Monster size and Icon size dragged up and down. -->
+<img src="docs/images/sizes.webp" alt="Icon and monster sizes changing" width="100%">
 
-**Make it yours**<br>Your own markers, your marker’s look, which icons show and from which zoom level.
+**Make it yours**<br>Your own markers, your marker’s look, how big icons and monsters are drawn, which icons show and from which zoom level.
 
 </td>
 </tr>
