@@ -19,7 +19,14 @@ public class DungeonLinksTest
 	public void theEntrancesTheGameLeavesOutLeadIntoTheirDungeons()
 	{
 		Map<Integer, Integer> extra = DungeonLinks.extra();
-		assertEquals(63, extra.size());
+		assertEquals(65, extra.size());
+		// a second cave between the bottom level and the lower one, and back (owner, 2026-12-01: "link")
+		assertEquals(MapLinks.pack(2113, 4729, 1), MapLinks.destinationNear(extra, 2305, 9915, 0,
+			RegionImages.LINK_REACH));
+		assertEquals(MapLinks.pack(2305, 9915, 0), MapLinks.destinationNear(extra, 2113, 4729, 1,
+			RegionImages.LINK_REACH));
+		assertEquals("the lower level", DungeonLinks.name(2305, 9915, 0));
+		assertEquals("Down to the bottom level", DungeonLinks.name(2113, 4729, 1));
 		// Tonali Cavern's two entrances, from the wiki
 		int cavern = MapLinks.pack(1311, 9382, 0);
 		assertEquals(cavern, MapLinks.destinationNear(extra, 1306, 3035, 0, RegionImages.LINK_REACH));
