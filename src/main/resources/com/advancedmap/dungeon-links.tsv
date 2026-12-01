@@ -66,3 +66,4 @@
 2370	9665	0	2401	9611	0	In game, 2026-12-01: Underground Pass, the tunnel's far end back to the icon at 2401, 9611
 2369	9719	0	2174	4725	1	In game, 2026-12-01: Underground Pass, the door's icon to the icon on its lower level (the owner: "link", "link it as the destination", "to one another"; Shortest Path has 2370, 9718 to 2173, 4725, 1)	Down to the lower level
 2174	4725	1	2369	9719	0	In game, 2026-12-01: Underground Pass's lower level, the door back up to the icon at 2369, 9719	Up to the upper level
+2376	9611	0	2370	9665	0	In game, 2026-12-01: Underground Pass, the tunnel's other mouth to the same far end (the owner used it: "Pass-through Tunnel" at 2376, 9610, arrived at 2371, 9666; Shortest Path has 2375, 9610 to 2370, 9666). The far end's icon leads back to the mouth at 2401, 9611 only: an icon leads to one place
