@@ -285,6 +285,11 @@ public class DungeonPreviewTest
 		assertEquals("Up to the surface", DungeonPreview.wayOutTitle("Kalphite Lair", places));
 		assertEquals("Up to Lumbridge", DungeonPreview.wayOutTitle("Lumbridge", places));
 		assertEquals("Up to the surface", DungeonPreview.wayOutTitle(null, places));
+		// a link's own name that says which way it goes is the title: the Underground Pass's lower level is drawn
+		// among the surface's tiles, and its door is no way up (owner, 2026-12-01: "link", "to one another")
+		assertEquals("Down to the lower level", DungeonPreview.wayOutTitle("Down to the lower level", places));
+		assertEquals("Down to the lower level", DungeonLinks.name(2369, 9719, 0));
+		assertEquals("Up to the upper level", DungeonLinks.name(2174, 4725, 1));
 		// a minigame's name is a place's own name too (Giants' Foundry is listed as one)
 		List<MapSearch.Entry> foundry = Collections.singletonList(new MapSearch.Entry(MapSearch.Kind.MINIGAME,
 			"Giants' Foundry", "Minigame", Collections.singletonList(new WorldPoint(3360, 3150, 0)),

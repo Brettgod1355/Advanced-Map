@@ -631,7 +631,9 @@ final class DungeonPreview
 				return "Up to the surface";
 			}
 		}
-		return name == null ? "Up to the surface" : "Up to " + name;
+		// a link's own name that says which way it goes is the title: the Underground Pass's lower level is drawn
+		// among the surface's tiles, and is no way up
+		return name == null ? "Up to the surface" : name.startsWith("Down") ? name : "Up to " + name;
 	}
 
 	/**
