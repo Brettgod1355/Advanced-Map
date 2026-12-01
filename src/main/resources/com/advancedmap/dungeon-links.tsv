@@ -73,3 +73,5 @@
 2423	9661	0	2416	9675	0	In game, 2026-12-01: Underground Pass, back to the well's icon (the owner: "these are all 2 way links"; the way back was not seen in his recording and is not in Shortest Path's list)
 2305	9915	0	2113	4729	1	In game, 2026-12-01: Underground Pass's bottom level, the cave's icon up to the icon on the lower level (the owner: "link"; he used "Ascend Cave" at 2305, 9915 and arrived at 2113, 4729, as Shortest Path has it)	the lower level
 2113	4729	1	2305	9915	0	In game, 2026-12-01: Underground Pass's lower level, the cave back down to the icon at 2305, 9915 (the owner: "these are all 2 way links"; not in Shortest Path's list)	Down to the bottom level
+3405	9907	0	3405	3506	0	In game, 2026-12-01: under Paterdomus, the way up to the temple's trapdoor, at the tile the owner chose off the map's menu; the game's own link for it starts at 3389, 9899, whose icon removed-icons.tsv leaves out
+3440	9885	0	3422	3484	0	In game, 2026-12-01: under Paterdomus by the Mausoleum, the way up east of the temple, at the tile the owner chose; the game's own link for it starts at 3424, 9878, whose icon removed-icons.tsv leaves out

@@ -19,7 +19,16 @@ public class DungeonLinksTest
 	public void theEntrancesTheGameLeavesOutLeadIntoTheirDungeons()
 	{
 		Map<Integer, Integer> extra = DungeonLinks.extra();
-		assertEquals(65, extra.size());
+		assertEquals(67, extra.size());
+		// two link icons under Paterdomus moved off the dark beside the caves onto the ways out they stand for
+		// (owner, 2026-12-01: "icon should move over", "this one too"): the game's own link tiles are left out,
+		// and a link from each chosen tile leads where the game's did, so the map draws its link icon there
+		assertTrue(MapIcons.removed(MapSpot.icon(3389, 9899, 0, 0, IconGroup.MAP_LINK)));
+		assertTrue(MapIcons.removed(MapSpot.icon(3424, 9878, 0, 0, IconGroup.MAP_LINK)));
+		assertEquals(MapLinks.pack(3405, 3506, 0), MapLinks.destinationNear(extra, 3405, 9907, 0,
+			RegionImages.LINK_REACH));
+		assertEquals(MapLinks.pack(3422, 3484, 0), MapLinks.destinationNear(extra, 3440, 9885, 0,
+			RegionImages.LINK_REACH));
 		// a second cave between the bottom level and the lower one, and back (owner, 2026-12-01: "link")
 		assertEquals(MapLinks.pack(2113, 4729, 1), MapLinks.destinationNear(extra, 2305, 9915, 0,
 			RegionImages.LINK_REACH));
