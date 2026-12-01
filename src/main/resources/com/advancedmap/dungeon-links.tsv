@@ -69,3 +69,5 @@
 2376	9611	0	2370	9665	0	In game, 2026-12-01: Underground Pass, the tunnel's other mouth to the same far end (the owner used it: "Pass-through Tunnel" at 2376, 9610, arrived at 2371, 9666; Shortest Path has 2375, 9610 to 2370, 9666). The far end's icon leads back to the mouth at 2401, 9611 only: an icon leads to one place
 2150	4545	1	2336	9794	0	In game, 2026-12-01: Underground Pass's lower level, the cave's icon to the icon where it comes out (the owner: "link"; he used "Descend Cave" at 2150, 4546 and arrived at 2336, 9794, as Shortest Path has it)	Down to the bottom level
 2336	9794	0	2150	4545	1	In game, 2026-12-01: Underground Pass's bottom level, the cave back up to the lower level	the lower level
+2416	9675	0	2423	9661	0	In game, 2026-12-01: Underground Pass, the well's icon to the icon where it comes out (the owner's Black Box: "Climb-down Well", object 3264, from 2418, 9674 to 2423, 9660; Shortest Path has 2417, 9673 to 2420, 9660, one way)
+2423	9661	0	2416	9675	0	In game, 2026-12-01: Underground Pass, back to the well's icon (the owner: "these are all 2 way links"; the way back was not seen in his recording and is not in Shortest Path's list)
