@@ -62,3 +62,5 @@
 2533	3155	0	2533	9556	0	In game, 2026-11-15: Tree Gnome Village, the ladder down into its dungeon	Tree Gnome Village Dungeon
 2533	9556	0	2533	3155	0	In game, 2026-11-15: Tree Gnome Village Dungeon, the ladder back up to the village	Tree Gnome Village
 2497	9716	0	2434	3315	0	In game, 2026-11-30: Underground Pass, the way back out to its entrance in West Ardougne	West Ardougne
+2401	9611	0	2370	9665	0	In game, 2026-12-01: Underground Pass, the tunnel's icon at 2401, 9611 to the icon at its far end (the owner: "link these two"; Shortest Path has 2400, 9610 to 2370, 9666)
+2370	9665	0	2401	9611	0	In game, 2026-12-01: Underground Pass, the tunnel's far end back to the icon at 2401, 9611
