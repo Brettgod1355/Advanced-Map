@@ -181,7 +181,11 @@ final class SpawnMarks
 	{
 		for (String[] row : DataFiles.rows("picture-tiles.tsv"))
 		{
-			MOVED.put(MapSearch.tile(row[0]), MapSearch.tile(row[1]));
+			// a mistyped row moves nothing: thrown here, it would take every mark with it
+			if (row.length > 1)
+			{
+				MOVED.put(MapSearch.tile(row[0]), MapSearch.tile(row[1]));
+			}
 		}
 	}
 

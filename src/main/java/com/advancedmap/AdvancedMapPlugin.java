@@ -636,7 +636,7 @@ public class AdvancedMapPlugin extends Plugin
 			others.addAll(yourPlaces());
 		}
 		MapSettings current = settings;
-		if (!current.isShowHidden())
+		if (!current.isShowHidden() && !current.getHidden().isEmpty())
 		{
 			// one hidden with a right-click is gone until "Show hidden icons" brings it back to be unhidden
 			others.removeIf(pin -> current.getHidden().contains(pin.key()));
