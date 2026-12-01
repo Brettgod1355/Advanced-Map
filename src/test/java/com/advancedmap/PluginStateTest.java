@@ -181,6 +181,21 @@ public class PluginStateTest
 		plugin.menu().setPage(MapMenu.Page.HELP);
 		assertTrue(plugin.pressPanels(open.getContent().x + 50, open.getContent().y + 100, 1200, 800, false));
 		assertTrue(plugin.wheelPanels(open.getContent().x + 50, open.getContent().y + 100, 1, 1200, 800, false));
+		// the X in the page's corner closes the page and keeps the menu, as Escape does (owner, 2026-12-01: "a little
+		// X at the top right of each of the menu options to close")
+		java.awt.Rectangle x = MapMenu.close(plugin.menu().layout(buttons, 1200, 800).getContent());
+		assertEquals(MapMenu.Part.CLOSE, plugin.menu().hitAt(x.x + 8, x.y + 8, plugin.menu().layout(buttons, 1200, 800))
+			.getPart());
+		assertTrue(plugin.pressPanels(x.x + 8, x.y + 8, 1200, 800, false));
+		assertNull("the X closes the page", plugin.menu().page());
+		assertTrue(plugin.menu().isOpen());
+		// a page that popped up by itself takes the menu with it
+		plugin.menu().popUp(MapMenu.Page.WHATS_NEW);
+		x = MapMenu.close(plugin.menu().layout(buttons, 1200, 800).getContent());
+		assertTrue(plugin.pressPanels(x.x + 8, x.y + 8, 1200, 800, false));
+		assertFalse(plugin.menu().isOpen());
+		plugin.pressButton(MapPainter.Button.MENU, false, 1, 1);
+		plugin.menu().setPage(MapMenu.Page.HELP);
 		plugin.escape();
 		assertNull("Escape closes the page first", plugin.menu().page());
 		assertTrue(plugin.menu().isOpen());

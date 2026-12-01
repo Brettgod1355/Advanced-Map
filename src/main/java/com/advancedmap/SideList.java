@@ -398,6 +398,14 @@ final class SideList
 	 * Draws the list; the row under {@code mouse} (null when the pointer is elsewhere) is lit when a click on it does
 	 * something: it has a place, or something to open.
 	 */
+	/** A close X in its box, lit under the mouse: this list's, and a menu page's. */
+	static void drawClose(Graphics2D g, Rectangle close, Point mouse)
+	{
+		g.setColor(mouse != null && close.contains(mouse) ? MapPainter.MENU_TEXT_LIT : QUIET);
+		g.drawLine(close.x + 4, close.y + 4, close.x + close.width - 5, close.y + close.height - 5);
+		g.drawLine(close.x + close.width - 5, close.y + 4, close.x + 4, close.y + close.height - 5);
+	}
+
 	void draw(Graphics2D g, Layout layout, Point mouse)
 	{
 		Content shown = content;
@@ -417,9 +425,7 @@ final class SideList
 			g.drawString(line, panel.x + PAD, titleY);
 			titleY += BOLD_LINE;
 		}
-		g.setColor(QUIET);
-		g.drawLine(close.x + 4, close.y + 4, close.x + close.width - 5, close.y + close.height - 5);
-		g.drawLine(close.x + close.width - 5, close.y + 4, close.x + 4, close.y + close.height - 5);
+		drawClose(g, close, mouse);
 
 		g.setFont(FontManager.getRunescapeSmallFont());
 		FontMetrics metrics = g.getFontMetrics();

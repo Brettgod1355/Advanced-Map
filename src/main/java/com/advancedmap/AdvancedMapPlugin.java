@@ -2555,8 +2555,24 @@ public class AdvancedMapPlugin extends Plugin
 			case BUTTON2:
 				pressMenuButton(hit.getPart() == MapMenu.Part.BUTTON1);
 				return true;
+			case CLOSE:
+				closePage();
+				return true;
 			default:
 				return true;
+		}
+	}
+
+	/** Closes the menu's page, as Escape does: one that popped up by itself takes the menu with it. */
+	private void closePage()
+	{
+		if (menu.popped())
+		{
+			menu.setOpen(false);
+		}
+		else
+		{
+			menu.setPage(null);
 		}
 	}
 
@@ -2575,13 +2591,9 @@ public class AdvancedMapPlugin extends Plugin
 				{
 					menu.setPage(MapMenu.Page.HELP);
 				}
-				else if (menu.popped())
-				{
-					menu.setOpen(false);
-				}
 				else
 				{
-					menu.setPage(null);
+					closePage();
 				}
 				break;
 			case WHATS_NEW:

@@ -93,7 +93,9 @@ final class MapMenu
 		/** The page's first button: the help, the release notes, Discord, or "Delete and build again". */
 		BUTTON1,
 		/** The page's second button: Close, GitHub issues, or Cancel. */
-		BUTTON2
+		BUTTON2,
+		/** The X in a page's top right corner (owner, 2026-12-01: "a little X at the top right"). */
+		CLOSE
 	}
 
 	@Value
@@ -360,11 +362,21 @@ final class MapMenu
 			content == null ? null : lines);
 	}
 
+	/** Where a page's close X is: in its title row, at the right. */
+	static Rectangle close(Rectangle content)
+	{
+		return new Rectangle(content.x + content.width - PAD - 16, content.y + PAD + 5, 16, 16);
+	}
+
 	Hit hitAt(int x, int y, Layout layout)
 	{
 		Rectangle content = layout.getContent();
 		if (content != null && content.contains(x, y))
 		{
+			if (close(content).contains(x, y))
+			{
+				return new Hit(Part.CLOSE, layout.getPage());
+			}
 			if (layout.getButton1() != null && layout.getButton1().contains(x, y))
 			{
 				return new Hit(Part.BUTTON1, layout.getPage());
@@ -616,6 +628,7 @@ final class MapMenu
 			return;
 		}
 		panel(g, content);
+		SideList.drawClose(g, close(content), mouse);
 		g.setFont(FontManager.getRunescapeBoldFont());
 		FontMetrics bold = g.getFontMetrics();
 		g.setColor(MapFilters.TEXT);
