@@ -574,7 +574,7 @@ final class MapPainter
 			}
 			drawLayer(g, view, area, spawnDots, -1);
 		}
-		MapPins.draw(g, pinsShown, view.zoom);
+		MapPins.draw(g, pinsShown, view.zoom, settings.getHidden());
 		drawPlayer(g, view, area, player, settings);
 		drawPlayerArrow(g, view, area, player, playerArrow, settings.getPlayerColor(), window);
 		MapPins.Pin pin = pins.selected();

@@ -375,9 +375,13 @@ final class MapPins
 		return null;
 	}
 
-	/** Draws the pins, a marker's name under it when zoomed in to place names. */
-	static void draw(Graphics2D g, List<Shown> shown, double zoom)
+	/**
+	 * Draws the pins, a marker's name under it when zoomed in to place names, and another plugin's pin that is
+	 * {@code hidden} faded, as a hidden icon is: it is among them only while hidden icons are shown.
+	 */
+	static void draw(Graphics2D g, List<Shown> shown, double zoom, java.util.Set<String> hidden)
 	{
+		java.awt.Composite whole = g.getComposite();
 		g.setFont(FontManager.getRunescapeSmallFont());
 		FontMetrics metrics = g.getFontMetrics();
 		for (Shown each : shown)
@@ -387,7 +391,12 @@ final class MapPins
 			Marker marker = pin.getMarker();
 			if (marker == null)
 			{
+				if (!hidden.isEmpty() && hidden.contains(pin.key()))
+				{
+					g.setComposite(SpawnMarks.FADED);
+				}
 				g.drawImage(pin.getImage(), at.x, at.y, null);
+				g.setComposite(whole);
 				continue;
 			}
 			MarkerIcons.draw(g, marker.getDesign(), MarkerIcons.color(marker.getColor()), at.x, at.y, at.width);

@@ -255,6 +255,9 @@ final class SpawnMarks
 		return null;
 	}
 
+	/** How a hidden mark, or another plugin's hidden pin, is drawn while hidden icons are shown. */
+	static final java.awt.Composite FADED = java.awt.AlphaComposite.getInstance(java.awt.AlphaComposite.SRC_OVER, 0.35f);
+
 	/**
 	 * Draws the marks: items' pictures (a dot while one loads or the game has none), monsters' icons (the plain marker
 	 * while one is read by {@code reader}, or the plugin has none).
@@ -269,8 +272,7 @@ final class SpawnMarks
 		{
 			Mark mark = each.getMark();
 			Rectangle at = each.getBounds();
-			g.setComposite(each.isHidden() ? java.awt.AlphaComposite.getInstance(java.awt.AlphaComposite.SRC_OVER, 0.35f)
-				: composite);
+			g.setComposite(each.isHidden() ? FADED : composite);
 			BufferedImage image = mark.isMonster() ? picture(mark.getName(), reader)
 				: mark.getItemId() >= 0 ? itemPictures.apply(mark.getItemId()) : null;
 			if (image != null)

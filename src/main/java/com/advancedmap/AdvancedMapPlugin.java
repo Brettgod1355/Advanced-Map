@@ -3138,24 +3138,38 @@ public class AdvancedMapPlugin extends Plugin
 				found.putIfAbsent(spot.getKey(), spot);
 			}
 		}
-		List<MapSpot> spots = new ArrayList<>(found.values());
-		spots.sort(java.util.Comparator.comparingInt(spot -> SearchSpots.distance(point(spot), from)));
 		List<SideList.Row> rows = new ArrayList<>();
-		rows.add(note(hidden.isEmpty() ? "None. Right-click an icon and choose Hide to hide it."
+		for (MapSpot spot : found.values())
+		{
+			rows.add(hiddenRow(MapIcons.name(spot, progress), point(spot), from, labels));
+		}
+		for (String key : hidden)
+		{
+			// another plugin's hidden marker ("p...") is no icon to find: its key holds its name and its tile (owner,
+			// 2026-12-01: "on the list it shows as 1 but doesn't show a location for it"), listed where the map draws it
+			int at = key.lastIndexOf('@');
+			WorldPoint tile = key.startsWith("p")
+				? Prifddinas.toSurface(MapSearch.tile(key.substring(at + 1).replace(',', ' '))) : null;
+			if (tile != null)
+			{
+				rows.add(hiddenRow(key.substring(1, at), tile, from, labels));
+			}
+		}
+		rows.sort(java.util.Comparator.comparingInt(row -> SearchSpots.distance(row.getPoint(), from)));
+		int notFound = hidden.size() - rows.size();
+		rows.add(0, note(hidden.isEmpty() ? "None. Right-click an icon and choose Hide to hide it."
 			: "Click one to go there: it shows faded (unless Icons is off or its kind is unticked in Filters)."
 				+ " Right-click it and choose Unhide."));
-		for (MapSpot spot : spots)
-		{
-			rows.add(new SideList.Row(MapIcons.name(spot, progress), tilesAway(point(spot), from),
-				SearchSpots.name(point(spot), labels), null, point(spot), HIDDEN_LIST));
-		}
-		// another plugin's hidden marker ("p...") is no icon to find: "Show hidden icons" shows it where it is
-		int notFound = (int) hidden.stream().filter(key -> !key.startsWith("p")).count() - spots.size();
 		if (notFound > 0)
 		{
 			rows.add(note(notFound + " more not found yet: they are listed as the map finds their places' icons."));
 		}
 		return rows;
+	}
+
+	private static SideList.Row hiddenRow(String name, WorldPoint at, WorldPoint from, List<MapLabels.Label> labels)
+	{
+		return new SideList.Row(name, tilesAway(at, from), SearchSpots.name(at, labels), null, at, HIDDEN_LIST);
 	}
 
 	private static WorldPoint point(MapSpot spot)

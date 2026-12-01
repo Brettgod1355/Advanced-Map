@@ -82,6 +82,29 @@ public class MapPinsTest
 	}
 
 	@Test
+	public void anotherPluginsHiddenPinIsDrawnFadedAndItsOthersWhole()
+	{
+		// owner, 2026-12-01: a Sailing charting spot he had hidden "does not gray out" with hidden icons shown
+		BufferedImage picture = new BufferedImage(8, 8, BufferedImage.TYPE_INT_ARGB);
+		java.awt.Graphics2D fill = picture.createGraphics();
+		fill.setColor(java.awt.Color.WHITE);
+		fill.fillRect(0, 0, 8, 8);
+		fill.dispose();
+		MapPins.Pin hidden = new MapPins.Pin(new WorldPoint(3222, 3218, 0), picture, null, "Charting spot", "", null,
+			false, null);
+		MapPins.Pin other = new MapPins.Pin(new WorldPoint(3230, 3218, 0), picture, null, "Charting spot", "", null,
+			false, null);
+		BufferedImage map = new BufferedImage(40, 10, BufferedImage.TYPE_INT_ARGB);
+		java.awt.Graphics2D g = map.createGraphics();
+		MapPins.draw(g, Arrays.asList(new MapPins.Shown(hidden, new Rectangle(0, 0, 8, 8), false),
+			new MapPins.Shown(other, new Rectangle(20, 0, 8, 8), false)), 8, Collections.singleton(hidden.key()));
+		g.dispose();
+		int faded = map.getRGB(4, 4) >>> 24;
+		assertTrue("faded: " + faded, faded > 60 && faded < 120);
+		assertEquals("the one beside it, of the same name on another tile, is whole", 0xFF, map.getRGB(24, 4) >>> 24);
+	}
+
+	@Test
 	public void anotherPluginsPlacesGoWithTheIconsWhenZoomedFarOut()
 	{
 		// the Sailing plugin marks hundreds of charting spots: zoomed out to the whole world they would cover it
@@ -525,13 +548,15 @@ public class MapPinsTest
 			assertNotEquals(MapPainter.Action.HIDE, entry.getAction());
 		}
 		// hidden ones leave the map when the markers are next read, unless hidden icons are shown; and are no icon
-		// the Hidden icons list waits to find
+		// the Hidden icons list waits to find: each has a row made from its key, where the map draws it
 		String source = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(
 			"src/main/java/com/advancedmap/AdvancedMapPlugin.java")), java.nio.charset.StandardCharsets.UTF_8);
 		assertTrue(source.contains("others.removeIf(pin -> current.getHidden().contains(pin.key()));"));
 		List<SideList.Row> rows = AdvancedMapPlugin.hiddenRows(Collections.singleton(pin.key()),
 			Collections.emptyList(), drawn, Collections.emptyList(), Progress.NONE);
-		assertEquals(1, rows.size());
+		assertEquals("the note and the house's row, none counted as not found yet", 2, rows.size());
+		assertEquals("Your house", rows.get(1).getText());
+		assertEquals("in the city on the surface, not in its copy", drawn, rows.get(1).getPoint());
 		assertEquals(MapPainter.Action.ADD_MARKER, entries.get(2).getAction());
 		Rectangle add = MapPainter.menuEntryBounds(MapPainter.menuBounds(open, "Your house", entries, 800, 600), 2);
 		plugin.pressMenu(add.x + 5, add.y + 5, 800, 600);

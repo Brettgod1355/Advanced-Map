@@ -68,6 +68,19 @@ public class MenuListsTest
 		assertEquals(new WorldPoint(3400, 3218, 0), rows.get(2).getPoint());
 		assertTrue(rows.get(3).getText().startsWith("1 more not found yet"));
 		assertNull(rows.get(3).getPoint());
+		// another plugin's hidden marker is no icon to find: its row is made from its key, which holds its name and
+		// its tile (owner, 2026-12-01: "on the list it shows as 1 but doesn't show a location for it")
+		String chart = new MapPins.Pin(new WorldPoint(3226, 3218, 0), null, null, "Charting spot (Sealed crate)", "",
+			null, false, null).key();
+		hidden.add(chart);
+		rows = AdvancedMapPlugin.hiddenRows(hidden, Arrays.asList(far, shown, near), LUMBRIDGE,
+			Collections.emptyList(), Progress.NONE);
+		assertEquals("a note, three found, one not found yet", 5, rows.size());
+		assertEquals("the nearest of the three", "Charting spot (Sealed crate)", rows.get(1).getText());
+		assertEquals(new WorldPoint(3226, 3218, 0), rows.get(1).getPoint());
+		assertEquals("4 tiles", rows.get(1).getNote());
+		assertSame(AdvancedMapPlugin.HIDDEN_LIST, rows.get(1).getTarget());
+		assertTrue(rows.get(4).getText().startsWith("1 more not found yet"));
 		// nothing hidden: how to hide one
 		List<SideList.Row> none = AdvancedMapPlugin.hiddenRows(Collections.emptySet(), Arrays.asList(near), LUMBRIDGE,
 			Collections.emptyList(), Progress.NONE);
