@@ -67,12 +67,12 @@ final class MapPins
 		/**
 		 * What a hidden pin is kept as among the hidden icons: its name and tile, another plugin's marker having no
 		 * id of its own. An icon's key starts with another letter. Without the name's colons: RuneLite refuses a
-		 * setting whose key has one ("Task: Spyglass" would throw; the CI audit, 2026-12-01).
+		 * setting whose key has one ("Task: Spyglass" would throw; the CI audit, 2026-12-01). Made on first use:
+		 * it is asked for every pin at every paint while anything is hidden.
 		 */
-		String key()
-		{
-			return "p" + name.replace(':', ' ') + "@" + point.getX() + "," + point.getY() + "," + point.getPlane();
-		}
+		@lombok.Getter(lazy = true)
+		private final String key = "p" + name.replace(':', ' ') + "@" + point.getX() + "," + point.getY() + ","
+			+ point.getPlane();
 	}
 
 	@Value
@@ -392,7 +392,7 @@ final class MapPins
 			Marker marker = pin.getMarker();
 			if (marker == null)
 			{
-				if (!hidden.isEmpty() && hidden.contains(pin.key()))
+				if (!hidden.isEmpty() && hidden.contains(pin.getKey()))
 				{
 					g.setComposite(SpawnMarks.FADED);
 				}

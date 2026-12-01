@@ -71,7 +71,7 @@ public class MenuListsTest
 		// another plugin's hidden marker is no icon to find: its row is made from its key, which holds its name and
 		// its tile (owner, 2026-12-01: "on the list it shows as 1 but doesn't show a location for it")
 		String chart = new MapPins.Pin(new WorldPoint(3226, 3218, 0), null, null, "Charting spot (Sealed crate)", "",
-			null, false, null).key();
+			null, false, null).getKey();
 		hidden.add(chart);
 		rows = AdvancedMapPlugin.hiddenRows(hidden, Arrays.asList(far, shown, near), LUMBRIDGE,
 			Collections.emptyList(), Progress.NONE);
@@ -84,7 +84,7 @@ public class MenuListsTest
 		assertSame("an icon's row still goes to the icon", AdvancedMapPlugin.HIDDEN_LIST, rows.get(2).getTarget());
 		// RuneLite refuses a setting whose key has a colon: the name is kept without them
 		String task = new MapPins.Pin(new WorldPoint(3226, 3218, 0), null, null, "Task: Spyglass", "", null, false,
-			null).key();
+			null).getKey();
 		assertEquals("pTask  Spyglass@3226,3218,0", task);
 		assertTrue(rows.get(4).getText().startsWith("1 more not found yet"));
 		// nothing hidden: how to hide one

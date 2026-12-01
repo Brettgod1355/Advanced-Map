@@ -173,6 +173,8 @@ final class MapPainter
 	/** The shop icon last hovered and the shop it sells for, found once per icon, not every paint; painter thread. */
 	private MapSpot shopSpot;
 	private Shops.Shop shopAt;
+	/** What the list says of the icon under the mouse, looked up once per icon as its shop is. */
+	private List<SideList.Row> notesAt;
 	private final MapSearch search;
 	/** The map's menu, drawn while open; null in a painter without one (the harness). */
 	private volatile MapMenu menu;
@@ -1228,9 +1230,10 @@ final class MapPainter
 			{
 				shopSpot = spot;
 				shopAt = Shops.of(spot);
+				notesAt = MapIcons.notes(spot, progress);
 			}
 			Shops.Shop shop = shopAt;
-			List<SideList.Row> notes = MapIcons.notes(spot, progress);
+			List<SideList.Row> notes = notesAt;
 			if (shop != null)
 			{
 				drawClickPreview(g, view, window, shop, shop::getName, () -> SideList.shopRows(shop), false);
@@ -1686,7 +1689,7 @@ final class MapPainter
 		else if (pin != null)
 		{
 			// another plugin's marker, or the house's or a boat's pin, hidden as an icon is (owner, 2026-11-30)
-			entries.add(settings.getHidden().contains(pin.key()) ? new MenuEntry(Action.UNHIDE, "Unhide this icon")
+			entries.add(settings.getHidden().contains(pin.getKey()) ? new MenuEntry(Action.UNHIDE, "Unhide this icon")
 				: new MenuEntry(Action.HIDE, "Hide this icon"));
 		}
 

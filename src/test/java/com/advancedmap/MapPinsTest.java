@@ -97,7 +97,7 @@ public class MapPinsTest
 		BufferedImage map = new BufferedImage(40, 10, BufferedImage.TYPE_INT_ARGB);
 		java.awt.Graphics2D g = map.createGraphics();
 		MapPins.draw(g, Arrays.asList(new MapPins.Shown(hidden, new Rectangle(0, 0, 8, 8), false),
-			new MapPins.Shown(other, new Rectangle(20, 0, 8, 8), false)), 8, Collections.singleton(hidden.key()));
+			new MapPins.Shown(other, new Rectangle(20, 0, 8, 8), false)), 8, Collections.singleton(hidden.getKey()));
 		g.dispose();
 		int faded = map.getRGB(4, 4) >>> 24;
 		assertTrue("faded: " + faded, faded > 60 && faded < 120);
@@ -531,15 +531,15 @@ public class MapPinsTest
 		// this one for now"): by its name and tile, since another plugin's marker has no id of its own
 		assertEquals(MapPainter.Action.HIDE, entries.get(0).getAction());
 		assertEquals("Hide this icon", entries.get(0).getText());
-		assertEquals("pYour house@3239,6076,0", pin.key());
+		assertEquals("pYour house@3239,6076,0", pin.getKey());
 		List<MapPainter.MenuEntry> hidden = MapPainter.menuEntries(open, MapIconsTest.settings(
-			Collections.singleton(pin.key()), true, false, false), pin);
+			Collections.singleton(pin.getKey()), true, false, false), pin);
 		assertEquals(MapPainter.Action.UNHIDE, hidden.get(0).getAction());
 		// another at the same tile, or the same name elsewhere, is another pin
-		assertNotEquals(pin.key(), new MapPins.Pin(pin.getPoint(), pin.getImage(), null, "Your boat", "", null, false,
-			null).key());
-		assertNotEquals(pin.key(), new MapPins.Pin(drawn, pin.getImage(), null, "Your house", "", null, false,
-			null).key());
+		assertNotEquals(pin.getKey(), new MapPins.Pin(pin.getPoint(), pin.getImage(), null, "Your boat", "", null, false,
+			null).getKey());
+		assertNotEquals(pin.getKey(), new MapPins.Pin(drawn, pin.getImage(), null, "Your house", "", null, false,
+			null).getKey());
 		// the player's own marker keeps its own entries: it is removed, not hidden
 		MapPins.Pin own = new MapPins.Pin(drawn, null, new MapPins.Marker("m1", drawn, MarkerIcons.Design.values()[0], 0, "Mine", ""), "Mine",
 			"Your marker", null, false, null);
@@ -551,8 +551,8 @@ public class MapPinsTest
 		// the Hidden icons list waits to find: each has a row made from its key, where the map draws it
 		String source = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(
 			"src/main/java/com/advancedmap/AdvancedMapPlugin.java")), java.nio.charset.StandardCharsets.UTF_8);
-		assertTrue(source.contains("others.removeIf(pin -> current.getHidden().contains(pin.key()));"));
-		List<SideList.Row> rows = AdvancedMapPlugin.hiddenRows(Collections.singleton(pin.key()),
+		assertTrue(source.contains("others.removeIf(pin -> current.getHidden().contains(pin.getKey()));"));
+		List<SideList.Row> rows = AdvancedMapPlugin.hiddenRows(Collections.singleton(pin.getKey()),
 			Collections.emptyList(), drawn, Collections.emptyList(), Progress.NONE);
 		assertEquals("the note and the house's row, none counted as not found yet", 2, rows.size());
 		assertEquals("Your house", rows.get(1).getText());

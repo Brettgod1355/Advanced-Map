@@ -540,8 +540,10 @@ class RegionImages
 		// compared with the game's data already this session (built by the preparer, or shown and checked): the picture
 		// saved from that data is read back without asking the client thread for the data again. That wait, a few
 		// milliseconds a floor, made a far view right after the first build take five seconds (owner, 2026-11-29)
+		// only for a region whose icons are found: a draw is where they are looked for again, when the game's links
+		// were not there yet the first time (the CI audit, 2026-12-01)
 		Long known = current.get(key);
-		if (saved != null && known != null)
+		if (saved != null && known != null && iconsFound.contains(region(key)))
 		{
 			Drawn again = loadSaved(saved, key, known, level);
 			if (again != null)

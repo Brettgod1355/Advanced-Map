@@ -64,6 +64,8 @@ public class SavedMapFirstTest
 		private final Map<Integer, Region> regions = new ConcurrentHashMap<>();
 		/** How often the game's data was asked for a region: each is a wait for the client thread in the game. */
 		final java.util.concurrent.atomic.AtomicInteger reads = new java.util.concurrent.atomic.AtomicInteger();
+		/** False while the game's map links are not there to read yet, as in a client's first seconds. */
+		volatile boolean links = true;
 
 		Source(boolean ready, long hash)
 		{
@@ -80,6 +82,16 @@ public class SavedMapFirstTest
 			}
 			reads.incrementAndGet();
 			return regions.computeIfAbsent(regionX << 8 | regionY, id -> new Region(regionX, regionY));
+		}
+
+		@Override
+		public Map<Integer, Integer> mapLinks()
+		{
+			if (!links)
+			{
+				throw new CacheNotReadyException();
+			}
+			return Collections.emptyMap();
 		}
 
 		@Override
@@ -186,6 +198,8 @@ public class SavedMapFirstTest
 		full.setRGB(5, 5, 0xFF336699);
 		store.save(RegionImages.key(0, REGION), SAVED, full, RegionImages.shrink(RegionImages.shrink(full, 2), 2));
 		RegionImages images = new RegionImages(source, executor, new MapIcons());
+		// the plugin's tables are read, whatever test ran before this one: a region's icons count as found
+		images.setTablesRead(() -> true);
 		images.setStore(MapStore.open(Filepath.Unchecked.getRooted(folder.getRoot().toPath())));
 		return images;
 	}
@@ -240,6 +254,31 @@ public class SavedMapFirstTest
 		assertEquals(0xFF336699, again.getRGB(5, 5));
 		executor.submit(() -> { }).get(10, TimeUnit.SECONDS);
 		assertEquals("read from disk alone", reads, game.reads.get());
+	}
+
+	@Test
+	public void aFloorCheckedBeforeTheGamesLinksWereThereHasItsIconsFoundOnALaterDraw() throws Exception
+	{
+		// the CI audit, 2026-12-01: the shortcut above returned the saved picture before the draw that looks for a
+		// region's icons again, so one checked in a client's first seconds kept missing its link icons all session
+		Source game = new Source(true, SAVED);
+		game.links = false;
+		RegionImages images = images(game);
+		assertEquals(256, awaitFull(images).getWidth());
+		for (int i = 0; i < 100 && game.reads.get() == 0; i++)
+		{
+			TimeUnit.MILLISECONDS.sleep(20);
+		}
+		executor.submit(() -> { }).get(10, TimeUnit.SECONDS);
+		assertFalse("no links yet: its icons are not all found", images.iconsFound(REGION));
+		game.links = true;
+		images.trim();
+		for (int i = 0; i < 200 && !images.iconsFound(REGION); i++)
+		{
+			await(images);
+			TimeUnit.MILLISECONDS.sleep(20);
+		}
+		assertTrue("found by the next draw", images.iconsFound(REGION));
 	}
 
 	/** The full-size picture itself, not a smaller one standing in for it. */

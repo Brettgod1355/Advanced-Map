@@ -265,6 +265,12 @@ public class AdvancedMapPlugin extends Plugin
 		labelsLoading = false;
 		regionsListing = false;
 		moveHiddenIcons();
+		// GPS was a choice of "Route with" until 1.4: a saved one is no value of the setting any more, and RuneLite
+		// would log that, with its stack, at every read of the settings (the CI audit, 2026-12-01)
+		if ("GPS".equals(configManager.getConfiguration(AdvancedMapConfig.GROUP, "routing")))
+		{
+			configManager.unsetConfiguration(AdvancedMapConfig.GROUP, "routing");
+		}
 		settings = readSettings();
 		orbLeftClick = config.orbLeftClick();
 		orbMenu = config.orbMenu();
@@ -639,7 +645,7 @@ public class AdvancedMapPlugin extends Plugin
 		if (!current.isShowHidden() && !current.getHidden().isEmpty())
 		{
 			// one hidden with a right-click is gone until "Show hidden icons" brings it back to be unhidden
-			others.removeIf(pin -> current.getHidden().contains(pin.key()));
+			others.removeIf(pin -> current.getHidden().contains(pin.getKey()));
 		}
 		pins.setOthers(others);
 		String account = account();
@@ -2012,7 +2018,7 @@ public class AdvancedMapPlugin extends Plugin
 			case HIDE:
 			case UNHIDE:
 				// an icon's own key, or the pin's when it is another plugin's marker
-				setHidden(on.getSpot() != null ? on.getSpot().getKey() : pin.key(), action == MapPainter.Action.HIDE);
+				setHidden(on.getSpot() != null ? on.getSpot().getKey() : pin.getKey(), action == MapPainter.Action.HIDE);
 				break;
 			case ROUTE:
 				route(on.getPoint());
