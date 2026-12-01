@@ -47,8 +47,8 @@ Right-click one icon and choose Hide to hide just that one. "Show hidden icons" 
 ## Route here
 Right-click anywhere, or on an icon, and choose "Route here" to have the Shortest Path plugin show the way. It needs that plugin installed.
 
-## Nearest teleport
-Right-click anywhere and choose "Nearest teleport": the ten teleports and transports (fairy rings, spirit trees, charter ships and the rest) that land closest to that spot, nearest first, with how many tiles away each lands in a straight line. Click one to go to where it lands, ringed on the map. A spell you cannot cast yet says what it needs.
+## Nearby teleports
+Right-click anywhere and choose "Nearby teleports": the ten teleports and transports (fairy rings, spirit trees, charter ships and the rest) that land closest to that spot, nearest first, with how many tiles away each lands in a straight line. Click one to go to where it lands, ringed on the map. A spell you cannot cast yet says what it needs.
 
 ## Wilderness
 Zoomed in, red dashed lines show where the Wilderness passes level 20 and level 30, above which most teleports stop working.
@@ -101,7 +101,7 @@ Game updates need nothing from you. The map, its place names and the game's own 
 ## Version 1.4 - TBD
 - 26 more bosses on the map, each where you go in to fight it: Zulrah, the Barrows brothers, Jad, Zuk and others
 - Minigame icons open a box at the top right: what it is, what it needs, its main rewards and a Wiki button
-- Right-click the map and choose Nearest teleport: the ten teleports and transports that land closest
+- Right-click the map and choose Nearby teleports: the ten teleports and transports that land closest
 - "Route with" is at the top of the settings and no longer offers GPS, whose route the map could not draw
 - A building's upstairs icons stay on the ground view until Zoom 15: they used to vanish at Zoom 12
 - The sidebar tab is gone: open the map from the world map orb or with its key; the menu has the rest

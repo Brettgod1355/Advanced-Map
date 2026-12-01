@@ -399,7 +399,7 @@ public class TransportsTest
 		// a line is drawn: the map is not moved five tiles
 		assertNull(Transports.elsewhere(west));
 		assertEquals(1, Transports.layer(new WorldPoint(2413, 9605, 0), Transports.from(west)).getLines().size());
-		// the game's dungeon icons mark both ends: no transport icon of our own, and no row in Nearest teleport
+		// the game's dungeon icons mark both ends: no transport icon of our own, and no row in Nearby teleports
 		assertTrue(Collections.disjoint(Transports.boardingSpots(), points(Transports.from(west))));
 		assertTrue(Collections.disjoint(Transports.boardingSpots(), points(Transports.from(east))));
 		assertTrue(Collections.disjoint(points(Transports.landings()), points(Transports.from(west))));

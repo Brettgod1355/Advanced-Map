@@ -866,6 +866,6 @@ P	Tunnel	2949	9574	0	2911	9567	0	Royal Titans
 # apart through a wall: both tiles the owner's, read off the icons in game (2026-12-01: "link these two together so
 # it draws a transport line"). Shortest Path has the way too (2412, 9605 and 2419, 9605, a tile outside each icon).
 # A "Pipe" stands on a dungeon icon, as a Gemstone Crab cave does: no icon of its own, a line to its other end,
-# and no row in Nearest teleport.
+# and no row in Nearby teleports.
 P	Pipe	2413	9605	0	2418	9605	0	
 P	Pipe	2418	9605	0	2413	9605	0	

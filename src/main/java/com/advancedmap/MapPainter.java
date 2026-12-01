@@ -1703,7 +1703,7 @@ final class MapPainter
 		// and the house and boat pins, as on any other spot
 		if (pin == null || pin.getMarker() == null)
 		{
-			entries.add(new MenuEntry(Action.TELEPORTS, "Nearest teleport"));
+			entries.add(new MenuEntry(Action.TELEPORTS, "Nearby teleports"));
 			entries.add(new MenuEntry(Action.ADD_MARKER, "Add marker here"));
 			entries.add(new MenuEntry(Action.REPORT, "Report a problem here"));
 		}

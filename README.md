@@ -98,8 +98,8 @@ Install **Advanced Map** from RuneLite's Plugin Hub, then press **Ctrl+M** or cl
 </td>
 <td width="50%" valign="top">
 
-<!-- ANIMATION B11: Right-click a spot, choose Nearest teleport: the list of ten opens, click a row, the map goes there and the spot is ringed. 6 seconds, loops. -->
-<img src="docs/images/nearest-teleport.webp" alt="Nearest teleport" width="100%">
+<!-- ANIMATION B11: Right-click a spot, choose Nearby teleports: the list of ten opens, click a row, the map goes there and the spot is ringed. 6 seconds, loops. -->
+<img src="docs/images/nearest-teleport.webp" alt="Nearby teleports" width="100%">
 
 **Get there**<br>Right-click any spot for the ten teleports and transports that land closest to it.
 
@@ -127,7 +127,7 @@ Click a line to open it.
 | Switch surface / underground | Click the floor's name between those arrows |
 | See what an icon is | Rest the pointer on it; click it to keep its box open |
 | Add a marker, route somewhere, hide an icon | Right-click the spot or the icon |
-| Find the nearest teleport or transport | Right-click a spot and choose "Nearest teleport" |
+| Find the teleports and transports near a spot | Right-click a spot and choose "Nearby teleports" |
 | Choose which icons show, show monsters and ground items, mark your Slayer task, tint multi-combat areas | The Filters button at the top left |
 | Open the menu: help, settings, what's new, where to write | The three lines at the top left |
 | Search | Click the search box at the top and type; Enter or a click on a result goes there |
@@ -283,7 +283,7 @@ Right-click anywhere on the map, or on an icon, and choose "Route here" to have
 [Shortest Path](https://runelite.net/plugin-hub/show/shortest-path) show the way, with its route drawn on the map
 ("Route with" in the settings). Shortest Path must be installed and on.
 
-Right-click anywhere and choose "Nearest teleport" for the ten teleports and transports (fairy rings, spirit trees,
+Right-click anywhere and choose "Nearby teleports" for the ten teleports and transports (fairy rings, spirit trees,
 charter ships and the rest) that land closest to that spot, nearest first, each with how many tiles away it lands
 in a straight line. Click one to go to where it lands, ringed on the map. A spell you cannot cast yet says in red
 what it needs.

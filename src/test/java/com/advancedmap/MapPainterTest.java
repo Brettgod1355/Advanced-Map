@@ -362,7 +362,7 @@ public class MapPainterTest
 			FloorNumbers.FIRST_ABOVE_GROUND));
 		List<MapPainter.MenuEntry> plain = MapPainter.menuEntries(tile, settings(RoutingPlugin.NONE));
 		assertEquals(3, plain.size());
-		assertEquals("Nearest teleport", plain.get(0).getText());
+		assertEquals("Nearby teleports", plain.get(0).getText());
 		assertEquals("Add marker here", plain.get(1).getText());
 		assertEquals("Report a problem here", plain.get(2).getText());
 	}

@@ -2036,7 +2036,8 @@ public class AdvancedMapPlugin extends Plugin
 				LinkBrowser.browse(reportUrl(spotText));
 				break;
 			case TELEPORTS:
-				sideList.open("Nearest teleports", MapIcons.nearestTeleports(on.getPoint(), settings, progress), on);
+				// "Nearby", not "Nearest": the tiles are counted in a straight line, not walked (owner, 2026-12-01)
+				sideList.open("Nearby teleports", MapIcons.nearestTeleports(on.getPoint(), settings, progress), on);
 				break;
 			case WIKI:
 				if (on.getSpot() != null)
