@@ -384,7 +384,7 @@ public class TransportsTest
 	}
 
 	@Test
-	public void aPassageDrawsALineBetweenTwoDungeonIconsTheGameDoesNotLink()
+	public void aPipeDrawsALineBetweenTwoDungeonIconsTheGameDoesNotLink()
 	{
 		// owner, 2026-12-01: two dungeon icons in the Underground Pass, five tiles apart through a wall, "link these
 		// two together so it draws a transport line"
@@ -395,7 +395,7 @@ public class TransportsTest
 		// each to the other, though both stand within reach of each icon
 		assertEquals(Collections.singletonList(new WorldPoint(2418, 9605, 0)), points(Transports.from(west)));
 		assertEquals(Collections.singletonList(new WorldPoint(2413, 9605, 0)), points(Transports.from(east)));
-		assertEquals("Passage", Transports.from(west).get(0).title());
+		assertEquals("Pipe", Transports.from(west).get(0).title());
 		// a line is drawn: the map is not moved five tiles
 		assertNull(Transports.elsewhere(west));
 		assertEquals(1, Transports.layer(new WorldPoint(2413, 9605, 0), Transports.from(west)).getLines().size());

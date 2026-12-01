@@ -46,15 +46,16 @@ final class Transports
 	/** The Gemstone Crab's caves, dungeon icons on the game's map: each leads to the crab's mine of the moment. */
 	static final String CRAB_CAVE = "Gemstone Crab cave";
 	/**
-	 * A way through between two dungeon icons of the game's map that it does not link, a few tiles apart: a line
-	 * from one to the other (owner, 2026-12-01: "link these two together so it draws a transport line").
+	 * A pipe squeezed through between two dungeon icons of the game's map that it does not link, a few tiles apart
+	 * (the game's "Pipe", object 3237): a line from one to the other (owner, 2026-12-01: "link these two together
+	 * so it draws a transport line").
 	 */
-	private static final String PASSAGE = "Passage";
+	private static final String PIPE = "Pipe";
 
 	/** True for a kind that stands on a dungeon icon of the game's map, so gets no icon of its own. */
 	private static boolean cave(String kind)
 	{
-		return CRAB_CAVE.equals(kind) || PASSAGE.equals(kind);
+		return CRAB_CAVE.equals(kind) || PIPE.equals(kind);
 	}
 
 	/**
@@ -316,7 +317,7 @@ final class Transports
 
 	/**
 	 * Every place a transport lands: each network's stops, and where each boat, ship and the like goes. Not a
-	 * passage's other end, a few tiles from where it is entered.
+	 * pipe's other end, a few tiles from where it is entered.
 	 */
 	static List<Destination> landings()
 	{
@@ -324,7 +325,7 @@ final class Transports
 		data.networks.values().forEach(out::addAll);
 		for (Station station : data.stations)
 		{
-			if (station.destinations != null && !PASSAGE.equals(station.kind))
+			if (station.destinations != null && !PIPE.equals(station.kind))
 			{
 				out.addAll(station.destinations);
 			}
@@ -350,7 +351,7 @@ final class Transports
 
 	/**
 	 * Every place to board a transport: a network's spots, a boat's or ship's, a named transport icon that leads
-	 * somewhere. Not the Gemstone Crab's caves or a passage: the game's map marks each with a dungeon icon already.
+	 * somewhere. Not the Gemstone Crab's caves or a pipe: the game's map marks each with a dungeon icon already.
 	 */
 	static List<WorldPoint> boardingSpots()
 	{
@@ -393,7 +394,7 @@ final class Transports
 		for (Station station : known.stations)
 		{
 			int distance = distance(station.point, x, y, plane);
-			// a dungeon icon is a crab's cave or a passage, whichever stands on it
+			// a dungeon icon is a crab's cave or a pipe, whichever stands on it
 			if (distance < bestDistance && (onlyKind == null || onlyKind.equals(station.kind)
 				|| cave(onlyKind) && cave(station.kind)))
 			{

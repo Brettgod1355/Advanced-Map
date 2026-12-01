@@ -861,10 +861,11 @@ P	Sacrificial boat	2213	3057	0	2268	3068	0	Zulrah's shrine
 # fight is an instance, so there is no row back. Its icon is the one a place to board gets where the game's map
 # shows no transport icon within 24 tiles.
 P	Tunnel	2949	9574	0	2911	9567	0	Royal Titans
-# A passage in the Underground Pass between two of the game's dungeon icons that its map does not link, five tiles
+# A pipe in the Underground Pass (the game's "Pipe", object 3237, "Squeeze-through", at 2413 and 2417, 9605 in the
+# owner's Black Box recording of 2026-12-01) between two of the game's dungeon icons that its map does not link, five tiles
 # apart through a wall: both tiles the owner's, read off the icons in game (2026-12-01: "link these two together so
 # it draws a transport line"). Shortest Path has the way too (2412, 9605 and 2419, 9605, a tile outside each icon).
-# A "Passage" stands on a dungeon icon, as a Gemstone Crab cave does: no icon of its own, a line to its other end,
+# A "Pipe" stands on a dungeon icon, as a Gemstone Crab cave does: no icon of its own, a line to its other end,
 # and no row in Nearest teleport.
-P	Passage	2413	9605	0	2418	9605	0	
-P	Passage	2418	9605	0	2413	9605	0	
+P	Pipe	2413	9605	0	2418	9605	0	
+P	Pipe	2418	9605	0	2413	9605	0	
