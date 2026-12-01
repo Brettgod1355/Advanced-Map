@@ -19,7 +19,11 @@ public class DungeonLinksTest
 	public void theEntrancesTheGameLeavesOutLeadIntoTheirDungeons()
 	{
 		Map<Integer, Integer> extra = DungeonLinks.extra();
-		assertEquals(67, extra.size());
+		assertEquals(68, extra.size());
+		// the Slayer Tower's basement is three floors up among the underground's tiles: its way out's icon is on that floor (owner, 2026-12-01: "this icon appears on the wrong underground floor")
+		assertTrue(MapIcons.removed(MapSpot.icon(3412, 9931, 0, 0, IconGroup.MAP_LINK)));
+		assertEquals(MapLinks.pack(3417, 3535, 0), MapLinks.destinationNear(extra, 3412, 9930, 3,
+			RegionImages.LINK_REACH));
 		// two link icons under Paterdomus moved off the dark beside the caves onto the ways out they stand for
 		// (owner, 2026-12-01: "icon should move over", "this one too"): the game's own link tiles are left out,
 		// and a link from each chosen tile leads where the game's did, so the map draws its link icon there

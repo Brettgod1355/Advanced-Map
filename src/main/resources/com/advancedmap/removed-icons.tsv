@@ -11,3 +11,4 @@
 # dungeon-links.tsv from that tile.
 3389	9899	0	The link icon of the way up to Paterdomus's trapdoor (the game's link 3389, 9899 to 3405, 3506, read from the cache 2026-12-01); drawn at 3405, 9907, where the game's link from the trapdoor lands
 3424	9878	0	The link icon by "Mausoleum", the way up to 3422, 3484 east of the temple (the game's link 3424, 9878 to 3422, 3484); drawn at 3440, 9885, a tile from where the game's link from there lands (3440, 9886)
+3412	9931	0	The link icon of the way up out of the Slayer Tower's basement (the game's link 3412, 9931 to 3417, 3535, which names the ground floor though the basement is three floors up, where the game's link from the tower lands: 3412, 9930, 3); drawn on that floor by a row of dungeon-links.tsv (owner, 2026-12-01: "this icon appears on the wrong underground floor")
