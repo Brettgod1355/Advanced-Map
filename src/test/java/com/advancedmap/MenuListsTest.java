@@ -79,7 +79,13 @@ public class MenuListsTest
 		assertEquals("the nearest of the three", "Charting spot (Sealed crate)", rows.get(1).getText());
 		assertEquals(new WorldPoint(3226, 3218, 0), rows.get(1).getPoint());
 		assertEquals("4 tiles", rows.get(1).getNote());
-		assertSame(AdvancedMapPlugin.HIDDEN_LIST, rows.get(1).getTarget());
+		// a click on it unhides it by its key: a marker that moved or went away has no menu to unhide it from
+		assertEquals(chart, rows.get(1).getTarget());
+		assertSame("an icon's row still goes to the icon", AdvancedMapPlugin.HIDDEN_LIST, rows.get(2).getTarget());
+		// RuneLite refuses a setting whose key has a colon: the name is kept without them
+		String task = new MapPins.Pin(new WorldPoint(3226, 3218, 0), null, null, "Task: Spyglass", "", null, false,
+			null).key();
+		assertEquals("pTask  Spyglass@3226,3218,0", task);
 		assertTrue(rows.get(4).getText().startsWith("1 more not found yet"));
 		// nothing hidden: how to hide one
 		List<SideList.Row> none = AdvancedMapPlugin.hiddenRows(Collections.emptySet(), Arrays.asList(near), LUMBRIDGE,

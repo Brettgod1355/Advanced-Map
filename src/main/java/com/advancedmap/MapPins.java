@@ -66,11 +66,12 @@ final class MapPins
 
 		/**
 		 * What a hidden pin is kept as among the hidden icons: its name and tile, another plugin's marker having no
-		 * id of its own. An icon's key starts with another letter.
+		 * id of its own. An icon's key starts with another letter. Without the name's colons: RuneLite refuses a
+		 * setting whose key has one ("Task: Spyglass" would throw; the CI audit, 2026-12-01).
 		 */
 		String key()
 		{
-			return "p" + name + "@" + point.getX() + "," + point.getY() + "," + point.getPlane();
+			return "p" + name.replace(':', ' ') + "@" + point.getX() + "," + point.getY() + "," + point.getPlane();
 		}
 	}
 

@@ -3153,7 +3153,7 @@ public class AdvancedMapPlugin extends Plugin
 		List<SideList.Row> rows = new ArrayList<>();
 		for (MapSpot spot : found.values())
 		{
-			rows.add(hiddenRow(MapIcons.name(spot, progress), point(spot), from, labels));
+			rows.add(hiddenRow(MapIcons.name(spot, progress), point(spot), from, labels, HIDDEN_LIST));
 		}
 		for (String key : hidden)
 		{
@@ -3164,14 +3164,16 @@ public class AdvancedMapPlugin extends Plugin
 				? Prifddinas.toSurface(MapSearch.tile(key.substring(at + 1).replace(',', ' '))) : null;
 			if (tile != null)
 			{
-				rows.add(hiddenRow(key.substring(1, at), tile, from, labels));
+				// a click on its row unhides it: it may have moved or gone, and then has no menu to unhide it from
+				// (the CI audit, 2026-12-01)
+				rows.add(hiddenRow(key.substring(1, at), tile, from, labels, key));
 			}
 		}
 		rows.sort(java.util.Comparator.comparingInt(row -> SearchSpots.distance(row.getPoint(), from)));
 		int notFound = hidden.size() - rows.size();
 		rows.add(0, note(hidden.isEmpty() ? "None. Right-click an icon and choose Hide to hide it."
 			: "Click one to go there: it shows faded (unless Icons is off or its kind is unticked in Filters)."
-				+ " Right-click it and choose Unhide."));
+				+ " Right-click it and choose Unhide. A click on another plugin's marker unhides it."));
 		if (notFound > 0)
 		{
 			rows.add(note(notFound + " more not found yet: they are listed as the map finds their places' icons."));
@@ -3179,9 +3181,10 @@ public class AdvancedMapPlugin extends Plugin
 		return rows;
 	}
 
-	private static SideList.Row hiddenRow(String name, WorldPoint at, WorldPoint from, List<MapLabels.Label> labels)
+	private static SideList.Row hiddenRow(String name, WorldPoint at, WorldPoint from, List<MapLabels.Label> labels,
+		Object target)
 	{
-		return new SideList.Row(name, tilesAway(at, from), SearchSpots.name(at, labels), null, at, HIDDEN_LIST);
+		return new SideList.Row(name, tilesAway(at, from), SearchSpots.name(at, labels), null, at, target);
 	}
 
 	private static WorldPoint point(MapSpot spot)
@@ -3311,7 +3314,7 @@ public class AdvancedMapPlugin extends Plugin
 			{
 				selection = null;
 				// a hidden icon is to be unhidden: close enough in for it to be drawn, a monster or ground item too
-				goTo(row.getPoint(), row.getTarget() == HIDDEN_LIST
+				goTo(row.getPoint(), row.getTarget() == HIDDEN_LIST || row.getTarget() instanceof String
 					? Math.max(SpawnMarks.ZOOM, MapIcons.ICON_ZOOM) : 0);
 				if (row.getTarget() == MapIcons.NEAREST)
 				{
@@ -3335,6 +3338,11 @@ public class AdvancedMapPlugin extends Plugin
 			else if (row.getTarget() instanceof MonsterInfo.WikiPage)
 			{
 				LinkBrowser.browse(((MonsterInfo.WikiPage) row.getTarget()).getUrl());
+			}
+			else if (row.getTarget() instanceof String)
+			{
+				// another plugin's hidden marker, by its key
+				setHidden((String) row.getTarget(), false);
 			}
 			else if (row.getTarget() == HIDDEN_LIST)
 			{
