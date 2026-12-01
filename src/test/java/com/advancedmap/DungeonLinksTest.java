@@ -19,7 +19,23 @@ public class DungeonLinksTest
 	public void theEntrancesTheGameLeavesOutLeadIntoTheirDungeons()
 	{
 		Map<Integer, Integer> extra = DungeonLinks.extra();
-		assertEquals(68, extra.size());
+		assertEquals(72, extra.size());
+		// the same at Slepe, where the game's link names the floor above the ground
+		assertTrue(MapIcons.removed(MapSpot.icon(3725, 3356, 1, 0, IconGroup.MAP_LINK)));
+		assertEquals(MapLinks.pack(3726, 9756, 1), MapLinks.destinationNear(extra, 3725, 3356, 0,
+			RegionImages.LINK_REACH));
+		// the same at 2881, 5311, two floors up
+		assertTrue(MapIcons.removed(MapSpot.icon(2881, 5311, 0, 0, IconGroup.MAP_LINK)));
+		assertEquals(MapLinks.pack(2918, 3746, 0), MapLinks.destinationNear(extra, 2881, 5311, 2,
+			RegionImages.LINK_REACH));
+		// the same under Brimhaven, three floors up
+		assertTrue(MapIcons.removed(MapSpot.icon(2805, 9590, 0, 0, IconGroup.MAP_LINK)));
+		assertEquals(MapLinks.pack(2809, 3194, 0), MapLinks.destinationNear(extra, 2805, 9590, 3,
+			RegionImages.LINK_REACH));
+		// a way out whose game link names the ground floor is drawn on the floor the way back lands on (the sweep of 2026-12-01, owner: "Yes, fix the four"): north of Jatizso
+		assertTrue(MapIcons.removed(MapSpot.icon(2394, 10297, 0, 0, IconGroup.MAP_LINK)));
+		assertEquals(MapLinks.pack(2401, 3889, 0), MapLinks.destinationNear(extra, 2394, 10297, 1,
+			RegionImages.LINK_REACH));
 		// the Slayer Tower's basement is three floors up among the underground's tiles: its way out's icon is on that floor (owner, 2026-12-01: "this icon appears on the wrong underground floor")
 		assertTrue(MapIcons.removed(MapSpot.icon(3412, 9931, 0, 0, IconGroup.MAP_LINK)));
 		assertEquals(MapLinks.pack(3417, 3535, 0), MapLinks.destinationNear(extra, 3412, 9930, 3,
