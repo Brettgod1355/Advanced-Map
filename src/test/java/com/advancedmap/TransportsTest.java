@@ -384,6 +384,41 @@ public class TransportsTest
 	}
 
 	@Test
+	public void aPassageDrawsALineBetweenTwoDungeonIconsTheGameDoesNotLink()
+	{
+		// owner, 2026-12-01: two dungeon icons in the Underground Pass, five tiles apart through a wall, "link these
+		// two together so it draws a transport line"
+		MapSpot west = MapSpot.icon(2413, 9605, 0, 0, IconGroup.DUNGEON);
+		MapSpot east = MapSpot.icon(2418, 9605, 0, 0, IconGroup.DUNGEON);
+		assertTrue(Transports.mayBeTransport(west));
+		assertTrue(Transports.mayBeTransport(east));
+		// each to the other, though both stand within reach of each icon
+		assertEquals(Collections.singletonList(new WorldPoint(2418, 9605, 0)), points(Transports.from(west)));
+		assertEquals(Collections.singletonList(new WorldPoint(2413, 9605, 0)), points(Transports.from(east)));
+		assertEquals("Passage", Transports.from(west).get(0).title());
+		// a line is drawn: the map is not moved five tiles
+		assertNull(Transports.elsewhere(west));
+		assertEquals(1, Transports.layer(new WorldPoint(2413, 9605, 0), Transports.from(west)).getLines().size());
+		// the game's dungeon icons mark both ends: no transport icon of our own, and no row in Nearest teleport
+		assertTrue(Collections.disjoint(Transports.boardingSpots(), points(Transports.from(west))));
+		assertTrue(Collections.disjoint(Transports.boardingSpots(), points(Transports.from(east))));
+		assertTrue(Collections.disjoint(points(Transports.landings()), points(Transports.from(west))));
+		// the Royal Titans' tunnel, a transport icon of our own, is still a place to board and to land
+		assertTrue(Transports.boardingSpots().contains(new WorldPoint(2949, 9574, 0)));
+		assertTrue(points(Transports.landings()).contains(new WorldPoint(2911, 9567, 0)));
+	}
+
+	private static List<WorldPoint> points(List<Transports.Destination> places)
+	{
+		List<WorldPoint> out = new java.util.ArrayList<>();
+		for (Transports.Destination place : places)
+		{
+			out.add(place.getPoint());
+		}
+		return out;
+	}
+
+	@Test
 	public void lumbridgesGroupIronmanPortalLeadsToTheNode()
 	{
 		MapSpot portal = MapSpot.icon(3217, 3235, 0, 0, 1104);
