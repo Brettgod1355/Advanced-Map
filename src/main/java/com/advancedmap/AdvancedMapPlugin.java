@@ -2089,12 +2089,12 @@ public class AdvancedMapPlugin extends Plugin
 	 */
 	private void listNear()
 	{
-		List<SideList.Row> rows = MapIcons.listed(near);
+		List<SideList.Row> rows = new ArrayList<>(near.subList(0, Math.min(10, near.size())));
 		sideList.open("Nearby teleports", rows, near);
 		MapMessages layers = messages;
 		if (layers != null)
 		{
-			layers.put(MapSearch.rings(SEARCH_LAYER, rows));
+			layers.put(MapSearch.rings(SEARCH_LAYER, icons.onIcons(rows)));
 		}
 	}
 

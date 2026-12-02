@@ -515,7 +515,9 @@ final class MapIcons
 
 	/**
 	 * The twenty teleports and transport stops nearest a tile, on that tile's own map, nearest first, as list rows:
-	 * its name, how many tiles off in a straight line, and in red what a spell the player cannot cast yet needs
+	 * its name, how many tiles off in a straight line ("N direct"; "N tiles" is kept for a walk Shortest Path
+	 * found, so that turning that plugin off changes the word with the number: owner, 2026-12-02), and in red what
+	 * a spell the player cannot cast yet needs
 	 * (owner, 2026-11-29: a right click option "Nearest teleport" with "how many tiles away they are", then "fairy
 	 * rings, spirit trees and charter ships" too). The list shows the first ten; the rest are there for
 	 * {@link #routed}, which may bring one of them up. A click on a row moves the map to where it lands. A teleport
@@ -530,7 +532,7 @@ final class MapIcons
 			{
 				Quest quest = requiredQuest(spot.getTeleport());
 				WorldPoint to = new WorldPoint(spot.getX(), spot.getY(), spot.getPlane());
-				rows.add(new SideList.Row(name(spot, progress), to.distanceTo2D(from) + " tiles",
+				rows.add(new SideList.Row(name(spot, progress), to.distanceTo2D(from) + " direct",
 					look(spot, settings, progress) != Look.LOCKED ? null : "Needs " + spot.getTeleport().getMagicLevel()
 						+ " Magic" + (quest == null ? "" : "; " + quest.getName()), BAD, to, null));
 			}
@@ -538,7 +540,7 @@ final class MapIcons
 		// and where a fairy ring, a spirit tree, a ship or any other transport lands (owner, 2026-11-29)
 		for (Transports.Destination stop : Transports.landings())
 		{
-			rows.add(new SideList.Row(stop.title(), stop.getPoint().distanceTo2D(from) + " tiles", null, null,
+			rows.add(new SideList.Row(stop.title(), stop.getPoint().distanceTo2D(from) + " direct", null, null,
 				stop.getPoint(), null));
 		}
 		rows.removeIf(row -> MapArea.of(row.getPoint().getY()) != MapArea.of(from.getY()));
@@ -589,20 +591,38 @@ final class MapIcons
 	}
 
 	/**
-	 * The first ten of the Nearby teleports rows, as the list shows them. Once Shortest Path has answered (a walked
-	 * row leads), a row still on its straight line says "direct", not "tiles", to tell the two apart (owner,
-	 * 2026-12-02: "I like N tiles and N direct to separate if shortest path was used").
+	 * The Nearby teleports rows with each transport's landing moved onto that transport's icon, for the rings: a
+	 * canoe lands a few tiles from its station and a fairy ring's icon stands beside the ring, so a ring round the
+	 * landing sat off the icon or round nothing (owner, 2026-12-02: "the circles aren't always centered around the
+	 * teleport properly and the canoe circle is completely off circling nothing"). The icon is the nearest one
+	 * within {@link Transports#REACH} tiles that is a transport of the row's kind; a row with none, and a
+	 * teleport's, whose icon is its landing, stays.
 	 */
-	static List<SideList.Row> listed(List<SideList.Row> near)
+	List<SideList.Row> onIcons(List<SideList.Row> rows)
 	{
-		boolean walked = !near.isEmpty() && near.get(0).getTarget() instanceof Integer;
-		List<SideList.Row> rows = new ArrayList<>();
-		for (SideList.Row row : near.subList(0, Math.min(10, near.size())))
+		List<SideList.Row> out = new ArrayList<>();
+		for (SideList.Row row : rows)
 		{
-			rows.add(walked && row.getTarget() == null ? new SideList.Row(row.getText(),
-				row.getNote().replace("tiles", "direct"), row.getSub(), row.getSubColor(), row.getPoint(), null) : row);
+			WorldPoint at = row.getPoint();
+			WorldPoint best = at;
+			int reach = Transports.REACH + 1;
+			for (int region = 0; region < 9; region++)
+			{
+				for (MapSpot spot : byRegion.getOrDefault((at.getX() >> 6) + region / 3 - 1 << 8
+					| (at.getY() >> 6) + region % 3 - 1, Collections.emptyList()))
+				{
+					WorldPoint icon = new WorldPoint(spot.getX(), spot.getY(), spot.getPlane());
+					if (icon.distanceTo(at) < reach && Transports.from(spot).stream()
+						.anyMatch(to -> row.getText().startsWith(to.getKind())))
+					{
+						best = icon;
+						reach = icon.distanceTo(at);
+					}
+				}
+			}
+			out.add(new SideList.Row(row.getText(), null, null, null, best, null));
 		}
-		return rows;
+		return out;
 	}
 
 	/**

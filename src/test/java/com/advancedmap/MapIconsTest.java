@@ -64,24 +64,18 @@ public class MapIconsTest
 		SideList.Row first = rows.get(0);
 		SideList.Row second = rows.get(1);
 		SideList.Row twelfth = rows.get(11);
-		// before any answer the list shows the first ten as they are: "N tiles" in a straight line
-		assertEquals(rows.subList(0, 10), MapIcons.listed(rows));
-		assertSame(first, MapIcons.listed(rows).get(0));
+		// a straight line says "direct", with Shortest Path or without; "tiles" is a walk it found (owner,
+		// 2026-12-02: "I like N tiles and N direct to separate if shortest path was used", then "turning shortest
+		// path plugin off changes the numbers but not the wording")
+		for (SideList.Row row : rows)
+		{
+			assertTrue(row.getNote(), row.getNote().matches("\\d+ direct"));
+		}
 		// the twelfth in a straight line is 40 by route: it leads the list, which shows its first ten
 		assertTrue(MapIcons.routed(rows, answer(twelfth, true, 40)));
 		assertEquals(twelfth.getText(), rows.get(0).getText());
 		assertEquals("40 tiles", rows.get(0).getNote());
 		assertEquals(twelfth.getPoint(), rows.get(0).getPoint());
-		// once Shortest Path has answered, a row still on its straight line says "direct" in the list (owner,
-		// 2026-12-02: "I like N tiles and N direct to separate if shortest path was used"); the row itself is kept,
-		// since it is the id of a question still out
-		List<SideList.Row> listed = MapIcons.listed(rows);
-		assertEquals(10, listed.size());
-		assertSame(rows.get(0), listed.get(0));
-		assertEquals(first.getText(), listed.get(1).getText());
-		assertEquals(first.getNote().replace("tiles", "direct"), listed.get(1).getNote());
-		assertTrue(listed.get(1).getNote().endsWith(" direct"));
-		assertEquals(first.getPoint(), listed.get(1).getPoint());
 		assertSame(first, rows.get(1));
 		// the rest keep their straight lines and their order until they are answered
 		assertSame(first, rows.get(1));
@@ -156,12 +150,12 @@ public class MapIconsTest
 		assertEquals(20, rows.size());
 		// the Lumbridge spell lands on this very tile; a click on its row takes the map there
 		assertEquals("Lumbridge Teleport", rows.get(0).getText());
-		assertEquals("0 tiles", rows.get(0).getNote());
+		assertEquals("0 direct", rows.get(0).getNote());
 		assertEquals(castle, rows.get(0).getPoint());
 		int last = 0;
 		for (SideList.Row row : rows)
 		{
-			int tiles = Integer.parseInt(row.getNote().replace(" tiles", ""));
+			int tiles = Integer.parseInt(row.getNote().replace(" direct", ""));
 			assertTrue(row.getText(), tiles >= last);
 			last = tiles;
 			// on the map the tile is on: none from under the ground
@@ -184,7 +178,7 @@ public class MapIconsTest
 		Transports.load();
 		SideList.Row ring = MapIcons.nearestTeleports(new WorldPoint(2996, 3114, 0), shown, Progress.NONE).get(0);
 		assertEquals("Fairy ring AIQ", ring.getText());
-		assertEquals("0 tiles", ring.getNote());
+		assertEquals("0 direct", ring.getNote());
 		assertEquals("Spirit tree: Tree Gnome Village", MapIcons.nearestTeleports(new WorldPoint(2542, 3170, 0), shown,
 			Progress.NONE).get(0).getText());
 		// a charter port once, though every other port sails to it
@@ -208,7 +202,25 @@ public class MapIconsTest
 			rings.getLines().get(3).getPoints());
 		String plugin = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(
 			"src/main/java/com/advancedmap/AdvancedMapPlugin.java")), java.nio.charset.StandardCharsets.UTF_8);
-		assertTrue(plugin.contains("layers.put(MapSearch.rings(SEARCH_LAYER, rows));"));
+		assertTrue(plugin.contains("layers.put(MapSearch.rings(SEARCH_LAYER, icons.onIcons(rows)));"));
+		// a ring sits on the icon its landing belongs to (owner, 2026-12-02: "the circles aren't always centered
+		// around the teleport properly and the canoe circle is completely off circling nothing"): the Edgeville canoe
+		// lands at 3128, 3503, seven tiles from its station; fairy ring DKR's icon stands a tile off the ring; a
+		// teleport's icon is its landing, though a transport's icon is near
+		Transports.load();
+		MapIcons icons = new MapIcons();
+		icons.addRegion(48 << 8 | 54, java.util.Arrays.asList(MapSpot.icon(3131, 3509, 0, 0, IconGroup.TRANSPORT),
+			MapSpot.icon(3128, 3497, 0, 0, IconGroup.TRANSPORT)));
+		List<SideList.Row> onIcons = icons.onIcons(java.util.Arrays.asList(
+			new SideList.Row("Canoe: Edgeville", "41 tiles", null, null, new WorldPoint(3128, 3503, 0), 41),
+			new SideList.Row("Fairy ring DKR", "46 tiles", null, null, new WorldPoint(3129, 3496, 0), 46),
+			new SideList.Row("Varrock GE Teleport", "9 direct", null, null, new WorldPoint(3130, 3500, 0), null),
+			new SideList.Row("Canoe: Lumbridge", "300 direct", null, null, new WorldPoint(3240, 3242, 0), null)));
+		assertEquals(new WorldPoint(3131, 3509, 0), onIcons.get(0).getPoint());
+		assertEquals(new WorldPoint(3128, 3497, 0), onIcons.get(1).getPoint());
+		assertEquals(new WorldPoint(3130, 3500, 0), onIcons.get(2).getPoint());
+		// no icon found yet where it lands (that region is not drawn): the ring stays on the landing
+		assertEquals(new WorldPoint(3240, 3242, 0), onIcons.get(3).getPoint());
 		// under the ground, only the teleports and transports that land there
 		for (SideList.Row row : MapIcons.nearestTeleports(new WorldPoint(3222, 9618, 0), shown, Progress.NONE))
 		{
