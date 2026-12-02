@@ -58,8 +58,7 @@ public class MapIconsTest
 	public void shortestPathsRouteFromALandingTakesTheStraightLinesPlaceAndSortsTheList() throws Exception
 	{
 		// owner, 2026-12-02: "the number of tiles the character would actually have to walk/run instead of going by
-		// a straight line since that doesn't account for barriers in the way"; "i dont want walk only, i want the
-		// shortest path to get to the spot they choose"
+		// a straight line since that doesn't account for barriers in the way"
 		List<SideList.Row> rows = new java.util.ArrayList<>(MapIcons.nearestTeleports(new WorldPoint(3222, 3218, 0),
 			settings(Collections.emptySet(), false, false, false), Progress.NONE));
 		SideList.Row first = rows.get(0);
@@ -68,23 +67,27 @@ public class MapIconsTest
 		// the twelfth in a straight line is 40 by route: it leads the list, which shows its first ten
 		assertTrue(MapIcons.routed(rows, answer(twelfth, true, 40)));
 		assertEquals(twelfth.getText(), rows.get(0).getText());
-		assertEquals("40 tiles", rows.get(0).getNote());
+		assertEquals("40 on foot", rows.get(0).getNote());
 		assertEquals(twelfth.getPoint(), rows.get(0).getPoint());
 		// the rest keep their straight lines and their order until they are answered
 		assertSame(first, rows.get(1));
 		assertSame(second, rows.get(2));
 		// the nearest in a straight line is behind a wall: 95 by route, after the 40
 		assertTrue(MapIcons.routed(rows, answer(first, true, 95)));
-		assertEquals("40 tiles", rows.get(0).getNote());
+		assertEquals("40 on foot", rows.get(0).getNote());
 		assertEquals(first.getText(), rows.get(1).getText());
-		assertEquals("95 tiles", rows.get(1).getNote());
+		assertEquals("95 on foot", rows.get(1).getNote());
 		assertSame(second, rows.get(2));
+		// a door, a flight of stairs and a shortcut are still on foot: their tiles count, a floor does not
+		assertEquals(9, MapIcons.onFoot(java.util.Arrays.asList(new WorldPoint(3200, 3200, 0),
+			new WorldPoint(3202, 3200, 0), new WorldPoint(3202, 3200, 1), new WorldPoint(3202, 3207, 1))));
+		assertEquals(0, MapIcons.onFoot(Collections.emptyList()));
 		// no route found from a landing: its row stays as it was, after those with one
 		assertFalse(MapIcons.routed(rows, answer(second, false, 7)));
 		assertSame(second, rows.get(2));
-		// an answer without a cost, and one to an older list's question (a row like one here, not one of these)
+		// an answer without a path, and one to an older list's question (a row like one here, not one of these)
 		java.util.Map<String, Object> none = answer(second, true, 0);
-		none.remove("cost");
+		none.remove("path");
 		assertFalse(MapIcons.routed(rows, none));
 		SideList.Row older = new SideList.Row(second.getText(), second.getNote(), second.getSub(),
 			second.getSubColor(), second.getPoint(), second.getTarget());
@@ -92,18 +95,38 @@ public class MapIconsTest
 		assertFalse(MapIcons.routed(rows, answer(older, true, 3)));
 		assertSame(second, rows.get(2));
 		assertEquals(20, rows.size());
+		// seen in game, 2026-12-02 (the owner: "not showing the correct tiles"): Shortest Path's route from a far
+		// landing was a teleport the player carries and a short walk, so Edgeville read "23 tiles" from the Grand
+		// Exchange. Such a landing is not a near one: its row goes ("we don't need to show 10 every time
+		// necessarily"), but never the last row
+		java.util.Map<String, Object> ported = answer(second, true, 8);
+		((List<WorldPoint>) ported.get("path")).add(0, new WorldPoint(3087, 3496, 0));
+		assertEquals(-1, MapIcons.onFoot((List<?>) ported.get("path")));
+		assertTrue(MapIcons.routed(rows, ported));
+		assertEquals(19, rows.size());
+		assertFalse(rows.contains(second));
+		List<SideList.Row> last = new java.util.ArrayList<>(Collections.singletonList(second));
+		assertFalse(MapIcons.routed(last, ported));
+		assertSame(second, last.get(0));
 		// the plugin asks only while Shortest Path is the routing plugin, and listens only while this list is open
 		String plugin = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(
 			"src/main/java/com/advancedmap/AdvancedMapPlugin.java")), java.nio.charset.StandardCharsets.UTF_8);
 		assertTrue(plugin.contains("sideList.owner() == near"));
 	}
 
-	private static java.util.Map<String, Object> answer(SideList.Row row, boolean reached, int cost)
+	/** Shortest Path's answer for a row: a route of so many tiles, walked in a line. Its cost is not read. */
+	private static java.util.Map<String, Object> answer(SideList.Row row, boolean reached, int tiles)
 	{
+		List<WorldPoint> path = new java.util.ArrayList<>();
+		for (int i = 0; i <= tiles; i++)
+		{
+			path.add(new WorldPoint(3200 + i, 3200, 0));
+		}
 		java.util.Map<String, Object> answer = new java.util.HashMap<>();
 		answer.put("id", row);
 		answer.put("reached", reached);
-		answer.put("cost", cost);
+		answer.put("path", path);
+		answer.put("cost", 3);
 		return answer;
 	}
 

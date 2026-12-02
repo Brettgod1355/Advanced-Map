@@ -549,27 +549,67 @@ final class MapIcons
 
 	/**
 	 * Shortest Path's answer to "the route from this row's landing to the spot" (owner, 2026-12-02: not a straight
-	 * line, "since that doesn't account for barriers in the way"; "i dont want walk only, i want the shortest path
-	 * to get to the spot they choose"): the row's note becomes the route's cost, in which a tile walked counts one,
-	 * and the rows are sorted again, those with a route first, the shortest first. The answer's id is the row
-	 * itself, so the answer to an older list's question changes nothing. False when nothing changed.
+	 * line, "since that doesn't account for barriers in the way"): when that route is walked the whole way
+	 * ({@link #onFoot}), the row's note becomes its tiles, and the rows are sorted again, those walked first, the
+	 * shortest first. A route that leaves the landing by another teleport says the landing is not a near one
+	 * (seen in game: Edgeville "23 tiles" from the Grand Exchange, which was a Ring of wealth and a short walk; the
+	 * owner: "not showing the correct tiles"), so that row is dropped ("we don't need to show 10 every time
+	 * necessarily"), unless it is the last. A landing with no route found keeps its straight line. The answer's id
+	 * is the row itself, so the answer to an older list's question changes nothing. False when nothing changed.
 	 */
 	static boolean routed(List<SideList.Row> rows, Map<String, Object> answer)
 	{
-		Object cost = answer.get("cost");
+		Object path = answer.get("path");
 		for (int i = 0; i < rows.size(); i++)
 		{
 			SideList.Row row = rows.get(i);
-			if (row == answer.get("id") && Boolean.TRUE.equals(answer.get("reached")) && cost instanceof Integer)
+			if (row == answer.get("id"))
 			{
-				rows.set(i, new SideList.Row(row.getText(), cost + " tiles", row.getSub(), row.getSubColor(),
-					row.getPoint(), cost));
+				int tiles = path instanceof List ? onFoot((List<?>) path) : -1;
+				log.debug("nearby teleports: {} | reached {} | {} | {} on foot", row.getText(),
+					answer.get("reached"), answer.get("reason"), tiles);
+				if (!Boolean.TRUE.equals(answer.get("reached")) || !(path instanceof List)
+					|| tiles < 0 && rows.size() == 1)
+				{
+					return false;
+				}
+				if (tiles < 0)
+				{
+					rows.remove(i);
+					return true;
+				}
+				rows.set(i, new SideList.Row(row.getText(), tiles + " on foot", row.getSub(), row.getSubColor(),
+					row.getPoint(), tiles));
 				rows.sort(java.util.Comparator.comparingInt(each -> each.getTarget() instanceof Integer
 					? (Integer) each.getTarget() : Integer.MAX_VALUE));
 				return true;
 			}
 		}
 		return false;
+	}
+
+	/**
+	 * The tiles of a route that is walked the whole way, its doors, stairs and shortcuts included (none of those
+	 * moves the player more than twelve tiles); -1 for a route with a longer hop in it: a teleport, a boat, a
+	 * fairy ring.
+	 */
+	static int onFoot(List<?> path)
+	{
+		int tiles = 0;
+		for (int i = 1; i < path.size(); i++)
+		{
+			if (!(path.get(i - 1) instanceof WorldPoint) || !(path.get(i) instanceof WorldPoint))
+			{
+				return -1;
+			}
+			int hop = ((WorldPoint) path.get(i - 1)).distanceTo2D((WorldPoint) path.get(i));
+			if (hop > 12)
+			{
+				return -1;
+			}
+			tiles += hop;
+		}
+		return tiles;
 	}
 
 	/** True for a shortcut above the player's Agility or a teleport spell they can't cast. Needs the player's levels. */
