@@ -555,9 +555,11 @@ final class MapIcons
 	 * ({@link #onFoot}), the row's note becomes its tiles, and the rows are sorted again, those walked first, the
 	 * shortest first. A route that leaves the landing by another teleport says the landing is not a near one
 	 * (seen in game: Edgeville "23 tiles" from the Grand Exchange, which was a Ring of wealth and a short walk; the
-	 * owner: "not showing the correct tiles"), so that row is dropped ("we don't need to show 10 every time
-	 * necessarily"), unless it is the last. A landing with no route found keeps its straight line. The answer's id
-	 * is the row itself, so the answer to an older list's question changes nothing. False when nothing changed.
+	 * owner: "not showing the correct tiles"), and neither is one Shortest Path finds no way from at all (the
+	 * Wilderness teleports north of the God Wars Dungeon, "51 direct" and no way over the mountains): such a row is
+	 * marked, and {@link #listed} leaves it out ("we don't need to show 10 every time necessarily"; "yeah drop
+	 * them"). An answer that is no answer (a search cancelled or failed) changes nothing, nor does the answer to an
+	 * older list's question: the answer's id is the row itself. False when nothing changed.
 	 */
 	static boolean routed(List<SideList.Row> rows, Map<String, Object> answer)
 	{
@@ -570,24 +572,35 @@ final class MapIcons
 				int tiles = path instanceof List ? onFoot((List<?>) path) : -1;
 				log.debug("nearby teleports: {} | reached {} | {} | {} on foot", row.getText(),
 					answer.get("reached"), answer.get("reason"), tiles);
-				if (!Boolean.TRUE.equals(answer.get("reached")) || !(path instanceof List)
-					|| tiles < 0 && rows.size() == 1)
+				boolean reached = Boolean.TRUE.equals(answer.get("reached"));
+				if (!(path instanceof List) || !reached && !"SEARCH_EXHAUSTED".equals(answer.get("reason")))
 				{
 					return false;
 				}
-				if (tiles < 0)
-				{
-					rows.remove(i);
-					return true;
-				}
-				rows.set(i, new SideList.Row(row.getText(), tiles + " tiles", row.getSub(), row.getSubColor(),
-					row.getPoint(), tiles));
+				boolean walked = reached && tiles >= 0;
+				rows.set(i, new SideList.Row(row.getText(), walked ? tiles + " tiles" : row.getNote(), row.getSub(),
+					row.getSubColor(), row.getPoint(), walked ? (Object) tiles : Boolean.FALSE));
 				rows.sort(java.util.Comparator.comparingInt(each -> each.getTarget() instanceof Integer
 					? (Integer) each.getTarget() : Integer.MAX_VALUE));
 				return true;
 			}
 		}
 		return false;
+	}
+
+	/**
+	 * The Nearby teleports rows the list shows, ten at most: once a walked landing leads them, not those
+	 * {@link #routed} marked as no near ones. With none walked (a spot nothing walks to) every row stays, on its
+	 * straight line.
+	 */
+	static List<SideList.Row> listed(List<SideList.Row> near)
+	{
+		List<SideList.Row> rows = new ArrayList<>(near);
+		if (!rows.isEmpty() && rows.get(0).getTarget() instanceof Integer)
+		{
+			rows.removeIf(row -> Boolean.FALSE.equals(row.getTarget()));
+		}
+		return new ArrayList<>(rows.subList(0, Math.min(10, rows.size())));
 	}
 
 	/**
