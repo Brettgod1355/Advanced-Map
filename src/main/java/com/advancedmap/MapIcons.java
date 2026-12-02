@@ -578,7 +578,7 @@ final class MapIcons
 					rows.remove(i);
 					return true;
 				}
-				rows.set(i, new SideList.Row(row.getText(), tiles + " on foot", row.getSub(), row.getSubColor(),
+				rows.set(i, new SideList.Row(row.getText(), tiles + " tiles", row.getSub(), row.getSubColor(),
 					row.getPoint(), tiles));
 				rows.sort(java.util.Comparator.comparingInt(each -> each.getTarget() instanceof Integer
 					? (Integer) each.getTarget() : Integer.MAX_VALUE));
@@ -586,6 +586,23 @@ final class MapIcons
 			}
 		}
 		return false;
+	}
+
+	/**
+	 * The first ten of the Nearby teleports rows, as the list shows them. Once Shortest Path has answered (a walked
+	 * row leads), a row still on its straight line says "direct", not "tiles", to tell the two apart (owner,
+	 * 2026-12-02: "I like N tiles and N direct to separate if shortest path was used").
+	 */
+	static List<SideList.Row> listed(List<SideList.Row> near)
+	{
+		boolean walked = !near.isEmpty() && near.get(0).getTarget() instanceof Integer;
+		List<SideList.Row> rows = new ArrayList<>();
+		for (SideList.Row row : near.subList(0, Math.min(10, near.size())))
+		{
+			rows.add(walked && row.getTarget() == null ? new SideList.Row(row.getText(),
+				row.getNote().replace("tiles", "direct"), row.getSub(), row.getSubColor(), row.getPoint(), null) : row);
+		}
+		return rows;
 	}
 
 	/**

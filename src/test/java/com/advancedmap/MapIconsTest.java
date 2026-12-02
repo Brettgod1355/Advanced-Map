@@ -64,19 +64,33 @@ public class MapIconsTest
 		SideList.Row first = rows.get(0);
 		SideList.Row second = rows.get(1);
 		SideList.Row twelfth = rows.get(11);
+		// before any answer the list shows the first ten as they are: "N tiles" in a straight line
+		assertEquals(rows.subList(0, 10), MapIcons.listed(rows));
+		assertSame(first, MapIcons.listed(rows).get(0));
 		// the twelfth in a straight line is 40 by route: it leads the list, which shows its first ten
 		assertTrue(MapIcons.routed(rows, answer(twelfth, true, 40)));
 		assertEquals(twelfth.getText(), rows.get(0).getText());
-		assertEquals("40 on foot", rows.get(0).getNote());
+		assertEquals("40 tiles", rows.get(0).getNote());
 		assertEquals(twelfth.getPoint(), rows.get(0).getPoint());
+		// once Shortest Path has answered, a row still on its straight line says "direct" in the list (owner,
+		// 2026-12-02: "I like N tiles and N direct to separate if shortest path was used"); the row itself is kept,
+		// since it is the id of a question still out
+		List<SideList.Row> listed = MapIcons.listed(rows);
+		assertEquals(10, listed.size());
+		assertSame(rows.get(0), listed.get(0));
+		assertEquals(first.getText(), listed.get(1).getText());
+		assertEquals(first.getNote().replace("tiles", "direct"), listed.get(1).getNote());
+		assertTrue(listed.get(1).getNote().endsWith(" direct"));
+		assertEquals(first.getPoint(), listed.get(1).getPoint());
+		assertSame(first, rows.get(1));
 		// the rest keep their straight lines and their order until they are answered
 		assertSame(first, rows.get(1));
 		assertSame(second, rows.get(2));
 		// the nearest in a straight line is behind a wall: 95 by route, after the 40
 		assertTrue(MapIcons.routed(rows, answer(first, true, 95)));
-		assertEquals("40 on foot", rows.get(0).getNote());
+		assertEquals("40 tiles", rows.get(0).getNote());
 		assertEquals(first.getText(), rows.get(1).getText());
-		assertEquals("95 on foot", rows.get(1).getNote());
+		assertEquals("95 tiles", rows.get(1).getNote());
 		assertSame(second, rows.get(2));
 		// a door, a flight of stairs and a shortcut are still on foot: their tiles count, a floor does not
 		assertEquals(9, MapIcons.onFoot(java.util.Arrays.asList(new WorldPoint(3200, 3200, 0),
