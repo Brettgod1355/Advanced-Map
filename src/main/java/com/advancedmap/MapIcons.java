@@ -513,15 +513,13 @@ final class MapIcons
 		return Look.NORMAL;
 	}
 
-	/** The target of a row of {@link #nearestTeleports}: a click on it rings its spot. */
-	static final Object NEAREST = new Object();
-
 	/**
-	 * The ten teleports and transport stops nearest a tile, on that tile's own map, nearest first, as list rows: its
-	 * name, how many tiles off in a straight line, and in red what a spell the player cannot cast yet needs (owner,
-	 * 2026-11-29: a right click option "Nearest teleport" with "how many tiles away they are", then "fairy rings,
-	 * spirit trees and charter ships" too). A click on a row moves the map to where it lands and rings the spot
-	 * ({@link #NEAREST} tells the plugin the row is one of these). A teleport the player has hidden is left out.
+	 * The twenty teleports and transport stops nearest a tile, on that tile's own map, nearest first, as list rows:
+	 * its name, how many tiles off in a straight line, and in red what a spell the player cannot cast yet needs
+	 * (owner, 2026-11-29: a right click option "Nearest teleport" with "how many tiles away they are", then "fairy
+	 * rings, spirit trees and charter ships" too). The list shows the first ten; the rest are there for
+	 * {@link #routed}, which may bring one of them up. A click on a row moves the map to where it lands. A teleport
+	 * the player has hidden is left out.
 	 */
 	static List<SideList.Row> nearestTeleports(WorldPoint from, MapSettings settings, Progress progress)
 	{
@@ -534,19 +532,44 @@ final class MapIcons
 				WorldPoint to = new WorldPoint(spot.getX(), spot.getY(), spot.getPlane());
 				rows.add(new SideList.Row(name(spot, progress), to.distanceTo2D(from) + " tiles",
 					look(spot, settings, progress) != Look.LOCKED ? null : "Needs " + spot.getTeleport().getMagicLevel()
-						+ " Magic" + (quest == null ? "" : "; " + quest.getName()), BAD, to, NEAREST));
+						+ " Magic" + (quest == null ? "" : "; " + quest.getName()), BAD, to, null));
 			}
 		}
 		// and where a fairy ring, a spirit tree, a ship or any other transport lands (owner, 2026-11-29)
 		for (Transports.Destination stop : Transports.landings())
 		{
 			rows.add(new SideList.Row(stop.title(), stop.getPoint().distanceTo2D(from) + " tiles", null, null,
-				stop.getPoint(), NEAREST));
+				stop.getPoint(), null));
 		}
 		rows.removeIf(row -> MapArea.of(row.getPoint().getY()) != MapArea.of(from.getY()));
 		rows.sort(java.util.Comparator.comparingInt(row -> row.getPoint().distanceTo2D(from)));
 		// a ship's port is listed once, though every other port sails to it
-		return rows.stream().distinct().limit(10).collect(java.util.stream.Collectors.toList());
+		return rows.stream().distinct().limit(20).collect(java.util.stream.Collectors.toList());
+	}
+
+	/**
+	 * Shortest Path's answer to "the route from this row's landing to the spot" (owner, 2026-12-02: not a straight
+	 * line, "since that doesn't account for barriers in the way"; "i dont want walk only, i want the shortest path
+	 * to get to the spot they choose"): the row's note becomes the route's cost, in which a tile walked counts one,
+	 * and the rows are sorted again, those with a route first, the shortest first. The answer's id is the row
+	 * itself, so the answer to an older list's question changes nothing. False when nothing changed.
+	 */
+	static boolean routed(List<SideList.Row> rows, Map<String, Object> answer)
+	{
+		Object cost = answer.get("cost");
+		for (int i = 0; i < rows.size(); i++)
+		{
+			SideList.Row row = rows.get(i);
+			if (row == answer.get("id") && Boolean.TRUE.equals(answer.get("reached")) && cost instanceof Integer)
+			{
+				rows.set(i, new SideList.Row(row.getText(), cost + " tiles", row.getSub(), row.getSubColor(),
+					row.getPoint(), cost));
+				rows.sort(java.util.Comparator.comparingInt(each -> each.getTarget() instanceof Integer
+					? (Integer) each.getTarget() : Integer.MAX_VALUE));
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/** True for a shortcut above the player's Agility or a teleport spell they can't cast. Needs the player's levels. */

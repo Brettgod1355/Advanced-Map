@@ -876,6 +876,17 @@ final class MapSearch
 			Collections.singletonList(new MapLayer.Marker(at, RING, MapLayer.Shape.CIRCLE, 6, name)));
 	}
 
+	/** A ring round each row's place, as {@link #ring}'s, without the dot in its middle. */
+	static MapLayer rings(String id, List<SideList.Row> rows)
+	{
+		List<MapLayer.Line> lines = new ArrayList<>();
+		for (SideList.Row row : rows)
+		{
+			lines.addAll(ring(id, row.getPoint(), null).getLines());
+		}
+		return new MapLayer(id, 90, lines, Collections.emptyList());
+	}
+
 	private static final Color RING = new Color(0xFF, 0xD2, 0x3C);
 
 	static String normalize(String text)

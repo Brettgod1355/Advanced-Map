@@ -55,6 +55,59 @@ public class MapIconsTest
 	}
 
 	@Test
+	public void shortestPathsRouteFromALandingTakesTheStraightLinesPlaceAndSortsTheList() throws Exception
+	{
+		// owner, 2026-12-02: "the number of tiles the character would actually have to walk/run instead of going by
+		// a straight line since that doesn't account for barriers in the way"; "i dont want walk only, i want the
+		// shortest path to get to the spot they choose"
+		List<SideList.Row> rows = new java.util.ArrayList<>(MapIcons.nearestTeleports(new WorldPoint(3222, 3218, 0),
+			settings(Collections.emptySet(), false, false, false), Progress.NONE));
+		SideList.Row first = rows.get(0);
+		SideList.Row second = rows.get(1);
+		SideList.Row twelfth = rows.get(11);
+		// the twelfth in a straight line is 40 by route: it leads the list, which shows its first ten
+		assertTrue(MapIcons.routed(rows, answer(twelfth, true, 40)));
+		assertEquals(twelfth.getText(), rows.get(0).getText());
+		assertEquals("40 tiles", rows.get(0).getNote());
+		assertEquals(twelfth.getPoint(), rows.get(0).getPoint());
+		// the rest keep their straight lines and their order until they are answered
+		assertSame(first, rows.get(1));
+		assertSame(second, rows.get(2));
+		// the nearest in a straight line is behind a wall: 95 by route, after the 40
+		assertTrue(MapIcons.routed(rows, answer(first, true, 95)));
+		assertEquals("40 tiles", rows.get(0).getNote());
+		assertEquals(first.getText(), rows.get(1).getText());
+		assertEquals("95 tiles", rows.get(1).getNote());
+		assertSame(second, rows.get(2));
+		// no route found from a landing: its row stays as it was, after those with one
+		assertFalse(MapIcons.routed(rows, answer(second, false, 7)));
+		assertSame(second, rows.get(2));
+		// an answer without a cost, and one to an older list's question (a row like one here, not one of these)
+		java.util.Map<String, Object> none = answer(second, true, 0);
+		none.remove("cost");
+		assertFalse(MapIcons.routed(rows, none));
+		SideList.Row older = new SideList.Row(second.getText(), second.getNote(), second.getSub(),
+			second.getSubColor(), second.getPoint(), second.getTarget());
+		assertEquals(second, older);
+		assertFalse(MapIcons.routed(rows, answer(older, true, 3)));
+		assertSame(second, rows.get(2));
+		assertEquals(20, rows.size());
+		// the plugin asks only while Shortest Path is the routing plugin, and listens only while this list is open
+		String plugin = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(
+			"src/main/java/com/advancedmap/AdvancedMapPlugin.java")), java.nio.charset.StandardCharsets.UTF_8);
+		assertTrue(plugin.contains("sideList.owner() == near"));
+	}
+
+	private static java.util.Map<String, Object> answer(SideList.Row row, boolean reached, int cost)
+	{
+		java.util.Map<String, Object> answer = new java.util.HashMap<>();
+		answer.put("id", row);
+		answer.put("reached", reached);
+		answer.put("cost", cost);
+		return answer;
+	}
+
+	@Test
 	public void theNearestTeleportsAreListedNearestFirstWithHowFarTheyAre() throws Exception
 	{
 		// owner, 2026-11-29: a right click option "Nearest teleport" with "a list of nearby teleports and how many
@@ -62,7 +115,8 @@ public class MapIconsTest
 		MapSettings shown = settings(Collections.emptySet(), false, false, false);
 		WorldPoint castle = new WorldPoint(3222, 3218, 0);
 		List<SideList.Row> rows = MapIcons.nearestTeleports(castle, shown, Progress.NONE);
-		assertEquals(10, rows.size());
+		// twenty: the list shows ten, and Shortest Path's routes may bring one of the others up
+		assertEquals(20, rows.size());
 		// the Lumbridge spell lands on this very tile; a click on its row takes the map there
 		assertEquals("Lumbridge Teleport", rows.get(0).getText());
 		assertEquals("0 tiles", rows.get(0).getNote());
@@ -98,7 +152,7 @@ public class MapIconsTest
 			Progress.NONE).get(0).getText());
 		// a charter port once, though every other port sails to it
 		List<SideList.Row> port = MapIcons.nearestTeleports(new WorldPoint(3038, 3192, 0), shown, Progress.NONE);
-		assertEquals(10, port.size());
+		assertEquals(20, port.size());
 		assertEquals(1, port.stream().filter(row -> row.getText().equals("Charter ship: Port Sarim")).count());
 		// a landing the list has no name for is its kind alone: by the Tithe Farm three rows read "Boat:" (the owner's
 		// recording for the README, 2026-11-30)
@@ -108,15 +162,16 @@ public class MapIconsTest
 		}
 		assertEquals("Boat", new Transports.Destination(new WorldPoint(1, 1, 0), "Boat", "").title());
 		assertEquals(port.size(), new java.util.HashSet<>(port).size());
-		// a click on any of these rows rings its spot on the map, as a search result is ringed (owner: "a brief
-		// highlight of it on the map"): the rows say they are of this list, and the plugin rings those
-		for (SideList.Row row : port)
-		{
-			assertSame(MapIcons.NEAREST, row.getTarget());
-		}
+		// every landing listed is ringed on the map at once (owner, 2026-12-02: "these circles around each one
+		// instead of the small dot and have them all show at once"): one ring a row, as a search result's, no dots
+		MapLayer rings = MapSearch.rings("rings", port.subList(0, 10));
+		assertEquals(10, rings.getLines().size());
+		assertTrue(rings.getMarkers().isEmpty());
+		assertEquals(MapSearch.ring("one", port.get(3).getPoint(), null).getLines().get(0).getPoints(),
+			rings.getLines().get(3).getPoints());
 		String plugin = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(
 			"src/main/java/com/advancedmap/AdvancedMapPlugin.java")), java.nio.charset.StandardCharsets.UTF_8);
-		assertTrue(plugin.contains("if (row.getTarget() == MapIcons.NEAREST)"));
+		assertTrue(plugin.contains("layers.put(MapSearch.rings(SEARCH_LAYER, rows));"));
 		// under the ground, only the teleports and transports that land there
 		for (SideList.Row row : MapIcons.nearestTeleports(new WorldPoint(3222, 9618, 0), shown, Progress.NONE))
 		{

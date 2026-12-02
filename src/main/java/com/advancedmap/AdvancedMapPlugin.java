@@ -1370,7 +1370,15 @@ public class AdvancedMapPlugin extends Plugin
 				clientThread.invokeLater(() -> onPluginMessage(event));
 				return;
 			}
-			Map<String, Object> query = route.onMessage(event.getName(), event.getData(), currentPlayerLocation(), layers);
+			Map<String, Object> data = event.getData();
+			// Shortest Path's route from one of the Nearby teleports list's landings, while that list is the one open
+			if ("result".equals(event.getName()) && data != null && sideList.owner() == near
+				&& MapIcons.routed(near, data))
+			{
+				listNear();
+				return;
+			}
+			Map<String, Object> query = route.onMessage(event.getName(), data, currentPlayerLocation(), layers);
 			if (query != null)
 			{
 				clientThread.invokeLater(() -> eventBus.post(new PluginMessage(ShortestPathRoute.NAMESPACE, "query",
@@ -2036,8 +2044,7 @@ public class AdvancedMapPlugin extends Plugin
 				LinkBrowser.browse(reportUrl(spotText));
 				break;
 			case TELEPORTS:
-				// "Nearby", not "Nearest": the tiles are counted in a straight line, not walked (owner, 2026-12-01)
-				sideList.open("Nearby teleports", MapIcons.nearestTeleports(on.getPoint(), settings, progress), on);
+				clientThread.invokeLater(() -> nearby(on.getPoint()));
 				break;
 			case WIKI:
 				if (on.getSpot() != null)
@@ -2048,6 +2055,46 @@ public class AdvancedMapPlugin extends Plugin
 			default:
 				clearRoute();
 				break;
+		}
+	}
+
+	/** The Nearby teleports list's rows, of which it shows the first ten; also that list's owner. Client thread. */
+	private List<SideList.Row> near = Collections.emptyList();
+
+	/**
+	 * Lists the teleports and transports that land nearest a spot, nearest first in a straight line ("Nearby", not
+	 * "Nearest", for that: owner, 2026-12-01), and asks Shortest Path, when it is the routing plugin, for its route
+	 * from each of them to the spot: every answer sorts the list again ({@link MapIcons#routed}). Without Shortest
+	 * Path nothing answers, and the straight lines stay. Client thread.
+	 */
+	private void nearby(WorldPoint spot)
+	{
+		near = new ArrayList<>(MapIcons.nearestTeleports(spot, settings, progress));
+		listNear();
+		if (settings.getRouting() == RoutingPlugin.SHORTEST_PATH)
+		{
+			// a copy: an answer sorts the rows
+			for (SideList.Row row : new ArrayList<>(near))
+			{
+				eventBus.post(new PluginMessage(ShortestPathRoute.NAMESPACE, "query", Map.of("id", row,
+					"start", Prifddinas.toCity(row.getPoint()), "target", Prifddinas.toCity(spot))));
+			}
+		}
+	}
+
+	/**
+	 * The first ten of {@link #near} in the list, and a ring round each one's landing, all at once (owner,
+	 * 2026-12-02: "these circles around each one instead of the small dot and have them all show at once"). The
+	 * rings go when the list is closed, as a search's dots do.
+	 */
+	private void listNear()
+	{
+		List<SideList.Row> rows = new ArrayList<>(near.subList(0, Math.min(10, near.size())));
+		sideList.open("Nearby teleports", rows, near);
+		MapMessages layers = messages;
+		if (layers != null)
+		{
+			layers.put(MapSearch.rings(SEARCH_LAYER, rows));
 		}
 	}
 
@@ -3323,11 +3370,6 @@ public class AdvancedMapPlugin extends Plugin
 				// a hidden icon is to be unhidden: close enough in for it to be drawn, a monster or ground item too
 				goTo(row.getPoint(), row.getTarget() == HIDDEN_LIST || row.getTarget() instanceof String
 					? Math.max(SpawnMarks.ZOOM, MapIcons.ICON_ZOOM) : 0);
-				if (row.getTarget() == MapIcons.NEAREST)
-				{
-					// ringed, as a search result is, until the map is moved
-					messages.put(SearchSpots.layer(SEARCH_LAYER, Collections.singletonList(row.getPoint())));
-				}
 			}
 			if (row.getTarget() instanceof Shops.Shop)
 			{
