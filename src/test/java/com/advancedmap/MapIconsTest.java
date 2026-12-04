@@ -105,50 +105,24 @@ public class MapIconsTest
 		assertEquals(20, rows.size());
 		// seen in game, 2026-12-02 (the owner: "not showing the correct tiles"): Shortest Path's route from a far
 		// landing was a teleport the player carries and a short walk, so Edgeville read "23 tiles" from the Grand
-		// Exchange. Such a landing is not a near one: the list leaves it out ("we don't need to show 10 every time
-		// necessarily")
-		assertEquals(second.getText(), MapIcons.listed(rows).get(2).getText());
+		// Exchange. That is not Edgeville's distance: its row keeps its straight line. For two days such a row was
+		// dropped, and one with no way to the spot at all; with a Grand Exchange teleport carried the list there
+		// fell to four rows (owner, 2026-12-04: "i think I don't want them to drop the ones its dropping and would
+		// rather them show", then "everywhere"): no answer takes a row away
 		java.util.Map<String, Object> ported = answer(second, true, 8);
 		((List<WorldPoint>) ported.get("path")).add(0, new WorldPoint(3087, 3496, 0));
 		assertEquals(-1, MapIcons.onFoot((List<?>) ported.get("path")));
-		assertTrue(MapIcons.routed(rows, ported));
-		assertEquals(20, rows.size());
-		assertEquals(second.getNote(), rows.get(2).getNote());
-		List<SideList.Row> listed = MapIcons.listed(rows);
-		assertEquals(10, listed.size());
-		assertEquals("40 tiles", listed.get(0).getNote());
-		assertFalse(listed.stream().anyMatch(row -> row.getText().equals(second.getText())));
-		// nor one Shortest Path finds no way from at all (owner, 2026-12-02, of the Wilderness teleports listed
-		// "51 direct" north of the God Wars Dungeon: "yeah drop them"); a search that was cancelled says nothing
-		SideList.Row third = rows.get(3);
-		java.util.Map<String, Object> cancelled = answer(third, false, 0);
-		cancelled.put("reason", "CANCELLED");
-		assertFalse(MapIcons.routed(rows, cancelled));
-		assertTrue(MapIcons.listed(rows).contains(third));
-		java.util.Map<String, Object> noWay = answer(third, false, 0);
+		assertFalse(MapIcons.routed(rows, ported));
+		java.util.Map<String, Object> noWay = answer(second, false, 0);
 		noWay.put("reason", "SEARCH_EXHAUSTED");
-		assertTrue(MapIcons.routed(rows, noWay));
-		assertFalse(MapIcons.listed(rows).stream().anyMatch(row -> row.getText().equals(third.getText())));
-		assertEquals(10, MapIcons.listed(rows).size());
-		// a spot nothing walks to: no landing is walked, so every row stays on its straight line
-		List<SideList.Row> stuck = new java.util.ArrayList<>(java.util.Arrays.asList(second, third));
-		assertTrue(MapIcons.routed(stuck, portedFor(second)));
-		noWay.put("id", third);
-		assertTrue(MapIcons.routed(stuck, noWay));
-		assertEquals(2, MapIcons.listed(stuck).size());
-		assertEquals(second.getNote(), MapIcons.listed(stuck).get(0).getNote());
+		assertFalse(MapIcons.routed(rows, noWay));
+		assertSame(second, rows.get(2));
+		assertTrue(second.getNote().endsWith(" direct"));
+		assertEquals(20, rows.size());
 		// the plugin asks only while Shortest Path is the routing plugin, and listens only while this list is open
 		String plugin = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(
 			"src/main/java/com/advancedmap/AdvancedMapPlugin.java")), java.nio.charset.StandardCharsets.UTF_8);
 		assertTrue(plugin.contains("sideList.owner() == near"));
-	}
-
-	/** Shortest Path's answer for a row whose route is a teleport from afar and a short walk. */
-	private static java.util.Map<String, Object> portedFor(SideList.Row row)
-	{
-		java.util.Map<String, Object> ported = answer(row, true, 8);
-		((List<WorldPoint>) ported.get("path")).add(0, new WorldPoint(3087, 3496, 0));
-		return ported;
 	}
 
 	/** Shortest Path's answer for a row: a route of so many tiles, walked in a line. Its cost is not read. */
