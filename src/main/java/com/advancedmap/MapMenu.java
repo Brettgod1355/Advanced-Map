@@ -544,17 +544,23 @@ final class MapMenu
 		}
 	}
 
-	/** A list item on its own line after a dash, a long one's further lines lined up under its first word. */
+	/**
+	 * A list item on its own line after a dash, a long one's further lines lined up under its first word. One whose
+	 * text starts with "> " belongs to the item above it and is set in under that one's text.
+	 */
 	private static void item(List<Line> out, String item, Column column)
 	{
 		java.awt.Font font = SideList.SMALL;
 		double dash = font.getStringBounds("- ", column.getMeasure()).getWidth();
 		String indent = " ".repeat((int) Math.round(dash / font.getStringBounds(" ", column.getMeasure()).getWidth()));
-		String start = "- ";
-		for (String line : SideList.wrap(item, column.getWidth() - (int) Math.ceil(dash), font, column.getMeasure()))
+		boolean under = item.startsWith("> ");
+		String in = under ? indent + indent : "";
+		String start = in + "- ";
+		for (String line : SideList.wrap(under ? item.substring(2) : item,
+			column.getWidth() - (int) Math.ceil(dash) * (under ? 3 : 1), font, column.getMeasure()))
 		{
 			out.add(new Line(start + line, false, -1));
-			start = indent;
+			start = in + indent;
 		}
 	}
 

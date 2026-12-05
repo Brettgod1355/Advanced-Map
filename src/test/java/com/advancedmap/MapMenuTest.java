@@ -405,8 +405,17 @@ public class MapMenuTest
 		}
 		for (String change : WhatsNew.CHANGES)
 		{
-			assertTrue(change, lines.contains("- " + change));
+			// one that starts with "> " is set in under the change above it, its own dash and all (owner,
+			// 2026-12-05: "i wanted it as an indent to refer to the bullet point above")
+			String shown = change.startsWith("> ") ? "- " + change.substring(2) : "- " + change;
+			assertTrue(change, change.startsWith("> ")
+				? lines.stream().anyMatch(l -> l.startsWith("  ") && l.trim().equals(shown)) : lines.contains(shown));
 		}
+		assertTrue(WhatsNew.CHANGES.contains("> Settings to change this"));
+		int farming = lines.indexOf("- Farming patches that are ready get a pulsing ring at any zoom, and their icon stays"
+			+ " in view far out");
+		assertTrue(lines.toString(), farming >= 0 && lines.get(farming + 1).trim().equals("- Settings to change this")
+			&& lines.get(farming + 1).startsWith("  "));
 		menu.setPage(MapMenu.Page.IMPROVE);
 		StringBuilder improve = new StringBuilder();
 		for (MapMenu.Line line : menu.layout(MapPainter.buttons(1280, 800, false), 1280, 800).getLines())
