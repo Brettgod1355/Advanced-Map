@@ -313,222 +313,123 @@ public interface AdvancedMapConfig extends Config
 		return true;
 	}
 
-	@ConfigItem(
-		keyName = "showBanks",
-		name = "Banks",
-		description = "Banks, the Grand Exchange and its pricing experts.",
-		section = ICONS,
-		hidden = true,
-		position = 0
-	)
+	// The icon groups' switches, which the map's own Filters list turns on and off. Hidden: RuneLite's settings panel
+	// skips a hidden item before it reads its name, description, section or position, so these have none; what
+	// each group holds is said in the comment above it (and shown by the Filters list, from IconGroup).
+	// Banks: Banks, the Grand Exchange and its pricing experts.
+	@ConfigItem(keyName = "showBanks", name = "", description = "", hidden = true)
 	default boolean showBanks()
 	{
 		return true;
 	}
 
-	@ConfigItem(
-		keyName = "showQuests",
-		name = "Quests",
-		description = "Where each quest starts.",
-		section = ICONS,
-		hidden = true,
-		position = 1
-	)
+	// Quests: Where each quest starts.
+	@ConfigItem(keyName = "showQuests", name = "", description = "", hidden = true)
 	default boolean showQuests()
 	{
 		return true;
 	}
 
-	@ConfigItem(
-		keyName = "showAgility",
-		name = "Agility",
-		description = "Agility shortcuts and courses.",
-		section = ICONS,
-		hidden = true,
-		position = 2
-	)
+	// Agility: Agility shortcuts and courses.
+	@ConfigItem(keyName = "showAgility", name = "", description = "", hidden = true)
 	default boolean showAgility()
 	{
 		return true;
 	}
 
-	@ConfigItem(
-		keyName = "showTeleports",
-		name = "Teleports",
-		description = "Where spells, jewelry, scrolls and other items teleport you.",
-		section = ICONS,
-		hidden = true,
-		position = 3
-	)
+	// Teleports: Where spells, jewelry, scrolls and other items teleport you.
+	@ConfigItem(keyName = "showTeleports", name = "", description = "", hidden = true)
 	default boolean showTeleports()
 	{
 		return true;
 	}
 
-	@ConfigItem(
-		keyName = "showTransportation",
-		name = "Transportation",
-		description = "Boats, carts, gliders, spirit trees and other ways to travel, and house portals.",
-		section = ICONS,
-		hidden = true,
-		position = 4
-	)
+	// Transportation: Boats, carts, gliders, spirit trees and other ways to travel, and house portals.
+	@ConfigItem(keyName = "showTransportation", name = "", description = "", hidden = true)
 	default boolean showTransportation()
 	{
 		return true;
 	}
 
-	@ConfigItem(
-		keyName = "showDungeons",
-		name = "Dungeons",
-		description = "Dungeon entrances.",
-		section = ICONS,
-		hidden = true,
-		position = 5
-	)
+	// Dungeons: Dungeon entrances.
+	@ConfigItem(keyName = "showDungeons", name = "", description = "", hidden = true)
 	default boolean showDungeons()
 	{
 		return true;
 	}
 
-	@ConfigItem(
-		keyName = "showAltars",
-		name = "Altars",
-		description = "Prayer altars.",
-		section = ICONS,
-		hidden = true,
-		position = 6
-	)
+	// Altars: Prayer altars.
+	@ConfigItem(keyName = "showAltars", name = "", description = "", hidden = true)
 	default boolean showAltars()
 	{
 		return true;
 	}
 
-	@ConfigItem(
-		keyName = "showShops",
-		name = "Shops",
-		description = "Shops, traders and pubs.",
-		section = ICONS,
-		hidden = true,
-		position = 7
-	)
+	// Shops: Shops, traders and pubs.
+	@ConfigItem(keyName = "showShops", name = "", description = "", hidden = true)
 	default boolean showShops()
 	{
 		return true;
 	}
 
-	@ConfigItem(
-		keyName = "showResources",
-		name = "Skilling spots",
-		description = "Mining sites, fishing spots, rare trees, hunter areas and other places to train a gathering skill.",
-		section = ICONS,
-		hidden = true,
-		position = 8
-	)
+	// Skilling spots: Mining sites, fishing spots, rare trees, hunter areas and other places to train a gathering skill.
+	@ConfigItem(keyName = "showResources", name = "", description = "", hidden = true)
 	default boolean showResources()
 	{
 		return true;
 	}
 
-	@ConfigItem(
-		keyName = "showFarming",
-		name = "Farming patches",
-		description = "Farming patches.",
-		section = ICONS,
-		hidden = true,
-		position = 9
-	)
+	// Farming patches: Farming patches.
+	@ConfigItem(keyName = "showFarming", name = "", description = "", hidden = true)
 	default boolean showFarming()
 	{
 		return true;
 	}
 
-	@ConfigItem(
-		keyName = "showCrafting",
-		name = "Crafting and cooking",
-		description = "Anvils, furnaces, cooking ranges, spinning wheels, water sources and other places to make things.",
-		section = ICONS,
-		hidden = true,
-		position = 10
-	)
+	// Crafting and cooking: Anvils, furnaces, cooking ranges, spinning wheels, water sources and other places to make things.
+	@ConfigItem(keyName = "showCrafting", name = "", description = "", hidden = true)
 	default boolean showCrafting()
 	{
 		return true;
 	}
 
-	@ConfigItem(
-		keyName = "showMinigames",
-		name = "Minigames and raids",
-		description = "Minigames, raids and combat training.",
-		section = ICONS,
-		hidden = true,
-		position = 11
-	)
+	// Minigames and raids: Minigames, raids and combat training.
+	@ConfigItem(keyName = "showMinigames", name = "", description = "", hidden = true)
 	default boolean showMinigames()
 	{
 		return true;
 	}
 
-	@ConfigItem(
-		keyName = "showSlayer",
-		name = "Slayer masters",
-		description = "Slayer masters and task masters.",
-		section = ICONS,
-		hidden = true,
-		position = 12
-	)
+	// Slayer masters: Slayer masters and task masters.
+	@ConfigItem(keyName = "showSlayer", name = "", description = "", hidden = true)
 	default boolean showSlayer()
 	{
 		return true;
 	}
 
-	@ConfigItem(
-		keyName = "showSailing",
-		name = "Sailing",
-		description = "Docks, salvaging spots, shipwrights and other Sailing places.",
-		section = ICONS,
-		hidden = true,
-		position = 13
-	)
+	// Sailing: Docks, salvaging spots, shipwrights and other Sailing places.
+	@ConfigItem(keyName = "showSailing", name = "", description = "", hidden = true)
 	default boolean showSailing()
 	{
 		return true;
 	}
 
-	@ConfigItem(
-		keyName = "showServices",
-		name = "Services",
-		description = "Hairdressers, estate agents, Death's Office and other services.",
-		section = ICONS,
-		hidden = true,
-		position = 14
-	)
+	// Services: Hairdressers, estate agents, Death's Office and other services.
+	@ConfigItem(keyName = "showServices", name = "", description = "", hidden = true)
 	default boolean showServices()
 	{
 		return true;
 	}
 
-	@ConfigItem(
-		keyName = "showTutors",
-		name = "Tutors and guides",
-		description = "Tutors and guides for new players.",
-		section = ICONS,
-		hidden = true,
-		position = 15
-	)
+	// Tutors and guides: Tutors and guides for new players.
+	@ConfigItem(keyName = "showTutors", name = "", description = "", hidden = true)
 	default boolean showTutors()
 	{
 		return true;
 	}
 
-	@ConfigItem(
-		keyName = "showOtherIcons",
-		name = "Other icons",
-		description = "Any other icon on the game's map.",
-		section = ICONS,
-		hidden = true,
-		position = 16
-	)
+	// Other icons: Any other icon on the game's map.
+	@ConfigItem(keyName = "showOtherIcons", name = "", description = "", hidden = true)
 	default boolean showOtherIcons()
 	{
 		return true;
