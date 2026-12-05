@@ -19,7 +19,6 @@ import java.util.function.Supplier;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Value;
-import net.runelite.client.ui.FontManager;
 
 /**
  * The map's menu, behind the three lines at the top left: a list down the left side, and a page over the rest of the
@@ -145,7 +144,7 @@ final class MapMenu
 	private static final int WIDEST_PAGE = WIDEST_TEXT + PAD * 2 + SCROLL_ROOM;
 	/** How tall a line of a page's text is; a heading's is {@link SideList#BOLD_LINE}, its font standing taller. */
 	static final int LINE = new java.awt.image.BufferedImage(1, 1, java.awt.image.BufferedImage.TYPE_INT_ARGB)
-		.createGraphics().getFontMetrics(FontManager.getRunescapeSmallFont()).getHeight();
+		.createGraphics().getFontMetrics(SideList.SMALL).getHeight();
 	private static final Color LIT = new Color(255, 255, 255, 34);
 	private static final Color BAR = new Color(90, 170, 90);
 
@@ -537,7 +536,7 @@ final class MapMenu
 		{
 			out.add(new Line("", false, -1));
 		}
-		for (String line : SideList.wrap(text, column.getWidth(), FontManager.getRunescapeBoldFont(),
+		for (String line : SideList.wrap(text, column.getWidth(), SideList.BOLD,
 			column.getMeasure()))
 		{
 			out.add(new Line(line, true, -1));
@@ -567,7 +566,7 @@ final class MapMenu
 	/** A list item on its own line after a dash, a long one's further lines lined up under its first word. */
 	private static void item(List<Line> out, String item, Column column)
 	{
-		java.awt.Font font = FontManager.getRunescapeSmallFont();
+		java.awt.Font font = SideList.SMALL;
 		double dash = font.getStringBounds("- ", column.getMeasure()).getWidth();
 		String indent = " ".repeat((int) Math.round(dash / font.getStringBounds(" ", column.getMeasure()).getWidth()));
 		String start = "- ";
@@ -585,7 +584,7 @@ final class MapMenu
 		{
 			out.add(new Line("", false, -1));
 		}
-		for (String line : SideList.wrap(text, column.getWidth(), FontManager.getRunescapeSmallFont(),
+		for (String line : SideList.wrap(text, column.getWidth(), SideList.SMALL,
 			column.getMeasure()))
 		{
 			out.add(new Line(line, false, -1));
@@ -594,7 +593,7 @@ final class MapMenu
 
 	void draw(Graphics2D g, Layout layout, Point mouse)
 	{
-		g.setFont(FontManager.getRunescapeSmallFont());
+		g.setFont(SideList.SMALL);
 		FontMetrics metrics = g.getFontMetrics();
 		Rectangle menu = layout.getMenu();
 		Page shown = layout.getPage();
@@ -622,7 +621,7 @@ final class MapMenu
 		}
 		panel(g, content);
 		SideList.drawClose(g, close(content), mouse);
-		g.setFont(FontManager.getRunescapeBoldFont());
+		g.setFont(SideList.BOLD);
 		FontMetrics bold = g.getFontMetrics();
 		g.setColor(MapFilters.TEXT);
 		g.drawString(shown.title, content.x + PAD, content.y + PAD + SideList.middle(bold, ROW));
@@ -657,7 +656,7 @@ final class MapMenu
 			{
 				// each line on its own font's baseline: a heading's bold letters stand taller than the text's, and
 				// drawn on the text's they were cut at the top of the first line
-				g.setFont(line.isHeading() ? FontManager.getRunescapeBoldFont() : FontManager.getRunescapeSmallFont());
+				g.setFont(line.isHeading() ? SideList.BOLD : SideList.SMALL);
 				g.setColor(MapFilters.TEXT);
 				g.drawString(line.getText(), content.x + PAD, y + g.getFontMetrics().getAscent());
 			}
@@ -671,7 +670,7 @@ final class MapMenu
 			g.setColor(new Color(255, 255, 255, 60));
 			g.fillRoundRect(content.x + content.width - 7, thumbY, 4, thumb, 4, 4);
 		}
-		g.setFont(FontManager.getRunescapeSmallFont());
+		g.setFont(SideList.SMALL);
 		switch (shown)
 		{
 			case WELCOME:

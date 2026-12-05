@@ -21,7 +21,6 @@ import java.util.Map;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.Value;
-import net.runelite.client.ui.FontManager;
 
 /**
  * The Filters list that drops down below the map's Filters button: at the top the switch that shows the icons the
@@ -362,7 +361,7 @@ final class MapFilters
 		Rectangle panel = layout.getPanel();
 		MapMenu.panel(g, panel);
 
-		g.setFont(FontManager.getRunescapeSmallFont());
+		g.setFont(SideList.SMALL);
 		FontMetrics metrics = g.getFontMetrics();
 		drawSwitch(g, layout.getMonsters(), settings.isMonsterSpawns(), "Monsters", metrics);
 		drawSwitch(g, layout.getItems(), settings.isItemSpawns(), "Ground items", metrics);
@@ -456,7 +455,7 @@ final class MapFilters
 			}
 			textX += 15 + 6;
 		}
-		g.setFont(entry.isGroup() ? FontManager.getRunescapeBoldFont() : FontManager.getRunescapeSmallFont());
+		g.setFont(entry.isGroup() ? SideList.BOLD : SideList.SMALL);
 		FontMetrics rowMetrics = g.getFontMetrics();
 		g.setColor(entry.isGroup() || groupOn ? TEXT : QUIET);
 		g.drawString(entry.getName(), textX, y + SideList.middle(rowMetrics, ROW));

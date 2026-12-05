@@ -16,7 +16,6 @@ import java.util.Map;
 import lombok.Getter;
 import lombok.Value;
 import net.runelite.api.coords.WorldPoint;
-import net.runelite.client.ui.FontManager;
 
 /**
  * The box on the map's right for making or changing a marker: its name (typed while the box is open), one of the
@@ -220,13 +219,13 @@ final class MarkerEditor
 	{
 		Rectangle panel = layout.getPanel();
 		MapMenu.panel(g, panel);
-		g.setFont(FontManager.getRunescapeBoldFont());
+		g.setFont(SideList.BOLD);
 		FontMetrics bold = g.getFontMetrics();
 		g.setColor(TEXT);
 		g.drawString(editing == null ? "New marker" : "Edit marker", panel.x + PAD,
 			panel.y + SideList.middle(bold, HEADER));
 
-		g.setFont(FontManager.getRunescapeSmallFont());
+		g.setFont(SideList.SMALL);
 		FontMetrics metrics = g.getFontMetrics();
 		Rectangle field = layout.getName();
 		g.setColor(new Color(0, 0, 0, 170));

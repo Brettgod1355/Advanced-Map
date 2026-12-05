@@ -34,7 +34,6 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.Value;
 import net.runelite.api.coords.WorldPoint;
-import net.runelite.client.ui.FontManager;
 
 /**
  * Draws the map: region pictures, the Wilderness levels, place names, icons, other plugins' layers, the player, an
@@ -320,7 +319,7 @@ final class MapPainter
 		}
 		String text = tip(button, area, plane, window, settings, following, gameMaximized);
 		Rectangle at = buttons(view.width, view.height, window).get(button);
-		g.setFont(FontManager.getRunescapeSmallFont());
+		g.setFont(SideList.SMALL);
 		FontMetrics metrics = g.getFontMetrics();
 		int width = metrics.stringWidth(text) + 12;
 		int height = metrics.getHeight() + 6;
@@ -709,7 +708,7 @@ final class MapPainter
 		}
 		Shape clip = g.getClip();
 		Stroke stroke = g.getStroke();
-		g.setFont(FontManager.getRunescapeSmallFont());
+		g.setFont(SideList.SMALL);
 
 		Rectangle counted = Wilderness.counted(area);
 		Area own = new Area();
@@ -886,11 +885,11 @@ final class MapPainter
 		switch (size)
 		{
 			case MapLabels.KINGDOM:
-				return FontManager.getRunescapeBoldFont().deriveFont(24f);
+				return SideList.BOLD.deriveFont(24f);
 			case MapLabels.TOWN:
-				return FontManager.getRunescapeBoldFont();
+				return SideList.BOLD;
 			default:
-				return FontManager.getRunescapeSmallFont();
+				return SideList.SMALL;
 		}
 	}
 
@@ -950,7 +949,7 @@ final class MapPainter
 	 */
 	static void drawStopNames(Graphics2D g, List<MapIcons.Shown> shown)
 	{
-		g.setFont(FontManager.getRunescapeSmallFont());
+		g.setFont(SideList.SMALL);
 		FontMetrics metrics = g.getFontMetrics();
 		List<Rectangle> taken = new ArrayList<>();
 		for (MapIcons.Shown icon : shown)
@@ -1280,7 +1279,7 @@ final class MapPainter
 	/** A name in a small box over what it names, kept on the map. */
 	private static void drawTag(Graphics2D g, MapViewport.View view, Rectangle over, String text)
 	{
-		g.setFont(FontManager.getRunescapeSmallFont());
+		g.setFont(SideList.SMALL);
 		java.awt.FontMetrics metrics = g.getFontMetrics();
 		int w = metrics.stringWidth(text) + 10;
 		int h = metrics.getHeight() + 4;
@@ -1335,8 +1334,8 @@ final class MapPainter
 		images.requestBesides(to.getPlane(), regionsOn(small, toArea), RegionImages.Level.forZoom(small.zoom),
 			inside ? DungeonPreview.regionsAround(look.getFloors()) : Collections.emptyList());
 
-		java.awt.Font titleFont = FontManager.getRunescapeBoldFont();
-		java.awt.Font font = FontManager.getRunescapeSmallFont();
+		java.awt.Font titleFont = SideList.BOLD;
+		java.awt.Font font = SideList.SMALL;
 		FontMetrics titleMetrics = g.getFontMetrics(titleFont);
 		FontMetrics metrics = g.getFontMetrics(font);
 		List<String> list = new ArrayList<>();
@@ -1495,8 +1494,8 @@ final class MapPainter
 	private static void drawBox(Graphics2D g, MapViewport.View view, Rectangle at, String title,
 		List<MapIcons.Line> lines)
 	{
-		java.awt.Font titleFont = FontManager.getRunescapeBoldFont();
-		java.awt.Font font = FontManager.getRunescapeSmallFont();
+		java.awt.Font titleFont = SideList.BOLD;
+		java.awt.Font font = SideList.SMALL;
 		FontMetrics titleMetrics = g.getFontMetrics(titleFont);
 		FontMetrics metrics = g.getFontMetrics(font);
 		int width = titleMetrics.stringWidth(title);
@@ -1702,7 +1701,7 @@ final class MapPainter
 	/** Where the right-click menu sits: its name row, then its entries, kept on the screen. */
 	static Rectangle menuBounds(Selection selection, String title, List<MenuEntry> entries, int width, int height)
 	{
-		FontMetrics metrics = MEASURE.getFontMetrics(FontManager.getRunescapeSmallFont());
+		FontMetrics metrics = MEASURE.getFontMetrics(SideList.SMALL);
 		int menuWidth = metrics.stringWidth(title);
 		for (MenuEntry entry : entries)
 		{
@@ -1728,7 +1727,7 @@ final class MapPainter
 		List<MenuEntry> entries = menuEntries(selection, settings, pin);
 		Rectangle menu = menuBounds(selection, title, entries, view.width, view.height);
 		drawPanel(g, menu);
-		g.setFont(FontManager.getRunescapeSmallFont());
+		g.setFont(SideList.SMALL);
 		FontMetrics metrics = g.getFontMetrics();
 		int baseline = SideList.middle(metrics, MENU_ROW);
 		g.setColor(MapIcons.QUIET);
@@ -1838,7 +1837,7 @@ final class MapPainter
 		g.setStroke(stroke);
 		if (marker.getLabel() != null && !marker.getLabel().isEmpty())
 		{
-			g.setFont(FontManager.getRunescapeSmallFont());
+			g.setFont(SideList.SMALL);
 			int tx = (int) Math.round(sx + r + 4);
 			int ty = (int) Math.round(sy + g.getFontMetrics().getAscent() / 2.0 - 1);
 			g.setColor(Color.BLACK);
@@ -1954,7 +1953,7 @@ final class MapPainter
 		g.fill(shape);
 		int tiles = (int) Math.max(Math.abs(player.getX() - view.centerX), Math.abs(player.getY() - view.centerY));
 		String text = tiles + " tiles";
-		g.setFont(FontManager.getRunescapeSmallFont());
+		g.setFont(SideList.SMALL);
 		FontMetrics metrics = g.getFontMetrics();
 		// the distance on the arrow's inner side, toward the middle of the view
 		int tx = (int) Math.round(tipX - Math.cos(angle) * (ARROW_SIZE + 12) - metrics.stringWidth(text) / 2.0);
@@ -2051,8 +2050,8 @@ final class MapPainter
 		boolean again)
 	{
 		String title = noticeTitle(left, again);
-		java.awt.Font titleFont = FontManager.getRunescapeBoldFont();
-		java.awt.Font font = FontManager.getRunescapeSmallFont();
+		java.awt.Font titleFont = SideList.BOLD;
+		java.awt.Font font = SideList.SMALL;
 		FontMetrics titleMetrics = g.getFontMetrics(titleFont);
 		FontMetrics metrics = g.getFontMetrics(font);
 		int width = Math.min(NOTICE_WIDTH, view.width - GAP * 2);
@@ -2081,7 +2080,7 @@ final class MapPainter
 			// the mouse off the map and nothing loading: no empty bar
 			return;
 		}
-		g.setFont(FontManager.getRunescapeSmallFont());
+		g.setFont(SideList.SMALL);
 		FontMetrics metrics = g.getFontMetrics();
 		Rectangle bar = barBounds(g, view, text);
 		g.setColor(BAR);
@@ -2093,7 +2092,7 @@ final class MapPainter
 	/** Where the bar of {@code text} is drawn along the bottom: its text's width and a little more. */
 	static Rectangle barBounds(Graphics2D g, MapViewport.View view, String text)
 	{
-		FontMetrics metrics = g.getFontMetrics(FontManager.getRunescapeSmallFont());
+		FontMetrics metrics = g.getFontMetrics(SideList.SMALL);
 		int barHeight = metrics.getHeight() + 8;
 		return new Rectangle(0, view.height - barHeight, metrics.stringWidth(text) + 16, barHeight);
 	}
@@ -2201,7 +2200,7 @@ final class MapPainter
 			// the funnel alone on a narrow map; its tip says what it is
 			return;
 		}
-		g.setFont(FontManager.getRunescapeSmallFont());
+		g.setFont(SideList.SMALL);
 		FontMetrics metrics = g.getFontMetrics();
 		g.drawString("Filters", x + 18, button.y + SideList.middle(metrics, button.height));
 	}
@@ -2229,7 +2228,7 @@ final class MapPainter
 		{
 			return;
 		}
-		g.setFont(FontManager.getRunescapeSmallFont());
+		g.setFont(SideList.SMALL);
 		FontMetrics metrics = g.getFontMetrics();
 		g.drawString(text, bx + box + 6, button.y + SideList.middle(metrics, button.height));
 	}
@@ -2269,7 +2268,7 @@ final class MapPainter
 
 	private static void drawLabel(Graphics2D g, Rectangle button, String text)
 	{
-		g.setFont(FontManager.getRunescapeSmallFont());
+		g.setFont(SideList.SMALL);
 		FontMetrics metrics = g.getFontMetrics();
 		g.setColor(TEXT);
 		g.drawString(text, button.x + (button.width - metrics.stringWidth(text)) / 2,

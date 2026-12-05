@@ -36,6 +36,9 @@ final class SideList
 	private static final int HEADER = 26;
 	private static final int CLOSE = 16;
 
+	/** The game's small and bold fonts, as RuneLite keeps them: the map's text everywhere. */
+	static final java.awt.Font SMALL = FontManager.getRunescapeSmallFont();
+	static final java.awt.Font BOLD = FontManager.getRunescapeBoldFont();
 	private static final Color THUMB = new Color(255, 255, 255, 60);
 	private static final Color TEXT = new Color(0xE8E2D0);
 	private static final Color QUIET = new Color(0x8C8676);
@@ -43,7 +46,7 @@ final class SideList
 	/** For measuring text outside a frame, to wrap a row's lines before the list is drawn. */
 	private static final Graphics2D MEASURE = new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB).createGraphics();
 	/** The step between two lines of a wrapped title or heading, in the bold font (taller than {@link #SUB}). */
-	static final int BOLD_LINE = MEASURE.getFontMetrics(FontManager.getRunescapeBoldFont()).getHeight();
+	static final int BOLD_LINE = MEASURE.getFontMetrics(BOLD).getHeight();
 
 	/** One row: its text, a note on its right (a fare, a price, the other map), an optional second line, a place. */
 	@Value
@@ -79,10 +82,10 @@ final class SideList
 		{
 			if (isHeading())
 			{
-				return wrap(text, WIDTH - PAD * 2, FontManager.getRunescapeBoldFont());
+				return wrap(text, WIDTH - PAD * 2, BOLD);
 			}
 			int noteWidth = note == null || note.isEmpty() ? 0
-				: MEASURE.getFontMetrics(FontManager.getRunescapeSmallFont()).stringWidth(note) + PAD;
+				: MEASURE.getFontMetrics(SMALL).stringWidth(note) + PAD;
 			return wrap(text, WIDTH - PAD * 2 - noteWidth);
 		}
 
@@ -241,7 +244,7 @@ final class SideList
 			laid.add(lines);
 			height += lines.height;
 		}
-		List<String> titleLines = wrap(title, WIDTH - PAD * 3 - CLOSE, FontManager.getRunescapeBoldFont());
+		List<String> titleLines = wrap(title, WIDTH - PAD * 3 - CLOSE, BOLD);
 		content = new Content(title, titleLines.isEmpty() ? Collections.singletonList("") : titleLines,
 			Collections.unmodifiableList(new ArrayList<>(rows)), Collections.unmodifiableList(laid), height, owner, left,
 			right);
@@ -431,7 +434,7 @@ final class SideList
 		Rectangle panel = layout.getPanel();
 		MapMenu.panel(g, panel);
 
-		g.setFont(FontManager.getRunescapeBoldFont());
+		g.setFont(BOLD);
 		FontMetrics bold = g.getFontMetrics();
 		Rectangle close = layout.getClose();
 		g.setColor(TEXT);
@@ -443,7 +446,7 @@ final class SideList
 		}
 		drawClose(g, close, mouse);
 
-		g.setFont(FontManager.getRunescapeSmallFont());
+		g.setFont(SMALL);
 		FontMetrics metrics = g.getFontMetrics();
 		Rectangle list = layout.getList();
 		Shape clip = g.getClip();
@@ -513,7 +516,7 @@ final class SideList
 	private static void drawHeading(Graphics2D g, Laid lines, Rectangle list, int top)
 	{
 		java.awt.Font font = g.getFont();
-		g.setFont(FontManager.getRunescapeBoldFont());
+		g.setFont(BOLD);
 		FontMetrics bold = g.getFontMetrics();
 		int baseline = top + middle(bold, ROW);
 		g.setColor(TEXT);
@@ -531,7 +534,7 @@ final class SideList
 	/** Text in lines no wider than {@code width} in the list's font, broken between words only. */
 	static List<String> wrap(String text, int width)
 	{
-		return wrap(text, width, FontManager.getRunescapeSmallFont());
+		return wrap(text, width, SMALL);
 	}
 
 	/** Text in lines no wider than {@code width} in a font, broken between words only (a lone long word stays). */

@@ -33,7 +33,6 @@ import lombok.Setter;
 import lombok.Value;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.coords.WorldPoint;
-import net.runelite.client.ui.FontManager;
 
 /**
  * The search box at the top of the map: places (the game's own names, dungeon and minigame entrances), shops, the
@@ -1351,7 +1350,7 @@ final class MapSearch
 		{
 			g.fillRect(lines.x + 1 + i * 2, lines.y + 3 + i * 4, lines.width - 2 - i * 4, 2);
 		}
-		g.setFont(FontManager.getRunescapeSmallFont());
+		g.setFont(SideList.SMALL);
 		FontMetrics metrics = g.getFontMetrics();
 		int textX = layout.getScopes().x + layout.getScopes().width + 6;
 		int baseline = box.y + SideList.middle(metrics, box.height);

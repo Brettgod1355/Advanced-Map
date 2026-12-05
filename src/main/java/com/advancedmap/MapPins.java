@@ -15,7 +15,6 @@ import java.util.Collections;
 import java.util.List;
 import lombok.Value;
 import net.runelite.api.coords.WorldPoint;
-import net.runelite.client.ui.FontManager;
 
 /**
  * Pins on the map that are not the game's icons: the player's own markers (saved in Advanced Map's settings) and
@@ -378,7 +377,7 @@ final class MapPins
 	static void draw(Graphics2D g, List<Shown> shown, double zoom, java.util.Set<String> hidden)
 	{
 		java.awt.Composite whole = g.getComposite();
-		g.setFont(FontManager.getRunescapeSmallFont());
+		g.setFont(SideList.SMALL);
 		FontMetrics metrics = g.getFontMetrics();
 		for (Shown each : shown)
 		{
