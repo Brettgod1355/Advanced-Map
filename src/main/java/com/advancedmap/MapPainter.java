@@ -168,7 +168,9 @@ final class MapPainter
 	 * The list a click on a shop or transport opens, shown in the side list's place while the mouse rests on it (a
 	 * click keeps it open).
 	 */
-	private final SideList clickPreview = new SideList();
+	/** The one line under a monster's name in the box pointing at it opens. */
+	static final String MONSTER_HINT = "Click the icon for stats and drops";
+	final SideList clickPreview = new SideList();
 	/** What {@link #clickPreview} lists, a shop or a transport's spot; painter thread. */
 	private Object previewed;
 	/** The shop icon last hovered and the shop it sells for, found once per icon, not every paint; painter thread. */
@@ -604,7 +606,11 @@ final class MapPainter
 		if (spawn != null)
 		{
 			SpawnMarks.Mark mark = spawn.getMark();
-			drawClickPreview(g, view, window, mark, () -> SpawnMarks.label(mark), () -> SpawnMarks.rows(mark), false);
+			// a monster's details fill the right of the map: pointing at it says only that a click opens them
+			// (owner, 2026-12-04: "a very small info box at the top right")
+			drawClickPreview(g, view, window, mark, () -> SpawnMarks.label(mark), () -> mark.isMonster()
+				? Collections.singletonList(new SideList.Row(MONSTER_HINT, null, null, null, null, null))
+				: SpawnMarks.rows(mark), false);
 			drawTag(g, view, spawn.getBounds(), spawnLabel);
 		}
 		if (box && !menuOpen)
@@ -1191,18 +1197,17 @@ final class MapPainter
 	{
 		Object open = sideList.isOpen() ? sideList.owner() : null;
 		// the marker box sits where this list would: the name being typed stays in view
+		// a monster's small box would cover only the top of a list a click opened: its name at its icon is enough
 		if (editor.isOpen() || open != null && (owner.equals(open)
+			|| owner instanceof SpawnMarks.Mark && ((SpawnMarks.Mark) owner).isMonster()
 			|| !(open instanceof Shops.Shop || open instanceof MapSpot || open instanceof SpawnMarks.Mark)))
 		{
 			return;
 		}
 		if (!owner.equals(previewed))
 		{
-			// a monster's buttons show as a click would keep them, so the list is as tall and covers another's
-			boolean monster = owner instanceof SpawnMarks.Mark && ((SpawnMarks.Mark) owner).isMonster();
-			clickPreview.open(title.get(), rows.get(), owner,
-				monster ? new SideList.Row("All spots", null, null, null, null, null) : null,
-				monster || wiki ? new SideList.Row("Wiki", null, null, null, null, null) : null);
+			clickPreview.open(title.get(), rows.get(), owner, null,
+				wiki ? new SideList.Row("Wiki", null, null, null, null, null) : null);
 			previewed = owner;
 		}
 		Map<Button, Rectangle> buttons = buttons(view.width, view.height, window);

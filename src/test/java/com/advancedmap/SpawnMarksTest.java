@@ -404,4 +404,39 @@ public class SpawnMarksTest
 		assertTrue("a monster's ring is red", (rings[0] >> 16 & 0xFF) > 150 && (rings[0] & 0xFF) < 100);
 		assertTrue("an item's is black", (rings[1] >> 16 & 0xFF) < 60 && (rings[1] & 0xFF) < 60);
 	}
+
+	@Test
+	public void pointingAtAMonsterOpensASmallBoxThatSaysAClickOpensTheRest()
+	{
+		// owner, 2026-12-04: a hovered monster's box "does take up quite a bit of space"; "on hover it opens a very
+		// small info box at the top right and just says what it currently says in the 1st row but the 2nd row says
+		// click monster icon to expand"
+		MapSettings settings = settings(true, true);
+		SpawnMarks.Shown monster = SpawnMarks.visible(lumbridge(8), MapArea.SURFACE, 0, settings).stream()
+			.filter(s -> s.getMark().isMonster() && s.getBounds().x < 300 && s.getBounds().y > 150).findFirst().get();
+		SpawnMarks.Shown item = SpawnMarks.visible(lumbridge(8), MapArea.SURFACE, 0, settings).stream()
+			.filter(s -> !s.getMark().isMonster() && s.getBounds().x < 300 && s.getBounds().y > 150).findFirst().get();
+		MapPainter painter = MapPainterTest.blankPainter(new MapIcons());
+		SideList box = painter.clickPreview;
+		paintAt(painter, monster, settings);
+		assertEquals(SpawnMarks.label(monster.getMark()), box.title());
+		assertEquals(1, box.rows().size());
+		assertEquals(MapPainter.MONSTER_HINT, box.rows().get(0).getText());
+		// the box is two lines tall, not the height of the map
+		assertTrue(box.layout(MapPainter.buttons(800, 600, true)).getPanel().height < 80);
+		// a click's list has it all, as before
+		assertTrue(SpawnMarks.rows(monster.getMark()).size() > 1);
+		// an item's box was small already and says what it said
+		paintAt(painter, item, settings);
+		assertEquals(SpawnMarks.rows(item.getMark()).get(0).getText(), box.rows().get(0).getText());
+	}
+
+	private static void paintAt(MapPainter painter, SpawnMarks.Shown at, MapSettings settings)
+	{
+		BufferedImage image = new BufferedImage(800, 600, BufferedImage.TYPE_INT_RGB);
+		java.awt.Graphics2D g = image.createGraphics();
+		painter.paint(g, lumbridge(8), MapArea.SURFACE, 0, null, new java.awt.Point((int) at.getBounds().getCenterX(),
+			(int) at.getBounds().getCenterY()), true, settings, Progress.NONE, null);
+		g.dispose();
+	}
 }

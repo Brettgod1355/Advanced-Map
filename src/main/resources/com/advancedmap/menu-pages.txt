@@ -18,7 +18,7 @@ Click the box at the top and type: a place, a dungeon, anything a shop sells or 
 Right-click anywhere and choose "Add marker here": name it, pick a picture and a color, Save. Right-click a marker to edit or remove it. Markers show on all your accounts (a setting keeps them apart). Other plugins' markers (a clue scroll's spot, Quest Helper's next step) show too; click one for what it says. "Your markers" in the menu lists them all, nearest first.
 
 ## Monsters and ground items
-Zoomed in close, each area a monster lives in has one icon, and so has each item lying on the ground, drawn as its own picture. Point at a monster's icon for its details on the right (stats, Slayer, every drop with its rate) and dots on its spawns in that area, or at an item for how many spots it lies on and dots on them; click to keep them there. Under a clicked monster's list, "All spots" lists every place it lives, to click through, and "Back" returns; "Wiki" opens its page. Right-click either to hide it or open its wiki page. "Monsters" and "Ground items" at the top of the Filters list turn them off.
+Zoomed in close, each area a monster lives in has one icon, and so has each item lying on the ground, drawn as its own picture. Point at a monster's icon for its name and level at the top right and dots on its spawns in that area; click it for its details there (stats, Slayer, every drop with its rate). Point at an item for how many spots it lies on and dots on them; click to keep them there. Under a clicked monster's list, "All spots" lists every place it lives, to click through, and "Back" returns; "Wiki" opens its page. Right-click either to hide it or open its wiki page. "Monsters" and "Ground items" at the top of the Filters list turn them off.
 
 ## Farming, multi-combat, Slayer
 A dot on each farming patch icon says how it is doing (from RuneLite's Time Tracking plugin); click it for each crop and when it is ready. "Multi-combat areas" at the top of the Filters list tints them red when zoomed in. "Your Slayer task" there marks every spawn of your task's monsters, with how many are left.
@@ -112,6 +112,7 @@ Game updates need nothing from you. The map, its place names and the game's own 
 - A rare trees icon's box is named for its tree: "Maple trees"
 - The Revenant Caves' rooms are named for their monsters, like the Wilderness Slayer Cave's
 - The Revenant maledictus is marked inside the caves, in each place it can appear
+- Pointing at a monster shows a small box with its name; click its icon for stats and drops
 - Fixed: banks and passages you have yet to build or unlock are told apart again, after a game update
 ## Version 1.3 - 11/28/26
 - This update will rebuild your map in the background to make improvements
