@@ -17,29 +17,22 @@ import java.util.function.Predicate;
  */
 enum IconGroup
 {
-	BANKS("showBanks", "Banks", AdvancedMapConfig::showBanks, 1055, 1125, 1126),
-	QUESTS("showQuests", "Quests", AdvancedMapConfig::showQuests, 1056),
-	AGILITY("showAgility", "Agility", AdvancedMapConfig::showAgility, 1117, 2505, 1098),
+	BANKS("showBanks", "Banks", AdvancedMapConfig::showBanks),
+	QUESTS("showQuests", "Quests", AdvancedMapConfig::showQuests),
+	AGILITY("showAgility", "Agility", AdvancedMapConfig::showAgility),
 	TELEPORTS("showTeleports", "Teleports", AdvancedMapConfig::showTeleports),
-	TRANSPORTATION("showTransportation", "Transportation", AdvancedMapConfig::showTransportation, 1104, 1105),
-	DUNGEONS("showDungeons", "Dungeons", AdvancedMapConfig::showDungeons, 1062, 1063),
-	ALTARS("showAltars", "Altars", AdvancedMapConfig::showAltars, 1070),
-	SHOPS("showShops", "Shops", AdvancedMapConfig::showShops, 1049, 1050, 1052, 1053, 1054, 1057, 1064, 1065, 1066,
-		1067, 1068, 1069, 1071, 1072, 1073, 1074, 1075, 1076, 1078, 1079, 1080, 1081, 1082, 1083, 1090, 1093, 1094, 1095,
-		1096, 1097, 1106, 1113, 1122, 1123, 1128, 1266, 1267, 1269, 1270, 1272, 1273, 1274, 1790),
-	RESOURCES("showResources", "Skilling spots", AdvancedMapConfig::showResources, 1058, 1077, 1085, 1111, 1118, 1425,
-		2002, 2261),
-	FARMING("showFarming", "Farming patches", AdvancedMapConfig::showFarming, 1101),
-	CRAFTING("showCrafting", "Crafting and cooking", AdvancedMapConfig::showCrafting, 1059, 1060, 1084, 1086, 1088,
-		1089, 1091, 1092, 1107, 1108, 1109, 1110, 1115, 1116, 1120, 1271, 1396, 1641, 1642, 1643),
-	MINIGAMES("showMinigames", "Minigames and raids", AdvancedMapConfig::showMinigames, 1061, 1087, 1499, 1579, 1716,
-		2387),
-	SLAYER("showSlayer", "Slayer masters", AdvancedMapConfig::showSlayer, 1099, 1121),
-	SAILING("showSailing", "Sailing", AdvancedMapConfig::showSailing, 2386, 2388, 2389, 2390, 2391, 2392, 2393, 2394),
-	SERVICES("showServices", "Services", AdvancedMapConfig::showServices, 1100, 1102, 1112, 1114, 1119, 1268, 1275,
-		1459, 1551),
-	TUTORS("showTutors", "Tutors and guides", AdvancedMapConfig::showTutors, 176, 1250, 1251, 1252, 1253, 1254, 1255,
-		1256, 1257, 1258, 1259, 1260, 1261, 1262, 1263, 1264, 1265, 1317),
+	TRANSPORTATION("showTransportation", "Transportation", AdvancedMapConfig::showTransportation),
+	DUNGEONS("showDungeons", "Dungeons", AdvancedMapConfig::showDungeons),
+	ALTARS("showAltars", "Altars", AdvancedMapConfig::showAltars),
+	SHOPS("showShops", "Shops", AdvancedMapConfig::showShops),
+	RESOURCES("showResources", "Skilling spots", AdvancedMapConfig::showResources),
+	FARMING("showFarming", "Farming patches", AdvancedMapConfig::showFarming),
+	CRAFTING("showCrafting", "Crafting and cooking", AdvancedMapConfig::showCrafting),
+	MINIGAMES("showMinigames", "Minigames and raids", AdvancedMapConfig::showMinigames),
+	SLAYER("showSlayer", "Slayer masters", AdvancedMapConfig::showSlayer),
+	SAILING("showSailing", "Sailing", AdvancedMapConfig::showSailing),
+	SERVICES("showServices", "Services", AdvancedMapConfig::showServices),
+	TUTORS("showTutors", "Tutors and guides", AdvancedMapConfig::showTutors),
 	OTHER("showOtherIcons", "Other icons", AdvancedMapConfig::showOtherIcons);
 
 	/** The game's category for the arrows that jump to another map; left out, as the map has no such jumps. */
@@ -62,11 +55,14 @@ enum IconGroup
 
 	static
 	{
-		for (IconGroup group : values())
+		// each group's categories, from icon-groups.tsv: the group's name, then the numbers. In a data file, so a
+		// category the game adds costs no tokens. A name there that is no group here stops the class loading, as
+		// a mistyped constant stopped the build; a test holds every group's count
+		for (String[] row : DataFiles.rows("icon-groups.tsv"))
 		{
-			for (int category : group.categories)
+			for (int i = 1; i < row.length; i++)
 			{
-				BY_CATEGORY.put(category, group);
+				BY_CATEGORY.put(Integer.parseInt(row[i].trim()), valueOf(row[0]));
 			}
 		}
 	}
@@ -75,14 +71,12 @@ enum IconGroup
 	final String key;
 	final String label;
 	private final Predicate<AdvancedMapConfig> shown;
-	private final int[] categories;
 
-	IconGroup(String key, String label, Predicate<AdvancedMapConfig> shown, int... categories)
+	IconGroup(String key, String label, Predicate<AdvancedMapConfig> shown)
 	{
 		this.key = key;
 		this.label = label;
 		this.shown = shown;
-		this.categories = categories;
 	}
 
 	/** The group of one of the game's icon categories. */
