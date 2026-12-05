@@ -66,6 +66,13 @@ public class SlayerTaskTest
 			// each with the wiki's picture of it, as every monster on the map has
 			assertNotNull(boss, SlayerTask.class.getResource("monsters/" + boss + ".png"));
 		}
+		// the Revenant maledictus is not at an entrance (owner, 2026-12-04: it "spawns in a random location from the
+		// list inside the cave"): one mark in each of the eleven places the wiki lists, all inside the caves
+		Spawns.Creature maledictus = Spawns.all().stream().filter(c -> c.getName().equals("Revenant maledictus"))
+			.findFirst().get();
+		assertEquals(11, maledictus.getTiles().size());
+		assertTrue(maledictus.getTiles().stream().allMatch(t -> t.getX() >= 3136 && t.getX() < 3264
+			&& t.getY() >= 10048 && t.getY() < 10240));
 		assertEquals(Arrays.asList("Zulrah"), names("Zulrah"));
 		assertEquals(Arrays.asList("TzTok-Jad"), names("TzTok-Jad"));
 		// Dusk and Dawn are left off for now (owner, 2026-11-29: "im not sure exactly where they go"): the roof's

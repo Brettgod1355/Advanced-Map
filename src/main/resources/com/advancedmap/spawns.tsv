@@ -8,6 +8,9 @@
 # two Royal Titans on the tiles the owner chose in game (2436, 5164; 1247, 10087 on its patch; Branda 2911, 9572
 # and Eldric 2910, 9561 in the Asgarnian Ice Dungeon); the others
 # beside the entrance places.tsv names (the notes' research/gen/bosses_at_entrances.py lists each one's source).
+# The Revenant maledictus (owner, 2026-12-04: it "spawns in a random location from the list inside the cave") is
+# in the eleven places of the Revenant Caves the OSRS Wiki's page lists, on open floor in each, off the room's label
+# and its revenants' marks (the notes' research/gen/rev_caves.py); the wiki gives no tile for any of them.
 # kind, name, levels, tiles x,y,plane[,floor really on, when the map has no ground on its own floor];...
 N	'Squawking' Steve Beanie		3050,2966,0
 M	Aberrant spectre	96	2051,9208,0;2053,9210,0;2055,9209,0;2056,9205,0;2058,9209,0;2059,9203,0;2060,9206,0;3413,3550,1;3424,3551,1;3428,3543,1;3428,3551,1;3438,3549,1;3411,3534,1;3423,3542,1;3435,3545,1;3442,3550,1;3413,3545,1;3420,3537,1;3427,3539,1;3431,3548,1;3442,3544,1;2443,9785,0;2444,9777,0;2456,9777,0;2470,9782,0;2471,9776,0;2452,9794,0;2460,9793,0;2441,9775,0;2443,9781,0;2456,9790,0;2458,9780,0;2459,9774,0;2468,9778,0
@@ -1205,7 +1208,7 @@ M	Revenant hellhound	90	3240,10160,0;3249,10175,0
 M	Revenant hobgoblin	60	3240,10096,0;3246,10104,0
 M	Revenant imp	7	3212,10196,0;3218,10188,0;3197,10070,0;3203,10075,0
 M	Revenant knight	126	3209,10216,0;3228,10221,0
-M	Revenant maledictus	397	3077,3655,0
+M	Revenant maledictus	397	3170,10189,0;3237,10197,0;3208,10197,0;3241,10175,0;3246,10144,0;3181,10162,0;3208,10157,0;3223,10138,0;3227,10094,0;3157,10122,0;3187,10119,0
 M	Revenant ork	105	3216,10128,0;3230,10133,0;3207,10093,0;3221,10095,0
 M	Revenant pyrefiend	52	3169,10158,0;3184,10151,0;3248,10152,0;3254,10141,0
 I	Right boot		2836,10226,0

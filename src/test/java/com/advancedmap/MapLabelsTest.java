@@ -93,8 +93,14 @@ public class MapLabelsTest
 		// all thirteen random event areas and the Royal Titans' place (owner, 2026-11-29: "add label here "Royal
 		// Titans" try to have it centered in the dark area between the lava and ice"), after the game's labels,
 		// and the Frost dragons' cave in the Grimstone Dungeon (owner, 2026-11-30: "add a label here "Frost
-		// Dragons""), and none of them taken for a rename
-		assertEquals(16, labels.all().size());
+		// Dragons""), and the Revenant Caves' fourteen rooms (owner, 2026-12-04: "add labels to each room of the rev
+		// caves to name the monster(s) in the room"), and none of them taken for a rename
+		assertEquals(30, labels.all().size());
+		assertTrue(labels.all().contains(new MapLabels.Label(java.util.Arrays.asList("Revenant", "cyclopes",
+			"and demons"), 3176, 10193, MapLabels.PLACE, MapLabels.PLACE_COLOR)));
+		// two rooms of the caves hold the same revenants: both are named
+		assertEquals(2, labels.all().stream().filter(l -> l.getLines().equals(java.util.Arrays.asList("Revenant",
+			"orks"))).count());
 		assertTrue(labels.all().contains(new MapLabels.Label(java.util.Arrays.asList("Royal", "Titans"), 2911, 9567,
 			MapLabels.PLACE, MapLabels.PLACE_COLOR)));
 		assertTrue(labels.all().contains(new MapLabels.Label(java.util.Collections.singletonList("Frost Dragons"),
@@ -108,11 +114,12 @@ public class MapLabelsTest
 		MapLabels.Label lower = new MapLabels.Label(java.util.Collections.singletonList("Lower level"), 3745, 5698,
 			MapLabels.PLACE, java.awt.Color.YELLOW);
 		labels.set(java.util.Collections.singletonList(lower));
-		assertEquals(16, labels.all().size());
+		assertEquals(30, labels.all().size());
 		assertEquals("Motherlode Mine", String.join(" ", labels.all().get(0).getLines()));
 		// the search has it like any place name
 		MapSearch search = new MapSearch();
 		java.util.List<MapSearch.Entry> index = search.index(labels.all());
 		assertEquals("Evil Twin", MapSearch.search(index, "evil twin", null).get(0).getName());
+		assertEquals("Revenant dark beasts", MapSearch.search(index, "revenant dark", null).get(0).getName());
 	}
 }
