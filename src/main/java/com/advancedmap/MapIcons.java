@@ -132,7 +132,7 @@ final class MapIcons
 
 	static boolean removed(MapSpot spot)
 	{
-		return REMOVED.contains(new WorldPoint(spot.getX(), spot.getY(), spot.getPlane()));
+		return REMOVED.contains(spot.point());
 	}
 
 	/** Keeps a drawn region's icons, but those the list leaves out. Render threads. */
@@ -517,7 +517,7 @@ final class MapIcons
 			if (look(spot, settings, progress) != null && spot.getTeleport().getType() != Teleport.Type.ALTAR)
 			{
 				Quest quest = requiredQuest(spot.getTeleport());
-				WorldPoint to = new WorldPoint(spot.getX(), spot.getY(), spot.getPlane());
+				WorldPoint to = spot.point();
 				rows.add(new SideList.Row(name(spot, progress), to.distanceTo2D(from) + " direct",
 					look(spot, settings, progress) != Look.LOCKED ? null : "Needs " + spot.getTeleport().getMagicLevel()
 						+ " Magic" + (quest == null ? "" : "; " + quest.getName()), BAD, to, null));
@@ -593,7 +593,7 @@ final class MapIcons
 				for (MapSpot spot : byRegion.getOrDefault((at.getX() >> 6) + region / 3 - 1 << 8
 					| (at.getY() >> 6) + region % 3 - 1, Collections.emptyList()))
 				{
-					WorldPoint icon = new WorldPoint(spot.getX(), spot.getY(), spot.getPlane());
+					WorldPoint icon = spot.point();
 					if (icon.distanceTo(at) < reach && Transports.from(spot).stream()
 						.anyMatch(to -> row.getText().startsWith(to.getKind())))
 					{
@@ -739,7 +739,7 @@ final class MapIcons
 	/** The trees a rare trees icon stands for, as RuneLite's own map says; Prifddinas's are listed at the city's tiles. */
 	private static List<RareTrees.Tree> trees(MapSpot spot)
 	{
-		WorldPoint tile = Prifddinas.toCity(new WorldPoint(spot.getX(), spot.getY(), spot.getPlane()));
+		WorldPoint tile = Prifddinas.toCity(spot.point());
 		return RareTrees.near(tile.getX(), tile.getY(), tile.getPlane());
 	}
 
@@ -807,7 +807,7 @@ final class MapIcons
 			}
 		}
 		// the game's own tile, in Prifddinas the city's
-		WorldPoint tile = Prifddinas.toCity(new WorldPoint(spot.getX(), spot.getY(), spot.getPlane()));
+		WorldPoint tile = Prifddinas.toCity(spot.point());
 		if (RARE_TREES.equalsIgnoreCase(progress.categoryName(spot.getCategory())))
 		{
 			// which trees, as RuneLite's own map says; the game's map leaves it out too. One kind is the box's name

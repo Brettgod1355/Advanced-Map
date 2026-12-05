@@ -2295,7 +2295,7 @@ public class AdvancedMapPlugin extends Plugin
 			return;
 		}
 		List<Transports.Destination> destinations = Transports.from(spot);
-		WorldPoint from = new WorldPoint(spot.getX(), spot.getY(), spot.getPlane());
+		WorldPoint from = spot.point();
 		if (!destinations.isEmpty())
 		{
 			layers.put(Transports.layer(from, destinations));
@@ -2933,7 +2933,7 @@ public class AdvancedMapPlugin extends Plugin
 				&& spot.getCategory() != IconGroup.MAP_LINK)
 			{
 				byCategory.computeIfAbsent(spot.getCategory(), k -> new ArrayList<>())
-					.add(new WorldPoint(spot.getX(), spot.getY(), spot.getPlane()));
+					.add(spot.point());
 			}
 		}
 		byCategory.forEach((category, points) ->
@@ -3059,7 +3059,7 @@ public class AdvancedMapPlugin extends Plugin
 		{
 			if (kind.equals(progress.categoryName(spot.getCategory())))
 			{
-				spots.put(new WorldPoint(spot.getX(), spot.getY(), spot.getPlane()), spot);
+				spots.put(spot.point(), spot);
 			}
 		}
 		List<SideList.Row> rows = new ArrayList<>();
@@ -3221,7 +3221,7 @@ public class AdvancedMapPlugin extends Plugin
 		List<SideList.Row> rows = new ArrayList<>();
 		for (MapSpot spot : found.values())
 		{
-			rows.add(hiddenRow(MapIcons.name(spot, progress), point(spot), from, labels, HIDDEN_LIST));
+			rows.add(hiddenRow(MapIcons.name(spot, progress), spot.point(), from, labels, HIDDEN_LIST));
 		}
 		for (String key : hidden)
 		{
@@ -3253,11 +3253,6 @@ public class AdvancedMapPlugin extends Plugin
 		Object target)
 	{
 		return new SideList.Row(name, tilesAway(at, from), SearchSpots.name(at, labels), null, at, target);
-	}
-
-	private static WorldPoint point(MapSpot spot)
-	{
-		return new WorldPoint(spot.getX(), spot.getY(), spot.getPlane());
 	}
 
 	/** The tile at the middle of the map as it is shown now. */

@@ -515,7 +515,7 @@ final class MapPainter
 		{
 			// a transport's lines to where it goes, where a click's are: under the buttons, the lists and the boxes
 			MapSpot spot = (MapSpot) rested;
-			drawLayer(g, view, area, Transports.layer(new WorldPoint(spot.getX(), spot.getY(), spot.getPlane()),
+			drawLayer(g, view, area, Transports.layer(spot.point(),
 				Transports.from(spot)), -1);
 		}
 		SpawnMarks.Shown spawn = spawnAt(view, window, mouse, settings, selection, shown, pinsShown, spawns);
@@ -1158,7 +1158,7 @@ final class MapPainter
 		MapSpot spot = (MapSpot) target;
 		// a transport's list of where it goes is drawn last, below
 		List<Transports.Destination> destinations = Transports.from(spot);
-		WorldPoint from = new WorldPoint(spot.getX(), spot.getY(), spot.getPlane());
+		WorldPoint from = spot.point();
 		WorldPoint to = links.apply(spot);
 		if (to != null)
 		{
@@ -1329,7 +1329,7 @@ final class MapPainter
 			title = DungeonPreview.wayOutTitle(name, search.places());
 		}
 		boolean inside = toArea == MapArea.UNDERGROUND;
-		DungeonPreview.Look look = inside ? preview.look(to, new WorldPoint(spot.getX(), spot.getY(), spot.getPlane()))
+		DungeonPreview.Look look = inside ? preview.look(to, spot.point())
 			: null;
 		MapViewport.View small = DungeonPreview.framing(to, look == null ? null : look.getFirstFloor());
 		images.requestBesides(to.getPlane(), regionsOn(small, toArea), RegionImages.Level.forZoom(small.zoom),
@@ -1671,7 +1671,7 @@ final class MapPainter
 	static String spotText(Selection selection, Progress progress, FloorNumbers floors, String place)
 	{
 		MapSpot spot = selection.getSpot();
-		WorldPoint point = Prifddinas.toCity(spot != null ? new WorldPoint(spot.getX(), spot.getY(), spot.getPlane())
+		WorldPoint point = Prifddinas.toCity(spot != null ? spot.point()
 			: selection.getPoint());
 		return (spot != null ? MapIcons.name(spot, progress) + " at " : "") + point.getX() + ", " + point.getY() + ", "
 			+ floors.name(point.getPlane()) + (place == null ? "" : ", near " + place);

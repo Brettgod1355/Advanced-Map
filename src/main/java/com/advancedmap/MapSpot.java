@@ -105,6 +105,12 @@ final class MapSpot
 			null, null, mark.getName(), null);
 	}
 
+	/** Its tile. */
+	WorldPoint point()
+	{
+		return new WorldPoint(x, y, plane);
+	}
+
 	static MapSpot teleport(Teleport teleport)
 	{
 		WorldPoint at = Prifddinas.toSurface(teleport.getLocation());
