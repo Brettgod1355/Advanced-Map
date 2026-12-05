@@ -144,8 +144,10 @@ final class Shops
 	 */
 	static Shop of(MapSpot spot)
 	{
-		// a teleport's mark is where it lands, not a shop's icon (the Fishing Guild's lands beside the Master fisher)
-		Shop shop = spot.getTeleport() != null ? null : near(spot.getX(), spot.getY(), spot.getPlane());
+		// a teleport's mark is where it lands, not a shop's icon (the Fishing Guild's lands beside the Master fisher);
+		// nor is a farming patch's, beside which its gardener stands and sells: the patch's box is its own
+		Shop shop = spot.getTeleport() != null || spot.getGroup() == IconGroup.FARMING ? null
+			: near(spot.getX(), spot.getY(), spot.getPlane());
 		if (shop == null || spot.getGroup() == IconGroup.SHOPS)
 		{
 			return shop;

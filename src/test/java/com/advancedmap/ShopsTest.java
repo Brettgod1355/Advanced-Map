@@ -61,6 +61,11 @@ public class ShopsTest
 		// an icon of another kind a few tiles off is not the shop's; a shop icon that far still is
 		assertNull(Shops.of(MapSpot.icon(2849, 10188, 0, 1, IconGroup.QUEST + 1000)));
 		assertEquals("Keldagrim Stonemason", Shops.of(MapSpot.icon(2849, 10188, 0, 1, 1049)).getName());
+		// a farming patch's icon is no shop's: Lyra the gardener sells a tile from the Morytania patch's icon, and
+		// her stock opened beside the patch's own box (owner, 2026-12-05: "mortania is also showing store info on
+		// hover"). She is still a shop where she stands
+		assertEquals("Lyra", Shops.near(3600, 3524, 0).getName());
+		assertNull(Shops.of(MapSpot.icon(3599, 3524, 0, 1, 1101)));
 		// a teleport's mark is where it lands, never a shop's icon: the Fishing Guild's lands beside the Master fisher
 		// (deep scan, 2026-11-15)
 		for (Teleport teleport : Teleport.values())
