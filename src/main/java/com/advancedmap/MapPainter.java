@@ -1427,7 +1427,7 @@ final class MapPainter
 		{
 			map.dispose();
 		}
-		g.setColor(new Color(0x5A5040));
+		g.setColor(TIP_EDGE);
 		g.drawRect(mapX - 1, mapY - 1, DungeonPreview.MAP_WIDTH + 1, DungeonPreview.MAP_HEIGHT + 1);
 
 		if (inside)
@@ -1745,9 +1745,9 @@ final class MapPainter
 
 	private static void drawPanel(Graphics2D g, Rectangle box)
 	{
-		g.setColor(new Color(0x10, 0x18, 0x22, 235));
+		g.setColor(TIP);
 		g.fillRoundRect(box.x, box.y, box.width, box.height, 8, 8);
-		g.setColor(new Color(0x5A5040));
+		g.setColor(TIP_EDGE);
 		g.drawRoundRect(box.x, box.y, box.width - 1, box.height - 1, 8, 8);
 	}
 

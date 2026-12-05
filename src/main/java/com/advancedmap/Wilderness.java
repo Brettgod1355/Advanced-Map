@@ -6,9 +6,6 @@
 package com.advancedmap;
 
 import java.awt.Rectangle;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
 
 /**
  * Where the Wilderness levels are, as the game works them out for the level it shows on screen; the map draws only the
@@ -29,9 +26,8 @@ final class Wilderness
 	 * One of them (52, 160) counts 33 to 40 across the region (read as {@code scale(y % 64 - 6, 50, 7)}, that is
 	 * times 7 over 50).
 	 */
-	static final List<int[]> OWN_LEVEL = Collections.unmodifiableList(Arrays.asList(
-		new int[]{47, 158}, new int[]{51, 159}, new int[]{53, 159}, new int[]{52, 161},
-		new int[]{27, 180}, new int[]{29, 180}, new int[]{25, 180}, new int[]{52, 160}));
+	static final int[][] OWN_LEVEL = {{47, 158}, {51, 159}, {53, 159}, {52, 161}, {27, 180}, {29, 180}, {25, 180},
+		{52, 160}};
 
 	private Wilderness()
 	{

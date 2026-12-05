@@ -8,7 +8,6 @@ package com.advancedmap;
 import java.awt.Color;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -104,14 +103,7 @@ final class MonsterInfo
 
 	static String wikiUrl(String name)
 	{
-		try
-		{
-			return WIKI + URLEncoder.encode(name.replace(' ', '_'), StandardCharsets.UTF_8.name());
-		}
-		catch (UnsupportedEncodingException e)
-		{
-			throw new IllegalStateException(e);
-		}
+		return WIKI + URLEncoder.encode(name.replace(' ', '_'), StandardCharsets.UTF_8);
 	}
 
 	/**

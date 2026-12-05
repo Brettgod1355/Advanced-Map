@@ -3118,18 +3118,11 @@ public class AdvancedMapPlugin extends Plugin
 	/** A new GitHub issue on the map, its title and the spot filled in; the player writes what is wrong. */
 	static String reportUrl(String spotText)
 	{
-		try
-		{
-			String enc = java.nio.charset.StandardCharsets.UTF_8.name();
-			return GITHUB_URL + "/issues/new?title=" + java.net.URLEncoder.encode("Map: " + spotText,
-				enc) + "&body=" + java.net.URLEncoder.encode("Where: " + spotText + "\nAdvanced Map " + WhatsNew.VERSION
-				+ "\n\nWhat is wrong or missing:\n\n\nA picture of the map is on your clipboard: paste it here"
-				+ " (Ctrl+V).\n", enc);
-		}
-		catch (java.io.UnsupportedEncodingException e)
-		{
-			throw new IllegalStateException(e);
-		}
+		java.nio.charset.Charset enc = java.nio.charset.StandardCharsets.UTF_8;
+		return GITHUB_URL + "/issues/new?title=" + java.net.URLEncoder.encode("Map: " + spotText,
+			enc) + "&body=" + java.net.URLEncoder.encode("Where: " + spotText + "\nAdvanced Map " + WhatsNew.VERSION
+			+ "\n\nWhat is wrong or missing:\n\n\nA picture of the map is on your clipboard: paste it here"
+			+ " (Ctrl+V).\n", enc);
 	}
 
 	/** The side list of the menu's "Your markers", and of its "Hidden icons"; a hidden icon's rows too. */
