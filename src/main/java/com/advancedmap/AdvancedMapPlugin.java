@@ -24,6 +24,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import javax.inject.Inject;
 import javax.swing.SwingUtilities;
+import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.Client;
 import net.runelite.api.GameState;
@@ -192,6 +193,7 @@ public class AdvancedMapPlugin extends Plugin
 	/** Open over the game view. */
 	private volatile boolean mapOpen;
 	/** Open in its own window; the window itself is touched on the Swing thread only. */
+	@Getter
 	private volatile boolean windowOpen;
 	/** The orb's two settings, read once and again on a change: the menu is sorted every frame. */
 	private volatile boolean orbLeftClick;
@@ -3803,11 +3805,6 @@ public class AdvancedMapPlugin extends Plugin
 	{
 		mapOpen = !window;
 		windowOpen = window;
-	}
-
-	boolean isWindowOpen()
-	{
-		return windowOpen;
 	}
 
 	/**

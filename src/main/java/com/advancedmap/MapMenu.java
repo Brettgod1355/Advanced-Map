@@ -16,6 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
+import lombok.Getter;
 import lombok.Value;
 import net.runelite.client.ui.FontManager;
 
@@ -149,6 +150,7 @@ final class MapMenu
 	/** How much of the map is saved, for the "Build the map again" page. */
 	private final Supplier<String> savedStatus;
 	private final Supplier<Build> build;
+	@Getter
 	private volatile boolean open;
 	/** The page's lines as last wrapped, with what they were wrapped for: a paint wraps them again only on a change. */
 	private volatile Wrapped wrapped;
@@ -168,11 +170,6 @@ final class MapMenu
 	{
 		this.savedStatus = savedStatus;
 		this.build = build;
-	}
-
-	boolean isOpen()
-	{
-		return open;
 	}
 
 	/** Opens or closes the menu; closing closes its page too. */

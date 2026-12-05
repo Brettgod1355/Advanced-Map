@@ -13,6 +13,7 @@ import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import lombok.Getter;
 import lombok.Value;
 import net.runelite.api.coords.WorldPoint;
 import net.runelite.client.ui.FontManager;
@@ -71,6 +72,7 @@ final class MarkerEditor
 		Rectangle cancel;
 	}
 
+	@Getter
 	private volatile boolean open;
 	/** The marker being changed, or null for a new one. */
 	private volatile MapPins.Marker editing;
@@ -78,11 +80,6 @@ final class MarkerEditor
 	private volatile String name = "";
 	private volatile MarkerIcons.Design design = MarkerIcons.Design.PIN;
 	private volatile int color;
-
-	boolean isOpen()
-	{
-		return open;
-	}
 
 	/** Opens the box for a new marker at a tile, with the last picture and color chosen. */
 	void create(WorldPoint at)

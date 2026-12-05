@@ -18,6 +18,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import lombok.Setter;
 import lombok.Value;
 import net.runelite.api.coords.WorldPoint;
 
@@ -155,6 +156,8 @@ final class DungeonPreview
 	private volatile List<WorldPoint> lastTry;
 	private volatile long lastTryAt;
 	/** Where looks run, off the client thread (one can take tens of milliseconds); null runs them in place. */
+	// setter: The parts of the world each of the game's maps other than the surface shows, one list a map.
+	@Setter
 	private volatile java.util.concurrent.Executor executor;
 	private final java.util.concurrent.atomic.AtomicBoolean looking = new java.util.concurrent.atomic.AtomicBoolean();
 	/** Counts the game map data given: a look begun before newer data is not kept. */
@@ -163,12 +166,6 @@ final class DungeonPreview
 	DungeonPreview(RegionImages images)
 	{
 		this.images = images;
-	}
-
-	/** The parts of the world each of the game's maps other than the surface shows, one list a map. */
-	void setExecutor(java.util.concurrent.Executor executor)
-	{
-		this.executor = executor;
 	}
 
 	void setMaps(List<List<WorldMapElements.Piece>> maps)

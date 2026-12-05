@@ -30,6 +30,8 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.function.IntPredicate;
 import java.util.function.IntSupplier;
+import lombok.Getter;
+import lombok.Setter;
 import lombok.Value;
 import net.runelite.api.coords.WorldPoint;
 import net.runelite.client.ui.FontManager;
@@ -177,35 +179,48 @@ final class MapPainter
 	private List<SideList.Row> notesAt;
 	private final MapSearch search;
 	/** The map's menu, drawn while open; null in a painter without one (the harness). */
+	@Setter
 	private volatile MapMenu menu;
 	private volatile MapPins pins = new MapPins();
 	private volatile MarkerEditor editor = new MarkerEditor();
 	private volatile boolean multiCombat;
 	/** Ground items' pictures by item id, null while one loads. */
+	@Setter
 	private volatile java.util.function.IntFunction<BufferedImage> itemPictures = id -> null;
 	/** The monster area last hovered and its spawns' dots, made once per area; painter thread. */
 	private SpawnMarks.Mark spawnHovered;
 	private MapLayer spawnDots;
 	private String spawnLabel;
 	/** Each farming site's patches as Time Tracking last saved them; null while farming status is off. */
+	@Setter
 	private volatile Map<Farming.Site, List<Farming.Reading>> farming;
 	/** The pin a right-click menu is for, or null. */
+	@Setter
 	private volatile MapPins.Pin menuPin;
+	// setter: Shows an icon's info box when the mouse rests on it, as well as on a click.
+	@Setter
 	private volatile boolean infoOnHover;
 	/** An arrow at the edge points to the player when they are off the view. */
+	@Getter
+	@Setter
 	private volatile boolean playerArrow;
 	/** The map's box over the game fills the game view (the maximize button shows "restore"). */
+	@Setter
 	private volatile boolean gameMaximized;
 	/** The map keeps itself on the player (the locate button lit). */
+	@Setter
 	private volatile boolean following;
 	/** How many regions' floors the background preparing still has to draw; 0 when it is done or off. */
 	private volatile IntSupplier toPrepare = () -> 0;
 	private volatile java.util.function.BooleanSupplier rebuilding = () -> false;
 	/** A dungeon preview lists its monsters the highest level first; else the lowest. */
+	@Setter
 	private volatile boolean highestFirst = true;
 	/** Set while a mouse button is held on the map (dragging it): nothing shows on hover meanwhile. */
+	@Setter
 	private volatile boolean dragging;
 	/** Where a click on an icon would move the map to the other map (a dungeon's entrance), or null. */
+	@Setter
 	private volatile Function<MapSpot, WorldPoint> links = spot -> null;
 	/** Set while a frame draws a dungeon preview; without one, its pictures are no longer wanted. */
 	private boolean previewShown;
@@ -214,11 +229,6 @@ final class MapPainter
 	private Object hovered;
 	private long hoveredSince;
 	private Rectangle hoveredAt;
-
-	void setMenu(MapMenu menu)
-	{
-		this.menu = menu;
-	}
 
 	MapPainter(RegionImages images, MapMessages messages, MapIcons icons, MapLabels labels, MapFilters filters,
 		SideList sideList, MapSearch search)
@@ -243,42 +253,11 @@ final class MapPainter
 		preview.setExecutor(executor);
 	}
 
-	/** Shows an icon's info box when the mouse rests on it, as well as on a click. */
-	void setInfoOnHover(boolean on)
-	{
-		infoOnHover = on;
-	}
-
-	void setPlayerArrow(boolean on)
-	{
-		playerArrow = on;
-	}
-
 	/** How many floors are left to build, and whether a map built before is being built again. */
 	void setToPrepare(IntSupplier left, java.util.function.BooleanSupplier again)
 	{
 		toPrepare = left;
 		rebuilding = again;
-	}
-
-	boolean isPlayerArrow()
-	{
-		return playerArrow;
-	}
-
-	void setGameMaximized(boolean on)
-	{
-		gameMaximized = on;
-	}
-
-	void setFollowing(boolean on)
-	{
-		following = on;
-	}
-
-	void setHighestFirst(boolean on)
-	{
-		highestFirst = on;
 	}
 
 	/** The game's map links, for the ways from one underground place to another a preview follows. */
@@ -287,31 +266,16 @@ final class MapPainter
 		preview.setMapLinks(links);
 	}
 
-	void setDragging(boolean on)
-	{
-		dragging = on;
-	}
-
 	/** The parts of the world each of the game's underground maps shows, which keep a preview to one dungeon. */
 	void setDungeonMaps(List<List<com.advancedmap.cache.WorldMapElements.Piece>> maps)
 	{
 		preview.setMaps(maps);
 	}
 
-	void setLinks(Function<MapSpot, WorldPoint> links)
-	{
-		this.links = links;
-	}
-
 	void setPins(MapPins pins, MarkerEditor editor)
 	{
 		this.pins = pins;
 		this.editor = editor;
-	}
-
-	void setItemPictures(java.util.function.IntFunction<BufferedImage> pictures)
-	{
-		itemPictures = pictures;
 	}
 
 	void setMultiCombat(boolean on)
@@ -321,16 +285,6 @@ final class MapPainter
 		{
 			filters.setMultiCombat(on);
 		}
-	}
-
-	void setFarming(Map<Farming.Site, List<Farming.Reading>> readings)
-	{
-		farming = readings;
-	}
-
-	void setMenuPin(MapPins.Pin pin)
-	{
-		menuPin = pin;
 	}
 
 	/**

@@ -15,6 +15,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import lombok.Setter;
 import lombok.Value;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.Quest;
@@ -95,7 +96,11 @@ final class MapIcons
 	private final Map<Integer, BufferedImage> grayImages = new ConcurrentHashMap<>();
 	/** The teleports' pictures grayed, by file. */
 	private final Map<String, BufferedImage> grayTeleports = new ConcurrentHashMap<>();
+	// setter: Hands over the game's item pictures already on a disc ({@link #onDisc}), by item id; null while one is loading. The plugin's, which reads them from the client.
+	@Setter
 	private volatile java.util.function.IntFunction<BufferedImage> itemPictures = id -> null;
+	// setter: The map area whose icon is the game's minigame icon, once the game's tables are read.
+	@Setter
 	private volatile int minigameArea = -1;
 	/** The variables of the unlocks found so far, for {@link Progress} to read. */
 	private final Set<Integer> watchedVars = ConcurrentHashMap.newKeySet();
@@ -181,14 +186,10 @@ final class MapIcons
 	 */
 	private static final List<String[]> NOTES = DataFiles.rows("icon-notes.tsv");
 	/** The game's icon kinds and the map area of each one's picture, once read. */
+	@Setter
 	private volatile Map<Integer, Integer> kindAreas;
 	/** The added icons, made once the kinds' names are known; null until then. */
 	private volatile List<MapSpot> added;
-
-	void setKindAreas(Map<Integer, Integer> areas)
-	{
-		kindAreas = areas;
-	}
 
 	/** The added icons, each with the game's picture of its kind; none until the kinds and their names are read. */
 	private List<MapSpot> added(Progress progress)
@@ -249,21 +250,6 @@ final class MapIcons
 			return image;
 		}
 		return grayImages.computeIfAbsent(areaId, k -> grayed(image));
-	}
-
-	/**
-	 * Hands over the game's item pictures already on a disc ({@link #onDisc}), by item id; null while one is loading.
-	 * The plugin's, which reads them from the client.
-	 */
-	void setItemPictures(java.util.function.IntFunction<BufferedImage> pictures)
-	{
-		itemPictures = pictures;
-	}
-
-	/** The map area whose icon is the game's minigame icon, once the game's tables are read. */
-	void setMinigameArea(int areaId)
-	{
-		minigameArea = areaId;
 	}
 
 	/**

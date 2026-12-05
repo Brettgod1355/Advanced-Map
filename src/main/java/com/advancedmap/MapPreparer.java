@@ -16,6 +16,7 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
+import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.coords.WorldPoint;
 
@@ -117,14 +118,10 @@ final class MapPreparer
 	 * The game's map data could not be read (a game update changed its format): nothing can be built until the plugin
 	 * is updated. The list is kept, so the count says what is left, and a step is tried again now and then in case.
 	 */
+	// getter: True while the game's map data cannot be read: the building has stopped, nothing was lost.
+	@Getter
 	private volatile boolean halted;
 	static final long HALT_NANOS = 60_000_000_000L;
-
-	/** True while the game's map data cannot be read: the building has stopped, nothing was lost. */
-	boolean isHalted()
-	{
-		return halted;
-	}
 
 	/** Floors left out because they could not be drawn (the log says why); counted so "ready" can say so. */
 	private volatile int failed;

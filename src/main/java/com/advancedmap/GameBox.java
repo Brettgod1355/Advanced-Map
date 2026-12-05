@@ -11,6 +11,8 @@ import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import java.awt.RenderingHints;
 import java.awt.Stroke;
+import lombok.Getter;
+import lombok.Setter;
 
 /**
  * The box the map takes over the game: moved by the bars along its top and bottom (grip dots), sized by its corners
@@ -48,6 +50,8 @@ final class GameBox
 
 	/** Where the box is (its frame included), or null until first placed. */
 	private volatile Rectangle bounds;
+	@Getter
+	@Setter
 	private volatile boolean maximized;
 	private Part grabbed;
 	private int grabX;
@@ -58,16 +62,6 @@ final class GameBox
 	{
 		this.bounds = parse(saved);
 		this.maximized = maximized;
-	}
-
-	boolean isMaximized()
-	{
-		return maximized;
-	}
-
-	void setMaximized(boolean on)
-	{
-		maximized = on;
 	}
 
 	/** The box on a game view of that size, frame included: all of it when maximized; the saved place, kept inside. */

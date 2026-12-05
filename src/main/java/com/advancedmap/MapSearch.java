@@ -27,6 +27,8 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
+import lombok.Getter;
+import lombok.Setter;
 import lombok.Value;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.coords.WorldPoint;
@@ -268,8 +270,11 @@ final class MapSearch
 	/** How many loads have finished; the index is cached against it too, so a build that straddled a load is not kept. */
 	private volatile int loads;
 	private volatile int indexedLoads = -1;
+	@Getter
 	private volatile boolean focused;
 	/** The "Search in" list is open, in place of the results. */
+	@Getter
+	@Setter
 	private volatile boolean scopesOpen;
 	/** What the search does not look in. */
 	private volatile Set<Scope> skipped = Collections.emptySet();
@@ -1033,11 +1038,6 @@ final class MapSearch
 		return false;
 	}
 
-	boolean isFocused()
-	{
-		return focused;
-	}
-
 	void setFocused(boolean focused)
 	{
 		this.focused = focused;
@@ -1045,16 +1045,6 @@ final class MapSearch
 		{
 			scopesOpen = false;
 		}
-	}
-
-	boolean isScopesOpen()
-	{
-		return scopesOpen;
-	}
-
-	void setScopesOpen(boolean open)
-	{
-		scopesOpen = open;
 	}
 
 	Set<Scope> skipped()

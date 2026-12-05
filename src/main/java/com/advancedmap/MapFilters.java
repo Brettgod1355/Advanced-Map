@@ -18,6 +18,8 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import lombok.Getter;
+import lombok.Setter;
 import lombok.Value;
 import net.runelite.client.ui.FontManager;
 
@@ -111,23 +113,16 @@ final class MapFilters
 
 	/** For each icon category the game has, the map area whose picture the list shows; empty until read. */
 	private volatile Map<Integer, Integer> categoryIcons = Collections.emptyMap();
+	@Getter
 	private volatile boolean open;
 	/** The Slayer task RuneLite's Slayer plugin has saved, "Kalphite workers (34 left)"; null when there is none. */
+	@Setter
 	private volatile String slayerTask;
 	/** Whether the map tints the multi-combat areas, for the row's tick. */
+	@Setter
 	private volatile boolean multiCombat;
 	private volatile String search = "";
 	private volatile int scroll;
-
-	void setSlayerTask(String task)
-	{
-		slayerTask = task;
-	}
-
-	void setMultiCombat(boolean on)
-	{
-		multiCombat = on;
-	}
 
 	/** The map area whose picture stands for an icon category, or null while not read or for no such category. */
 	Integer areaOf(int category)
@@ -164,11 +159,6 @@ final class MapFilters
 	boolean hasCategories()
 	{
 		return !categoryIcons.isEmpty();
-	}
-
-	boolean isOpen()
-	{
-		return open;
 	}
 
 	void setOpen(boolean open)

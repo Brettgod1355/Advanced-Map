@@ -23,6 +23,7 @@ import java.util.concurrent.CancellationException;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.RejectedExecutionException;
+import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.coords.WorldPoint;
 
@@ -77,6 +78,7 @@ class RegionImages
 	 * Whether the bundled tables a region's icons come from have been read: they load in the background as the plugin
 	 * starts, and a region scanned before then is scanned again (a test stands in its own answer).
 	 */
+	@Setter
 	private volatile java.util.function.BooleanSupplier tablesRead = Transports::isLoaded;
 	/** How far a link spot may be from an icon of the game's that stands for it. */
 	static final int LINK_REACH = 2;
@@ -115,6 +117,8 @@ class RegionImages
 	private volatile Set<Integer> wanted = Collections.emptySet();
 	/** Asked for besides what is on screen: the regions a dungeon preview shows or looks through. */
 	private volatile Set<Integer> wantedBesides = Collections.emptySet();
+	// setter: From now on, read pictures from disk and save new ones there.
+	@Setter
 	private volatile MapStore store;
 
 	RegionImages(MapSource source, ExecutorService executor, MapIcons icons)
@@ -153,12 +157,6 @@ class RegionImages
 	static int region(int key)
 	{
 		return key & 0xFFFF;
-	}
-
-	/** From now on, read pictures from disk and save new ones there. */
-	void setStore(MapStore store)
-	{
-		this.store = store;
 	}
 
 	MapStore store()
@@ -896,11 +894,6 @@ class RegionImages
 	boolean iconsFound(int regionId)
 	{
 		return iconsFound.contains(regionId);
-	}
-
-	void setTablesRead(java.util.function.BooleanSupplier read)
-	{
-		tablesRead = read;
 	}
 
 	/**
