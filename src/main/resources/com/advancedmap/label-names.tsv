@@ -29,18 +29,19 @@
 2894	10461		Frost Dragons
 # The Revenant Caves' rooms, which the game's map does not name (owner, 2026-12-04: "add labels to each room of
 # the rev caves to name the monster(s) in the room", "similar to the wilderness slayer cave"): each in the middle
-# of its room's revenants in spawns.tsv, on the open floor there (the notes' research/gen/rev_caves.py).
-3176	10193		Revenant|cyclopes|and demons
-3219	10218		Revenant|knights
-3237	10204		Revenant|dragons
-3215	10192		Revenant|imps
-3244	10167		Revenant|hellhounds
-3251	10146		Revenant|pyrefiends
-3207	10165		Revenant|dark beasts
-3176	10154		Revenant|pyrefiends
-3223	10130		Revenant|orks
-3159	10114		Revenant|demons
-3213	10096		Revenant|orks
-3243	10100		Revenant|hobgoblins
-3225	10069		Revenant|goblins
-3200	10067		Revenant|imps
+# of its room's revenants in spawns.tsv, on the open floor there (the notes' research/gen/rev_caves.py). The
+# monster's name alone (owner, 2026-12-04: "Monster name only"): every monster of the caves is a revenant.
+3176	10193		Cyclopes|and demons
+3219	10218		Knights
+3237	10204		Dragons
+3215	10192		Imps
+3244	10167		Hellhounds
+3251	10146		Pyrefiends
+3207	10165		Dark beasts
+3176	10154		Pyrefiends
+3223	10130		Orks
+3159	10114		Demons
+3213	10096		Orks
+3243	10100		Hobgoblins
+3225	10069		Goblins
+3200	10067		Imps

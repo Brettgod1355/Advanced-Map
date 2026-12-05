@@ -96,11 +96,12 @@ public class MapLabelsTest
 		// Dragons""), and the Revenant Caves' fourteen rooms (owner, 2026-12-04: "add labels to each room of the rev
 		// caves to name the monster(s) in the room"), and none of them taken for a rename
 		assertEquals(30, labels.all().size());
-		assertTrue(labels.all().contains(new MapLabels.Label(java.util.Arrays.asList("Revenant", "cyclopes",
-			"and demons"), 3176, 10193, MapLabels.PLACE, MapLabels.PLACE_COLOR)));
+		// the monster's name alone (owner, 2026-12-04: "Monster name only")
+		assertTrue(labels.all().contains(new MapLabels.Label(java.util.Arrays.asList("Cyclopes", "and demons"),
+			3176, 10193, MapLabels.PLACE, MapLabels.PLACE_COLOR)));
 		// two rooms of the caves hold the same revenants: both are named
-		assertEquals(2, labels.all().stream().filter(l -> l.getLines().equals(java.util.Arrays.asList("Revenant",
-			"orks"))).count());
+		assertEquals(2, labels.all().stream().filter(l -> l.getLines().equals(
+			java.util.Collections.singletonList("Orks"))).count());
 		assertTrue(labels.all().contains(new MapLabels.Label(java.util.Arrays.asList("Royal", "Titans"), 2911, 9567,
 			MapLabels.PLACE, MapLabels.PLACE_COLOR)));
 		assertTrue(labels.all().contains(new MapLabels.Label(java.util.Collections.singletonList("Frost Dragons"),
@@ -120,6 +121,6 @@ public class MapLabelsTest
 		MapSearch search = new MapSearch();
 		java.util.List<MapSearch.Entry> index = search.index(labels.all());
 		assertEquals("Evil Twin", MapSearch.search(index, "evil twin", null).get(0).getName());
-		assertEquals("Revenant dark beasts", MapSearch.search(index, "revenant dark", null).get(0).getName());
+		assertTrue(MapSearch.search(index, "hobgoblins", null).stream().anyMatch(e -> e.getName().equals("Hobgoblins")));
 	}
 }
