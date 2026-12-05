@@ -79,18 +79,7 @@ class ShortestPathRoute
 		// an answer still on its way when the route was cleared is not drawn
 		if ("result".equals(name) && targets != null)
 		{
-			Object path = data.get("path");
-			List<WorldPoint> points = new ArrayList<>();
-			if (path instanceof List)
-			{
-				for (Object point : (List<?>) path)
-				{
-					if (point instanceof WorldPoint)
-					{
-						points.add((WorldPoint) point);
-					}
-				}
-			}
+			List<WorldPoint> points = MapMessages.points(data.get("path"), new int[]{Integer.MAX_VALUE});
 			if (points.size() < 2)
 			{
 				clear(layers);

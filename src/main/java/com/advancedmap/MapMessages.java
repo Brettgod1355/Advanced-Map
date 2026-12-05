@@ -167,7 +167,7 @@ class MapMessages
 		return out;
 	}
 
-	private static List<WorldPoint> points(Object value, int[] budget)
+	static List<WorldPoint> points(Object value, int[] budget)
 	{
 		List<WorldPoint> out = new ArrayList<>();
 		if (value instanceof Collection)

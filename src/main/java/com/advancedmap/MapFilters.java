@@ -302,37 +302,16 @@ final class MapFilters
 		{
 			return new Hit(Part.OUTSIDE, null);
 		}
-		if (layout.getMonsters().contains(x, y))
+		Rectangle[] boxes = {layout.getMonsters(), layout.getItems(), layout.getSlayer(), layout.getMultiCombat(),
+			layout.getShowHidden(), layout.getSearch(), layout.getAllOn(), layout.getAllOff()};
+		Part[] parts = {Part.MONSTERS, Part.ITEMS, Part.SLAYER, Part.MULTI_COMBAT, Part.SHOW_HIDDEN, Part.SEARCH,
+			Part.ALL_ON, Part.ALL_OFF};
+		for (int i = 0; i < boxes.length; i++)
 		{
-			return new Hit(Part.MONSTERS, null);
-		}
-		if (layout.getItems().contains(x, y))
-		{
-			return new Hit(Part.ITEMS, null);
-		}
-		if (layout.getSlayer().contains(x, y))
-		{
-			return new Hit(Part.SLAYER, null);
-		}
-		if (layout.getMultiCombat().contains(x, y))
-		{
-			return new Hit(Part.MULTI_COMBAT, null);
-		}
-		if (layout.getShowHidden().contains(x, y))
-		{
-			return new Hit(Part.SHOW_HIDDEN, null);
-		}
-		if (layout.getSearch().contains(x, y))
-		{
-			return new Hit(Part.SEARCH, null);
-		}
-		if (layout.getAllOn().contains(x, y))
-		{
-			return new Hit(Part.ALL_ON, null);
-		}
-		if (layout.getAllOff().contains(x, y))
-		{
-			return new Hit(Part.ALL_OFF, null);
+			if (boxes[i].contains(x, y))
+			{
+				return new Hit(parts[i], null);
+			}
 		}
 		Rectangle list = layout.getList();
 		if (list.contains(x, y))
