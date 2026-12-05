@@ -2910,6 +2910,15 @@ public class AdvancedMapPlugin extends Plugin
 					Collections.singletonList(at), Collections.emptyList(), null));
 			}
 		});
+		// the runecrafting altars by name
+		for (Teleport altar : Teleport.values())
+		{
+			if (altar.getType() == Teleport.Type.ALTAR)
+			{
+				out.add(new MapSearch.Entry(MapSearch.Kind.ICON, altar.title(), altar.getType().label,
+					Collections.singletonList(altar.getLocation()), Collections.emptyList(), null));
+			}
+		}
 		// where each kind of map icon is: not the teleports, the links to other maps, or a chest of a game event that
 		// is no bank now, which the map does not draw either (MapIcons.look)
 		Map<Integer, List<WorldPoint>> byCategory = new java.util.TreeMap<>();

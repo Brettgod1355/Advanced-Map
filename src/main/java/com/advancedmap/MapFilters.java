@@ -144,9 +144,9 @@ final class MapFilters
 	List<String> keysOf(IconGroup group)
 	{
 		List<String> keys = new ArrayList<>();
-		if (group == IconGroup.TELEPORTS)
+		for (Teleport.Type type : Teleport.Type.values())
 		{
-			for (Teleport.Type type : Teleport.Type.values())
+			if (MapSettings.groupOf(MapSettings.typeKey(type)) == group)
 			{
 				keys.add(MapSettings.typeKey(type));
 			}
@@ -244,14 +244,7 @@ final class MapFilters
 		for (IconGroup group : IconGroup.values())
 		{
 			List<Entry> kinds = new ArrayList<>();
-			if (group == IconGroup.TELEPORTS)
-			{
-				for (Teleport.Type type : Teleport.Type.values())
-				{
-					kinds.add(new Entry(group, MapSettings.typeKey(type), -1, type, type.label));
-				}
-			}
-			else
+			if (group != IconGroup.TELEPORTS)
 			{
 				for (Map.Entry<Integer, Integer> category : categoryIcons.entrySet())
 				{
@@ -264,6 +257,14 @@ final class MapFilters
 						name != null ? name : "Icon " + category.getKey()));
 				}
 				kinds.sort(Comparator.comparing(entry -> entry.getName().toLowerCase(Locale.ROOT)));
+			}
+			// the teleports by kind, and with the altars the runecrafting ones
+			for (Teleport.Type type : Teleport.Type.values())
+			{
+				if (MapSettings.groupOf(MapSettings.typeKey(type)) == group)
+				{
+					kinds.add(new Entry(group, MapSettings.typeKey(type), -1, type, type.label));
+				}
 			}
 			boolean groupMatches = wanted.isEmpty() || group.label.toLowerCase(Locale.ROOT).contains(wanted);
 			if (!groupMatches)
@@ -456,7 +457,12 @@ final class MapFilters
 		if (!entry.isGroup())
 		{
 			Rectangle at = new Rectangle(textX, y + (ROW - 15) / 2, 15, 15);
-			if (entry.getTeleportType() != null)
+			if (entry.getTeleportType() == Teleport.Type.ALTAR)
+			{
+				// a rune, as on the map
+				g.drawImage(Teleport.named("AIR_ALTAR").picture(), at.x, at.y, null);
+			}
+			else if (entry.getTeleportType() != null)
 			{
 				MapPainter.drawTeleportMark(g, at, entry.getTeleportType(), false);
 			}

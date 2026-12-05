@@ -113,7 +113,8 @@ class MapSettings
 	{
 		if (typeKey.startsWith("t"))
 		{
-			return IconGroup.TELEPORTS;
+			// a runecrafting altar is no teleport: it is listed with the altars
+			return typeKey.equals("tALTAR") ? IconGroup.ALTARS : IconGroup.TELEPORTS;
 		}
 		try
 		{

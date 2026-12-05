@@ -18,6 +18,7 @@ import javax.imageio.ImageIO;
 import javax.imageio.stream.MemoryCacheImageInputStream;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
+import net.runelite.api.Quest;
 import net.runelite.api.coords.WorldPoint;
 
 /**
@@ -38,7 +39,9 @@ final class Teleport
 		ARCEUUS_MAGIC("Arceuus spellbook"),
 		JEWELLERY("Jewelry"),
 		SCROLL("Teleport scroll"),
-		OTHER("Item or object");
+		OTHER("Item or object"),
+		/** No teleport: a runecrafting altar's way in, which a row here gives its rune's picture, level and quest. */
+		ALTAR("Runecrafting altar");
 
 		final String label;
 
@@ -60,9 +63,11 @@ final class Teleport
 	/** The item or object that teleports here, or null for a spell. */
 	private final String item;
 	private final String destination;
-	/** The Magic level a spell needs, or 0. */
+	/** The Magic level a spell needs, the Runecraft level an altar's runes need, or 0. */
 	private final int magicLevel;
 	private final WorldPoint location;
+	/** The quest it needs besides, or null. */
+	private final Quest quest;
 	/**
 	 * Its icon: a picture's file in {@code teleports/}, as RuneLite's world map shows it; {@link #ITEM_ICON} and an item
 	 * id, for the game's picture of that item on a disc; {@link #MINIGAME_ICON}, the game's minigame icon; or null.
@@ -79,8 +84,9 @@ final class Teleport
 	private static final Map<String, Optional<BufferedImage>> PICTURES = new ConcurrentHashMap<>();
 
 	private Teleport(String name, Type type, String item, String destination, int magicLevel, WorldPoint location,
-		String icon)
+		String icon, Quest quest)
 	{
+		this.quest = quest;
 		this.icon = icon;
 		this.iconItem = itemOf(icon);
 		this.name = name;
@@ -133,7 +139,8 @@ final class Teleport
 		{
 			out.add(new Teleport(f[0], Type.valueOf(f[1]), f[2].isEmpty() ? null : f[2], f[3].isEmpty() ? null : f[3],
 				Integer.parseInt(f[4]), new WorldPoint(Integer.parseInt(f[5]), Integer.parseInt(f[6]), Integer.parseInt(f[7])),
-				f.length > 8 && !f[8].isEmpty() ? f[8] : null));
+				f.length > 8 && !f[8].isEmpty() ? f[8] : null,
+				f.length > 9 && !f[9].isEmpty() ? Quest.valueOf(f[9]) : null));
 		}
 		return Collections.unmodifiableList(out);
 	}

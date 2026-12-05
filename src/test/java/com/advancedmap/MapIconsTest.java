@@ -495,7 +495,7 @@ public class MapIconsTest
 	}
 
 	@Test
-	public void teleportSpellsNeedTheirLevelAndQuest()
+	public void teleportSpellsNeedTheirLevelAndQuest() throws Exception
 	{
 		MapSettings shown = settings(Collections.emptySet(), false, false, false);
 		MapSpot varrock = MapSpot.teleport(Teleport.named("VARROCK"));
@@ -505,7 +505,32 @@ public class MapIconsTest
 		assertEquals(MapIcons.Look.LOCKED, MapIcons.look(MapSpot.teleport(Teleport.named("PADDEWWA")), shown,
 			progress(1, 99, QuestState.NOT_STARTED)));
 		assertEquals(Quest.PLAGUE_CITY, MapIcons.requiredQuest(Teleport.named("ARDOUGNE")));
+		assertEquals(Quest.WATCHTOWER, MapIcons.requiredQuest(Teleport.named("WATCHTOWER_YANILLE")));
+		assertEquals(Quest.EADGARS_RUSE, MapIcons.requiredQuest(Teleport.named("TROLLHEIM")));
+		assertEquals(Quest.RECIPE_FOR_DISASTER__KING_AWOWOGEI, MapIcons.requiredQuest(Teleport.named("APE_ATOLL")));
+		assertEquals(Quest.CLIENT_OF_KOUREND, MapIcons.requiredQuest(Teleport.named("KOUREND")));
+		assertEquals(Quest.TWILIGHTS_PROMISE, MapIcons.requiredQuest(Teleport.named("CIVITAS_ILLA_FORTIS")));
 		assertNull(MapIcons.requiredQuest(Teleport.named("LUMBRIDGE")));
+		// a runecrafting altar's box: what it is, its Runecraft level, its quest; never grayed, and no teleport
+		MapSpot cosmic = MapSpot.teleport(Teleport.named("COSMIC_ALTAR"));
+		assertEquals("Cosmic Altar", MapIcons.name(cosmic, progress(1, 1, QuestState.NOT_STARTED)));
+		List<String> box = new java.util.ArrayList<>();
+		for (MapIcons.Line line : MapIcons.info(cosmic, progress(1, 1, QuestState.NOT_STARTED), false,
+			FloorNumbers.GROUND_IS_FIRST))
+		{
+			box.add(line.getText());
+		}
+		assertEquals(java.util.Arrays.asList("Runecrafting altar", "Needs 27 Runecraft (you have 0)",
+			"Needs Lost City", "2408, 4377"), box);
+		assertEquals(MapIcons.Look.NORMAL, MapIcons.look(cosmic, shown, progress(1, 1, QuestState.NOT_STARTED)));
+		for (SideList.Row row : MapIcons.nearestTeleports(new WorldPoint(2985, 3293, 0), shown, Progress.NONE))
+		{
+			assertFalse(row.getText(), row.getText().endsWith(" Altar") && !row.getText().contains(":"));
+		}
+		String plugin = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(
+			"src/main/java/com/advancedmap/AdvancedMapPlugin.java")), java.nio.charset.StandardCharsets.UTF_8);
+		// and the search finds each by its name
+		assertTrue(plugin.contains("out.add(new MapSearch.Entry(MapSearch.Kind.ICON, altar.title(), altar.getType().label,"));
 		// a teleport by item is never marked: whether the player has the item is not known
 		assertEquals(MapIcons.Look.NORMAL, MapIcons.look(MapSpot.teleport(Teleport.named("BARBARIAN_ASSAULT")), shown,
 			progress(1, 1, QuestState.NOT_STARTED)));

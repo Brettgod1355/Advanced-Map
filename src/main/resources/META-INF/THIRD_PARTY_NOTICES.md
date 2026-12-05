@@ -95,7 +95,10 @@ The teleport destinations in `src/main/resources/com/advancedmap/teleports.tsv` 
 transcribed from RuneLite's world map plugin,
 `runelite-client/src/main/java/net/runelite/client/plugins/worldmap/TeleportLocationData.java` at the same release (the published `client-1.13.4-sources.jar`): every destination, its kind, item, Magic level, tile and icon
 file name. The 92 icons themselves, in `src/main/resources/com/advancedmap/teleports/`, are copied unchanged from
-the same plugin's resources in the published `client-1.13.4.jar` (`net/runelite/client/plugins/worldmap/`). The agility shortcuts' levels come from RuneLite's
+the same plugin's resources in the published `client-1.13.4.jar` (`net/runelite/client/plugins/worldmap/`). The
+16 runecrafting altars at the end of `teleports.tsv` (name, Runecraft level and tile) are transcribed from that
+plugin's `RunecraftingAltarLocation.java` in the published `client-1.13.6-sources.jar`, and their 15 rune icons
+(`*_altar_icon.png`, in the same folder) are copied unchanged from `client-1.13.6.jar`. The agility shortcuts' levels come from RuneLite's
 `net.runelite.client.game.AgilityShortcut`, used through the client at runtime and not copied.
 
 The rocks at each mining site in `src/main/resources/com/advancedmap/mining-sites.tsv` (167 sites, as "2 Iron", "3
@@ -117,7 +120,8 @@ file carries the license above under "Copyright (c) 2019, Kyle Sergio <https://g
 
 The other copied files carry the same license under their own holders, named in each file's header: Adam
 <Adam@sigterm.info> (2016-2017 and 2017), Abex (2020 and 2026), Christopher Brown <christoabrown@gmail.com> (2024,
-`WorldMapElements.java`) and Morgan Lewis <https://github.com/MESLewis> (2018, `teleports.tsv`); `HeightCalc.java`
+`WorldMapElements.java`), Morgan Lewis <https://github.com/MESLewis> (2018, `teleports.tsv`) and Dava96
+<https://github.com/Dava96> (2019, the runecrafting altars in `teleports.tsv`); `HeightCalc.java`
 (Kyle Friz, 2015) is under the MIT license instead, and its header, which carries that license whole, is kept as it
 is.
 

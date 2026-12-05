@@ -218,7 +218,13 @@ public class MapFiltersTest
 		MapFilters filters = new MapFilters();
 		filters.setCategoryIcons(CATEGORIES);
 		assertEquals(2, filters.keysOf(IconGroup.SHOPS).size());
-		assertEquals(Teleport.Type.values().length, filters.keysOf(IconGroup.TELEPORTS).size());
+		// every kind of teleport; the runecrafting altars are a kind of the altars'
+		assertEquals(Teleport.Type.values().length - 1, filters.keysOf(IconGroup.TELEPORTS).size());
+		assertFalse(filters.keysOf(IconGroup.TELEPORTS).contains("tALTAR"));
+		assertEquals(java.util.Collections.singletonList("tALTAR"), filters.keysOf(IconGroup.ALTARS));
+		java.util.List<MapFilters.Entry> altars = MapFilters.entries(CATEGORIES, NAMES, "runecrafting");
+		assertEquals(IconGroup.ALTARS, altars.get(altars.size() - 1).getGroup());
+		assertEquals("Runecrafting altar", altars.get(altars.size() - 1).getName());
 	}
 
 	@Test

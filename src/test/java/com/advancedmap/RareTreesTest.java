@@ -56,11 +56,24 @@ public class RareTreesTest
 		int[] levels = {75, 60, 60, 50, 35};
 		for (int i = 0; i < icons.length; i++)
 		{
-			assertEquals(Arrays.asList(trees[i], "Needs " + levels[i] + " Woodcutting"),
+			// the tree is the box's name (owner, 2026-12-04: "it would say Maple trees at the top instead of rare
+			// trees"), so the box does not say it again
+			assertEquals(trees[i] + "s", treeName(icons[i][0], icons[i][1]));
+			assertEquals(Collections.singletonList("Needs " + levels[i] + " Woodcutting"),
 				treeLines(icons[i][0], icons[i][1]));
 		}
 		// the maple outside the walls is listed on the surface and in the copy: named once
-		assertEquals(Arrays.asList("Maple tree", "Needs 45 Woodcutting"), treeLines(2210, 3427));
+		assertEquals("Maple trees", treeName(2210, 3427));
+		assertEquals(Collections.singletonList("Needs 45 Woodcutting"), treeLines(2210, 3427));
+		// an icon with no tree listed near keeps the game's name for its kind
+		assertEquals(MapIcons.RARE_TREES, treeName(3000, 3000));
+	}
+
+	private static String treeName(int x, int y)
+	{
+		return MapIcons.name(MapSpot.icon(x, y, 0, 0, 1085), new Progress(false,
+			new int[net.runelite.api.Skill.values().length], Collections.emptyMap(), Collections.emptyMap(),
+			Collections.singletonMap(1085, MapIcons.RARE_TREES), Collections.emptyMap()));
 	}
 
 	/** What a rare trees icon's box says above its tile. */

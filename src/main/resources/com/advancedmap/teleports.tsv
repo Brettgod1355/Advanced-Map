@@ -2,7 +2,8 @@
 # Copyright (c) 2018, Morgan Lewis <https://github.com/MESLewis>, BSD 2-Clause, see THIRD_PARTY_NOTICES.md)
 # with its icon file names (the pictures, from the same release, are in teleports/). The key is kept as it was (a
 # player's hidden icons are saved by it).
-# key, type, item (empty for a spell), destination, Magic level (spells), x, y, plane, icon
+# key, type, item (empty for a spell), destination, Magic level (spells), x, y, plane, icon, and for a few the
+# quest it needs as net.runelite.api.Quest names it (it was a switch in MapIcons until 2026-12-04)
 # An icon is a picture's file in teleports/, item:<id> for the game's picture of that item on a disc, or minigame for
 # the game's minigame icon.
 VARROCK	NORMAL_MAGIC		Varrock	25	3213	3424	0	varrock_teleport_icon.png
@@ -11,13 +12,13 @@ LUMBRIDGE	NORMAL_MAGIC		Lumbridge	31	3222	3218	0	lumbridge_teleport_icon.png
 FALADOR	NORMAL_MAGIC		Falador	37	2965	3381	0	falador_teleport_icon.png
 CAMELOT	NORMAL_MAGIC		Camelot	45	2757	3477	0	camelot_teleport_icon.png
 CAMELOT_BANK	NORMAL_MAGIC		Camelot Bank	45	2726	3485	0	camelot_teleport_icon.png
-KOUREND	NORMAL_MAGIC		Kourend	48	1643	3672	0	kourend_teleport_icon.png
-ARDOUGNE	NORMAL_MAGIC		Ardougne	51	2664	3306	0	ardougne_teleport_icon.png
-CIVITAS_ILLA_FORTIS	NORMAL_MAGIC		Civitas illa Fortis	54	1681	3133	0	civitas_illa_fortis_teleport_icon.png
-WATCHTOWER	NORMAL_MAGIC		Watchtower	58	2547	3114	0	watchtower_teleport_icon.png
-WATCHTOWER_YANILLE	NORMAL_MAGIC		Watchtower Yanille	58	2584	3097	0	watchtower_teleport_icon.png
-TROLLHEIM	NORMAL_MAGIC		Trollheim	61	2891	3678	0	trollheim_teleport_icon.png
-APE_ATOLL	NORMAL_MAGIC		Ape Atoll	64	2796	2791	0	ape_atoll_teleport_icon.png
+KOUREND	NORMAL_MAGIC		Kourend	48	1643	3672	0	kourend_teleport_icon.png	CLIENT_OF_KOUREND
+ARDOUGNE	NORMAL_MAGIC		Ardougne	51	2664	3306	0	ardougne_teleport_icon.png	PLAGUE_CITY
+CIVITAS_ILLA_FORTIS	NORMAL_MAGIC		Civitas illa Fortis	54	1681	3133	0	civitas_illa_fortis_teleport_icon.png	TWILIGHTS_PROMISE
+WATCHTOWER	NORMAL_MAGIC		Watchtower	58	2547	3114	0	watchtower_teleport_icon.png	WATCHTOWER
+WATCHTOWER_YANILLE	NORMAL_MAGIC		Watchtower Yanille	58	2584	3097	0	watchtower_teleport_icon.png	WATCHTOWER
+TROLLHEIM	NORMAL_MAGIC		Trollheim	61	2891	3678	0	trollheim_teleport_icon.png	EADGARS_RUSE
+APE_ATOLL	NORMAL_MAGIC		Ape Atoll	64	2796	2791	0	ape_atoll_teleport_icon.png	RECIPE_FOR_DISASTER__KING_AWOWOGEI
 PADDEWWA	ANCIENT_MAGICKS		Paddewwa	54	3097	9880	0	paddewwa_teleport_icon.png
 SENNTISTEN	ANCIENT_MAGICKS		Senntisten	60	3319	3336	0	senntisten_teleport_icon.png
 KHARYRLL	ANCIENT_MAGICKS		Kharyrll	66	3494	3473	0	kharyrll_teleport_icon.png
@@ -253,3 +254,28 @@ MINIGAME_SOUL_WARS	OTHER	Minigame teleport	Soul Wars	0	2018	5929	0	minigame
 MINIGAME_TITHE_FARM	OTHER	Minigame teleport	Tithe Farm	0	1792	3501	0	minigame
 MINIGAME_TROUBLE_BREWING	OTHER	Minigame teleport	Trouble Brewing	0	3801	3015	0	minigame
 MINIGAME_TZHAAR_FIGHT_PIT	OTHER	Minigame teleport	TzHaar Fight Pit	0	2399	5177	0	minigame
+# The runecrafting altars' ways in (owner, 2026-12-04: "add all the rune altars as a spot on the map and
+# searchable", with "the rune icon"): no teleports, kept here for the picture, name, level and quest a row
+# carries. From RuneLite's world map plugin (RunecraftingAltarLocation at client-1.13.6; Copyright (c) 2019,
+# Dava96 <https://github.com/Dava96>, BSD 2-Clause, see THIRD_PARTY_NOTICES.md): name, Runecraft level, tile
+# and picture (in teleports/, from the same release). The quests are the OSRS Wiki's, read 2026-12-04 from
+# each altar's page ("Level 27 Runecraft and completion of the Lost City quest is required"). The Mind
+# Altar's key ends in _RUINS: MIND_ALTAR is the Arceuus spell's. The Ourania Altar is not in RuneLite's list
+# and has no rune of its own: left out.
+# key, ALTAR, name, (empty), Runecraft level, x, y, plane, icon, quest
+AIR_ALTAR	ALTAR	Air Altar		1	2985	3293	0	air_altar_icon.png	
+MIND_ALTAR_RUINS	ALTAR	Mind Altar		2	2982	3514	0	mind_altar_icon.png	
+WATER_ALTAR	ALTAR	Water Altar		5	3185	3165	0	water_altar_icon.png	
+EARTH_ALTAR	ALTAR	Earth Altar		9	3306	3474	0	earth_altar_icon.png	
+FIRE_ALTAR	ALTAR	Fire Altar		14	3313	3255	0	fire_altar_icon.png	
+BODY_ALTAR	ALTAR	Body Altar		20	3053	3445	0	body_altar_icon.png	
+COSMIC_ALTAR	ALTAR	Cosmic Altar		27	2408	4377	0	cosmic_altar_icon.png	LOST_CITY
+CHAOS_ALTAR	ALTAR	Chaos Altar		35	3060	3591	0	chaos_altar_icon.png	
+ASTRAL_ALTAR	ALTAR	Astral Altar		40	2158	3864	0	astral_altar_icon.png	LUNAR_DIPLOMACY
+NATURE_ALTAR	ALTAR	Nature Altar		44	2869	3019	0	nature_altar_icon.png	
+LAW_ALTAR	ALTAR	Law Altar		54	2858	3381	0	law_altar_icon.png	TROLL_STRONGHOLD
+DEATH_ALTAR	ALTAR	Death Altar		65	1860	4639	0	death_altar_icon.png	MOURNINGS_END_PART_II
+BLOOD_ALTAR	ALTAR	Blood Altar		77	1716	3827	0	blood_altar_icon.png	
+TRUE_BLOOD_ALTAR	ALTAR	True Blood Altar		77	3625	9717	0	blood_altar_icon.png	SINS_OF_THE_FATHER
+SOUL_ALTAR	ALTAR	Soul Altar		90	1814	3856	0	soul_altar_icon.png	
+WRATH_ALTAR	ALTAR	Wrath Altar		95	2446	2825	0	wrath_altar_icon.png	DRAGON_SLAYER_II

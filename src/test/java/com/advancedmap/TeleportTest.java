@@ -19,7 +19,8 @@ public class TeleportTest
 	@Test
 	public void theBundledListLoadsWholeWithUniqueKeys()
 	{
-		assertEquals(243, Teleport.values().size());
+		// 243 teleports and the 16 runecrafting altars
+		assertEquals(259, Teleport.values().size());
 		Set<String> keys = new HashSet<>();
 		for (Teleport teleport : Teleport.values())
 		{
@@ -27,7 +28,9 @@ public class TeleportTest
 			assertTrue("key " + teleport.getName() + " repeats", keys.add(teleport.getName()));
 			assertTrue(teleport.getDestination() != null || teleport.getItem() != null);
 			assertEquals(teleport.getType().isSpell(), teleport.getItem() == null);
-			assertEquals(teleport.getType().isSpell(), teleport.getMagicLevel() > 0);
+			// a spell's Magic level; an altar's Runecraft level
+			assertEquals(teleport.getType().isSpell() || teleport.getType() == Teleport.Type.ALTAR,
+				teleport.getMagicLevel() > 0);
 		}
 	}
 
@@ -56,12 +59,57 @@ public class TeleportTest
 			// the map's size for a teleport: RuneLite's are 14 or 15 pixels
 			assertTrue(teleport.getName(), picture.getWidth() >= 13 && picture.getWidth() <= 16);
 		}
-		assertEquals(218, pictured);
+		// 218 teleports' and the 16 altars', which share 15 runes
+		assertEquals(234, pictured);
 		// each spell its own spellbook icon, each item its own
 		assertEquals("lumbridge_teleport_icon.png", Teleport.named("LUMBRIDGE").getIcon());
 		assertEquals("games_necklace_teleport_icon.png", Teleport.named("WINTERTODT_CAMP").getIcon());
 		// one file read once, shared by the teleports that use it
 		assertTrue(Teleport.named("VARROCK").picture() == Teleport.named("VARROCK_GE").picture());
+	}
+
+	@Test
+	public void theRunecraftingAltarsAreOnTheListWithTheirRuneLevelAndQuest()
+	{
+		// owner, 2026-12-04: "Can we add all the rune altars as a spot on the map and searchable? ... maybe just the
+		// rune icon? (air rune, fire rune, blood rune etc)"
+		java.util.List<Teleport> altars = new java.util.ArrayList<>();
+		for (Teleport teleport : Teleport.values())
+		{
+			if (teleport.getType() == Teleport.Type.ALTAR)
+			{
+				altars.add(teleport);
+				// named as it is, not "Air Altar Teleport"
+				assertTrue(teleport.title(), teleport.title().endsWith(" Altar"));
+				assertEquals(15, teleport.picture().getWidth());
+				assertEquals(15, teleport.picture().getHeight());
+			}
+		}
+		assertEquals(16, altars.size());
+		Teleport air = Teleport.named("AIR_ALTAR");
+		assertEquals("Air Altar", air.title());
+		assertEquals(1, air.getMagicLevel());
+		assertEquals(new WorldPoint(2985, 3293, 0), air.getLocation());
+		assertNull(air.getQuest());
+		// the quests are the OSRS Wiki's (read 2026-12-04): "Level 27 Runecraft and completion of the Lost City
+		// quest is required to craft cosmic runes"
+		assertEquals(net.runelite.api.Quest.LOST_CITY, Teleport.named("COSMIC_ALTAR").getQuest());
+		assertEquals(net.runelite.api.Quest.LUNAR_DIPLOMACY, Teleport.named("ASTRAL_ALTAR").getQuest());
+		assertEquals(net.runelite.api.Quest.TROLL_STRONGHOLD, Teleport.named("LAW_ALTAR").getQuest());
+		assertEquals(net.runelite.api.Quest.MOURNINGS_END_PART_II, Teleport.named("DEATH_ALTAR").getQuest());
+		assertEquals(net.runelite.api.Quest.SINS_OF_THE_FATHER, Teleport.named("TRUE_BLOOD_ALTAR").getQuest());
+		assertEquals(net.runelite.api.Quest.DRAGON_SLAYER_II, Teleport.named("WRATH_ALTAR").getQuest());
+		assertNull(Teleport.named("BLOOD_ALTAR").getQuest());
+		// Kourend's Blood Altar and the true one share the blood rune
+		assertTrue(Teleport.named("BLOOD_ALTAR").picture() == Teleport.named("TRUE_BLOOD_ALTAR").picture());
+		// the Arceuus spell keeps its key, by which a player's hidden icon is saved
+		assertEquals(Teleport.Type.ARCEUUS_MAGIC, Teleport.named("MIND_ALTAR").getType());
+		assertEquals("Mind Altar", Teleport.named("MIND_ALTAR_RUINS").title());
+		// it is listed with the altars, not the teleports, and has a kind of its own to turn off
+		MapSpot spot = MapSpot.teleport(air);
+		assertEquals(IconGroup.ALTARS, spot.getGroup());
+		assertEquals("tALTAR", spot.getTypeKey());
+		assertEquals(IconGroup.TELEPORTS, MapSpot.teleport(Teleport.named("VARROCK")).getGroup());
 	}
 
 	@Test

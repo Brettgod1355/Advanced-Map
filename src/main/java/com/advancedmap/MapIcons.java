@@ -528,7 +528,7 @@ final class MapIcons
 		List<SideList.Row> rows = new ArrayList<>();
 		for (MapSpot spot : TELEPORTS)
 		{
-			if (look(spot, settings, progress) != null)
+			if (look(spot, settings, progress) != null && spot.getTeleport().getType() != Teleport.Type.ALTAR)
 			{
 				Quest quest = requiredQuest(spot.getTeleport());
 				WorldPoint to = new WorldPoint(spot.getX(), spot.getY(), spot.getPlane());
@@ -662,7 +662,7 @@ final class MapIcons
 		return false;
 	}
 
-	/** The quest a teleport spell needs, or null: the spellbook's quest, or the spell's own. */
+	/** The quest a teleport spell or an altar needs, or null: the spellbook's quest, or its own from the list. */
 	static Quest requiredQuest(Teleport teleport)
 	{
 		switch (teleport.getType())
@@ -672,25 +672,7 @@ final class MapIcons
 			case LUNAR_MAGIC:
 				return Quest.LUNAR_DIPLOMACY;
 			default:
-				break;
-		}
-		switch (teleport.getName())
-		{
-			case "ARDOUGNE":
-				return Quest.PLAGUE_CITY;
-			case "WATCHTOWER":
-			case "WATCHTOWER_YANILLE":
-				return Quest.WATCHTOWER;
-			case "TROLLHEIM":
-				return Quest.EADGARS_RUSE;
-			case "APE_ATOLL":
-				return Quest.RECIPE_FOR_DISASTER__KING_AWOWOGEI;
-			case "KOUREND":
-				return Quest.CLIENT_OF_KOUREND;
-			case "CIVITAS_ILLA_FORTIS":
-				return Quest.TWILIGHTS_PROMISE;
-			default:
-				return null;
+				return teleport.getQuest();
 		}
 	}
 
@@ -758,7 +740,21 @@ final class MapIcons
 			return minigame;
 		}
 		String name = progress.categoryName(spot.getCategory());
+		// which tree: the game's map calls them all "Rare trees" (owner, 2026-12-04: "it would say Maple trees at the
+		// top instead of rare trees")
+		List<RareTrees.Tree> trees = RARE_TREES.equalsIgnoreCase(name) ? trees(spot) : Collections.emptyList();
+		if (trees.size() == 1)
+		{
+			return trees.get(0).getName() + "s";
+		}
 		return name != null ? name : "Map icon";
+	}
+
+	/** The trees a rare trees icon stands for, as RuneLite's own map says; Prifddinas's are listed at the city's tiles. */
+	private static List<RareTrees.Tree> trees(MapSpot spot)
+	{
+		WorldPoint tile = Prifddinas.toCity(new WorldPoint(spot.getX(), spot.getY(), spot.getPlane()));
+		return RareTrees.near(tile.getX(), tile.getY(), tile.getPlane());
 	}
 
 	/** The game's name for the mining site icons' category. */
@@ -828,11 +824,15 @@ final class MapIcons
 		WorldPoint tile = Prifddinas.toCity(new WorldPoint(spot.getX(), spot.getY(), spot.getPlane()));
 		if (RARE_TREES.equalsIgnoreCase(progress.categoryName(spot.getCategory())))
 		{
-			// which trees, as RuneLite's own map says; the game's map leaves it out too. The list has the city's
-			// trees at the city's own tiles.
-			for (RareTrees.Tree tree : RareTrees.near(tile.getX(), tile.getY(), tile.getPlane()))
+			// which trees, as RuneLite's own map says; the game's map leaves it out too. One kind is the box's name
+			// already.
+			List<RareTrees.Tree> trees = trees(spot);
+			for (RareTrees.Tree tree : trees)
 			{
-				lines.add(new Line(tree.getName(), PLAIN));
+				if (trees.size() > 1)
+				{
+					lines.add(new Line(tree.getName(), PLAIN));
+				}
 				levelLine(lines, Skill.WOODCUTTING, tree.getLevel(), progress);
 			}
 		}
@@ -979,11 +979,12 @@ final class MapIcons
 	private static void teleportInfo(List<Line> lines, Teleport teleport, Progress progress)
 	{
 		lines.add(new Line(teleport.getType().label, QUIET));
-		if (!teleport.getType().isSpell())
+		boolean altar = teleport.getType() == Teleport.Type.ALTAR;
+		if (!altar && !teleport.getType().isSpell())
 		{
 			return;
 		}
-		levelLine(lines, Skill.MAGIC, teleport.getMagicLevel(), progress);
+		levelLine(lines, altar ? Skill.RUNECRAFT : Skill.MAGIC, teleport.getMagicLevel(), progress);
 		Quest quest = requiredQuest(teleport);
 		if (quest != null)
 		{

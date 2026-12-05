@@ -108,8 +108,8 @@ final class MapSpot
 	static MapSpot teleport(Teleport teleport)
 	{
 		WorldPoint at = Prifddinas.toSurface(teleport.getLocation());
-		return new MapSpot("t" + teleport.getName(), at.getX(), at.getY(), at.getPlane(), -1, -1, IconGroup.TELEPORTS,
-			teleport, null, null, null, null, null);
+		return new MapSpot("t" + teleport.getName(), at.getX(), at.getY(), at.getPlane(), -1, -1,
+			MapSettings.groupOf(MapSettings.typeKey(teleport.getType())), teleport, null, null, null, null, null);
 	}
 
 	/** The shortcut in RuneLite's list placed nearest a map icon, the lowest level on a tie; null if none is close. */
