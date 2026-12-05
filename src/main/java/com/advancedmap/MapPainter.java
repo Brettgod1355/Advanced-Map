@@ -1935,7 +1935,7 @@ final class MapPainter
 		Shape shape = java.awt.geom.AffineTransform.getRotateInstance(angle, 0, 0).createTransformedShape(arrow);
 		shape = java.awt.geom.AffineTransform.getTranslateInstance(tipX, tipY).createTransformedShape(shape);
 		Stroke stroke = g.getStroke();
-		g.setStroke(new BasicStroke(3f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+		g.setStroke(PlayerMarker.stroke(3f));
 		g.setColor(OUTLINE);
 		g.draw(shape);
 		g.setStroke(stroke);
@@ -2109,7 +2109,7 @@ final class MapPainter
 				drawFloorButton(g, button, up, enabled);
 				continue;
 			}
-			g.fillRoundRect(button.x, button.y, button.width, button.height, 8, 8);
+			fill(g, button);
 			switch (entry.getKey())
 			{
 				case CLOSE:
@@ -2143,11 +2143,17 @@ final class MapPainter
 	}
 
 	/** The Slayer button: the game's Slayer master icon, lit while the task's spawns show, faded while hidden. */
+	/** A button's rounded background, in the colour set. */
+	private static void fill(Graphics2D g, Rectangle button)
+	{
+		g.fillRoundRect(button.x, button.y, button.width, button.height, 8, 8);
+	}
+
 	/** An arrow button that moves up or down a floor, dimmed when there is no floor that way. */
 	private static void drawFloorButton(Graphics2D g, Rectangle button, boolean up, boolean enabled)
 	{
 		g.setColor(BAR);
-		g.fillRoundRect(button.x, button.y, button.width, button.height, 8, 8);
+		fill(g, button);
 		// antialiased already: paint() calls this inside the stretch where it has switched that on
 		int cx = button.x + button.width / 2;
 		int cy = button.y + button.height / 2;
@@ -2167,7 +2173,7 @@ final class MapPainter
 		if (open)
 		{
 			g.setColor(new Color(255, 255, 255, 40));
-			g.fillRoundRect(button.x, button.y, button.width, button.height, 8, 8);
+			fill(g, button);
 		}
 		// antialiased already: paint() calls this inside the stretch where it has switched that on
 		int x = button.x + PAD;
@@ -2210,7 +2216,7 @@ final class MapPainter
 		if (on)
 		{
 			Stroke stroke = g.getStroke();
-			g.setStroke(new BasicStroke(2f));
+			g.setStroke(THICK);
 			g.drawPolyline(new int[]{bx + 3, bx + 5, bx + 10}, new int[]{by + 6, by + 9, by + 3}, 3);
 			g.setStroke(stroke);
 		}
@@ -2245,7 +2251,7 @@ final class MapPainter
 		if (open)
 		{
 			g.setColor(new Color(255, 255, 255, 40));
-			g.fillRoundRect(button.x, button.y, button.width, button.height, 8, 8);
+			fill(g, button);
 		}
 		g.setColor(TEXT);
 		int x = button.x + (button.width - 14) / 2;
@@ -2269,7 +2275,7 @@ final class MapPainter
 	private static void drawMaximize(Graphics2D g, Rectangle button, boolean maximized)
 	{
 		Stroke stroke = g.getStroke();
-		g.setStroke(new BasicStroke(2f));
+		g.setStroke(THICK);
 		g.setColor(TEXT);
 		int inset = 8;
 		int size = button.width - inset * 2;
@@ -2297,7 +2303,7 @@ final class MapPainter
 	{
 		Stroke stroke = g.getStroke();
 		// antialiased already: paint() calls this inside the stretch where it has switched that on
-		g.setStroke(new BasicStroke(2f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+		g.setStroke(PlayerMarker.stroke(2f));
 		g.setColor(TEXT);
 		int x = button.x + 7;
 		int y = button.y + 9;
@@ -2324,7 +2330,7 @@ final class MapPainter
 	private static void drawCross(Graphics2D g, Rectangle button)
 	{
 		Stroke stroke = g.getStroke();
-		g.setStroke(new BasicStroke(2.5f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+		g.setStroke(PlayerMarker.stroke(2.5f));
 		g.setColor(TEXT);
 		int inset = 9;
 		g.drawLine(button.x + inset, button.y + inset, button.x + button.width - inset, button.y + button.height - inset);
