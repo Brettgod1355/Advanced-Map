@@ -144,4 +144,16 @@ public class ObjectLoaderTest
 		// its category (61) and horizontal offset (70) are read past
 		assertEquals(9, load(61, 1, 2, 70, 3, 4, 82, 0, 9, 0).getMapAreaId());
 	}
+
+	@Test
+	public void aNamesSpecialCharactersAndAnObjectsParametersAreReadInStep()
+	{
+		// bytes 128 to 159 are the game's own characters: a euro sign, '?' where it has none (129), a Y with dots
+		assertEquals("\u20ac?\u0178a", load(2, 0x80, 0x81, 0x9F, 'a', 0, 82, 0, 9, 0).getName());
+		// parameters (249): three here, a string (kind 1), a long (2) and an int (any other), each after a three-byte
+		// id; the map area after them is read only if they were counted right
+		assertEquals(9, load(249, 3, 1, 0, 0, 1, 'x', 'y', 0, 2, 0, 0, 2, 1, 2, 3, 4, 5, 6, 7, 8, 0, 0, 0, 3, 1, 2, 3, 4,
+			82, 0, 9, 0).getMapAreaId());
+		assertEquals(9, load(249, 0, 82, 0, 9, 0).getMapAreaId());
+	}
 }

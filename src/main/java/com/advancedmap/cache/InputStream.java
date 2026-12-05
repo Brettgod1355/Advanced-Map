@@ -25,32 +25,19 @@
 package com.advancedmap.cache;
 
 import java.nio.ByteBuffer;
-import java.util.HashMap;
-import java.util.Map;
 
 public class InputStream
 {
-	private static final char[] CHARACTERS = new char[]
-		{
-			'\u20ac', '\u0000', '\u201a', '\u0192', '\u201e', '\u2026',
-			'\u2020', '\u2021', '\u02c6', '\u2030', '\u0160', '\u2039',
-			'\u0152', '\u0000', '\u017d', '\u0000', '\u0000', '\u2018',
-			'\u2019', '\u201c', '\u201d', '\u2022', '\u2013', '\u2014',
-			'\u02dc', '\u2122', '\u0161', '\u203a', '\u0153', '\u0000',
-			'\u017e', '\u0178'
-		};
+	// the characters of bytes 128 to 159, '?' where there is none (the original keeps a zero there and swaps it
+	// for '?' as it reads)
+	private static final String CHARACTERS = "\u20ac?\u201a\u0192\u201e\u2026\u2020\u2021\u02c6\u2030\u0160\u2039\u0152?\u017d??"
+		+ "\u2018\u2019\u201c\u201d\u2022\u2013\u2014\u02dc\u2122\u0161\u203a\u0153?\u017e\u0178";
 
 	private final ByteBuffer buffer;
 
 	public InputStream(byte[] buffer)
 	{
 		this.buffer = ByteBuffer.wrap(buffer);
-	}
-
-	@Override
-	public String toString()
-	{
-		return "InputStream{" + "buffer=" + buffer + '}';
 	}
 
 	public int read24BitInt()
@@ -65,29 +52,9 @@ public class InputStream
 		buffer.position(pos);
 	}
 
-	public int getLength()
-	{
-		return buffer.limit();
-	}
-
-	public int remaining()
-	{
-		return buffer.remaining();
-	}
-
 	public byte readByte()
 	{
 		return buffer.get();
-	}
-
-	public void readBytes(byte[] buffer, int off, int len)
-	{
-		this.buffer.get(buffer, off, len);
-	}
-
-	public void readBytes(byte[] buffer)
-	{
-		this.buffer.get(buffer);
 	}
 
 	public int readUnsignedByte()
@@ -108,11 +75,6 @@ public class InputStream
 	public int readInt()
 	{
 		return buffer.getInt();
-	}
-
-	public long readLong()
-	{
-		return buffer.getLong();
 	}
 
 	public byte peek()
@@ -165,13 +127,7 @@ public class InputStream
 
 			if (ch >= 128 && ch < 160)
 			{
-				char var7 = CHARACTERS[ch - 128];
-				if (0 == var7)
-				{
-					var7 = '?';
-				}
-
-				ch = var7;
+				ch = CHARACTERS.charAt(ch - 128);
 			}
 
 			sb.append((char) ch);
@@ -179,33 +135,25 @@ public class InputStream
 		return sb.toString();
 	}
 
-	public Map<Integer, Object> readParams()
+	/**
+	 * Reads past a list of parameters: a count, then for each its kind, a three-byte id and a string (1), a long
+	 * (2) or an int. The original builds a map of them, which nothing here reads.
+	 */
+	public void skipParams()
 	{
-		var out = new HashMap<Integer, Object>();
-		int size = this.readUnsignedByte();
-
-		for (int i = 0; i < size; ++i)
+		for (int size = this.readUnsignedByte(); size > 0; size--)
 		{
-			int var4 = this.readUnsignedByte();
-			int paramID = this.read24BitInt();
-			Object value;
-			if (var4 == 1)
+			int kind = this.readUnsignedByte();
+			this.skip(3);
+			if (kind == 1)
 			{
-				value = this.readString();
-			}
-			else if (var4 == 2)
-			{
-				value = this.readLong();
+				this.readString();
 			}
 			else
 			{
-				value = this.readInt();
+				this.skip(kind == 2 ? 8 : 4);
 			}
-
-			out.put(paramID, value);
 		}
-
-		return out;
 	}
 
 }

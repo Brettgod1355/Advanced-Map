@@ -174,7 +174,7 @@ public class ObjectLoader
 		}
 		else if (opcode == 249)
 		{
-			is.readParams();
+			is.skipParams();
 		}
 		else
 		{
