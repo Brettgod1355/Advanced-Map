@@ -17,7 +17,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
 import lombok.Value;
-import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.coords.WorldPoint;
 
 /**
@@ -26,7 +25,6 @@ import net.runelite.api.coords.WorldPoint;
  * see THIRD_PARTY_NOTICES.md). A site (Falador's allotments, herb and flower patches) gets one state: ready when any
  * patch is, else diseased or dead when one is, else growing (with when the first is ready), else empty.
  */
-@Slf4j
 final class Farming
 {
 	/** Time Tracking's settings group and keys: a patch is saved under "region.varbit" as "value:unix seconds". */
@@ -120,17 +118,7 @@ final class Farming
 
 	static void load()
 	{
-		try (InputStream in = Farming.class.getResourceAsStream("farming.tsv"))
-		{
-			if (in != null)
-			{
-				data = parse(in);
-			}
-		}
-		catch (IOException | RuntimeException e)
-		{
-			log.debug("could not read the farming patches", e);
-		}
+		data = DataFiles.read("farming.tsv", Farming::parse, data);
 	}
 
 	static Data parse(InputStream in) throws IOException

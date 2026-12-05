@@ -56,7 +56,7 @@ final class Teleport
 		}
 	}
 
-	private static final List<Teleport> ALL = load();
+	private static final List<Teleport> ALL = DataFiles.read("teleports.tsv", Teleport::parse, Collections.emptyList());
 
 	private final String name;
 	private final Type type;
@@ -114,22 +114,6 @@ final class Teleport
 			}
 		}
 		return null;
-	}
-
-	private static List<Teleport> load()
-	{
-		try (InputStream in = Teleport.class.getResourceAsStream("teleports.tsv"))
-		{
-			if (in != null)
-			{
-				return parse(in);
-			}
-		}
-		catch (IOException | RuntimeException e)
-		{
-			log.debug("could not read the teleports", e);
-		}
-		return Collections.emptyList();
 	}
 
 	static List<Teleport> parse(InputStream in) throws IOException

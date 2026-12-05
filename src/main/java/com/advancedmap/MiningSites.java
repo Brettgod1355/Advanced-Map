@@ -12,14 +12,12 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import lombok.Value;
-import lombok.extern.slf4j.Slf4j;
 
 /**
  * Which rocks each mining site has ("2 Iron", "3 Coal"), as RuneLite's own world map shows them: the list in
  * {@code mining-sites.tsv}, transcribed from RuneLite's world map plugin (see THIRD_PARTY_NOTICES.md). The game's map
  * only says "Mining site".
  */
-@Slf4j
 final class MiningSites
 {
 	/** How far from a mining site icon the site's listed spot may be. */
@@ -43,14 +41,7 @@ final class MiningSites
 	/** Reads the list from the plugin's resources. Called once at start-up, off the client thread. */
 	static void load()
 	{
-		try (InputStream in = MiningSites.class.getResourceAsStream("mining-sites.tsv"))
-		{
-			sites = in == null ? Collections.emptyList() : parse(in);
-		}
-		catch (IOException | RuntimeException e)
-		{
-			log.debug("could not read the mining sites", e);
-		}
+		sites = DataFiles.read("mining-sites.tsv", MiningSites::parse, sites);
 	}
 
 	static List<Site> parse(InputStream in) throws IOException

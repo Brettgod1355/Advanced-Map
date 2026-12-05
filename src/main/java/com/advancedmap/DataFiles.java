@@ -56,14 +56,30 @@ final class DataFiles
 	/** A resource of the plugin's, as {@link #rows(InputStream)}; none when it can't be read. */
 	static List<String[]> rows(String resource)
 	{
+		return read(resource, DataFiles::rows, Collections.emptyList());
+	}
+
+	/** What reads a data file into something. */
+	interface Parser<T>
+	{
+		T parse(InputStream in) throws IOException;
+	}
+
+	/**
+	 * A resource of the plugin's read by a class's own parser; {@code none} when the file is missing, can't be read
+	 * or holds a row the parser can't take, which is logged at debug by the file's name. Every list the map reads at
+	 * start goes through here (each class had this open, catch and log written out until 2026-12-04).
+	 */
+	static <T> T read(String resource, Parser<T> parser, T none)
+	{
 		try (InputStream in = DataFiles.class.getResourceAsStream(resource))
 		{
-			return rows(in);
+			return parser.parse(in);
 		}
 		catch (IOException | RuntimeException e)
 		{
 			log.debug("could not read {}", resource, e);
-			return Collections.emptyList();
+			return none;
 		}
 	}
 }

@@ -12,7 +12,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import lombok.Value;
-import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.Quest;
 
 /**
@@ -20,7 +19,6 @@ import net.runelite.api.Quest;
  * at the game's map label of its name, and a docking or port icon takes the nearest one; a dock no label of its name
  * leads to has its docking icon's tile in the list and is placed there too.
  */
-@Slf4j
 final class SailingDocks
 {
 	/** How far a docking icon may lie from its place's label: a label stands in the middle of a town or island. */
@@ -46,7 +44,7 @@ final class SailingDocks
 		int y;
 	}
 
-	private static final List<Dock> DOCKS = load();
+	private static final List<Dock> DOCKS = DataFiles.read("sailing-docks.tsv", SailingDocks::parse, Collections.emptyList());
 	private static volatile List<Placed> placed = Collections.emptyList();
 
 	private SailingDocks()
@@ -100,22 +98,6 @@ final class SailingDocks
 			}
 		}
 		return best == null ? null : best.dock;
-	}
-
-	private static List<Dock> load()
-	{
-		try (InputStream in = SailingDocks.class.getResourceAsStream("sailing-docks.tsv"))
-		{
-			if (in != null)
-			{
-				return parse(in);
-			}
-		}
-		catch (IOException | RuntimeException e)
-		{
-			log.debug("could not read the Sailing docks", e);
-		}
-		return Collections.emptyList();
 	}
 
 	static List<Dock> parse(InputStream in) throws IOException

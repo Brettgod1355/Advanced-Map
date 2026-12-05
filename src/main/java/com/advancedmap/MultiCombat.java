@@ -21,7 +21,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import lombok.Value;
-import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.coords.WorldPoint;
 
 /**
@@ -29,7 +28,6 @@ import net.runelite.api.coords.WorldPoint;
  * Lines plugin's data, in it the Wilderness Lines plugin's (see THIRD_PARTY_NOTICES.md). Drawn on every floor as a
  * red tint with a solid edge, so it reads apart from the dashed teleport-limit lines.
  */
-@Slf4j
 final class MultiCombat
 {
 	static final Color FILL = new Color(255, 64, 64, 46);
@@ -66,19 +64,13 @@ final class MultiCombat
 	/** Reads the areas from the plugin's resources. Called once at start-up, off the client thread. */
 	static void load()
 	{
-		try (InputStream in = MultiCombat.class.getResourceAsStream("multi-combat.tsv"))
+		DataFiles.read("multi-combat.tsv", in ->
 		{
-			if (in != null)
-			{
-				List<Zone> read = parse(in);
-				groups = group(read);
-				zones = read;
-			}
-		}
-		catch (IOException | RuntimeException e)
-		{
-			log.debug("could not read the multi-combat areas", e);
-		}
+			List<Zone> read = parse(in);
+			groups = group(read);
+			zones = read;
+			return read;
+		}, null);
 	}
 
 	static List<Zone> parse(InputStream in) throws IOException

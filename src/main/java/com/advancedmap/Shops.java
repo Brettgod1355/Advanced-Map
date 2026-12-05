@@ -11,14 +11,12 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import lombok.Value;
-import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.coords.WorldPoint;
 
 /**
  * The game's shops and what they sell, with prices, from {@code shops.tsv} (the OSRS Wiki's shop and stock tables;
  * see THIRD_PARTY_NOTICES.md). Each shop is placed where the wiki's map shows it: its building, else its owner.
  */
-@Slf4j
 final class Shops
 {
 	/** How far a shop icon may be from where the list places its shop. */
@@ -80,17 +78,7 @@ final class Shops
 	/** Reads the list from the plugin's resources. Called once at start-up, off the client thread. */
 	static void load()
 	{
-		try (InputStream in = Shops.class.getResourceAsStream("shops.tsv"))
-		{
-			if (in != null)
-			{
-				shops = parse(in);
-			}
-		}
-		catch (IOException | RuntimeException e)
-		{
-			log.debug("could not read the shops", e);
-		}
+		shops = DataFiles.read("shops.tsv", Shops::parse, shops);
 	}
 
 	static List<Shop> parse(InputStream in) throws IOException

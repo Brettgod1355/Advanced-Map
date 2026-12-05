@@ -16,7 +16,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.regex.Pattern;
-import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.coords.WorldPoint;
 
 /**
@@ -27,7 +26,6 @@ import net.runelite.api.coords.WorldPoint;
  * a leading "The". A target written "-Name" leaves that monster out: its words match, but it is not the task's
  * (Sailing's sea krakens on a Kraken task).
  */
-@Slf4j
 final class SlayerTask
 {
 	static final String GROUP = "slayer";
@@ -45,17 +43,7 @@ final class SlayerTask
 
 	static void load()
 	{
-		try (InputStream in = SlayerTask.class.getResourceAsStream("slayer-tasks.tsv"))
-		{
-			if (in != null)
-			{
-				targets = parse(in);
-			}
-		}
-		catch (IOException | RuntimeException e)
-		{
-			log.debug("could not read the slayer tasks", e);
-		}
+		targets = DataFiles.read("slayer-tasks.tsv", SlayerTask::parse, targets);
 	}
 
 	static Map<String, List<String>> parse(InputStream in) throws IOException

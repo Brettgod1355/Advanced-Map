@@ -13,14 +13,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import lombok.Value;
-import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.coords.WorldPoint;
 
 /**
  * Where monsters, other NPCs and items lying on the ground are, with monsters' combat levels, from {@code spawns.tsv}
  * (the OSRS Wiki's spawn, monster and item tables; see THIRD_PARTY_NOTICES.md), for search.
  */
-@Slf4j
 final class Spawns
 {
 	@Value
@@ -70,17 +68,7 @@ final class Spawns
 	/** Reads the list from the plugin's resources. Called once at start-up, off the client thread. */
 	static void load()
 	{
-		try (InputStream in = Spawns.class.getResourceAsStream("spawns.tsv"))
-		{
-			if (in != null)
-			{
-				creatures = parse(in);
-			}
-		}
-		catch (IOException | RuntimeException e)
-		{
-			log.debug("could not read the spawns", e);
-		}
+		creatures = DataFiles.read("spawns.tsv", Spawns::parse, creatures);
 	}
 
 	static List<Creature> parse(InputStream in) throws IOException

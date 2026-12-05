@@ -11,14 +11,12 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import lombok.Value;
-import lombok.extern.slf4j.Slf4j;
 
 /**
  * Which trees a rare trees icon stands for ("Yew tree", Woodcutting 60), as RuneLite's own world map shows them: the
  * list in {@code rare-trees.tsv}, transcribed from RuneLite's world map plugin (see THIRD_PARTY_NOTICES.md). The game's
  * map only says "Rare trees".
  */
-@Slf4j
 final class RareTrees
 {
 	/** How far from a rare trees icon the trees' listed spot may be. */
@@ -43,14 +41,7 @@ final class RareTrees
 	/** Reads the list from the plugin's resources. Called once at start-up, off the client thread. */
 	static void load()
 	{
-		try (InputStream in = RareTrees.class.getResourceAsStream("rare-trees.tsv"))
-		{
-			trees = in == null ? Collections.emptyList() : parse(in);
-		}
-		catch (IOException | RuntimeException e)
-		{
-			log.debug("could not read the rare trees", e);
-		}
+		trees = DataFiles.read("rare-trees.tsv", RareTrees::parse, trees);
 	}
 
 	static List<Tree> parse(InputStream in) throws IOException
