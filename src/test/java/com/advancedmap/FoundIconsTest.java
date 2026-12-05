@@ -198,7 +198,7 @@ public class FoundIconsTest
 			Collections.singletonList(icon));
 		assertEquals(1, found.size());
 		assertEquals(icon.getKey(), found.get(0).getKey());
-		assertEquals(Unlockable.CHARRED_ISLAND, found.get(0).getUnlockable());
+		assertEquals("Bank chest, Charred Island", found.get(0).getUnlockable().label);
 		assertEquals(CHARRED_ISLAND_VARBIT, found.get(0).getUnlock().getVariable());
 	}
 
@@ -209,7 +209,7 @@ public class FoundIconsTest
 			Collections.emptyList());
 		assertEquals(1, found.size());
 		assertEquals(BANK_AREA, found.get(0).getAreaId());
-		assertEquals(Unlockable.CULINAROMANCERS_CHEST, found.get(0).getUnlockable());
+		assertEquals("Culinaromancer's Chest", found.get(0).getUnlockable().label);
 		Unlock unlock = found.get(0).getUnlock();
 		assertFalse(unlock.isOpen(0));
 		assertTrue(unlock.isOpen(3));
