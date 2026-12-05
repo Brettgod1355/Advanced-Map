@@ -430,8 +430,7 @@ final class MapSearch
 				for (String tile : f[3].split(";"))
 				{
 					String[] xyz = tile.split(",");
-					tiles.add(Prifddinas.toSurface(new WorldPoint(Integer.parseInt(xyz[0]), Integer.parseInt(xyz[1]),
-						Integer.parseInt(xyz[2]))));
+					tiles.add(Transports.point(xyz, 0));
 				}
 				for (String fish : f[2].split(", "))
 				{
@@ -442,8 +441,7 @@ final class MapSearch
 			else if ("H".equals(f[0]))
 			{
 				String[] xyz = f[4].split(",");
-				WorldPoint tile = Prifddinas.toSurface(new WorldPoint(Integer.parseInt(xyz[0]), Integer.parseInt(xyz[1]),
-					Integer.parseInt(xyz[2])));
+				WorldPoint tile = Transports.point(xyz, 0);
 				hunting.computeIfAbsent(f[2], k -> new ArrayList<>()).add(tile);
 				levels.put(f[2], f[3]);
 				spots.add(new SkillSpot(false, Collections.singletonList(f[2]), Integer.parseInt(f[3]),
@@ -499,8 +497,7 @@ final class MapSearch
 		for (String[] f : DataFiles.rows(in))
 		{
 			Kind kind = "G".equals(f[0]) ? Kind.MINIGAME : Kind.DUNGEON;
-			WorldPoint at = Prifddinas.toSurface(new WorldPoint(Integer.parseInt(f[2]), Integer.parseInt(f[3]),
-				Integer.parseInt(f[4])));
+			WorldPoint at = Transports.point(f, 2);
 			Entry known = out.get(kind + f[1]);
 			List<WorldPoint> points = new ArrayList<>(known == null ? Collections.emptyList() : known.getPoints());
 			points.add(at);

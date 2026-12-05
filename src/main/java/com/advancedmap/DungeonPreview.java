@@ -661,17 +661,7 @@ final class DungeonPreview
 		{
 			return best;
 		}
-		bestDistance = LABEL_REACH + 1;
-		MapArea area = MapArea.of(to.getY());
-		for (MapLabels.Label label : labels)
-		{
-			int d = Math.max(Math.abs(label.getX() - to.getX()), Math.abs(label.getY() - to.getY()));
-			if (MapArea.of(label.getY()) == area && d < bestDistance && !MapLabels.isAdded(label))
-			{
-				best = String.join(" ", label.getLines());
-				bestDistance = d;
-			}
-		}
-		return best;
+		MapLabels.Label label = SearchSpots.nearestLabel(to, labels, LABEL_REACH);
+		return label == null ? null : String.join(" ", label.getLines());
 	}
 }

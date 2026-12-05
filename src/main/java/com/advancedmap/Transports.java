@@ -187,7 +187,7 @@ final class Transports
 	}
 
 	/** A tile of the lists; one in Prifddinas on the surface, where the map draws the city. */
-	private static WorldPoint point(String[] f, int at)
+	static WorldPoint point(String[] f, int at)
 	{
 		return Prifddinas.toSurface(new WorldPoint(Integer.parseInt(f[at]), Integer.parseInt(f[at + 1]),
 			Integer.parseInt(f[at + 2])));

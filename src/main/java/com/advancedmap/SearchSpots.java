@@ -92,7 +92,7 @@ final class SearchSpots
 		for (List<WorldPoint> tiles : groups)
 		{
 			WorldPoint middle = middle(tiles);
-			MapLabels.Label label = nearestLabel(middle, labels);
+			MapLabels.Label label = nearestLabel(middle, labels, NAME_REACH);
 			String key = label == null ? middle.toString() : label.getX() + "," + label.getY() + ","
 				+ floors.getOrDefault(middle, middle.getPlane());
 			named.computeIfAbsent(key, k -> new ArrayList<>()).addAll(tiles);
@@ -193,15 +193,15 @@ final class SearchSpots
 	/** The game's nearest place name on the same map, or null when none is within {@link #NAME_REACH}. */
 	static String placeName(WorldPoint at, List<MapLabels.Label> labels)
 	{
-		MapLabels.Label label = nearestLabel(at, labels);
+		MapLabels.Label label = nearestLabel(at, labels, NAME_REACH);
 		return label == null ? null : String.join(" ", label.getLines());
 	}
 
-	/** The game's place name nearest a tile on the same map, within {@link #NAME_REACH}; null when none is. */
-	private static MapLabels.Label nearestLabel(WorldPoint at, List<MapLabels.Label> labels)
+	/** The game's place name nearest a tile on the same map, within this many tiles; null when none is. */
+	static MapLabels.Label nearestLabel(WorldPoint at, List<MapLabels.Label> labels, int reach)
 	{
 		MapLabels.Label best = null;
-		int bestDistance = NAME_REACH + 1;
+		int bestDistance = reach + 1;
 		MapArea area = MapArea.of(at.getY());
 		for (MapLabels.Label label : labels)
 		{
