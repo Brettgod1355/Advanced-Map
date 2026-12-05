@@ -386,9 +386,10 @@ final class MapIcons
 				{
 					for (MapSpot spot : spots)
 					{
-						if ((everyFloor || spot.getPlane() == plane) && !markedNearby(spot, rx, ry)
+						// far out the cheap question first: the whole map's icons are asked it on every frame
+						if ((everyFloor || spot.getPlane() == plane)
 							&& (!far || spot.getGroup() == IconGroup.FARMING && Farming.statusNear(spot.getX(),
-							spot.getY(), farms) == Farming.Status.READY))
+							spot.getY(), farms) == Farming.Status.READY) && !markedNearby(spot, rx, ry))
 						{
 							add(out, spot, view, area, settings, progress);
 						}

@@ -1557,6 +1557,8 @@ final class MapPainter
 		Color color = ring == ReadyRing.TWO_COLORS && now % 1500 < 750 ? settings.getReadyColor2()
 			: settings.getReadyColor();
 		int alpha = ring == ReadyRing.PULSE ? pulse(now) : 255;
+		Color under = new Color(0, 0, 0, alpha);
+		Color over = new Color(color.getRed(), color.getGreen(), color.getBlue(), alpha);
 		Object antialiasing = g.getRenderingHint(RenderingHints.KEY_ANTIALIASING);
 		g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 		Stroke stroke = g.getStroke();
@@ -1569,10 +1571,10 @@ final class MapPainter
 			Rectangle at = icon.getBounds();
 			// dark under the color, so it shows on grass as on a cave's floor
 			g.setStroke(PlayerMarker.stroke(4f));
-			g.setColor(new Color(0, 0, 0, alpha));
+			g.setColor(under);
 			g.drawOval(at.x - 4, at.y - 4, at.width + 8, at.height + 8);
 			g.setStroke(THICK);
-			g.setColor(new Color(color.getRed(), color.getGreen(), color.getBlue(), alpha));
+			g.setColor(over);
 			g.drawOval(at.x - 4, at.y - 4, at.width + 8, at.height + 8);
 		}
 		g.setStroke(stroke);

@@ -1243,6 +1243,13 @@ public class AdvancedMapPlugin extends Plugin
 		extrasRead = 0;
 		farmingRead = 0;
 		slayerShown = slayerShown == null ? null : "";
+		// the Nearby teleports list tells the last account's locks and walks: it goes, with its rings
+		MapMessages layers = messages;
+		if (sideList.owner() == near && layers != null)
+		{
+			sideList.close();
+			layers.remove(SEARCH_LAYER);
+		}
 	}
 
 	@Subscribe
