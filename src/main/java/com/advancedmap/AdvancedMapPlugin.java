@@ -1742,12 +1742,18 @@ public class AdvancedMapPlugin extends Plugin
 		return configManager.getRSProfileKey();
 	}
 
+	/** Where the map is saved; null before the plugin has started, and when it could not be opened. */
+	private MapStore store()
+	{
+		RegionImages current = images;
+		return current == null ? null : current.store();
+	}
+
 	/** Deletes the saved map, so every region is drawn again. */
 	void clearSavedMap()
 	{
-		RegionImages current = images;
 		MapPreparer currentPreparer = preparer;
-		MapStore store = current == null ? null : current.store();
+		MapStore store = store();
 		if (store == null)
 		{
 			return;
@@ -1766,9 +1772,8 @@ public class AdvancedMapPlugin extends Plugin
 	/** How many regions' floors the background preparing still has to draw: 0 when done, or unable to save. */
 	private int leftToPrepare()
 	{
-		RegionImages current = images;
 		MapPreparer currentPreparer = preparer;
-		if (current == null || current.store() == null || currentPreparer == null || currentPreparer.isHalted())
+		if (store() == null || currentPreparer == null || currentPreparer.isHalted())
 		{
 			// halted: the notice would count floors that cannot be built now; the Welcome page says why
 			return 0;
@@ -1779,8 +1784,7 @@ public class AdvancedMapPlugin extends Plugin
 	/** For the menu's Welcome page: how far the building of the map is. */
 	MapMenu.Build buildState()
 	{
-		RegionImages current = images;
-		MapStore store = current == null ? null : current.store();
+		MapStore store = store();
 		MapPreparer currentPreparer = preparer;
 		return new MapMenu.Build(store == null ? -1 : store.count(),
 			currentPreparer == null ? -1 : currentPreparer.remaining(), store == null && storeFailed,
@@ -1791,8 +1795,7 @@ public class AdvancedMapPlugin extends Plugin
 	/** For the "Build the map again" page: how much of the map is saved on this computer. */
 	String savedMapStatus()
 	{
-		RegionImages current = images;
-		MapStore store = current == null ? null : current.store();
+		MapStore store = store();
 		if (store == null)
 		{
 			return storeFailed ? "The saved map could not be opened (the client's log says why): the map is drawn as you"
@@ -3499,9 +3502,10 @@ public class AdvancedMapPlugin extends Plugin
 	/** The mouse wheel over the Filters list or a transport's places scrolls it. True when it did. */
 	boolean wheelPanels(int x, int y, double notches, int width, int height, boolean window)
 	{
+		Map<MapPainter.Button, Rectangle> buttons = MapPainter.buttons(width, height, window);
 		if (menu.isOpen())
 		{
-			MapMenu.Layout open = menu.layout(MapPainter.buttons(width, height, window), width, height);
+			MapMenu.Layout open = menu.layout(buttons, width, height);
 			if (open.getContent() != null && open.getContent().contains(x, y))
 			{
 				menu.scroll(notches, open);
@@ -3513,13 +3517,13 @@ public class AdvancedMapPlugin extends Plugin
 			}
 		}
 		if (editor.isOpen()
-			&& MarkerEditor.layout(MapPainter.buttons(width, height, window)).getPanel().contains(x, y))
+			&& MarkerEditor.layout(buttons).getPanel().contains(x, y))
 		{
 			// the marker box does not scroll, and the map under it does not zoom
 			return true;
 		}
 		if (search.isScopesOpen()
-			&& search.layout(MapPainter.buttons(width, height, window), width).getResults().contains(x, y))
+			&& search.layout(buttons, width).getResults().contains(x, y))
 		{
 			// the "Search in" list does not scroll, and the map under it does not zoom
 			return true;
@@ -3527,7 +3531,7 @@ public class AdvancedMapPlugin extends Plugin
 		if (!search.results().isEmpty())
 		{
 			// the search's results scroll under the mouse
-			MapSearch.Layout found = search.layout(MapPainter.buttons(width, height, window), width);
+			MapSearch.Layout found = search.layout(buttons, width);
 			if (found.getResults().contains(x, y))
 			{
 				search.scroll(notches);
@@ -3536,19 +3540,17 @@ public class AdvancedMapPlugin extends Plugin
 		}
 		if (sideList.isOpen() && !editor.isOpen())
 		{
-			SideList.Layout places = sideList.layout(MapPainter.buttons(width, height, window));
+			SideList.Layout places = sideList.layout(buttons);
 			if (places.getPanel().contains(x, y))
 			{
 				sideList.scroll(notches, places);
 				return true;
 			}
 		}
-		MapFilters list = filters;
-		java.awt.Rectangle button = MapPainter.buttons(width, height, window).get(MapPainter.Button.FILTERS);
-		MapFilters.Layout layout = MapFilters.layout(button, height);
-		if (list.isOpen() && layout.getPanel().contains(x, y))
+		MapFilters.Layout layout = MapFilters.layout(buttons.get(MapPainter.Button.FILTERS), height);
+		if (filters.isOpen() && layout.getPanel().contains(x, y))
 		{
-			list.scroll(notches, layout, list.entries(progress).size());
+			filters.scroll(notches, layout, filters.entries(progress).size());
 			return true;
 		}
 		// the wheel is the map's: it zooms, and the ring goes as it does on a drag (owner, 2026-11-30: "Remove on
