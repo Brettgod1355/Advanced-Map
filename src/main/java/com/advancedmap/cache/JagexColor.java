@@ -119,4 +119,38 @@ public final class JagexColor
 		}
 		return rgb;
 	}
+
+	/**
+	 * A color's hue as a part of a turn (0 to 1), its saturation and its lightness (0 to 1), as the game works them
+	 * out for a kind of ground: the arithmetic OverlayDefinition and UnderlayDefinition each have written out in the
+	 * original, in the same order.
+	 */
+	public static double[] hsl(int rgb)
+	{
+		double r = (rgb >> 16 & 255) / 256.0D;
+		double g = (rgb >> 8 & 255) / 256.0D;
+		double b = (rgb & 255) / 256.0D;
+		double min = Math.min(r, Math.min(g, b));
+		double max = Math.max(r, Math.max(g, b));
+		double hue = 0.0D;
+		double saturation = 0.0D;
+		double lightness = (min + max) / 2.0D;
+		if (max != min)
+		{
+			saturation = (max - min) / (lightness < 0.5D ? max + min : 2.0D - max - min);
+			if (r == max)
+			{
+				hue = (g - b) / (max - min);
+			}
+			else if (g == max)
+			{
+				hue = 2.0D + (b - r) / (max - min);
+			}
+			else
+			{
+				hue = 4.0D + (r - g) / (max - min);
+			}
+		}
+		return new double[]{hue / 6.0D, saturation, lightness};
+	}
 }
