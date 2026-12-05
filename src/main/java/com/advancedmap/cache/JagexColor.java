@@ -119,9 +119,4 @@ public final class JagexColor
 		}
 		return rgb;
 	}
-
-	public static int getRGBFull(int hsl)
-	{
-		return HSLtoRGBFull(hsl);
-	}
 }

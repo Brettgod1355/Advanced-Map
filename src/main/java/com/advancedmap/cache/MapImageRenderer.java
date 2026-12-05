@@ -68,17 +68,6 @@ public class MapImageRenderer
 		this.source = source;
 	}
 
-	private void drawNeighborObjects(BufferedImage image, int rx, int ry, int dx, int dy, int z)
-	{
-		Region neighbor = source.region(rx + dx, ry + dy);
-		if (neighbor == null)
-		{
-			return;
-		}
-
-		drawObjects(image, Region.X * dx, Region.Y * -dy, neighbor, z);
-	}
-
 	public BufferedImage drawRegion(Region region, int z)
 	{
 		int pixelsX = Region.X * MAP_SCALE;
@@ -87,22 +76,27 @@ public class MapImageRenderer
 		// transparent where a floor has no tile, so a floor can be drawn over the ones below it
 		BufferedImage image = new BufferedImage(pixelsX, pixelsY, BufferedImage.TYPE_INT_ARGB);
 
-		drawMap(image, 0, 0, z, region);
+		drawMap(image, z, region);
 
-		drawNeighborObjects(image, region.getRegionX(), region.getRegionY(), -1, -1, z);
-		drawNeighborObjects(image, region.getRegionX(), region.getRegionY(), -1, 0, z);
-		drawNeighborObjects(image, region.getRegionX(), region.getRegionY(), -1, 1, z);
-		drawNeighborObjects(image, region.getRegionX(), region.getRegionY(), 0, -1, z);
-		drawObjects(image, 0, 0, region, z);
-		drawNeighborObjects(image, region.getRegionX(), region.getRegionY(), 0, 1, z);
-		drawNeighborObjects(image, region.getRegionX(), region.getRegionY(), 1, -1, z);
-		drawNeighborObjects(image, region.getRegionX(), region.getRegionY(), 1, 0, z);
-		drawNeighborObjects(image, region.getRegionX(), region.getRegionY(), 1, 1, z);
+		// this region's objects and its eight neighbors', which reach into it, in the original's order: west to
+		// east, each column south to north, this region in its own turn
+		for (int dx = -1; dx <= 1; dx++)
+		{
+			for (int dy = -1; dy <= 1; dy++)
+			{
+				Region each = dx == 0 && dy == 0 ? region
+					: source.region(region.getRegionX() + dx, region.getRegionY() + dy);
+				if (each != null)
+				{
+					drawObjects(image, Region.X * dx, Region.Y * -dy, each, z);
+				}
+			}
+		}
 
 		return image;
 	}
 
-	private void drawMap(BufferedImage image, int drawBaseX, int drawBaseY, int z, Region region)
+	private void drawMap(BufferedImage image, int z, Region region)
 	{
 
 		int[][][] map = new int[4][][];
@@ -123,9 +117,9 @@ public class MapImageRenderer
 				{
 					if (z == 0 && isBridge)
 					{
-						drawTile(image, map, region, drawBaseX, drawBaseY, 0, x, y);
+						drawTile(image, map, region, 0, x, y);
 					}
-					drawTile(image, map, region, drawBaseX, drawBaseY, tileZ, x, y);
+					drawTile(image, map, region, tileZ, x, y);
 				}
 
 				if (tileZ < 3)
@@ -133,14 +127,14 @@ public class MapImageRenderer
 					int upTileSetting = region.getTileSetting(z + 1, x, Region.Y - y - 1);
 					if ((upTileSetting & 8) != 0)
 					{
-						drawTile(image, map, region, drawBaseX, drawBaseY, tileZ + 1, x, y);
+						drawTile(image, map, region, tileZ + 1, x, y);
 					}
 				}
 			}
 		}
 	}
 
-	private void drawTile(BufferedImage to, int[][][] planes, Region region, int drawBaseX, int drawBaseY, int z, int x, int y)
+	private void drawTile(BufferedImage to, int[][][] planes, Region region, int z, int x, int y)
 	{
 		int[][] pixels = planes[z];
 
@@ -157,9 +151,7 @@ public class MapImageRenderer
 				int argb = pixels[x * MAP_SCALE + i][y * MAP_SCALE + j];
 				if (argb != 0)
 				{
-					to.setRGB(drawBaseX * MAP_SCALE + x * MAP_SCALE + i,
-						drawBaseY * MAP_SCALE + y * MAP_SCALE + j,
-						argb | 0xFF000000);
+					to.setRGB(x * MAP_SCALE + i, y * MAP_SCALE + j, argb | 0xFF000000);
 				}
 			}
 		}
@@ -283,13 +275,13 @@ public class MapImageRenderer
 										avgLight = 255;
 									}
 
-									underlayHsl = packHslFull(avgHue, avgSat, avgLight);
+									underlayHsl = JagexColor.packHSLFull(avgHue, avgSat, avgLight);
 								}
 
 								int underlayRgb = 0;
 								if (underlayHsl != -1)
 								{
-									underlayRgb = JagexColor.getRGBFull(underlayHsl);
+									underlayRgb = JagexColor.HSLtoRGBFull(underlayHsl);
 								}
 
 								int shape, rotation;
@@ -311,7 +303,7 @@ public class MapImageRenderer
 									{
 										hsl = source.textureColor(overlayTexture);
 										//Repack it into full hsl
-										hsl = packHslFull(JagexColor.unpackHue((short) hsl) * 4, JagexColor.unpackSaturation((short) hsl) * 32, JagexColor.unpackLuminance((short) hsl) * 2);
+										hsl = JagexColor.packHSLFull(JagexColor.unpackHue((short) hsl) * 4, JagexColor.unpackSaturation((short) hsl) * 32, JagexColor.unpackLuminance((short) hsl) * 2);
 									}
 									else if (overlayDefinition.getRgbColor() == 0xFF_00FF)
 									{
@@ -321,13 +313,13 @@ public class MapImageRenderer
 									{
 										// randomness added here
 										//Overlay Hsl
-										hsl = packHslFull(overlayDefinition.getHue(), overlayDefinition.getSaturation(), overlayDefinition.getLightness());
+										hsl = JagexColor.packHSLFull(overlayDefinition.getHue(), overlayDefinition.getSaturation(), overlayDefinition.getLightness());
 									}
 
 									if (hsl != -2)
 									{
 										hsl = adjustHSLListness0(hsl);
-										overlayRgb = JagexColor.getRGBFull(hsl);
+										overlayRgb = JagexColor.HSLtoRGBFull(hsl);
 									}
 
 									//Water, some cliffs, some buildings
@@ -336,8 +328,8 @@ public class MapImageRenderer
 										int hue = overlayDefinition.getOtherHue();
 										int sat = overlayDefinition.getOtherSaturation();
 										int olight = overlayDefinition.getOtherLightness();
-										hsl = packHslFull(hue, sat, olight);
-										overlayRgb = JagexColor.getRGBFull(hsl);
+										hsl = JagexColor.packHSLFull(hue, sat, olight);
+										overlayRgb = JagexColor.HSLtoRGBFull(hsl);
 									}
 								}
 
@@ -519,68 +511,20 @@ public class MapImageRenderer
 									//Straight walls/doors
 									if (type == 0 || type == 2)
 									{
-										int xOffset = rotation == 2 ? MAP_SCALE - 1 : 0;
-										int yOffset = rotation == 3 ? MAP_SCALE - 1 : 0;
-										do
-										{
-											image.setRGB(drawX + xOffset, drawY + yOffset, rgb);
-											switch (rotation)
-											{
-												case 0:
-												case 2:
-													yOffset++;
-													break;
-												case 1:
-												case 3:
-													xOffset++;
-													break;
-											}
-										}
-										while (xOffset < MAP_SCALE && yOffset < MAP_SCALE);
+										wall(image, drawX, drawY, rotation, rgb);
 									}
 
-									//Single dots/pillars
+									//Single dots/pillars: the tile's top left corner, then round as the hands of a clock
 									if (type == 3)
 									{
-										if (rotation == 0)
-										{
-											image.setRGB(drawX + 0, drawY + 0, rgb);
-										}
-										else if (rotation == 1)
-										{
-											image.setRGB(drawX + MAP_SCALE - 1, drawY + 0, rgb);
-										}
-										else if (rotation == 2)
-										{
-											image.setRGB(drawX + MAP_SCALE - 1, drawY + MAP_SCALE - 1, rgb);
-										}
-										else if (rotation == 3)
-										{
-											image.setRGB(drawX + 0, drawY + MAP_SCALE - 1, rgb);
-										}
+										image.setRGB(drawX + (rotation == 1 || rotation == 2 ? MAP_SCALE - 1 : 0),
+											drawY + (rotation >= 2 ? MAP_SCALE - 1 : 0), rgb);
 									}
 
-									//Corners
+									//Corners: the wall above and the next side round
 									if (type == 2)
 									{
-										int xOffset = rotation == 1 ? MAP_SCALE - 1 : 0;
-										int yOffset = rotation == 2 ? MAP_SCALE - 1 : 0;
-										do
-										{
-											image.setRGB(drawX + xOffset, drawY + yOffset, rgb);
-											switch (rotation)
-											{
-												case 1:
-												case 3:
-													yOffset++;
-													break;
-												case 0:
-												case 2:
-													xOffset++;
-													break;
-											}
-										}
-										while (xOffset < MAP_SCALE && yOffset < MAP_SCALE);
+										wall(image, drawX, drawY, rotation + 1 & 3, rgb);
 									}
 								}
 							}
@@ -613,30 +557,9 @@ public class MapImageRenderer
 									}
 									rgb |= 0xFF000000;
 
-									if (rotation != 0 && rotation != 2)
-									{
-										int xOffset = 0;
-										int yOffset = 0;
-										do
-										{
-											image.setRGB(drawX + xOffset, drawY + yOffset, rgb);
-											yOffset++;
-											xOffset++;
-										}
-										while (xOffset < MAP_SCALE && yOffset < MAP_SCALE);
-									}
-									else
-									{
-										int xOffset = 0;
-										int yOffset = MAP_SCALE - 1;
-										do
-										{
-											image.setRGB(drawX + xOffset, drawY + yOffset, rgb);
-											yOffset--;
-											xOffset++;
-										}
-										while (xOffset < MAP_SCALE && yOffset >= 0);
-									}
+									// a diagonal: down to the right when turned a quarter, else up to the right
+									boolean down = (rotation & 1) != 0;
+									line(image, drawX, drawY + (down ? 0 : MAP_SCALE - 1), 1, down ? 1 : -1, rgb);
 								}
 							}
 						}
@@ -666,9 +589,20 @@ public class MapImageRenderer
 		}
 	}
 
-	private int packHslFull(int hue, int saturation, int light)
+	/** MAP_SCALE pixels in a row from a pixel, each a step on. The original writes each run out as its own loop. */
+	private static void line(BufferedImage image, int x, int y, int dx, int dy, int rgb)
 	{
-		return JagexColor.packHSLFull(hue, saturation, light);
+		for (int i = 0; i < MAP_SCALE; i++)
+		{
+			image.setRGB(x + i * dx, y + i * dy, rgb);
+		}
+	}
+
+	/** A wall along one side of a tile's square: its west side (rotation 0), north (1), east (2) or south (3). */
+	private static void wall(BufferedImage image, int x, int y, int rotation, int rgb)
+	{
+		line(image, x + (rotation == 2 ? MAP_SCALE - 1 : 0), y + (rotation == 3 ? MAP_SCALE - 1 : 0), rotation & 1,
+			1 - (rotation & 1), rgb);
 	}
 
 	static final int adjustHSLListness0(int hsl)
@@ -711,39 +645,19 @@ public class MapImageRenderer
 		{
 			return;
 		}
-		float scale = MAP_SCALE / (float) 4;
-		blitIcon(dst, x, y + MAP_SCALE, sprite, scale);
-	}
-
-	private void blitIcon(BufferedImage dst, int x, int y, MapSprite sprite, float scale)
-	{
-		int displayHeight = (int) (sprite.getHeight() * scale);
-		int displayWidth = (int) (sprite.getWidth() * scale);
-		float stepSizeHeight = 1 + 1 - scale;
-		float stepSizeWidth = 1 + 1 - scale;
-
-		int ymin = Math.max(0, -y);
-		int ymax = Math.min(displayHeight, dst.getHeight() - y);
-
-		int xmin = Math.max(0, -x);
-		int xmax = Math.min(displayWidth, dst.getWidth() - x);
-
-		// Advanced Map: a picture cut by the left or top edge is read from the cut on, not from its first pixel again
-		float indexY = ymin * stepSizeHeight;
-		for (int yo = ymin; yo < ymax; yo++)
+		// one of the picture's pixels to one of the map's (MAP_SCALE is the game's own 4, for which the original's
+		// scaling steps come to this); a picture cut by the left or top edge is read from the cut on
+		y += MAP_SCALE;
+		for (int yo = Math.max(0, -y); yo < Math.min(sprite.getHeight(), dst.getHeight() - y); yo++)
 		{
-			float indexX = xmin * stepSizeWidth;
-			for (int xo = xmin; xo < xmax; xo++)
+			for (int xo = Math.max(0, -x); xo < Math.min(sprite.getWidth(), dst.getWidth() - x); xo++)
 			{
-				int index = (int) (indexX) + ((int) (indexY) * (sprite.getWidth()));
-				int argb = sprite.getPixels()[index];
+				int argb = sprite.getPixels()[xo + yo * sprite.getWidth()];
 				if (argb != 0)
 				{
 					dst.setRGB(x + xo, y + yo, argb | 0xFF000000);
 				}
-				indexX += stepSizeWidth;
 			}
-			indexY += stepSizeHeight;
 		}
 	}
 }
