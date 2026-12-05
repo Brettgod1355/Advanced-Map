@@ -119,11 +119,6 @@ final class MarkerEditor
 			MapPins.cleanName(name), old != null ? old.getAccount() : account == null ? "" : account);
 	}
 
-	String name()
-	{
-		return name;
-	}
-
 	void type(char c)
 	{
 		if (name.length() < 40)

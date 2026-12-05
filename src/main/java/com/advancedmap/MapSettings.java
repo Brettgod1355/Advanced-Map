@@ -60,13 +60,10 @@ class MapSettings
 	static final int MIN_ICON_SCALE = 50;
 	static final int MAX_ICON_SCALE = 300;
 
-	/** The settings, with routing only when the chosen routing plugin is installed and running. */
-	static MapSettings of(AdvancedMapConfig config, boolean routingRunning)
-	{
-		return of(config, routingRunning, parseHidden(config.hiddenIcons()));
-	}
-
-	/** As above, with the hidden icons' keys read from their own settings. */
+	/**
+	 * The settings, with routing only when the chosen routing plugin is installed and running, and the hidden
+	 * icons' keys read from their own settings.
+	 */
 	static MapSettings of(AdvancedMapConfig config, boolean routingRunning, Set<String> hidden)
 	{
 		Set<IconGroup> groups = EnumSet.noneOf(IconGroup.class);
@@ -100,12 +97,6 @@ class MapSettings
 	boolean shows(MapSpot spot)
 	{
 		return groups.contains(spot.getGroup()) && !hiddenTypes.contains(spot.getTypeKey());
-	}
-
-	/** A kind of icon, as the Filters list turns it off: {@code c1055} for a game category, {@code tJEWELLERY}. */
-	static String typeKey(MapSpot spot)
-	{
-		return spot.getTypeKey();
 	}
 
 	/** The group a kind of icon ({@link #typeKey}) belongs to. */

@@ -172,11 +172,6 @@ final class MapPins
 		this.others = Collections.unmodifiableList(new ArrayList<>(others));
 	}
 
-	List<Pin> others()
-	{
-		return others;
-	}
-
 	/** The pin whose name box is open, or null. */
 	Pin selected()
 	{

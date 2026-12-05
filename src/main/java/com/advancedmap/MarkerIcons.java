@@ -27,24 +27,22 @@ import lombok.RequiredArgsConstructor;
  */
 final class MarkerIcons
 {
-	@RequiredArgsConstructor
 	enum Design
 	{
-		PIN("Pin"),
-		FLAG("Flag"),
-		STAR("Star"),
-		HEART("Heart"),
-		SKULL("Skull"),
-		DIAMOND("Diamond"),
-		TARGET("Target"),
-		HOUSE("House"),
-		SWORDS("Swords"),
-		CHEST("Chest"),
-		QUESTION("Question"),
-		EXCLAMATION("Alert"),
-		BOAT("Boat");
-
-		final String label;
+		PIN,
+		FLAG,
+		STAR,
+		HEART,
+		SKULL,
+		DIAMOND,
+		TARGET,
+		HOUSE,
+		SWORDS,
+		CHEST,
+		QUESTION,
+		// an exclamation mark, the picker's "Alert"
+		EXCLAMATION,
+		BOAT;
 
 		static Design of(int ordinal)
 		{

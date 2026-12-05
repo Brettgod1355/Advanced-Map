@@ -1067,11 +1067,6 @@ final class MapSearch
 		return focused && !scopesOpen ? results : Collections.<Entry>emptyList();
 	}
 
-	int highlighted()
-	{
-		return highlighted;
-	}
-
 	void type(char c, List<Entry> entries, WorldPoint from)
 	{
 		setQuery(query + c, entries, from);

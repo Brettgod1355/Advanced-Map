@@ -1424,12 +1424,6 @@ public class AdvancedMapPlugin extends Plugin
 		painter.setGameMaximized(gameBox.isMaximized());
 	}
 
-	/** The hotkey that opens and closes the map, as it is set now. */
-	net.runelite.client.config.Keybind toggleKey()
-	{
-		return config.toggleKey();
-	}
-
 	@Subscribe
 	public void onConfigChanged(ConfigChanged event)
 	{
