@@ -36,15 +36,12 @@ final class YourPlaces
 
 	static
 	{
-		house(1, "Rimmington", 2953, 3224);
-		house(2, "Taverley", 2893, 3465);
-		house(3, "Pollnivneach", 3340, 3003);
-		house(4, "Rellekka", 2670, 3631);
-		house(5, "Brimhaven", 2757, 3178);
-		house(6, "Yanille", 2544, 3096);
-		house(8, "Hosidius", 1743, 3517);
-		house(9, "Prifddinas", 3239, 6076);
-		house(13, "Aldarin", 1422, 2963);
+		// from houses.tsv (value, town, x, y): in a data file, so another town costs no tokens
+		for (String[] f : DataFiles.rows("houses.tsv"))
+		{
+			HOUSES.put(Integer.parseInt(f[0]), new House(f[1], new WorldPoint(Integer.parseInt(f[2]),
+				Integer.parseInt(f[3]), 0)));
+		}
 	}
 
 	/** Each boat's owned, type and dock values. */
@@ -71,11 +68,6 @@ final class YourPlaces
 	{
 		String town;
 		WorldPoint portal;
-	}
-
-	private static void house(int value, String town, int x, int y)
-	{
-		HOUSES.put(value, new House(town, new WorldPoint(x, y, 0)));
 	}
 
 	/** Whether the plugin is running: a step still finishing after the stop keeps nothing here. */

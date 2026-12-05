@@ -143,7 +143,7 @@ ways between two underground places (ladders, ropes, stairs, tunnels) in `src/ma
 which a dungeon's preview follows to its lower floors (origin and destination tiles only). The 25 teleports at the end
 of `src/main/resources/com/advancedmap/teleports.tsv` that RuneLite's list lacks (10 items, 15 minigame teleports) take
 their tile and item id from its `teleportation_items.tsv` and `teleportation_minigames.tsv` at the same pin, and the
-house portal of each house location in `YourPlaces.java` takes its tile from that pin's "Teleport to House" rows in
+house portal of each house location in `houses.tsv` (read by `YourPlaces.java`) takes its tile from that pin's "Teleport to House" rows in
 `teleportation_spells.tsv` (the outside tile of each varbit 2187 value). Shortest Path's license,
 as published in that repository (its copyright line is the license template's, unfilled):
 
@@ -252,7 +252,7 @@ on the [Old School RuneScape Wiki](https://oldschool.runescape.wiki/) on 2026-10
 "Lumbridge Castle", "Corsair Cove" and "Ape Atoll bank"; the wiki's text is licensed CC BY-NC-SA 3.0). The
 underground tiles of the Tonali Cavern, Shayzien Prison, Scabaras Dungeon, Ogre Enclave and Skavid caves in
 `dungeon-links.tsv` are those pages' map coordinates, checked on 2026-10-27. Only those
-game facts are written in `Unlockable.java`; no wiki text or image is included, and nothing is fetched while the
+game facts are written in `unlockables.tsv` (read by `Unlockable.java`); no wiki text or image is included, and nothing is fetched while the
 plugin runs. Which chests and banks there are, and whether a player has built or opened one, come from the game.
 
 Three more data files hold game facts checked on the same wiki, under the same license and credit. In
