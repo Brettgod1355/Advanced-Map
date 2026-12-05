@@ -28,6 +28,7 @@ import net.runelite.api.coords.WorldPoint;
  * teleport icons, so these are drawn with Advanced Map's own marks. A spell has its Magic level; everything else names
  * the item or thing that teleports there. Each has a key (its old enum name) by which a hidden icon is saved.
  */
+@RequiredArgsConstructor(access = lombok.AccessLevel.PRIVATE)
 @Getter
 @Slf4j
 final class Teleport
@@ -80,20 +81,6 @@ final class Teleport
 	/** The pictures read so far, by file; empty when one could not be read. Shared by the teleports that use it. */
 	private static final Map<String, Optional<BufferedImage>> PICTURES = new ConcurrentHashMap<>();
 
-	private Teleport(String name, Type type, String item, String destination, int magicLevel, WorldPoint location,
-		String icon, Quest quest)
-	{
-		this.quest = quest;
-		this.icon = icon;
-		this.iconItem = itemOf(icon);
-		this.name = name;
-		this.type = type;
-		this.item = item;
-		this.destination = destination;
-		this.magicLevel = magicLevel;
-		this.location = location;
-	}
-
 	/** Every teleport, in the file's order. */
 	static List<Teleport> values()
 	{
@@ -118,10 +105,10 @@ final class Teleport
 		List<Teleport> out = new ArrayList<>();
 		for (String[] f : DataFiles.rows(in))
 		{
+			String icon = f.length > 8 && !f[8].isEmpty() ? f[8] : null;
 			out.add(new Teleport(f[0], Type.valueOf(f[1]), f[2].isEmpty() ? null : f[2], f[3].isEmpty() ? null : f[3],
 				Integer.parseInt(f[4]), new WorldPoint(Integer.parseInt(f[5]), Integer.parseInt(f[6]), Integer.parseInt(f[7])),
-				f.length > 8 && !f[8].isEmpty() ? f[8] : null,
-				f.length > 9 && !f[9].isEmpty() ? Quest.valueOf(f[9]) : null));
+				f.length > 9 && !f[9].isEmpty() ? Quest.valueOf(f[9]) : null, icon, itemOf(icon)));
 		}
 		return Collections.unmodifiableList(out);
 	}

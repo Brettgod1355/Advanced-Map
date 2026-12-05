@@ -8,6 +8,7 @@ package com.advancedmap;
 import java.awt.Rectangle;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import net.runelite.api.coords.WorldPoint;
 import net.runelite.client.game.AgilityShortcut;
 
@@ -17,6 +18,7 @@ import net.runelite.client.game.AgilityShortcut;
  */
 @Getter
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
+@RequiredArgsConstructor(access = lombok.AccessLevel.PRIVATE)
 final class MapSpot
 {
 	/** How far a shortcut's icon may be from where RuneLite's shortcut list puts it, in tiles. */
@@ -51,31 +53,12 @@ final class MapSpot
 	/** The kind of icon as the Filters list turns it off ({@link MapSettings#typeKey}), made once: asked every paint. */
 	private final String typeKey;
 
-	private MapSpot(String key, int x, int y, int plane, int areaId, int category, IconGroup group, Teleport teleport,
-		AgilityShortcut shortcut, Unlock unlock, Unlockable unlockable, String detail, Rectangle cluster)
-	{
-		this.typeKey = teleport != null ? MapSettings.typeKey(teleport.getType()) : MapSettings.typeKey(category);
-		this.key = key;
-		this.x = x;
-		this.y = y;
-		this.plane = plane;
-		this.areaId = areaId;
-		this.category = category;
-		this.group = group;
-		this.teleport = teleport;
-		this.shortcut = shortcut;
-		this.unlock = unlock;
-		this.unlockable = unlockable;
-		this.detail = detail;
-		this.cluster = cluster;
-	}
-
 	/** An icon of the game's map at a world tile. */
 	static MapSpot icon(int x, int y, int plane, int areaId, int category)
 	{
 		boolean isShortcut = category == IconGroup.AGILITY_SHORTCUT || category == IconGroup.AGILITY_SHORTCUT_ONE_WAY;
 		return new MapSpot("a" + areaId + "@" + x + "," + y, x, y, plane, areaId, category, IconGroup.of(category),
-			null, isShortcut ? nearestShortcut(x, y) : null, null, null, null, null);
+			null, isShortcut ? nearestShortcut(x, y) : null, null, null, null, null, MapSettings.typeKey(category));
 	}
 
 	/**
@@ -86,14 +69,14 @@ final class MapSpot
 		String detail, Rectangle cluster)
 	{
 		return new MapSpot("a" + areaId + "@" + x + "," + y, x, y, plane, areaId, category, IconGroup.of(category),
-			null, null, unlock, unlockable, detail, cluster);
+			null, null, unlock, unlockable, detail, cluster, MapSettings.typeKey(category));
 	}
 
 	/** The same icon of the game's, for something the player builds or unlocks. */
 	MapSpot unlockedBy(Unlock unlock, Unlockable unlockable)
 	{
 		return new MapSpot(key, x, y, plane, areaId, category, group, teleport, shortcut, unlock, unlockable, detail,
-			cluster);
+			cluster, typeKey);
 	}
 
 	/** A teleport's icon, where it lands: in Prifddinas, on the surface where the map draws the city. */
@@ -102,7 +85,7 @@ final class MapSpot
 	{
 		WorldPoint at = mark.getPoint();
 		return new MapSpot(mark.getKey(), at.getX(), at.getY(), at.getPlane(), -1, -1, IconGroup.OTHER, null, null,
-			null, null, mark.getName(), null);
+			null, null, mark.getName(), null, MapSettings.typeKey(-1));
 	}
 
 	/** Its tile. */
@@ -114,8 +97,9 @@ final class MapSpot
 	static MapSpot teleport(Teleport teleport)
 	{
 		WorldPoint at = Prifddinas.toSurface(teleport.getLocation());
+		String kind = MapSettings.typeKey(teleport.getType());
 		return new MapSpot("t" + teleport.getName(), at.getX(), at.getY(), at.getPlane(), -1, -1,
-			MapSettings.groupOf(MapSettings.typeKey(teleport.getType())), teleport, null, null, null, null, null);
+			MapSettings.groupOf(kind), teleport, null, null, null, null, null, kind);
 	}
 
 	/** The shortcut in RuneLite's list placed nearest a map icon, the lowest level on a tie; null if none is close. */
