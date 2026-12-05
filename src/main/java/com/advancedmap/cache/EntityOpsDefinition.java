@@ -25,22 +25,17 @@
 package com.advancedmap.cache;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import lombok.AllArgsConstructor;
 import lombok.Data;
-import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
 
 @Accessors(chain = true)
 @Data
 public class EntityOpsDefinition
 {
+	// the original also keeps sub-options and the options a variable's value shows; nothing here reads those
 	public List<Op> ops = new ArrayList<>();
-	public List<List<SubOp>> subOps = new ArrayList<>();
-	public List<List<ConditionalOp>> conditionalOps = new ArrayList<>();
-	public List<Map<Integer, List<ConditionalSubOp>>> conditionalSubOps = new ArrayList<>();
 
 	public EntityOpsDefinition setOp(int index, String text)
 	{
@@ -50,87 +45,9 @@ public class EntityOpsDefinition
 		return this;
 	}
 
-	public EntityOpsDefinition setSubOp(int index, int subID, String text)
-	{
-		for (; this.subOps.size() <= index; this.subOps.add(new ArrayList<>())) ;
-		this.subOps.get(index).add(new EntityOpsDefinition.SubOp(text, subID));
-
-		return this;
-	}
-
-	public EntityOpsDefinition setConditionalOp(int index, String text, int varpID, int varbitID, int minValue, int maxValue)
-	{
-		for (; this.conditionalOps.size() <= index; this.conditionalOps.add(new ArrayList<>())) ;
-		this.conditionalOps.get(index).add(new EntityOpsDefinition.ConditionalOp(text, varpID, varbitID, minValue, maxValue));
-
-		return this;
-	}
-
-	public EntityOpsDefinition setConditionalSubOp(int index, int subID, String text, int varpID, int varbitID, int minValue, int maxValue)
-	{
-		for (; this.conditionalSubOps.size() <= index; this.conditionalSubOps.add(null)) ;
-
-		var map = this.conditionalSubOps.get(index);
-		if (map == null)
-		{
-			this.conditionalSubOps.set(index, map = new HashMap<>());
-		}
-
-		var list = map.computeIfAbsent(subID, k -> new ArrayList<>());
-		list.add(new EntityOpsDefinition.ConditionalSubOp(text, subID, varpID, varbitID, minValue, maxValue));
-
-		return this;
-	}
-
 	@AllArgsConstructor
 	public static class Op
 	{
 		public String text;
-	}
-
-	public static class SubOp extends Op
-	{
-		public int subID;
-
-		public SubOp(String text, int subID)
-		{
-			super(text);
-
-			this.subID = subID;
-		}
-	}
-
-	@Data
-	@EqualsAndHashCode(callSuper = false)
-	public static class ConditionalOp extends Op
-	{
-		public int varpID;
-		public int varbitID;
-		public int minValue;
-		public int maxValue;
-
-		public ConditionalOp(String text, int varpID, int varbitID, int minValue, int maxValue)
-		{
-			super(text);
-
-			this.varpID = varpID;
-			this.varbitID = varbitID;
-			this.minValue = minValue;
-			this.maxValue = maxValue;
-		}
-	}
-
-	@Data
-	@EqualsAndHashCode(callSuper = false)
-	public static class ConditionalSubOp extends ConditionalOp
-	{
-		public int subID;
-
-		public ConditionalSubOp(String text, int subID, int varpID, int varbitID, int minValue, int maxValue)
-		{
-			super(text, varpID, varbitID, minValue, maxValue);
-
-			this.subID = subID;
-		}
 	}
 }

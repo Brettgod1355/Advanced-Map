@@ -224,17 +224,12 @@ public class ObjectLoader
 			// how a sound fades in and out
 			is.skip(6);
 		}
-		else if (opcode == 100)
+		else if (opcode >= 100 && opcode <= 102)
 		{
-			entityOpsLoader.decodeSubOp(def.getOps(), is);
-		}
-		else if (opcode == 101)
-		{
-			entityOpsLoader.decodeConditionalOp(def.getOps(), is);
-		}
-		else if (opcode == 102)
-		{
-			entityOpsLoader.decodeConditionalSubOp(def.getOps(), is);
+			// a sub-option (index and id: 2 bytes), an option a variable's value shows (index, two variables and two
+			// values: 13), or a sub-option of that kind (15), then its text: nothing here reads them
+			is.skip(opcode == 100 ? 2 : opcode == 101 ? 13 : 15);
+			is.readString();
 		}
 		else if (opcode == 249)
 		{

@@ -35,37 +35,4 @@ public class EntityOpsLoader
 			ops.setOp(index, text);
 		}
 	}
-
-	public void decodeSubOp(EntityOpsDefinition ops, InputStream is)
-	{
-		int index = is.readUnsignedByte();
-		int subID = is.readUnsignedByte();
-		String text = is.readString();
-		ops.setSubOp(index, subID, text);
-	}
-
-	public void decodeConditionalOp(EntityOpsDefinition ops, InputStream is)
-	{
-		int index = is.readUnsignedByte();
-		int varp = is.readUnsignedShort();
-		int varb = is.readUnsignedShort();
-		int min = is.readInt();
-		int max = is.readInt();
-		String text = is.readString();
-
-		ops.setConditionalOp(index, text, varp, varb, min, max);
-	}
-
-	public void decodeConditionalSubOp(EntityOpsDefinition ops, InputStream is)
-	{
-		int index = is.readUnsignedByte();
-		int subID = is.readUnsignedShort();
-		int varp = is.readUnsignedShort();
-		int varb = is.readUnsignedShort();
-		int min = is.readInt();
-		int max = is.readInt();
-		String text = is.readString();
-
-		ops.setConditionalSubOp(index, subID, text, varp, varb, min, max);
-	}
 }

@@ -94,4 +94,19 @@ public class ObjectLoaderTest
 		assertEquals(9, def.getMapAreaId());
 		assertEquals(3, def.getSizeY());
 	}
+
+	@Test
+	public void theOptionsNothingReadsAreReadPastInStep()
+	{
+		// a sub-option (100): index, id, text. An option a variable's value shows (101): index, varp, varbit, least
+		// and most value, text. A sub-option of that kind (102): index, sub id, varp, varbit, least and most value,
+		// text. Each is followed here by the map area, 9, which is read only if the bytes before it were counted right
+		assertEquals(9, load(100, 1, 2, 'a', 'b', 0, 82, 0, 9, 0).getMapAreaId());
+		assertEquals(9, load(101, 1, 0, 2, 0, 3, 0, 0, 0, 4, 0, 0, 0, 5, 'a', 0, 82, 0, 9, 0).getMapAreaId());
+		assertEquals(9, load(102, 1, 0, 2, 0, 3, 0, 4, 0, 0, 0, 5, 0, 0, 0, 6, 'a', 0, 82, 0, 9, 0).getMapAreaId());
+		// a plain option is still kept
+		ObjectDefinition plain = load(30, 'O', 'p', 'e', 'n', 0, 100, 0, 1, 'x', 0, 82, 0, 9, 0);
+		assertEquals("Open", plain.getOps().getOps().get(0).text);
+		assertEquals(9, plain.getMapAreaId());
+	}
 }
