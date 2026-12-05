@@ -63,8 +63,8 @@ public class MapLoader
 						}
 						else if (attribute == 1)
 						{
-							int height = in.readUnsignedByte();
-							tile.height = height;
+							// the tile's height, which a flat map does not use
+							in.readUnsignedByte();
 							break;
 						}
 						else if (attribute <= 49)

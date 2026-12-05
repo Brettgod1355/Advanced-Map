@@ -40,7 +40,6 @@ public class Region
 	private final int baseX;
 	private final int baseY;
 
-	private final int[][][] tileHeights = new int[Z][X][Y];
 	private final byte[][][] tileSettings = new byte[Z][X][Y];
 	private final short[][][] overlayIds = new short[Z][X][Y];
 	private final byte[][][] overlayPaths = new byte[Z][X][Y];
@@ -71,7 +70,6 @@ public class Region
 		{
 			for (int x = 0; x < X; x++)
 			{
-				tileHeights[z][x] = other.tileHeights[z][x].clone();
 				tileSettings[z][x] = other.tileSettings[z][x].clone();
 				overlayIds[z][x] = other.overlayIds[z][x].clone();
 				overlayPaths[z][x] = other.overlayPaths[z][x].clone();
@@ -96,7 +94,6 @@ public class Region
 			{
 				for (int y = y0; y < y0 + 8; y++)
 				{
-					tileHeights[z][x][y] = from.tileHeights[z][x][y];
 					tileSettings[z][x][y] = from.tileSettings[z][x][y];
 					overlayIds[z][x][y] = from.overlayIds[z][x][y];
 					overlayPaths[z][x][y] = from.overlayPaths[z][x][y];
@@ -133,36 +130,8 @@ public class Region
 			{
 				for (int y = 0; y < Y; y++)
 				{
+					// the original worked each tile's height out here; a flat map never reads it
 					Tile tile = tiles[z][x][y];
-
-					if (tile.height == null)
-					{
-						if (z == 0)
-						{
-							tileHeights[0][x][y] = -HeightCalc.calculate(baseX + x + 0xe3b7b, baseY + y + 0x87cce) * 8;
-						}
-						else
-						{
-							tileHeights[z][x][y] = tileHeights[z - 1][x][y] - 240;
-						}
-					}
-					else
-					{
-						int height = tile.getHeight();
-						if (height == 1)
-						{
-							height = 0;
-						}
-
-						if (z == 0)
-						{
-							tileHeights[0][x][y] = -height * 8;
-						}
-						else
-						{
-							tileHeights[z][x][y] = tileHeights[z - 1][x][y] - height * 8;
-						}
-					}
 
 					overlayIds[z][x][y] = tile.getOverlayId();
 					overlayPaths[z][x][y] = tile.getOverlayPath();

@@ -36,7 +36,6 @@ public class MapDefinition
 	@Data
 	public static class Tile
 	{
-		public Integer height;
 		public byte settings;
 		public short overlayId;
 		public byte overlayPath;

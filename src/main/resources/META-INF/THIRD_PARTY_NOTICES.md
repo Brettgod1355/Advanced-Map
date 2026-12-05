@@ -55,8 +55,8 @@ original copyright notices and are in `src/main/java/com/advancedmap/cache/`:
 
 | File here | From `cache/src/main/java/net/runelite/cache/` | Changes |
 |---|---|---|
-| `MapImageRenderer.java` | `MapImageDumper.java` | Draws one region at a time from a `MapSource` instead of a cache folder on disk; the command-line tool, whole-world images, world map labels, inter-map link icons, the render switches and the out-of-bounds print are left out; map scenery comes as ready-made `MapSprite`s; tile shapes are generated under a lock; map icons are left out of the pictures (Advanced Map draws them itself, so they can be clicked and turned off); pictures are see-through where a floor has no tile (ARGB), so a floor can be drawn over the floors below it; a map scenery picture cut by the left or top edge of a region's picture is drawn from the cut on, where `MapImageDumper` starts at the picture's first pixel again; a region's objects are grouped by tile once instead of the whole list being gone through for every tile (the same pictures) |
-| `Region.java`, `Location.java`, `Position.java`, `HeightCalc.java` | `region/` | Package only; a method nothing here calls removed from `Region.java` and from `Position.java` |
+| `MapImageRenderer.java` | `MapImageDumper.java` | Draws one region at a time from a `MapSource` instead of a cache folder on disk; the command-line tool, whole-world images, world map labels, inter-map link icons, the render switches and the out-of-bounds print are left out; map scenery comes as ready-made `MapSprite`s; the 32 tile shapes are a table of the numbers `MapImageDumper`'s generator methods give, in place of those methods; the wall and door colours are the constants its fixed `random()` gave; map icons are left out of the pictures (Advanced Map draws them itself, so they can be clicked and turned off); pictures are see-through where a floor has no tile (ARGB), so a floor can be drawn over the floors below it; a map scenery picture cut by the left or top edge of a region's picture is drawn from the cut on, where `MapImageDumper` starts at the picture's first pixel again; a region's objects are grouped by tile once instead of the whole list being gone through for every tile (the same pictures) |
+| `Region.java`, `Location.java`, `Position.java` | `region/` | Package only; a method nothing here calls removed from `Region.java` and from `Position.java`; the tile heights, which a flat map never reads, are not worked out or kept (`HeightCalc.java` is not copied, and `MapDefinition`'s tile has no height) |
 | `MapDefinition.java`, `LocationsDefinition.java`, `UnderlayDefinition.java`, `OverlayDefinition.java`, `ObjectDefinition.java`, `AreaDefinition.java` | `definitions/` | Package only |
 | `MapLoader.java`, `LocationsLoader.java`, `UnderlayLoader.java`, `OverlayLoader.java`, `ObjectLoader.java`, `AreaLoader.java`, `EntityOpsLoader.java` | `definitions/loaders/` | Package only; the object, area, underlay and overlay loaders end a record at an opcode they do not know (a game update's) instead of reading on; a method nothing here calls removed from `ObjectLoader.java` |
 | `EntityOpsDefinition.java` | `EntityOpsDefinition.java` | Package only; `@EqualsAndHashCode(callSuper = false)` on its two subclasses, saying what Lombok already did (it warned at every build) |
@@ -121,9 +121,7 @@ file carries the license above under "Copyright (c) 2019, Kyle Sergio <https://g
 The other copied files carry the same license under their own holders, named in each file's header: Adam
 <Adam@sigterm.info> (2016-2017 and 2017), Abex (2020 and 2026), Christopher Brown <christoabrown@gmail.com> (2024,
 `WorldMapElements.java`), Morgan Lewis <https://github.com/MESLewis> (2018, `teleports.tsv`) and Dava96
-<https://github.com/Dava96> (2019, the runecrafting altars in `teleports.tsv`); `HeightCalc.java`
-(Kyle Friz, 2015) is under the MIT license instead, and its header, which carries that license whole, is kept as it
-is.
+<https://github.com/Dava96> (2019, the runecrafting altars in `teleports.tsv`).
 
 The test-only `logback-test.xml` comes from the example plugin (same license, Adam's notice kept in the file).
 
