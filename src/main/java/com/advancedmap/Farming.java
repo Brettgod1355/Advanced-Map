@@ -16,6 +16,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
+import lombok.RequiredArgsConstructor;
 import lombok.Value;
 import net.runelite.api.coords.WorldPoint;
 
@@ -37,6 +38,7 @@ final class Farming
 	/** How far a farming icon may be from a site. */
 	static final int REACH = 12;
 
+	@RequiredArgsConstructor
 	enum Status
 	{
 		READY("Ready", new Color(0x5FD35B)),
@@ -47,11 +49,6 @@ final class Farming
 		final String label;
 		final Color color;
 
-		Status(String label, Color color)
-		{
-			this.label = label;
-			this.color = color;
-		}
 	}
 
 	@Value

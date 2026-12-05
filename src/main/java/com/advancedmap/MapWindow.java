@@ -31,6 +31,7 @@ import javax.swing.KeyStroke;
 import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 import javax.swing.WindowConstants;
+import lombok.RequiredArgsConstructor;
 
 /**
  * The map in a window of its own, to keep beside the game (on another screen, say) while the game's own world map is
@@ -205,15 +206,11 @@ final class MapWindow extends JFrame
 	 * Knows, from the window's own events, when the player has the window minimized, and stops the redraw meanwhile:
 	 * nothing of it can be seen, and Swing would still paint it every time.
 	 */
+	@RequiredArgsConstructor
 	static final class Minimizing extends WindowAdapter
 	{
 		private final Timer redraw;
 		private volatile boolean minimized;
-
-		Minimizing(Timer redraw)
-		{
-			this.redraw = redraw;
-		}
 
 		@Override
 		public void windowIconified(WindowEvent e)

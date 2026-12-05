@@ -18,6 +18,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import lombok.Value;
 import net.runelite.api.coords.WorldPoint;
@@ -31,6 +32,7 @@ import net.runelite.api.coords.WorldPoint;
  * ({@code inner-links.tsv}, and the game's own map links), so the floors below count too: the Kalphite Queen is a
  * rope below the lair's tunnels. A way back to the icon pointed at is not followed.
  */
+@RequiredArgsConstructor
 final class DungeonPreview
 {
 	/** The small map's size, in pixels, and how far in it is drawn (pixels a tile). */
@@ -162,11 +164,6 @@ final class DungeonPreview
 	private final java.util.concurrent.atomic.AtomicBoolean looking = new java.util.concurrent.atomic.AtomicBoolean();
 	/** Counts the game map data given: a look begun before newer data is not kept. */
 	private final java.util.concurrent.atomic.AtomicInteger generation = new java.util.concurrent.atomic.AtomicInteger();
-
-	DungeonPreview(RegionImages images)
-	{
-		this.images = images;
-	}
 
 	void setMaps(List<List<WorldMapElements.Piece>> maps)
 	{

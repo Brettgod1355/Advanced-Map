@@ -15,6 +15,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.BiConsumer;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.coords.WorldPoint;
 
@@ -34,6 +35,7 @@ import net.runelite.api.coords.WorldPoint;
  * The map tells others when it opens or closes with a {@code state} message carrying {@code open} (Boolean).
  */
 @Slf4j
+@RequiredArgsConstructor
 class MapMessages
 {
 	static final String NAMESPACE = AdvancedMapConfig.GROUP;
@@ -45,11 +47,6 @@ class MapMessages
 
 	private final Map<String, MapLayer> layers = new ConcurrentHashMap<>();
 	private final BiConsumer<WorldPoint, Double> show;
-
-	MapMessages(BiConsumer<WorldPoint, Double> show)
-	{
-		this.show = show;
-	}
 
 	/** The layers to draw, bottom first. */
 	List<MapLayer> layers()

@@ -17,6 +17,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import javax.imageio.ImageIO;
 import javax.imageio.stream.MemoryCacheImageInputStream;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.Quest;
 import net.runelite.api.coords.WorldPoint;
@@ -31,6 +32,7 @@ import net.runelite.api.coords.WorldPoint;
 @Slf4j
 final class Teleport
 {
+	@RequiredArgsConstructor
 	enum Type
 	{
 		NORMAL_MAGIC("Standard spellbook"),
@@ -44,11 +46,6 @@ final class Teleport
 		ALTAR("Runecrafting altar");
 
 		final String label;
-
-		Type(String label)
-		{
-			this.label = label;
-		}
 
 		boolean isSpell()
 		{

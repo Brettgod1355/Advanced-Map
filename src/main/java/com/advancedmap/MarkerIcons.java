@@ -19,6 +19,7 @@ import java.awt.geom.GeneralPath;
 import java.awt.geom.Path2D;
 import java.awt.geom.Rectangle2D;
 import java.awt.geom.RoundRectangle2D;
+import lombok.RequiredArgsConstructor;
 
 /**
  * The pictures a player's own marker can have, drawn in code (no game or wiki artwork): each a shape filled with the
@@ -26,6 +27,7 @@ import java.awt.geom.RoundRectangle2D;
  */
 final class MarkerIcons
 {
+	@RequiredArgsConstructor
 	enum Design
 	{
 		PIN("Pin"),
@@ -43,11 +45,6 @@ final class MarkerIcons
 		BOAT("Boat");
 
 		final String label;
-
-		Design(String label)
-		{
-			this.label = label;
-		}
 
 		static Design of(int ordinal)
 		{
@@ -100,16 +97,12 @@ final class MarkerIcons
 	}
 
 	/** A design's outline and its stroke at one size, made once: fills and strokes are cheap, the unions are not. */
+	@RequiredArgsConstructor
 	private static final class Shaped
 	{
 		final Shape shape;
 		final Stroke outline;
 
-		Shaped(Shape shape, Stroke outline)
-		{
-			this.shape = shape;
-			this.outline = outline;
-		}
 	}
 
 	private static final java.util.Map<Long, Shaped> SHAPED = new java.util.concurrent.ConcurrentHashMap<>();

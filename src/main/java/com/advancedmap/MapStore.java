@@ -13,6 +13,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import javax.imageio.ImageIO;
 import javax.imageio.stream.MemoryCacheImageInputStream;
 import javax.imageio.stream.MemoryCacheImageOutputStream;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.client.util.Filepath;
 
@@ -25,6 +26,7 @@ import net.runelite.client.util.Filepath;
  * {@link RegionImages#drawnIn}); never the client thread.
  */
 @Slf4j
+@RequiredArgsConstructor
 class MapStore
 {
 	/** The saved files' format. Raising it deletes a map saved in an older format, which nothing could read. */
@@ -36,6 +38,7 @@ class MapStore
 	 */
 	static final int DRAWING = 2;
 
+	@RequiredArgsConstructor
 	enum Kind
 	{
 		FULL("f"),
@@ -44,21 +47,12 @@ class MapStore
 
 		final String suffix;
 
-		Kind(String suffix)
-		{
-			this.suffix = suffix;
-		}
 	}
 
 	private final Filepath folder;
 	/** The hash each saved region (floor and region id) was drawn from. */
 	private final Map<Integer, Long> saved = new ConcurrentHashMap<>();
 	private final Map<Integer, Boolean> empty = new ConcurrentHashMap<>();
-
-	MapStore(Filepath folder)
-	{
-		this.folder = folder;
-	}
 
 	/** Opens the store in a plugin's data folder and reads what is saved there. */
 	static MapStore open(Filepath pluginFolder) throws IOException

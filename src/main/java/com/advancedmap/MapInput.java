@@ -16,6 +16,7 @@ import java.util.Set;
 import java.util.function.IntSupplier;
 import java.util.function.UnaryOperator;
 import javax.swing.SwingUtilities;
+import lombok.RequiredArgsConstructor;
 import net.runelite.client.input.KeyListener;
 import net.runelite.client.input.MouseListener;
 import net.runelite.client.input.MouseWheelListener;
@@ -26,6 +27,7 @@ import net.runelite.client.input.MouseWheelListener;
  * box's frame moves and sizes it; Escape or the close button closes the map. Events inside the box are kept from the
  * game, so a click on the map never walks the player or opens the game's menu; outside it the game has the mouse.
  */
+@RequiredArgsConstructor
 class MapInput implements MouseListener, MouseWheelListener, KeyListener
 {
 	/** How much one notch of the wheel zooms. */
@@ -57,14 +59,6 @@ class MapInput implements MouseListener, MouseWheelListener, KeyListener
 
 	/** The window's mouse position as the game's: the same point unless Stretched Mode stretches the game. */
 	private final UnaryOperator<Point> toGame;
-
-	MapInput(AdvancedMapPlugin plugin, IntSupplier width, IntSupplier height, UnaryOperator<Point> toGame)
-	{
-		this.plugin = plugin;
-		this.width = width;
-		this.height = height;
-		this.toGame = toGame;
-	}
 
 	/**
 	 * A point on the stretched window where it is on the game, by Stretched Mode's own sum (RuneLite's

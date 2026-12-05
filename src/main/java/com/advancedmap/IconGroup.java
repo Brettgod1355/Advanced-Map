@@ -8,6 +8,7 @@ package com.advancedmap;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Predicate;
+import lombok.RequiredArgsConstructor;
 
 /**
  * The groups of icon a player can turn on and off from the Filters list on the map, each a (hidden) setting. The game
@@ -15,6 +16,7 @@ import java.util.function.Predicate;
  * belongs to one group here, and a category the game adds later falls under {@link #OTHER}. Teleports are Advanced
  * Map's own. Within a group, single categories can be turned off too ({@link MapSettings#getHiddenTypes()}).
  */
+@RequiredArgsConstructor
 enum IconGroup
 {
 	BANKS("showBanks", "Banks", AdvancedMapConfig::showBanks),
@@ -71,13 +73,6 @@ enum IconGroup
 	final String key;
 	final String label;
 	private final Predicate<AdvancedMapConfig> shown;
-
-	IconGroup(String key, String label, Predicate<AdvancedMapConfig> shown)
-	{
-		this.key = key;
-		this.label = label;
-		this.shown = shown;
-	}
 
 	/** The group of one of the game's icon categories. */
 	static IconGroup of(int category)

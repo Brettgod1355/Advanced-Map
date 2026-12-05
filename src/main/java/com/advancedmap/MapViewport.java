@@ -5,6 +5,8 @@
  */
 package com.advancedmap;
 
+import lombok.RequiredArgsConstructor;
+
 /**
  * Where the map is looking: the world point at the middle of the screen and how many screen pixels one tile
  * takes. Everything is in world coordinates (tiles, x east and y north); screen y grows downwards. A tile
@@ -57,6 +59,7 @@ final class MapViewport
 	}
 
 	/** An unchanging copy, for one frame's drawing. */
+	@RequiredArgsConstructor
 	static final class View
 	{
 		final double centerX;
@@ -64,15 +67,6 @@ final class MapViewport
 		final double zoom;
 		final int width;
 		final int height;
-
-		View(double centerX, double centerY, double zoom, int width, int height)
-		{
-			this.centerX = centerX;
-			this.centerY = centerY;
-			this.zoom = zoom;
-			this.width = width;
-			this.height = height;
-		}
 
 		double screenX(double worldX)
 		{

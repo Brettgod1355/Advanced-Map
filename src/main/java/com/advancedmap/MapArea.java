@@ -5,6 +5,8 @@
  */
 package com.advancedmap;
 
+import lombok.RequiredArgsConstructor;
+
 /**
  * The two maps the game's world coordinates hold: the surface, and everything else (dungeons and caves around y 9,000
  * to 12,800, and the instances and minigame areas the game keeps beside the surface, such as those just north of it).
@@ -15,6 +17,7 @@ package com.advancedmap;
  * Everything outside it is on the other map, whose bounds are where the game has regions there (columns 18-98, rows
  * 66-199) with a few to spare. The views stop at the bounds.
  */
+@RequiredArgsConstructor
 enum MapArea
 {
 	SURFACE("Surface", 13, 64, 30, 65),
@@ -25,15 +28,6 @@ enum MapArea
 	final int maxRegionX;
 	final int minRegionY;
 	final int maxRegionY;
-
-	MapArea(String label, int minRegionX, int maxRegionX, int minRegionY, int maxRegionY)
-	{
-		this.label = label;
-		this.minRegionX = minRegionX;
-		this.maxRegionX = maxRegionX;
-		this.minRegionY = minRegionY;
-		this.maxRegionY = maxRegionY;
-	}
 
 	/** How far north of the ground most dungeons are: Lumbridge Castle's cellar lies 6,400 tiles north of the castle. */
 	static final int UNDERGROUND_SHIFT = 6400;

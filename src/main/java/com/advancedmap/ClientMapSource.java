@@ -37,6 +37,7 @@ import java.util.TreeSet;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.zip.CRC32;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.IndexDataBase;
 import net.runelite.api.SpritePixels;
@@ -49,6 +50,7 @@ import net.runelite.api.gameval.SpriteID;
  * index, numbered by its region id, with the terrain in file 0 and the objects in file 1.
  */
 @Slf4j
+@RequiredArgsConstructor
 class ClientMapSource implements MapSource
 {
 	private static final int MAPS = 5;
@@ -107,11 +109,6 @@ class ClientMapSource implements MapSource
 	/** When the link script was last found missing: it is asked for again only after {@link #LINKS_RETRY_NANOS}. */
 	private volatile long linksMissingAt;
 	private static final long LINKS_RETRY_NANOS = 5_000_000_000L;
-
-	ClientMapSource(CacheReader reader)
-	{
-		this.reader = reader;
-	}
 
 	/**
 	 * A region as the map draws it: Prifddinas's copy left out, and the surface regions at its walls with the city in

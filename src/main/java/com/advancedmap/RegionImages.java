@@ -23,6 +23,7 @@ import java.util.concurrent.CancellationException;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.RejectedExecutionException;
+import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.coords.WorldPoint;
@@ -42,6 +43,7 @@ class RegionImages
 {
 	static final int PLANES = 4;
 
+	@RequiredArgsConstructor
 	enum Level
 	{
 		FULL(MapImageRenderer.MAP_SCALE, 128),
@@ -51,12 +53,6 @@ class RegionImages
 
 		final int pixelsPerTile;
 		final int kept;
-
-		Level(int pixelsPerTile, int kept)
-		{
-			this.pixelsPerTile = pixelsPerTile;
-			this.kept = kept;
-		}
 
 		/** The smallest pictures that still look sharp at a zoom (screen pixels per tile). */
 		static Level forZoom(double zoom)
@@ -516,16 +512,12 @@ class RegionImages
 	}
 
 	/** A floor's pictures: the full one only when drawn or wanted, the smallest always. */
+	@RequiredArgsConstructor
 	private static final class Drawn
 	{
 		final BufferedImage full;
 		final BufferedImage small;
 
-		Drawn(BufferedImage full, BufferedImage small)
-		{
-			this.full = full;
-			this.small = small;
-		}
 	}
 
 	/**

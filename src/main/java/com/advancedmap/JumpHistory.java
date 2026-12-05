@@ -7,6 +7,7 @@ package com.advancedmap;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
+import lombok.RequiredArgsConstructor;
 
 /**
  * The places the map jumped away from (a dungeon's way in, a search, a pin), for the mouse's back and forward
@@ -18,6 +19,7 @@ final class JumpHistory
 	static final int KEPT = 20;
 
 	/** One view of the map: which map, which floor, where its middle is and how close. */
+	@RequiredArgsConstructor
 	static final class Place
 	{
 		final MapArea area;
@@ -26,14 +28,6 @@ final class JumpHistory
 		final double centerY;
 		final double zoom;
 
-		Place(MapArea area, int plane, double centerX, double centerY, double zoom)
-		{
-			this.area = area;
-			this.plane = plane;
-			this.centerX = centerX;
-			this.centerY = centerY;
-			this.zoom = zoom;
-		}
 	}
 
 	private final Deque<Place> back = new ArrayDeque<>();

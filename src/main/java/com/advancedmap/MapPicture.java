@@ -9,16 +9,13 @@ import java.awt.Image;
 import java.awt.datatransfer.DataFlavor;
 import java.awt.datatransfer.Transferable;
 import java.awt.datatransfer.UnsupportedFlavorException;
+import lombok.RequiredArgsConstructor;
 
 /** A picture of the map on the clipboard, for a report: pasted into a GitHub issue, GitHub uploads it. */
+@RequiredArgsConstructor
 final class MapPicture implements Transferable
 {
 	private final Image picture;
-
-	MapPicture(Image picture)
-	{
-		this.picture = picture;
-	}
 
 	@Override
 	public DataFlavor[] getTransferDataFlavors()

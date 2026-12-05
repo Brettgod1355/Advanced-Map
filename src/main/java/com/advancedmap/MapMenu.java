@@ -17,6 +17,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.Value;
 import net.runelite.client.ui.FontManager;
 
@@ -26,6 +27,7 @@ import net.runelite.client.ui.FontManager;
  * RuneLite's own settings page instead. The Welcome and What's new pages also open by themselves (see
  * {@link #popUp}). Drawn by the painter over the game and in the window alike.
  */
+@RequiredArgsConstructor
 final class MapMenu
 {
 	enum Page
@@ -165,12 +167,6 @@ final class MapMenu
 	 * RuneScape fonts runs some 4% wider than unscaled, so text wrapped unscaled ran past the page's right edge.
 	 */
 	private volatile FontRenderContext measure = new FontRenderContext(null, false, false);
-
-	MapMenu(Supplier<String> savedStatus, Supplier<Build> build)
-	{
-		this.savedStatus = savedStatus;
-		this.build = build;
-	}
 
 	/** Opens or closes the menu; closing closes its page too. */
 	void setOpen(boolean open)

@@ -28,6 +28,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import lombok.Value;
 import lombok.extern.slf4j.Slf4j;
@@ -58,6 +59,7 @@ final class MapSearch
 	private static final int SCOPE_ROW_MIN = 14;
 
 	/** The groups the results are listed in, in this order, each under its heading. */
+	@RequiredArgsConstructor
 	enum Group
 	{
 		PLACES("Places"),
@@ -67,10 +69,6 @@ final class MapSearch
 
 		final String label;
 
-		Group(String label)
-		{
-			this.label = label;
-		}
 	}
 
 	/** The group a result is listed in. */
@@ -116,6 +114,7 @@ final class MapSearch
 	private static final Color HEADING = new Color(0xA08C64);
 
 	/** What the search looks in: each turned off and on in the "Search in" list behind the lines in the box. */
+	@RequiredArgsConstructor
 	enum Scope
 	{
 		PLACES("Places"),
@@ -130,11 +129,6 @@ final class MapSearch
 		MARKERS("Your markers");
 
 		final String label;
-
-		Scope(String label)
-		{
-			this.label = label;
-		}
 
 		/** The scopes turned off, as saved ("MONSTERS;NPCS"); names no longer known are left out. */
 		static Set<Scope> parse(String saved)
@@ -159,6 +153,7 @@ final class MapSearch
 		}
 	}
 
+	@RequiredArgsConstructor
 	enum Kind
 	{
 		PLACE("Place", Scope.PLACES),
@@ -180,11 +175,6 @@ final class MapSearch
 		final String label;
 		final Scope scope;
 
-		Kind(String label, Scope scope)
-		{
-			this.label = label;
-			this.scope = scope;
-		}
 	}
 
 	/**
@@ -793,18 +783,13 @@ final class MapSearch
 	}
 
 	/** A match with its score and its group in the list (0 named exactly, 1 a place, 2 anything else). */
+	@RequiredArgsConstructor
 	private static final class Ranked
 	{
 		final Entry entry;
 		final int score;
 		final int group;
 
-		Ranked(Entry entry, int score, int group)
-		{
-			this.entry = entry;
-			this.score = score;
-			this.group = group;
-		}
 	}
 
 	/** A nickname typed in full scores as the place's own name typed in full would. */

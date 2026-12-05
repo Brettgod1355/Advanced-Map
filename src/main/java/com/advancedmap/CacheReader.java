@@ -10,12 +10,14 @@ import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.ExecutionException;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Reads the game cache the running client already has. The client's cache is only touched on the client thread,
  * so a read from a render thread waits in a queue that the client thread works through for a few milliseconds
  * each frame ({@link #service}), which keeps the game from stuttering while the map loads.
  */
+@RequiredArgsConstructor
 class CacheReader
 {
 	/** How long the client thread spends on queued reads per frame. */
@@ -26,15 +28,11 @@ class CacheReader
 		T read(GameCache client);
 	}
 
+	@RequiredArgsConstructor
 	static final class Pending<T>
 	{
 		final Read<T> work;
 		final CompletableFuture<T> result = new CompletableFuture<>();
-
-		Pending(Read<T> work)
-		{
-			this.work = work;
-		}
 
 		/**
 		 * Runs the read for the thread waiting on it. Whatever it throws, the waiter is told, so it never waits for
@@ -60,11 +58,6 @@ class CacheReader
 	private final GameCache client;
 	private final Queue<Pending<?>> queue = new ConcurrentLinkedQueue<>();
 	private volatile boolean open = true;
-
-	CacheReader(GameCache client)
-	{
-		this.client = client;
-	}
 
 	boolean onClientThread()
 	{

@@ -12,6 +12,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.stream.Collectors;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.client.util.Filepath;
 
@@ -23,16 +25,12 @@ import net.runelite.client.util.Filepath;
  * thread.
  */
 @Slf4j
+@RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 final class MarkerStore
 {
 	static final String SUFFIX = ".marker";
 
 	private final Filepath folder;
-
-	private MarkerStore(Filepath folder)
-	{
-		this.folder = folder;
-	}
 
 	static MarkerStore open(Filepath pluginFolder) throws IOException
 	{
