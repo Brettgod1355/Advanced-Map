@@ -267,11 +267,23 @@ public interface AdvancedMapConfig extends Config
 	}
 
 	@ConfigItem(
+		keyName = "farmingPulse",
+		name = "Farming patches pulse when ready",
+		description = "Put a slowly pulsing green ring on farming patches with something ready to harvest, at any"
+			+ " zoom. Needs Farming patch status.",
+		position = 9
+	)
+	default boolean farmingPulse()
+	{
+		return true;
+	}
+
+	@ConfigItem(
 		keyName = PLUGIN_MARKERS,
 		name = "Other plugins' markers",
 		description = "Show the markers other plugins put on the world map, such as a clue scroll's spot or Quest"
 			+ " Helper's next step. RuneLite's own World Map plugin's icons are left out (Advanced Map has its own).",
-		position = 9
+		position = 10
 	)
 	default boolean pluginMarkers()
 	{
@@ -283,7 +295,7 @@ public interface AdvancedMapConfig extends Config
 		name = "Search finds shops by name",
 		description = "List shops in the search bar's results by their names (\"Varrock Swordshop\"). Off, a shop is"
 			+ " still found through what it sells, and by clicking its icon.",
-		position = 10
+		position = 11
 	)
 	default boolean searchShops()
 	{
@@ -295,7 +307,7 @@ public interface AdvancedMapConfig extends Config
 		name = "Share markers between accounts",
 		description = "Show the markers you make on every account you play on this computer. Off: each account shows only"
 			+ " the markers made on it.",
-		position = 11
+		position = 12
 	)
 	default boolean shareMarkers()
 	{
@@ -306,7 +318,7 @@ public interface AdvancedMapConfig extends Config
 		keyName = "yourPlaces",
 		name = "Your house and boats",
 		description = "Mark the portal of your player-owned house and the docks where your boats are moored.",
-		position = 12
+		position = 13
 	)
 	default boolean yourPlaces()
 	{
@@ -557,7 +569,7 @@ public interface AdvancedMapConfig extends Config
 		keyName = "placeNames",
 		name = "Place names",
 		description = "Show the names of kingdoms when zoomed far out, then towns and places as you zoom in.",
-		position = 13
+		position = 14
 	)
 	default boolean placeNames()
 	{
@@ -569,7 +581,7 @@ public interface AdvancedMapConfig extends Config
 		name = "Floor numbers",
 		description = "How the floors above the ground are numbered: \"Ground, 2, 3, 4\" counts the ground floor as the"
 			+ " first; \"Ground, 1, 2, 3\" counts the floor above it as the first, as in the UK and on the wiki.",
-		position = 14
+		position = 15
 	)
 	default FloorNumbers floorNumbers()
 	{

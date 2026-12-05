@@ -201,6 +201,9 @@ final class MapPainter
 	// setter: Shows an icon's info box when the mouse rests on it, as well as on a click.
 	@Setter
 	private volatile boolean infoOnHover;
+	// setter: A ring fades in and out on the farming sites with something ready.
+	@Setter
+	private volatile boolean readyPulse;
 	/** An arrow at the edge points to the player when they are off the view. */
 	@Getter
 	@Setter
@@ -498,10 +501,7 @@ final class MapPainter
 		SpawnMarks.draw(g, spawns, itemPictures, executor);
 		drawIcons(g, shown, selection);
 		Map<Farming.Site, List<Farming.Reading>> farms = farming;
-		if (farms != null)
-		{
-			drawFarming(g, shown, farms);
-		}
+		List<Rectangle> ready = farms == null ? null : drawFarming(g, shown, farms);
 		if (settings.isTransportNames() && view.zoom >= MapLabels.PLACE_ZOOM)
 		{
 			drawStopNames(g, shown);
@@ -509,6 +509,10 @@ final class MapPainter
 
 		Object antialiasing = g.getRenderingHint(RenderingHints.KEY_ANTIALIASING);
 		g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+		if (ready != null && readyPulse)
+		{
+			drawReady(g, view, area, ready, farms, settings);
+		}
 		for (MapLayer layer : messages.layers())
 		{
 			// a search's dots on their own floor, as the icons are: the ground zoomed out shows every floor's. Another
@@ -1517,9 +1521,55 @@ final class MapPainter
 		}
 	}
 
-	/** A dot on each farming patch icon with its site's state: ready, diseased or dead, growing, empty. */
-	private static void drawFarming(Graphics2D g, List<MapIcons.Shown> shown, Map<Farming.Site, List<Farming.Reading>> farms)
+	/** How dark the ready ring is at this time, 80 to 255: faint to full and back every second and a half. */
+	static int pulse(long millis)
 	{
+		return (int) (80 + 175 * Math.abs(millis % 1500 / 750.0 - 1));
+	}
+
+	/**
+	 * A green ring that slowly fades in and out on each farming site with something ready: round its icon, or
+	 * zoomed out past the icons, where the site is. A map that sits still is painted four times a second, which
+	 * the fading rides on.
+	 */
+	private static void drawReady(Graphics2D g, MapViewport.View view, MapArea area, List<Rectangle> ready,
+		Map<Farming.Site, List<Farming.Reading>> farms, MapSettings settings)
+	{
+		if (view.zoom < MapIcons.ICON_ZOOM && !settings.isIconsOff() && settings.getGroups().contains(IconGroup.FARMING))
+		{
+			farms.forEach((site, readings) ->
+			{
+				WorldPoint at = site.getPoint();
+				if (Farming.summary(readings) == Farming.Status.READY && MapArea.of(at.getY()) == area)
+				{
+					ready.add(new Rectangle((int) view.screenX(at.getX() + 0.5) - 8, (int) view.screenY(at.getY() + 0.5) - 8,
+						16, 16));
+				}
+			});
+		}
+		int alpha = pulse(System.currentTimeMillis());
+		Color green = Farming.Status.READY.color;
+		Stroke stroke = g.getStroke();
+		for (Rectangle at : ready)
+		{
+			// dark under the green, so it shows on grass as on a cave's floor
+			g.setStroke(PlayerMarker.stroke(4f));
+			g.setColor(new Color(0, 0, 0, alpha));
+			g.drawOval(at.x - 4, at.y - 4, at.width + 8, at.height + 8);
+			g.setStroke(THICK);
+			g.setColor(new Color(green.getRed(), green.getGreen(), green.getBlue(), alpha));
+			g.drawOval(at.x - 4, at.y - 4, at.width + 8, at.height + 8);
+		}
+		g.setStroke(stroke);
+	}
+
+	/**
+	 * A dot on each farming patch icon with its site's state: ready, diseased or dead, growing, empty. Returns where
+	 * the icons of the sites with something ready are.
+	 */
+	private static List<Rectangle> drawFarming(Graphics2D g, List<MapIcons.Shown> shown, Map<Farming.Site, List<Farming.Reading>> farms)
+	{
+		List<Rectangle> ready = new ArrayList<>();
 		for (MapIcons.Shown icon : shown)
 		{
 			MapSpot spot = icon.getSpot();
@@ -1535,6 +1585,10 @@ final class MapPainter
 				continue;
 			}
 			Rectangle at = icon.getBounds();
+			if (status == Farming.Status.READY)
+			{
+				ready.add(at);
+			}
 			int size = Math.max(7, at.width / 3);
 			int x = at.x + at.width - size + 2;
 			int y = at.y - 2;
@@ -1543,6 +1597,7 @@ final class MapPainter
 			g.setColor(status.color);
 			g.fillOval(x, y, size, size);
 		}
+		return ready;
 	}
 
 	/** A farming icon's info box lines: each patch of its site, what grows there and when it is ready. */

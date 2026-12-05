@@ -1380,4 +1380,50 @@ public class MapPainterTest
 		java.awt.Color spot = new java.awt.Color(picture.getRGB(198, 148));
 		assertTrue(spot.toString(), !(spot.getRed() > 200 && spot.getGreen() < 120));
 	}
+
+	@Test
+	public void aFarmingSiteWithSomethingReadyGetsAPulsingRingAtAnyZoom()
+	{
+		// owner, 2026-12-05: "making a farming patch that is ready highlight or flash on the map at any zoom level";
+		// "slow pulse with a setting to turn off"
+		assertEquals(255, MapPainter.pulse(0));
+		assertEquals(80, MapPainter.pulse(750));
+		assertEquals(255, MapPainter.pulse(1_500_000));
+		for (long millis = 0; millis < 3000; millis += 37)
+		{
+			int alpha = MapPainter.pulse(millis);
+			assertTrue(millis + ": " + alpha, alpha >= 80 && alpha <= 255);
+		}
+		Farming.load();
+		Farming.Site site = Farming.sites().stream().filter(s -> MapArea.of(s.getPoint().getY()) == MapArea.SURFACE)
+			.findFirst().get();
+		// zoomed out past the icons: the ring is where the site is, here the middle of the view
+		MapViewport.View far = new MapViewport.View(site.getPoint().getX() + 0.5, site.getPoint().getY() + 0.5, 1, 800, 600);
+		MapPainter painter = blankPainter(new MapIcons());
+		painter.setFarming(Collections.singletonMap(site, Collections.singletonList(
+			new Farming.Reading(site.getPatches().get(0), "Potato", Farming.Status.READY, 0))));
+		painter.setReadyPulse(true);
+		// the ring's left edge: 12 pixels left of the site, green over the map's dark blue
+		java.awt.Color on = new java.awt.Color(farView(painter, far).getRGB(388, 300));
+		assertTrue(on.toString(), on.getGreen() > on.getBlue() + 10);
+		// the setting off: no ring
+		painter.setReadyPulse(false);
+		java.awt.Color off = new java.awt.Color(farView(painter, far).getRGB(388, 300));
+		assertTrue(off.toString(), off.getGreen() <= off.getBlue());
+		// still growing: no ring either
+		painter.setReadyPulse(true);
+		painter.setFarming(Collections.singletonMap(site, Collections.singletonList(
+			new Farming.Reading(site.getPatches().get(0), "Potato", Farming.Status.GROWING, 99))));
+		java.awt.Color growing = new java.awt.Color(farView(painter, far).getRGB(388, 300));
+		assertEquals(off, growing);
+	}
+
+	private static BufferedImage farView(MapPainter painter, MapViewport.View view)
+	{
+		BufferedImage image = new BufferedImage(800, 600, BufferedImage.TYPE_INT_RGB);
+		Graphics2D g = image.createGraphics();
+		painter.paint(g, view, MapArea.SURFACE, 0, null, null, true, settings(RoutingPlugin.NONE), Progress.NONE, null);
+		g.dispose();
+		return image;
+	}
 }
