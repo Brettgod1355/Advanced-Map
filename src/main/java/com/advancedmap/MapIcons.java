@@ -188,6 +188,9 @@ final class MapIcons
 	/** The game's icon kinds and the map area of each one's picture, once read. */
 	@Setter
 	private volatile Map<Integer, Integer> kindAreas;
+	/** Each farming site's patches as last read; null while farming status is off. */
+	@Setter
+	private volatile Map<Farming.Site, List<Farming.Reading>> farming;
 	/** The added icons, made once the kinds' names are known; null until then. */
 	private volatile List<MapSpot> added;
 
@@ -239,14 +242,6 @@ final class MapIcons
 		{
 			images.put(areaId, toImage(sprite));
 		}
-	}
-
-	/** The game's picture of an icon kind (a category of its map's key); null while it is not known. */
-	BufferedImage kindImage(int category)
-	{
-		Map<Integer, Integer> areas = kindAreas;
-		Integer area = areas == null ? null : areas.get(category);
-		return area == null ? null : images.get(area);
 	}
 
 	/** The picture of a game icon, gray when {@code gray}; null while it is not known. */
@@ -353,12 +348,25 @@ final class MapIcons
 	 * The icons to draw on a view of a floor, bottom first, with their looks: those of the groups turned on, minus
 	 * hidden ones (shown faded instead while {@code showHidden}) and finished quests when the player hides them. A
 	 * floor shows its own icons; the ground also the floors' above while zoomed out past {@link #OWN_FLOOR_ZOOM}. None
-	 * while zoomed out past {@link #ICON_ZOOM} or with icons turned off.
+	 * with icons turned off; zoomed out past {@link #ICON_ZOOM}, only the farming icons of the sites with something
+	 * ready, when the settings keep those in view.
 	 */
 	List<Shown> visible(MapViewport.View view, MapArea area, int plane, MapSettings settings, Progress progress)
 	{
+		return visible(view, area, plane, settings, progress, settings.isReadyIcon());
+	}
+
+	/**
+	 * As above, the ready farming icons kept in view far out only when {@code ready}: whatever the settings say
+	 * for the places their rings go, never in a dungeon's small preview.
+	 */
+	List<Shown> visible(MapViewport.View view, MapArea area, int plane, MapSettings settings, Progress progress,
+		boolean ready)
+	{
 		List<Shown> out = new ArrayList<>();
-		if (settings.isIconsOff() || view.zoom < ICON_ZOOM)
+		boolean far = view.zoom < ICON_ZOOM;
+		Map<Farming.Site, List<Farming.Reading>> farms = farming;
+		if (settings.isIconsOff() || far && (farms == null || !ready))
 		{
 			return out;
 		}
@@ -378,13 +386,19 @@ final class MapIcons
 				{
 					for (MapSpot spot : spots)
 					{
-						if ((everyFloor || spot.getPlane() == plane) && !markedNearby(spot, rx, ry))
+						if ((everyFloor || spot.getPlane() == plane) && !markedNearby(spot, rx, ry)
+							&& (!far || spot.getGroup() == IconGroup.FARMING && Farming.statusNear(spot.getX(),
+							spot.getY(), farms) == Farming.Status.READY))
 						{
 							add(out, spot, view, area, settings, progress);
 						}
 					}
 				}
 			}
+		}
+		if (far)
+		{
+			return out;
 		}
 		for (MapSpot spot : TELEPORTS)
 		{

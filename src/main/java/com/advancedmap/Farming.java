@@ -316,6 +316,13 @@ final class Farming
 		return out;
 	}
 
+	/** How the site by a tile is doing; null when no site is within reach, or nothing is known of it. */
+	static Status statusNear(int x, int y, Map<Site, List<Reading>> farms)
+	{
+		Site site = siteNear(x, y);
+		return site == null ? null : summary(farms.getOrDefault(site, Collections.emptyList()));
+	}
+
 	/** A site's one state: ready, else diseased, else growing, else empty; null when nothing is known. */
 	static Status summary(List<Reading> readings)
 	{

@@ -60,7 +60,7 @@ class MapSettings
 	ReadyRing readyRing;
 	java.awt.Color readyColor;
 	java.awt.Color readyColor2;
-	/** The farming icon inside that ring where icons are zoomed out of view. */
+	/** A ready patch's own icon is kept in view where icons are zoomed out of view. */
 	boolean readyIcon;
 
 	static final int MIN_ICON_SCALE = 50;

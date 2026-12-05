@@ -314,7 +314,8 @@ public interface AdvancedMapConfig extends Config
 	@ConfigItem(
 		keyName = "farmingIcon",
 		name = "Icon when ready at any zoom",
-		description = "Show the farming icon inside a ready patch's ring however far out you zoom.",
+		description = "Keep a ready patch's farming icon on the map however far out you zoom: point at it or click"
+			+ " it as you would zoomed in.",
 		section = FARMING,
 		position = 4
 	)

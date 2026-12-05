@@ -168,8 +168,6 @@ final class MapPainter
 	 * The list a click on a shop or transport opens, shown in the side list's place while the mouse rests on it (a
 	 * click keeps it open).
 	 */
-	/** The game's icon kind of a farming patch (icon-groups.tsv, FARMING). */
-	static final int FARMING_KIND = 1101;
 	/** The one line under a monster's name in the box pointing at it opens. */
 	static final String MONSTER_HINT = "Click the icon for stats and drops";
 	final SideList clickPreview = new SideList();
@@ -195,7 +193,6 @@ final class MapPainter
 	private MapLayer spawnDots;
 	private String spawnLabel;
 	/** Each farming site's patches as Time Tracking last saved them; null while farming status is off. */
-	@Setter
 	private volatile Map<Farming.Site, List<Farming.Reading>> farming;
 	/** The pin a right-click menu is for, or null. */
 	@Setter
@@ -488,8 +485,10 @@ final class MapPainter
 		Map<Farming.Site, List<Farming.Reading>> farms = farming;
 		if (farms != null && settings.getReadyRing() != ReadyRing.OFF)
 		{
-			// before the place names: a ring crosses none of them
-			drawReady(g, view, area, shown, farms, settings);
+			// before the place names: a ring crosses none of them. Far out with the icons not kept in view, round
+			// where they would be: a hidden one's place, or another floor's, is ringed no more than zoomed in
+			drawReady(g, view.zoom < MapIcons.ICON_ZOOM && !settings.isReadyIcon()
+				? icons.visible(view, area, plane, settings, progress, true) : shown, farms, settings);
 		}
 		String bar = barText(view, mouse, loading, settings.isShowZoom());
 		if (settings.isPlaceNames())
@@ -1412,7 +1411,7 @@ final class MapPainter
 			map.setColor(BACKGROUND);
 			map.fillRect(0, 0, small.width, small.height);
 			drawRegions(map, small, toArea, to.getPlane(), false);
-			drawIcons(map, icons.visible(small, toArea, to.getPlane(), settings, progress), null);
+			drawIcons(map, icons.visible(small, toArea, to.getPlane(), settings, progress, false), null);
 			double cx = small.screenX(to.getX() + 0.5);
 			double cy = small.screenY(to.getY() + 0.5);
 			map.setColor(OUTLINE);
@@ -1524,6 +1523,13 @@ final class MapPainter
 		}
 	}
 
+	/** The farming sites' patches, for the dots and rings here and for the icons, which keep a ready site's in view. */
+	void setFarming(Map<Farming.Site, List<Farming.Reading>> farms)
+	{
+		farming = farms;
+		icons.setFarming(farms);
+	}
+
 	/** How strong the pulsing ring is at this time, 130 to 255: half to full and back every second and a half. */
 	static int pulse(long millis)
 	{
@@ -1534,52 +1540,33 @@ final class MapPainter
 	private static Farming.Status farmStatus(MapIcons.Shown icon, Map<Farming.Site, List<Farming.Reading>> farms)
 	{
 		MapSpot spot = icon.getSpot();
-		Farming.Site site = spot.getGroup() != IconGroup.FARMING || icon.getLook() == MapIcons.Look.HIDDEN ? null
-			: Farming.siteNear(spot.getX(), spot.getY());
-		return site == null ? null : Farming.summary(farms.getOrDefault(site, Collections.emptyList()));
+		return spot.getGroup() != IconGroup.FARMING || icon.getLook() == MapIcons.Look.HIDDEN ? null
+			: Farming.statusNear(spot.getX(), spot.getY(), farms);
 	}
 
 	/**
-	 * A ring on each farming site with something ready, as the settings have it (fading in and out, solid, or two
-	 * colors in turn): round its icon, or zoomed out past the icons, where the site is, with the farming icon
-	 * inside when that is wanted. A map that sits still is painted four times a second, which the fading rides on.
+	 * A ring round each of these icons that is a farming site's with something ready, as the settings have it
+	 * (fading in and out, solid, or two colors in turn). A map that sits still is painted four times a second,
+	 * which the fading rides on.
 	 */
-	private void drawReady(Graphics2D g, MapViewport.View view, MapArea area, List<MapIcons.Shown> shown,
+	private static void drawReady(Graphics2D g, List<MapIcons.Shown> shown,
 		Map<Farming.Site, List<Farming.Reading>> farms, MapSettings settings)
 	{
-		List<Rectangle> ready = new ArrayList<>();
-		boolean far = view.zoom < MapIcons.ICON_ZOOM && !settings.isIconsOff()
-			&& settings.getGroups().contains(IconGroup.FARMING);
-		if (far)
-		{
-			farms.forEach((site, readings) ->
-			{
-				WorldPoint at = site.getPoint();
-				if (Farming.summary(readings) == Farming.Status.READY && MapArea.of(at.getY()) == area)
-				{
-					ready.add(new Rectangle((int) view.screenX(at.getX() + 0.5) - 8, (int) view.screenY(at.getY() + 0.5) - 8,
-						16, 16));
-				}
-			});
-		}
-		for (MapIcons.Shown icon : shown)
-		{
-			if (farmStatus(icon, farms) == Farming.Status.READY)
-			{
-				ready.add(icon.getBounds());
-			}
-		}
 		long now = System.currentTimeMillis();
 		ReadyRing ring = settings.getReadyRing();
 		Color color = ring == ReadyRing.TWO_COLORS && now % 1500 < 750 ? settings.getReadyColor2()
 			: settings.getReadyColor();
 		int alpha = ring == ReadyRing.PULSE ? pulse(now) : 255;
-		BufferedImage picture = far && settings.isReadyIcon() ? icons.kindImage(FARMING_KIND) : null;
 		Object antialiasing = g.getRenderingHint(RenderingHints.KEY_ANTIALIASING);
 		g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 		Stroke stroke = g.getStroke();
-		for (Rectangle at : ready)
+		for (MapIcons.Shown icon : shown)
 		{
+			if (farmStatus(icon, farms) != Farming.Status.READY)
+			{
+				continue;
+			}
+			Rectangle at = icon.getBounds();
 			// dark under the color, so it shows on grass as on a cave's floor
 			g.setStroke(PlayerMarker.stroke(4f));
 			g.setColor(new Color(0, 0, 0, alpha));
@@ -1587,11 +1574,6 @@ final class MapPainter
 			g.setStroke(THICK);
 			g.setColor(new Color(color.getRed(), color.getGreen(), color.getBlue(), alpha));
 			g.drawOval(at.x - 4, at.y - 4, at.width + 8, at.height + 8);
-			if (picture != null)
-			{
-				g.drawImage(picture, (int) at.getCenterX() - picture.getWidth() / 2,
-					(int) at.getCenterY() - picture.getHeight() / 2, null);
-			}
 		}
 		g.setStroke(stroke);
 		if (antialiasing != null)
