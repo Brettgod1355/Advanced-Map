@@ -7,7 +7,6 @@ package com.advancedmap;
 
 import com.advancedmap.cache.Location;
 import com.advancedmap.cache.MapImageRenderer;
-import com.advancedmap.cache.MapLoader;
 import com.advancedmap.cache.MapSource;
 import com.advancedmap.cache.MapSprite;
 import com.advancedmap.cache.ObjectDefinition;
@@ -80,7 +79,7 @@ public class MapImageRendererTest
 
 		private static Region flat(Region region)
 		{
-			region.loadTerrain(new MapLoader().load(region.getRegionX(), region.getRegionY(), flatTerrain()));
+			region.loadTerrain(flatTerrain());
 			return region;
 		}
 

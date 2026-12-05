@@ -31,7 +31,5 @@ import lombok.Data;
 @Data
 public class LocationsDefinition
 {
-	private int regionX;
-	private int regionY;
 	private List<Location> locations = new ArrayList<>();
 }

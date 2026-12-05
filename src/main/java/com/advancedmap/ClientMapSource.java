@@ -11,7 +11,6 @@ import com.advancedmap.cache.InputStream;
 import com.advancedmap.cache.Location;
 import com.advancedmap.cache.LocationsLoader;
 import com.advancedmap.cache.MapLinks;
-import com.advancedmap.cache.MapLoader;
 import com.advancedmap.cache.MapSource;
 import com.advancedmap.cache.MapSprite;
 import com.advancedmap.cache.ObjectDefinition;
@@ -246,10 +245,10 @@ class ClientMapSource implements MapSource
 				Region region = new Region(id);
 				try
 				{
-					region.loadTerrain(new MapLoader().load(id >> 8, id & 0xFF, data[0]));
+					region.loadTerrain(data[0]);
 					if (data[1] != null)
 					{
-						region.loadLocations(new LocationsLoader().load(id >> 8, id & 0xFF, data[1]));
+						region.loadLocations(new LocationsLoader().load(data[1]));
 					}
 				}
 				catch (RuntimeException e)

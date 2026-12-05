@@ -24,13 +24,8 @@
  */
 package com.advancedmap.cache;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 public class UnderlayLoader
 {
-	private static final Logger logger = LoggerFactory.getLogger(UnderlayLoader.class);
-
 	public UnderlayDefinition load(int id, byte[] b)
 	{
 		UnderlayDefinition def = new UnderlayDefinition();

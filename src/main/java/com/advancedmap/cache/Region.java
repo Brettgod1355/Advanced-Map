@@ -24,8 +24,6 @@
  */
 package com.advancedmap.cache;
 
-import com.advancedmap.cache.MapDefinition.Tile;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -121,24 +119,47 @@ public class Region
 		return x >= x0 && x < x0 + 8 && y >= y0 && y < y0 + 8;
 	}
 
-	public void loadTerrain(MapDefinition map)
+	/**
+	 * Reads this region's ground from the game's map file, once, into a region just made. The loop is the
+	 * original's MapLoader, which filled a MapDefinition of 16,384 tiles for this method to copy from; here each
+	 * value goes straight to its array. A tile's height, which a flat map never reads, is read past.
+	 */
+	public void loadTerrain(byte[] data)
 	{
-		Tile[][][] tiles = map.getTiles();
+		InputStream in = new InputStream(data);
 		for (int z = 0; z < Z; z++)
 		{
 			for (int x = 0; x < X; x++)
 			{
 				for (int y = 0; y < Y; y++)
 				{
-					// the original worked each tile's height out here; a flat map never reads it
-					Tile tile = tiles[z][x][y];
-
-					overlayIds[z][x][y] = tile.getOverlayId();
-					overlayPaths[z][x][y] = tile.getOverlayPath();
-					overlayRotations[z][x][y] = tile.getOverlayRotation();
-
-					tileSettings[z][x][y] = tile.getSettings();
-					underlayIds[z][x][y] = tile.getUnderlayId();
+					while (true)
+					{
+						int attribute = in.readUnsignedShort();
+						if (attribute == 0)
+						{
+							break;
+						}
+						else if (attribute == 1)
+						{
+							in.readUnsignedByte();
+							break;
+						}
+						else if (attribute <= 49)
+						{
+							overlayIds[z][x][y] = in.readShort();
+							overlayPaths[z][x][y] = (byte) ((attribute - 2) / 4);
+							overlayRotations[z][x][y] = (byte) (attribute - 2 & 3);
+						}
+						else if (attribute <= 81)
+						{
+							tileSettings[z][x][y] = (byte) (attribute - 49);
+						}
+						else
+						{
+							underlayIds[z][x][y] = (short) (attribute - 81);
+						}
+					}
 				}
 			}
 		}

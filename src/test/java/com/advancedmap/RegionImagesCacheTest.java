@@ -5,7 +5,6 @@
  */
 package com.advancedmap;
 
-import com.advancedmap.cache.MapLoader;
 import com.advancedmap.cache.MapSource;
 import com.advancedmap.cache.MapSprite;
 import com.advancedmap.cache.ObjectDefinition;
@@ -124,7 +123,7 @@ public class RegionImagesCacheTest
 			return regions.computeIfAbsent(regionX << 8 | regionY, id ->
 			{
 				Region region = new Region(regionX, regionY);
-				region.loadTerrain(new MapLoader().load(regionX, regionY, lowered ? LOWERED : upstairs ? UPSTAIRS : TERRAIN));
+				region.loadTerrain(lowered ? LOWERED : upstairs ? UPSTAIRS : TERRAIN);
 				return region;
 			});
 		}
