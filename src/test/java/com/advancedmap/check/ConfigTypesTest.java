@@ -8,6 +8,7 @@ package com.advancedmap.check;
 import com.advancedmap.FloorNumbers;
 import com.advancedmap.MonsterOrder;
 import com.advancedmap.PlayerMarker;
+import com.advancedmap.ReadyRing;
 import com.advancedmap.RoutingPlugin;
 import org.junit.Test;
 
@@ -28,5 +29,6 @@ public class ConfigTypesTest
 		assertTrue(PlayerMarker.values().length > 0);
 		assertTrue(FloorNumbers.values().length > 0);
 		assertTrue(RoutingPlugin.values().length > 0);
+		assertTrue(ReadyRing.values().length > 0);
 	}
 }

@@ -241,6 +241,14 @@ final class MapIcons
 		}
 	}
 
+	/** The game's picture of an icon kind (a category of its map's key); null while it is not known. */
+	BufferedImage kindImage(int category)
+	{
+		Map<Integer, Integer> areas = kindAreas;
+		Integer area = areas == null ? null : areas.get(category);
+		return area == null ? null : images.get(area);
+	}
+
 	/** The picture of a game icon, gray when {@code gray}; null while it is not known. */
 	BufferedImage image(int areaId, boolean gray)
 	{

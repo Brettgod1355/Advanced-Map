@@ -239,7 +239,7 @@ public class FoundIconsTest
 			Collections.singletonList(bankIcon(30, 30))).get(0);
 		MapSettings settings = new MapSettings(EnumSet.allOf(IconGroup.class), Collections.emptySet(),
 			Collections.emptySet(), false, true, false, false, true, true, RoutingPlugin.SHORTEST_PATH,
-			FloorNumbers.GROUND_IS_FIRST, 100, true, true, true, true, 100, 100, PlayerMarker.CROSSHAIR, java.awt.Color.BLUE, 100, false);
+			FloorNumbers.GROUND_IS_FIRST, 100, true, true, true, true, 100, 100, PlayerMarker.CROSSHAIR, java.awt.Color.BLUE, 100, false, ReadyRing.PULSE, java.awt.Color.MAGENTA, java.awt.Color.WHITE, true);
 		Progress unbuilt = progress(true, 0);
 		Progress built = progress(true, 1);
 		assertEquals(MapIcons.Look.LOCKED, MapIcons.look(chest, settings, unbuilt));
@@ -284,7 +284,7 @@ public class FoundIconsTest
 		assertNull(chest.getUnlockable());
 		MapSettings settings = new MapSettings(EnumSet.allOf(IconGroup.class), Collections.emptySet(),
 			Collections.emptySet(), false, true, false, false, true, true, RoutingPlugin.SHORTEST_PATH,
-			FloorNumbers.GROUND_IS_FIRST, 100, true, true, true, true, 100, 100, PlayerMarker.CROSSHAIR, java.awt.Color.BLUE, 100, false);
+			FloorNumbers.GROUND_IS_FIRST, 100, true, true, true, true, 100, 100, PlayerMarker.CROSSHAIR, java.awt.Color.BLUE, 100, false, ReadyRing.PULSE, java.awt.Color.MAGENTA, java.awt.Color.WHITE, true);
 		Map<Integer, Integer> on = Collections.singletonMap(3984, 1);
 		assertNull(MapIcons.look(chest, settings, Progress.NONE));
 		assertEquals(MapIcons.Look.NORMAL, MapIcons.look(chest, settings, new Progress(true,

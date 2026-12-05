@@ -47,7 +47,7 @@ public class MapFiltersTest
 	private static MapSettings settings(Set<IconGroup> groups, Set<String> hiddenTypes)
 	{
 		return new MapSettings(groups, Collections.emptySet(), hiddenTypes, false, true, false, false, true, true,
-			RoutingPlugin.SHORTEST_PATH, FloorNumbers.GROUND_IS_FIRST, 100, true, true, true, true, 100, 100, PlayerMarker.CROSSHAIR, java.awt.Color.BLUE, 100, false);
+			RoutingPlugin.SHORTEST_PATH, FloorNumbers.GROUND_IS_FIRST, 100, true, true, true, true, 100, 100, PlayerMarker.CROSSHAIR, java.awt.Color.BLUE, 100, false, ReadyRing.PULSE, java.awt.Color.MAGENTA, java.awt.Color.WHITE, true);
 	}
 
 	@Test

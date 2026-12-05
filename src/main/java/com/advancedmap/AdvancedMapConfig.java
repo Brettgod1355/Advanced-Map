@@ -62,6 +62,13 @@ public interface AdvancedMapConfig extends Config
 	)
 	String ZOOM = "zoom";
 
+	@ConfigSection(
+		name = "Farming",
+		description = "Farming patches, as RuneLite's Time Tracking plugin last saw them.",
+		position = 20
+	)
+	String FARMING = "farming";
+
 	@ConfigItem(keyName = "showZoom", name = "Show zoom level", description = "Show the zoom level you are at beside"
 		+ " the coordinates at the bottom left of the map.", section = ZOOM, position = 0)
 	default boolean showZoom()
@@ -259,7 +266,8 @@ public interface AdvancedMapConfig extends Config
 		description = "Put a dot on farming patch icons: green ready, yellow growing, red diseased or dead, gray empty."
 			+ " Read from what RuneLite's Time Tracking plugin saved; click a patch for what is growing and when it is"
 			+ " ready.",
-		position = 8
+		section = FARMING,
+		position = 0
 	)
 	default boolean farmingStatus()
 	{
@@ -267,13 +275,50 @@ public interface AdvancedMapConfig extends Config
 	}
 
 	@ConfigItem(
-		keyName = "farmingPulse",
-		name = "Farming patches pulse when ready",
-		description = "Put a slowly pulsing green ring on farming patches with something ready to harvest, at any"
-			+ " zoom. Needs Farming patch status.",
-		position = 9
+		keyName = "farmingRing",
+		name = "Ready ring",
+		description = "A ring on farming patches with something ready to harvest, at any zoom: fading in and out,"
+			+ " solid, or switching between two colors. Needs Farming patch status.",
+		section = FARMING,
+		position = 1
 	)
-	default boolean farmingPulse()
+	default ReadyRing farmingRing()
+	{
+		return ReadyRing.PULSE;
+	}
+
+	@ConfigItem(
+		keyName = "farmingColor",
+		name = "Ring color",
+		description = "The color of the ring on a farming patch that is ready.",
+		section = FARMING,
+		position = 2
+	)
+	default Color farmingColor()
+	{
+		return new Color(0xFF4FD8);
+	}
+
+	@ConfigItem(
+		keyName = "farmingColor2",
+		name = "Second color",
+		description = "The other color, when the ring switches between two.",
+		section = FARMING,
+		position = 3
+	)
+	default Color farmingColor2()
+	{
+		return Color.WHITE;
+	}
+
+	@ConfigItem(
+		keyName = "farmingIcon",
+		name = "Icon when ready at any zoom",
+		description = "Show the farming icon inside a ready patch's ring however far out you zoom.",
+		section = FARMING,
+		position = 4
+	)
+	default boolean farmingIcon()
 	{
 		return true;
 	}
@@ -283,7 +328,7 @@ public interface AdvancedMapConfig extends Config
 		name = "Other plugins' markers",
 		description = "Show the markers other plugins put on the world map, such as a clue scroll's spot or Quest"
 			+ " Helper's next step. RuneLite's own World Map plugin's icons are left out (Advanced Map has its own).",
-		position = 10
+		position = 9
 	)
 	default boolean pluginMarkers()
 	{
@@ -295,7 +340,7 @@ public interface AdvancedMapConfig extends Config
 		name = "Search finds shops by name",
 		description = "List shops in the search bar's results by their names (\"Varrock Swordshop\"). Off, a shop is"
 			+ " still found through what it sells, and by clicking its icon.",
-		position = 11
+		position = 10
 	)
 	default boolean searchShops()
 	{
@@ -307,7 +352,7 @@ public interface AdvancedMapConfig extends Config
 		name = "Share markers between accounts",
 		description = "Show the markers you make on every account you play on this computer. Off: each account shows only"
 			+ " the markers made on it.",
-		position = 12
+		position = 11
 	)
 	default boolean shareMarkers()
 	{
@@ -318,7 +363,7 @@ public interface AdvancedMapConfig extends Config
 		keyName = "yourPlaces",
 		name = "Your house and boats",
 		description = "Mark the portal of your player-owned house and the docks where your boats are moored.",
-		position = 13
+		position = 12
 	)
 	default boolean yourPlaces()
 	{
@@ -569,7 +614,7 @@ public interface AdvancedMapConfig extends Config
 		keyName = "placeNames",
 		name = "Place names",
 		description = "Show the names of kingdoms when zoomed far out, then towns and places as you zoom in.",
-		position = 14
+		position = 13
 	)
 	default boolean placeNames()
 	{
@@ -581,7 +626,7 @@ public interface AdvancedMapConfig extends Config
 		name = "Floor numbers",
 		description = "How the floors above the ground are numbered: \"Ground, 2, 3, 4\" counts the ground floor as the"
 			+ " first; \"Ground, 1, 2, 3\" counts the floor above it as the first, as in the UK and on the wiki.",
-		position = 15
+		position = 14
 	)
 	default FloorNumbers floorNumbers()
 	{

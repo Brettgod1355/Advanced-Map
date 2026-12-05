@@ -56,6 +56,12 @@ class MapSettings
 	int playerScale;
 	/** The zoom level shows beside the coordinates. */
 	boolean showZoom;
+	/** The ring on a farming patch that is ready: how it shows, its color, the color it switches with. */
+	ReadyRing readyRing;
+	java.awt.Color readyColor;
+	java.awt.Color readyColor2;
+	/** The farming icon inside that ring where icons are zoomed out of view. */
+	boolean readyIcon;
 
 	static final int MIN_ICON_SCALE = 50;
 	static final int MAX_ICON_SCALE = 300;
@@ -80,7 +86,8 @@ class MapSettings
 			config.placeNames(), config.wildernessLines(), routingRunning ? config.routing() : RoutingPlugin.NONE, config.floorNumbers(),
 			scale(config.iconSize()), config.transportNames(),
 			config.slayerShown(), config.monsterSpawns(), config.itemSpawns(), scale(config.monsterSize()),
-			scale(config.itemSize()), config.playerMarker(), config.playerColor(), scale(config.playerSize()), config.showZoom());
+			scale(config.itemSize()), config.playerMarker(), config.playerColor(), scale(config.playerSize()), config.showZoom(),
+			config.farmingRing(), config.farmingColor(), config.farmingColor2(), config.farmingIcon());
 	}
 
 	private static int scale(int percent)

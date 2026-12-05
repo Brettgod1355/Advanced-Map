@@ -1009,8 +1009,14 @@ public class MapPainterTest
 
 	static MapSettings settings(RoutingPlugin routing)
 	{
+		return settings(routing, ReadyRing.PULSE);
+	}
+
+	/** As above, with the ring on ready farming patches shown this way. */
+	static MapSettings settings(RoutingPlugin routing, ReadyRing ring)
+	{
 		return new MapSettings(EnumSet.allOf(IconGroup.class), Collections.emptySet(), Collections.emptySet(), false,
-			true, false, false, true, true, routing, FloorNumbers.GROUND_IS_FIRST, 100, true, true, true, true, 100, 100, PlayerMarker.CROSSHAIR, java.awt.Color.BLUE, 100, false);
+			true, false, false, true, true, routing, FloorNumbers.GROUND_IS_FIRST, 100, true, true, true, true, 100, 100, PlayerMarker.CROSSHAIR, java.awt.Color.BLUE, 100, false, ring, java.awt.Color.MAGENTA, java.awt.Color.WHITE, true);
 	}
 
 	@Test
@@ -1382,47 +1388,67 @@ public class MapPainterTest
 	}
 
 	@Test
-	public void aFarmingSiteWithSomethingReadyGetsAPulsingRingAtAnyZoom()
+	public void aFarmingSiteWithSomethingReadyGetsARingAtAnyZoom()
 	{
 		// owner, 2026-12-05: "making a farming patch that is ready highlight or flash on the map at any zoom level";
-		// "slow pulse with a setting to turn off"
+		// "slow pulse with a setting to turn off"; then a color of the player's choosing, "solid / pulses and maybe
+		// switch between two colors", and the "farming icon when ready at all zoom inside the circle"
 		assertEquals(255, MapPainter.pulse(0));
-		assertEquals(80, MapPainter.pulse(750));
+		// never fainter than half: at a third the ring was all but gone on the owner's screenshot
+		assertEquals(130, MapPainter.pulse(750));
 		assertEquals(255, MapPainter.pulse(1_500_000));
 		for (long millis = 0; millis < 3000; millis += 37)
 		{
 			int alpha = MapPainter.pulse(millis);
-			assertTrue(millis + ": " + alpha, alpha >= 80 && alpha <= 255);
+			assertTrue(millis + ": " + alpha, alpha >= 130 && alpha <= 255);
 		}
 		Farming.load();
 		Farming.Site site = Farming.sites().stream().filter(s -> MapArea.of(s.getPoint().getY()) == MapArea.SURFACE)
 			.findFirst().get();
 		// zoomed out past the icons: the ring is where the site is, here the middle of the view
 		MapViewport.View far = new MapViewport.View(site.getPoint().getX() + 0.5, site.getPoint().getY() + 0.5, 1, 800, 600);
-		MapPainter painter = blankPainter(new MapIcons());
+		MapIcons icons = new MapIcons();
+		MapPainter painter = blankPainter(icons);
 		painter.setFarming(Collections.singletonMap(site, Collections.singletonList(
 			new Farming.Reading(site.getPatches().get(0), "Potato", Farming.Status.READY, 0))));
-		painter.setReadyPulse(true);
-		// the ring's left edge: 12 pixels left of the site, green over the map's dark blue
-		java.awt.Color on = new java.awt.Color(farView(painter, far).getRGB(388, 300));
-		assertTrue(on.toString(), on.getGreen() > on.getBlue() + 10);
-		// the setting off: no ring
-		painter.setReadyPulse(false);
-		java.awt.Color off = new java.awt.Color(farView(painter, far).getRGB(388, 300));
-		assertTrue(off.toString(), off.getGreen() <= off.getBlue());
-		// still growing: no ring either
-		painter.setReadyPulse(true);
+		// the ring's left edge, 12 pixels left of the site: the settings' color (magenta here) over the map's dark blue
+		java.awt.Color pulsing = new java.awt.Color(farView(painter, far, ReadyRing.PULSE).getRGB(388, 300));
+		assertTrue(pulsing.toString(), pulsing.getRed() > pulsing.getGreen() + 60 && pulsing.getBlue() > pulsing.getGreen() + 60);
+		// solid: the color at its full strength
+		java.awt.Color solid = new java.awt.Color(farView(painter, far, ReadyRing.SOLID).getRGB(388, 300));
+		assertTrue(solid.toString(), solid.getRed() > 220 && solid.getBlue() > 220 && solid.getGreen() < 60);
+		// two colors in turn: magenta or white, whichever half of the moment this is
+		java.awt.Color two = new java.awt.Color(farView(painter, far, ReadyRing.TWO_COLORS).getRGB(388, 300));
+		assertTrue(two.toString(), two.getRed() > 220 && two.getBlue() > 220);
+		// off: no ring
+		java.awt.Color off = new java.awt.Color(farView(painter, far, ReadyRing.OFF).getRGB(388, 300));
+		assertTrue(off.toString(), off.getRed() < 60);
+		// the farming icon inside the ring, once the game's picture of it is known: none in the middle before
+		assertEquals(off, new java.awt.Color(farView(painter, far, ReadyRing.SOLID).getRGB(400, 300)));
+		icons.setKindAreas(Collections.singletonMap(MapPainter.FARMING_KIND, 9100));
+		icons.addSprite(9100, com.advancedmap.cache.MapSprite.of(15, 15, 0, 0, 15, 15, filled(15 * 15, 0x00FF00)));
+		java.awt.Color inside = new java.awt.Color(farView(painter, far, ReadyRing.SOLID).getRGB(400, 300));
+		assertTrue(inside.toString(), inside.getGreen() > 200 && inside.getRed() < 60);
+		// still growing: no ring and no icon
 		painter.setFarming(Collections.singletonMap(site, Collections.singletonList(
 			new Farming.Reading(site.getPatches().get(0), "Potato", Farming.Status.GROWING, 99))));
-		java.awt.Color growing = new java.awt.Color(farView(painter, far).getRGB(388, 300));
-		assertEquals(off, growing);
+		BufferedImage growing = farView(painter, far, ReadyRing.SOLID);
+		assertEquals(off, new java.awt.Color(growing.getRGB(388, 300)));
+		assertEquals(off, new java.awt.Color(growing.getRGB(400, 300)));
 	}
 
-	private static BufferedImage farView(MapPainter painter, MapViewport.View view)
+	private static int[] filled(int length, int rgb)
+	{
+		int[] pixels = new int[length];
+		java.util.Arrays.fill(pixels, rgb);
+		return pixels;
+	}
+
+	private static BufferedImage farView(MapPainter painter, MapViewport.View view, ReadyRing ring)
 	{
 		BufferedImage image = new BufferedImage(800, 600, BufferedImage.TYPE_INT_RGB);
 		Graphics2D g = image.createGraphics();
-		painter.paint(g, view, MapArea.SURFACE, 0, null, null, true, settings(RoutingPlugin.NONE), Progress.NONE, null);
+		painter.paint(g, view, MapArea.SURFACE, 0, null, null, true, settings(RoutingPlugin.NONE, ring), Progress.NONE, null);
 		g.dispose();
 		return image;
 	}

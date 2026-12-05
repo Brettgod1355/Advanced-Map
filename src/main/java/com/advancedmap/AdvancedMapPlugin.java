@@ -311,7 +311,6 @@ public class AdvancedMapPlugin extends Plugin
 		painter.setMultiCombat(config.multiCombat());
 		painter.setItemPictures(id -> itemPicture(~id, id, SpawnMarks::trim));
 		painter.setInfoOnHover(config.infoOnHover());
-		painter.setReadyPulse(config.farmingPulse());
 		painter.setHighestFirst(config.monsterOrder() == MonsterOrder.HIGHEST_FIRST);
 		painter.setPlayerArrow(config.playerArrow());
 		// a map built before and now built again: not when the player had it deleted, which is a first build once more
@@ -1455,7 +1454,6 @@ public class AdvancedMapPlugin extends Plugin
 		{
 			drawing.setMultiCombat(config.multiCombat());
 			drawing.setInfoOnHover(config.infoOnHover());
-			drawing.setReadyPulse(config.farmingPulse());
 			drawing.setHighestFirst(config.monsterOrder() == MonsterOrder.HIGHEST_FIRST);
 			drawing.setPlayerArrow(config.playerArrow());
 			farmingRead = 0;
