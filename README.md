@@ -5,8 +5,7 @@
 **A world map for RuneLite that shows the whole world at once, zooms in to a single tile, and finds anything on it.**
 Drawn on your computer from the game's own data. Nothing is downloaded and nothing is sent anywhere.
 
-<!-- VIDEO B1: The one-minute tour. One take: open the map with Ctrl+M, zoom from the whole world into a town, search "lobster" and click a result, point at a monster for its drops, point at a dungeon entrance and click in, pop the map out. 45 to 60 seconds. This is the only thing many visitors will watch.
-     To add it: edit this file on github.com and drag the .mp4 onto this line; GitHub puts a player here. -->
+https://github.com/user-attachments/assets/2a3dc75f-3ba1-441e-9a9d-544f67a2bc8a
 
 Install **Advanced Map** from RuneLite's Plugin Hub, then press **Ctrl+M** or click the **world map orb**.
 
