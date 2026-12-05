@@ -200,17 +200,8 @@ final class DungeonPreview
 	/** Reads the ways inside dungeons from the plugin's resources. Called once at start-up, off the client thread. */
 	static void load()
 	{
-		try (java.io.InputStream in = DungeonPreview.class.getResourceAsStream("inner-links.tsv"))
-		{
-			if (in != null)
-			{
-				innerWays = parseWays(in);
-			}
-		}
-		catch (java.io.IOException | RuntimeException e)
-		{
-			// no lower floors then; the first still shows
-		}
+		// when it can't be read: no lower floors; the first still shows
+		innerWays = DataFiles.read("inner-links.tsv", DungeonPreview::parseWays, innerWays);
 	}
 
 	static List<Way> parseWays(java.io.InputStream in) throws java.io.IOException

@@ -6,8 +6,6 @@
 package com.advancedmap;
 
 import java.awt.Color;
-import java.io.IOException;
-import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -162,8 +160,8 @@ final class Transports
 	}
 
 	private static volatile Data data = new Data();
-	/** True once the tables were read: a region's icons scanned before then lack the boarding spots. */
 	private static volatile boolean loaded;
+	/** True once the tables were read: a region's icons scanned before then lack the boarding spots. */
 
 	private Transports()
 	{
@@ -172,24 +170,17 @@ final class Transports
 	/** Reads the lists from the plugin's resources. Called once at start-up, off the client thread. */
 	static void load()
 	{
-		try (InputStream transports = Transports.class.getResourceAsStream("transports.tsv");
-			InputStream points = Transports.class.getResourceAsStream("transport-points.tsv");
-			InputStream costs = Transports.class.getResourceAsStream("transport-costs.tsv"))
+		// a list that can't be read comes as no rows (logged there); a row that can't, here, leaves what was held
+		try
 		{
-			if (transports != null && points != null)
-			{
-				Data out = new Data();
-				if (costs != null)
-				{
-					parseCosts(costs, out);
-				}
-				parseTransports(transports, out);
-				parsePoints(points, out);
-				data = out;
-				loaded = true;
-			}
+			Data out = new Data();
+			parseCosts(DataFiles.rows("transport-costs.tsv"), out);
+			parseTransports(DataFiles.rows("transports.tsv"), out);
+			parsePoints(DataFiles.rows("transport-points.tsv"), out);
+			data = out;
+			loaded = true;
 		}
-		catch (IOException | RuntimeException e)
+		catch (RuntimeException e)
 		{
 			log.debug("could not read the transports", e);
 		}
@@ -213,9 +204,9 @@ final class Transports
 			Integer.parseInt(f[2])));
 	}
 
-	private static void parseCosts(InputStream in, Data out) throws IOException
+	private static void parseCosts(List<String[]> rows, Data out)
 	{
-		for (String[] f : DataFiles.rows(in))
+		for (String[] f : rows)
 		{
 			out.costs.add(new Cost(f[0], spacedPoint(f[1]), spacedPoint(f[2]), f.length > 3 ? f[3] : "",
 				f.length > 4 ? f[4] : ""));
@@ -248,12 +239,12 @@ final class Transports
 			: new Destination(to, kind, name, best.fare, best.needs);
 	}
 
-	private static void parseTransports(InputStream in, Data out) throws IOException
+	private static void parseTransports(List<String[]> rows, Data out)
 	{
 		// a boat's or ship's spot sails to each of its own places: one station per spot and kind
 		Map<String, List<Destination>> pairs = new LinkedHashMap<>();
 		Map<String, WorldPoint> pairSpots = new LinkedHashMap<>();
-		for (String[] f : DataFiles.rows(in))
+		for (String[] f : rows)
 		{
 			String kind = f[1];
 			WorldPoint first = point(f, 2);
@@ -280,9 +271,8 @@ final class Transports
 			Collections.unmodifiableList(to))));
 	}
 
-	private static void parsePoints(InputStream in, Data out) throws IOException
+	private static void parsePoints(List<String[]> rows, Data out)
 	{
-		List<String[]> rows = DataFiles.rows(in);
 		WorldPoint keldagrim = null;
 		for (String[] f : rows)
 		{
@@ -344,11 +334,6 @@ final class Transports
 		return CODE_SPACE.matcher(out).replaceAll("").replace(" - ", ", ");
 	}
 
-	static boolean isLoaded()
-	{
-		return loaded;
-	}
-
 	/**
 	 * Every place to board a transport: a network's spots, a boat's or ship's, a named transport icon that leads
 	 * somewhere. Not the Gemstone Crab's caves or a pipe: the game's map marks each with a dungeon icon already.
@@ -364,6 +349,11 @@ final class Transports
 			}
 		}
 		return out;
+	}
+
+	static boolean isLoaded()
+	{
+		return loaded;
 	}
 
 	/** Every stop of a network ("Fairy ring", "Spirit tree"), or none. */

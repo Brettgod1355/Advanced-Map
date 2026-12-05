@@ -51,7 +51,7 @@ final class NamedIcons
 		int level;
 	}
 
-	private static final List<Named> ALL = load();
+	private static final List<Named> ALL = DataFiles.read("named-icons.tsv", NamedIcons::parse, Collections.emptyList());
 
 	private NamedIcons()
 	{
@@ -74,22 +74,6 @@ final class NamedIcons
 			}
 		}
 		return null;
-	}
-
-	private static List<Named> load()
-	{
-		try (InputStream in = NamedIcons.class.getResourceAsStream("named-icons.tsv"))
-		{
-			if (in != null)
-			{
-				return parse(in);
-			}
-		}
-		catch (IOException | RuntimeException e)
-		{
-			log.debug("could not read the named icons", e);
-		}
-		return Collections.emptyList();
 	}
 
 	static List<Named> parse(InputStream in) throws IOException

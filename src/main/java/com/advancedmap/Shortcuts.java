@@ -5,8 +5,6 @@
  */
 package com.advancedmap;
 
-import java.io.IOException;
-import java.io.InputStream;
 import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -40,33 +38,26 @@ final class Shortcuts
 
 	static
 	{
-		try (InputStream in = Shortcuts.class.getResourceAsStream("shortcuts.tsv"))
+		for (String[] f : DataFiles.rows("shortcuts.tsv"))
 		{
-			for (String[] f : DataFiles.rows(in))
+			// a row at a time: a shortcut a RuneLite update renames or drops loses only its own row
+			try
 			{
-				// a row at a time: a shortcut a RuneLite update renames or drops loses only its own row
-				try
+				AgilityShortcut shortcut = AgilityShortcut.valueOf(f[0]);
+				if (!f[1].isEmpty())
 				{
-					AgilityShortcut shortcut = AgilityShortcut.valueOf(f[0]);
-					if (!f[1].isEmpty())
-					{
-						PLACES.put(shortcut, new WorldPoint(Integer.parseInt(f[1]), Integer.parseInt(f[2]), 0));
-					}
-					Need need = need(f[3], f.length > 4 ? f[4] : "", VARS);
-					if (need != null)
-					{
-						NEEDS.put(shortcut, need);
-					}
+					PLACES.put(shortcut, new WorldPoint(Integer.parseInt(f[1]), Integer.parseInt(f[2]), 0));
 				}
-				catch (RuntimeException e)
+				Need need = need(f[3], f.length > 4 ? f[4] : "", VARS);
+				if (need != null)
 				{
-					log.warn("Advanced Map: skipped the shortcut {} in shortcuts.tsv", f[0], e);
+					NEEDS.put(shortcut, need);
 				}
 			}
-		}
-		catch (IOException | RuntimeException e)
-		{
-			log.debug("could not read the shortcuts", e);
+			catch (RuntimeException e)
+			{
+				log.warn("Advanced Map: skipped the shortcut {} in shortcuts.tsv", f[0], e);
+			}
 		}
 	}
 

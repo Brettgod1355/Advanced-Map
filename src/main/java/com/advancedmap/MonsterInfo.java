@@ -19,14 +19,12 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import lombok.Value;
-import lombok.extern.slf4j.Slf4j;
 
 /**
  * What a searched monster is like, from {@code monsters.tsv} and {@code drops.tsv} (the OSRS Wiki's monster and drop
  * tables; see THIRD_PARTY_NOTICES.md): hitpoints, max hit, how it attacks, the Slayer level and masters, what it is
  * weak to, and every drop with its rate.
  */
-@Slf4j
 final class MonsterInfo
 {
 	static final String WIKI = "https://oldschool.runescape.wiki/w/";
@@ -71,26 +69,16 @@ final class MonsterInfo
 	/** Reads the list from the plugin's resources. Called once at start-up, off the client thread. */
 	static void load()
 	{
-		try (InputStream in = MonsterInfo.class.getResourceAsStream("monsters.tsv"))
+		monsters = DataFiles.read("monsters.tsv", MonsterInfo::parse, monsters);
+		Map<String, List<String[]>> read = new HashMap<>();
+		for (String[] row : DataFiles.rows("drops.tsv"))
 		{
-			if (in != null)
+			if (row.length > 3)
 			{
-				monsters = parse(in);
+				read.computeIfAbsent(row[0], k -> new ArrayList<>()).add(row);
 			}
-			Map<String, List<String[]>> read = new HashMap<>();
-			for (String[] row : DataFiles.rows("drops.tsv"))
-			{
-				if (row.length > 3)
-				{
-					read.computeIfAbsent(row[0], k -> new ArrayList<>()).add(row);
-				}
-			}
-			drops = read;
 		}
-		catch (IOException | RuntimeException e)
-		{
-			log.debug("could not read the monster info", e);
-		}
+		drops = read;
 	}
 
 	static Map<String, Monster> parse(InputStream in) throws IOException

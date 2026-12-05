@@ -326,17 +326,7 @@ final class MapSearch
 		java.util.Set<String> listed = out.stream().map(Entry::getKey).collect(Collectors.toSet());
 		out.addAll(agilityCourses(NamedIcons.all(), listed));
 		places = Collections.unmodifiableList(out);
-		try (InputStream in = MapSearch.class.getResourceAsStream("nicknames.tsv"))
-		{
-			if (in != null)
-			{
-				nicknames = parseNicknames(in);
-			}
-		}
-		catch (IOException | RuntimeException e)
-		{
-			log.debug("could not read the place nicknames", e);
-		}
+		nicknames = DataFiles.read("nicknames.tsv", MapSearch::parseNicknames, nicknames);
 		// an index built before or while this ran (a search typed as the plugin started) lacks the places, shops and
 		// monsters: the next index() builds again
 		loads++;
@@ -398,11 +388,6 @@ final class MapSearch
 	 * Fishing spots by what they catch ("Lobster fishing spots": every spot with lobsters) and hunter areas by
 	 * creature ("Chinchompa hunting", with its Hunter level).
 	 */
-	static List<Entry> parseSkilling(InputStream in) throws IOException
-	{
-		return parseSkilling(in, new ArrayList<>());
-	}
-
 	/** A fishing spot and what it catches, or a hunter area, its creature and level: for the game's icon there. */
 	@Value
 	static class SkillSpot
