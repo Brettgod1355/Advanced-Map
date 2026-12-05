@@ -64,77 +64,24 @@ public class ObjectLoader
 	 */
 	private boolean processOp(int opcode, ObjectDefinition def, InputStream is)
 	{
-		if (opcode == 1)
+		if (opcode == 1 || opcode >= 5 && opcode <= 7)
 		{
+			// its models. The map asks one thing of them (post): has it any, and is the first ordinary scenery
+			// (type 10; 5 and 7 give no types, which counts as that)? The ids are read past: two bytes each, four
+			// from opcode 6, and a type's byte after each in 1 and 6. A later one of these replaces an earlier.
 			int length = is.readUnsignedByte();
 			if (length > 0)
 			{
-				int[] objectTypes = new int[length];
-				int[] objectModels = new int[length];
-
-				for (int index = 0; index < length; ++index)
-				{
-					objectModels[index] = is.readUnsignedShort();
-					objectTypes[index] = is.readUnsignedByte();
-				}
-
-				def.setObjectTypes(objectTypes);
-				def.setObjectModels(objectModels);
+				int idBytes = opcode > 5 ? 4 : 2;
+				boolean typed = opcode == 1 || opcode == 6;
+				is.skip(idBytes);
+				def.setScenery(!typed || is.readUnsignedByte() == 10);
+				is.skip((length - 1) * (idBytes + (typed ? 1 : 0)));
 			}
 		}
 		else if (opcode == 2)
 		{
 			def.setName(is.readString());
-		}
-		else if (opcode == 5)
-		{
-			int length = is.readUnsignedByte();
-			if (length > 0)
-			{
-				def.setObjectTypes(null);
-				int[] objectModels = new int[length];
-
-				for (int index = 0; index < length; ++index)
-				{
-					objectModels[index] = is.readUnsignedShort();
-				}
-
-				def.setObjectModels(objectModels);
-			}
-		}
-		else if (opcode == 6)
-		{
-			int length = is.readUnsignedByte();
-			if (length > 0)
-			{
-				int[] objectTypes = new int[length];
-				int[] objectModels = new int[length];
-
-				for (int index = 0; index < length; ++index)
-				{
-					objectModels[index] = is.readInt();
-					objectTypes[index] = is.readUnsignedByte();
-				}
-
-				def.setObjectTypes(objectTypes);
-				def.setObjectModels(objectModels);
-			}
-		}
-		else if (opcode == 7)
-		{
-			int length = is.readUnsignedByte();
-			if (length > 0)
-			{
-				def.setObjectTypes(null);
-				int[] objectModels = new int[length];
-
-				for (int index = 0; index < length; ++index)
-				{
-					objectModels[index] = is.readInt();
-				}
-
-				def.setObjectModels(objectModels);
-			}
 		}
 		else if (opcode == 15)
 		{
@@ -150,8 +97,10 @@ public class ObjectLoader
 		{
 			is.skip(1);
 		}
-		else if (opcode == 24 || opcode == 42 || opcode >= 65 && opcode <= 67 || opcode == 71)
+		else if (opcode == 24 || opcode == 42 || opcode == 61 || opcode >= 65 && opcode <= 67 || opcode == 70
+			|| opcode == 71)
 		{
+			// among them its category (61) and its horizontal offset (70), which nothing here reads
 			is.skip(2);
 		}
 		else if (opcode == 19)
@@ -167,17 +116,9 @@ public class ObjectLoader
 			// pairs of colors or textures
 			is.skip(4 * is.readUnsignedByte());
 		}
-		else if (opcode == 61)
-		{
-			def.setCategory(is.readUnsignedShort());
-		}
 		else if (opcode == 68)
 		{
 			def.setMapSceneID(is.readUnsignedShort());
-		}
-		else if (opcode == 70)
-		{
-			def.setOffsetX(is.readUnsignedShort());
 		}
 		else if (opcode == 72)
 		{
@@ -256,7 +197,7 @@ public class ObjectLoader
 		if (def.getWallOrDoor() == -1)
 		{
 			def.setWallOrDoor(0);
-			if (def.getObjectModels() != null && (def.getObjectTypes() == null || def.getObjectTypes()[0] == 10))
+			if (def.isScenery())
 			{
 				def.setWallOrDoor(1);
 			}

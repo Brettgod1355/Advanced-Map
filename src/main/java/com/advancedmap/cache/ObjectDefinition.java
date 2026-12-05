@@ -32,17 +32,15 @@ public class ObjectDefinition
 {
 	private int id;
 	private String name = "null";
-	private int[] objectModels;
-	private int[] objectTypes;
+	/** It has models and the first is ordinary scenery: all the map asks of them (the original keeps every id). */
+	private boolean scenery;
 	private int mapAreaId = -1;
 	private int sizeY = 1;
-	private int offsetX = 0;
 	private int wallOrDoor = -1;
 	private int varbitID = -1;
 	private EntityOpsDefinition ops = new EntityOpsDefinition();
 	private int mapSceneID = -1;
 	private int offsetY = 0;
 	private int[] configChangeDest;
-	private int category;
 	private int varpID = -1;
 }

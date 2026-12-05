@@ -109,4 +109,39 @@ public class ObjectLoaderTest
 		assertEquals("Open", plain.getOps().getOps().get(0).text);
 		assertEquals(9, plain.getMapAreaId());
 	}
+
+	@Test
+	public void anObjectsModelsSayWhetherItIsOrdinaryScenery()
+	{
+		// with no option to its name, an object counts as a wall or door (1) only when it has models and the first
+		// is ordinary scenery (type 10) or they have no types; each form of the models is followed by the map
+		// area, 9, which is read only if the models' bytes were counted right
+		int[][] solid = {
+			{1, 2, 0, 5, 10, 0, 6, 22, 82, 0, 9, 0},
+			{5, 2, 0, 5, 0, 6, 82, 0, 9, 0},
+			{6, 1, 0, 0, 0, 5, 10, 82, 0, 9, 0},
+			{7, 2, 0, 0, 0, 5, 0, 0, 0, 6, 82, 0, 9, 0},
+			// a later form replaces an earlier one
+			{1, 1, 0, 5, 22, 5, 1, 0, 6, 82, 0, 9, 0}};
+		for (int[] bytes : solid)
+		{
+			assertEquals(1, load(bytes).getWallOrDoor());
+			assertEquals(9, load(bytes).getMapAreaId());
+		}
+		int[][] not = {
+			{1, 1, 0, 5, 22, 82, 0, 9, 0},
+			{6, 2, 0, 0, 0, 5, 22, 0, 0, 0, 6, 10, 82, 0, 9, 0},
+			// no models at all, and a form with none leaves an earlier one standing
+			{82, 0, 9, 0},
+			{1, 0, 82, 0, 9, 0},
+			{5, 1, 0, 5, 1, 1, 0, 6, 22, 82, 0, 9, 0}};
+		for (int[] bytes : not)
+		{
+			assertEquals(0, load(bytes).getWallOrDoor());
+			assertEquals(9, load(bytes).getMapAreaId());
+		}
+		assertEquals(1, load(5, 1, 0, 5, 1, 0, 82, 0, 9, 0).getWallOrDoor());
+		// its category (61) and horizontal offset (70) are read past
+		assertEquals(9, load(61, 1, 2, 70, 3, 4, 82, 0, 9, 0).getMapAreaId());
+	}
 }
