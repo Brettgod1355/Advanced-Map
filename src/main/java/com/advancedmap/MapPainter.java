@@ -320,7 +320,7 @@ final class MapPainter
 			return;
 		}
 		String text = tip(button, area, plane, window, settings, following, gameMaximized);
-		Rectangle at = buttons(view.width, view.height, window).get(button);
+		Rectangle at = buttons(view, window).get(button);
 		g.setFont(SideList.SMALL);
 		FontMetrics metrics = g.getFontMetrics();
 		int width = metrics.stringWidth(text) + 12;
@@ -364,6 +364,11 @@ final class MapPainter
 			default:
 				return area == MapArea.SURFACE && plane == 0 ? "Underground, below here" : "Down a floor";
 		}
+	}
+
+	private static Map<Button, Rectangle> buttons(MapViewport.View view, boolean window)
+	{
+		return buttons(view.width, view.height, window);
 	}
 
 	static Map<Button, Rectangle> buttons(int width, int height, boolean window)
@@ -467,6 +472,7 @@ final class MapPainter
 	{
 		g.setColor(BACKGROUND);
 		g.fillRect(0, 0, view.width, view.height);
+		Map<Button, Rectangle> buttons = buttons(view, window);
 		boolean loading = drawRegions(g, view, area, plane, true);
 		if (settings.isWildernessLines())
 		{
@@ -558,7 +564,7 @@ final class MapPainter
 		{
 			// only while the whole map is first drawn (a saved one loading is not that); under the lists and the
 			// search, which cover it while open
-			drawNotice(g, view, buttons(view.width, view.height, window), left, rebuilding.getAsBoolean());
+			drawNotice(g, view, buttons, left, rebuilding.getAsBoolean());
 		}
 		// after the bar and the notice, which take no click: neither covers an entry a click on it would choose
 		if (selection != null)
@@ -577,25 +583,25 @@ final class MapPainter
 			menuOpen);
 		if (filters.isOpen())
 		{
-			Rectangle button = buttons(view.width, view.height, window).get(Button.FILTERS);
+			Rectangle button = buttons.get(Button.FILTERS);
 			filters.draw(g, MapFilters.layout(button, view.height), filters.entries(progress), settings, icons, mouse);
 		}
 		// the marker box is drawn last but for the menu's page: nothing a hover draws (its box, its list) covers it
 		boolean box = editor.isOpen();
 		if (box && menuOpen)
 		{
-			editor.draw(g, MarkerEditor.layout(buttons(view.width, view.height, window)), mouse);
+			editor.draw(g, MarkerEditor.layout(buttons), mouse);
 		}
 		else if (!box && sideList.isOpen())
 		{
-			sideList.draw(g, sideList.layout(buttons(view.width, view.height, window)), mouse);
+			sideList.draw(g, sideList.layout(buttons), mouse);
 		}
-		search.draw(g, search.layout(buttons(view.width, view.height, window), view.width), mouse);
+		search.draw(g, search.layout(buttons, view.width), mouse);
 		if (menuOpen)
 		{
 			// over everything else: its page covers most of the map, wrapped as this graphics draws its text
 			shownMenu.measureWith(g);
-			shownMenu.draw(g, shownMenu.layout(buttons(view.width, view.height, window), view.width, view.height),
+			shownMenu.draw(g, shownMenu.layout(buttons, view.width, view.height),
 				mouse);
 		}
 		previewShown = false;
@@ -615,7 +621,7 @@ final class MapPainter
 		}
 		if (box && !menuOpen)
 		{
-			editor.draw(g, MarkerEditor.layout(buttons(view.width, view.height, window)), mouse);
+			editor.draw(g, MarkerEditor.layout(buttons), mouse);
 		}
 		drawButtonTip(g, view, area, plane, window, mouse, settings);
 		if (!previewShown)
@@ -1210,7 +1216,7 @@ final class MapPainter
 				wiki ? new SideList.Row("Wiki", null, null, null, null, null) : null);
 			previewed = owner;
 		}
-		Map<Button, Rectangle> buttons = buttons(view.width, view.height, window);
+		Map<Button, Rectangle> buttons = buttons(view, window);
 		SideList.Layout at = clickPreview.layout(buttons);
 		Rectangle list = at.getPanel();
 		// nor over the open Filters list, the open menu and its page, or what the search lists under its box: on a
@@ -1237,7 +1243,7 @@ final class MapPainter
 		{
 			return false;
 		}
-		MapMenu.Layout open = shownMenu.layout(buttons(view.width, view.height, window), view.width, view.height);
+		MapMenu.Layout open = shownMenu.layout(buttons(view, window), view.width, view.height);
 		return open.getMenu().contains(mouse) || open.getContent() != null && open.getContent().contains(mouse);
 	}
 
@@ -1279,7 +1285,7 @@ final class MapPainter
 		{
 			return true;
 		}
-		Map<Button, Rectangle> buttons = buttons(view.width, view.height, window);
+		Map<Button, Rectangle> buttons = buttons(view, window);
 		if (filters.isOpen() && MapFilters.layout(buttons.get(Button.FILTERS), view.height).getPanel().contains(mouse))
 		{
 			return true;
@@ -1875,7 +1881,7 @@ final class MapPainter
 	/** The map's own controls along its top and bottom: the buttons and the search box. */
 	static List<Rectangle> controls(MapViewport.View view, boolean window)
 	{
-		Map<Button, Rectangle> buttons = buttons(view.width, view.height, window);
+		Map<Button, Rectangle> buttons = buttons(view, window);
 		List<Rectangle> taken = spaceTaken(buttons);
 		taken.add(MapSearch.layout(buttons, view.width, 0).getBox());
 		return taken;
@@ -2085,7 +2091,7 @@ final class MapPainter
 		MapSettings settings, boolean located, boolean following, boolean maximized, boolean filtersOpen,
 		boolean menuOpen)
 	{
-		Map<Button, Rectangle> buttons = buttons(view.width, view.height, window);
+		Map<Button, Rectangle> buttons = buttons(view, window);
 		for (Map.Entry<Button, Rectangle> entry : buttons.entrySet())
 		{
 			Rectangle button = entry.getValue();
