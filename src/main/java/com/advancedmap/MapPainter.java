@@ -2017,16 +2017,11 @@ final class MapPainter
 		}
 		double sx = view.screenX(point.getX() + 0.5);
 		double sy = view.screenY(point.getY() + 0.5);
-		Object antialiasing = g.getRenderingHint(RenderingHints.KEY_ANTIALIASING);
-		g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+		// antialiased already: paint() calls this inside the stretch where it has switched that on
 		// the locate button's picture, bigger (and as big as set), with a dark edge so it reads on any ground
 		double scale = PLAYER_MARKER_SCALE * settings.getPlayerScale() / 100;
 		settings.getPlayerMarker().draw(g, sx, sy, scale, OUTLINE, PLAYER_STROKE + 2.5f);
 		settings.getPlayerMarker().draw(g, sx, sy, scale, settings.getPlayerColor(), PLAYER_STROKE);
-		if (antialiasing != null)
-		{
-			g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, antialiasing);
-		}
 	}
 
 	/** What the bar along the bottom says: the tile under the mouse, and whether places on screen are still loading. */
@@ -2210,8 +2205,7 @@ final class MapPainter
 	{
 		g.setColor(BAR);
 		g.fillRoundRect(button.x, button.y, button.width, button.height, 8, 8);
-		Object antialiasing = g.getRenderingHint(RenderingHints.KEY_ANTIALIASING);
-		g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+		// antialiased already: paint() calls this inside the stretch where it has switched that on
 		int cx = button.x + button.width / 2;
 		int cy = button.y + button.height / 2;
 		int half = 7;
@@ -2219,10 +2213,6 @@ final class MapPainter
 		int base = up ? cy + 4 : cy - 4;
 		g.setColor(enabled ? TEXT : new Color(0x5A5A5A));
 		g.fill(new Polygon(new int[]{cx - half, cx + half, cx}, new int[]{base, base, tip}, 3));
-		if (antialiasing != null)
-		{
-			g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, antialiasing);
-		}
 	}
 
 	/**
@@ -2236,8 +2226,7 @@ final class MapPainter
 			g.setColor(new Color(255, 255, 255, 40));
 			g.fillRoundRect(button.x, button.y, button.width, button.height, 8, 8);
 		}
-		Object antialiasing = g.getRenderingHint(RenderingHints.KEY_ANTIALIASING);
-		g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+		// antialiased already: paint() calls this inside the stretch where it has switched that on
 		int x = button.x + PAD;
 		int y = button.y + (button.height - 12) / 2;
 		g.setColor(TEXT);
@@ -2253,10 +2242,6 @@ final class MapPainter
 		g.setColor(TEXT);
 		g.fill(new Polygon(new int[]{arrowX, arrowX + 7, arrowX + 3}, open ? new int[]{arrowY + 4, arrowY + 4, arrowY}
 			: new int[]{arrowY, arrowY, arrowY + 4}, 3));
-		if (antialiasing != null)
-		{
-			g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, antialiasing);
-		}
 		if (button.width < FILTERS_WIDTH)
 		{
 			// the funnel alone on a narrow map; its tip says what it is
@@ -2300,8 +2285,7 @@ final class MapPainter
 	private static void drawLocate(Graphics2D g, Rectangle button, boolean located, boolean following,
 		MapSettings settings)
 	{
-		Object antialiasing = g.getRenderingHint(RenderingHints.KEY_ANTIALIASING);
-		g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+		// antialiased already: paint() calls this inside the stretch where it has switched that on
 		Color color = settings.getPlayerColor();
 		g.setColor(following && located ? color : BAR);
 		g.fillOval(button.x, button.y, button.width, button.height);
@@ -2310,10 +2294,6 @@ final class MapPainter
 		double scale = button.width / MARKER_BUTTON;
 		marker.draw(g, button.getCenterX(), button.getCenterY() + (marker == PlayerMarker.PIN ? 8 * scale : 0), scale,
 			following && located ? PLAYER : located ? color : new Color(0x707070), 2);
-		if (antialiasing != null)
-		{
-			g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, antialiasing);
-		}
 	}
 
 	/** Three lines, lit while the menu is open. */
@@ -2373,8 +2353,7 @@ final class MapPainter
 	private static void drawPopIcon(Graphics2D g, Rectangle button, boolean out)
 	{
 		Stroke stroke = g.getStroke();
-		Object antialiasing = g.getRenderingHint(RenderingHints.KEY_ANTIALIASING);
-		g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+		// antialiased already: paint() calls this inside the stretch where it has switched that on
 		g.setStroke(new BasicStroke(2f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 		g.setColor(TEXT);
 		int x = button.x + 7;
@@ -2397,10 +2376,6 @@ final class MapPainter
 		g.drawLine(tipX, tipY, tipX + dx * head, tipY);
 		g.drawLine(tipX, tipY, tipX, tipY + dy * head);
 		g.setStroke(stroke);
-		if (antialiasing != null)
-		{
-			g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, antialiasing);
-		}
 	}
 
 	private static void drawCross(Graphics2D g, Rectangle button)
