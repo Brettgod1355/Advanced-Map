@@ -259,10 +259,9 @@ public class AdvancedMapPlugin extends Plugin
 		shortestPathRoute = new ShortestPathRoute();
 		source = new ClientMapSource(reader);
 		icons = new MapIcons();
-		itemDiscs.clear();
 		itemPictures.clear();
-		itemDiscsAsked.clear();
-		icons.setItemPictures(this::itemDisc);
+		itemPicturesAsked.clear();
+		icons.setItemPictures(id -> itemPicture(id, id, MapIcons::onDisc));
 		labels = new MapLabels();
 		labelsLoading = false;
 		regionsListing = false;
@@ -310,7 +309,7 @@ public class AdvancedMapPlugin extends Plugin
 		following = false;
 		moved = false;
 		painter.setMultiCombat(config.multiCombat());
-		painter.setItemPictures(this::itemPicture);
+		painter.setItemPictures(id -> itemPicture(~id, id, SpawnMarks::trim));
 		painter.setInfoOnHover(config.infoOnHover());
 		painter.setHighestFirst(config.monsterOrder() == MonsterOrder.HIGHEST_FIRST);
 		painter.setPlayerArrow(config.playerArrow());
@@ -526,9 +525,8 @@ public class AdvancedMapPlugin extends Plugin
 		SpawnMarks.forget();
 		yourPlaces = Collections.emptyList();
 		// RuneLite keeps the plugin object while it is off: let go of pictures and other plugins' pins
-		itemDiscs.clear();
 		itemPictures.clear();
-		itemDiscsAsked.clear();
+		itemPicturesAsked.clear();
 		pins.setOthers(Collections.emptyList());
 		images = null;
 		preparer = null;
@@ -3806,15 +3804,21 @@ public class AdvancedMapPlugin extends Plugin
 		});
 	}
 
-	/** The game's item pictures on a disc, for the teleports whose icon is an item's: by item id, once loaded. */
-	private final Map<Integer, BufferedImage> itemDiscs = new ConcurrentHashMap<>();
-	private final Set<Integer> itemDiscsAsked = ConcurrentHashMap.newKeySet();
+	/**
+	 * The game's item pictures as the map draws them, once loaded: on a disc, by the item's id, for the teleports
+	 * whose icon is an item's; cut to the item, by the id's complement, for ground items' spawns.
+	 */
+	private final Map<Integer, BufferedImage> itemPictures = new ConcurrentHashMap<>();
+	private final Set<Integer> itemPicturesAsked = ConcurrentHashMap.newKeySet();
 
-	/** An item's picture on a disc, or null while the client loads it (asked once; drawn on a later paint). */
-	private BufferedImage itemDisc(int itemId)
+	/**
+	 * An item's picture in one of those two shapes, or null while the client loads it (asked once; drawn on a later
+	 * paint).
+	 */
+	private BufferedImage itemPicture(int key, int itemId, java.util.function.UnaryOperator<BufferedImage> shape)
 	{
-		BufferedImage disc = itemDiscs.get(itemId);
-		if (disc == null && itemDiscsAsked.add(itemId))
+		BufferedImage picture = itemPictures.get(key);
+		if (picture == null && itemPicturesAsked.add(key))
 		{
 			net.runelite.client.util.AsyncBufferedImage item = itemManager.getImage(itemId);
 			item.onLoaded(() ->
@@ -3822,28 +3826,7 @@ public class AdvancedMapPlugin extends Plugin
 				// a picture that arrives after the plugin stopped is not kept
 				if (started)
 				{
-					itemDiscs.put(itemId, MapIcons.onDisc(item));
-				}
-			});
-		}
-		return disc;
-	}
-
-	/** The game's item pictures cut to the item, for ground items' spawns: by item id, once loaded. */
-	private final Map<Integer, BufferedImage> itemPictures = new ConcurrentHashMap<>();
-
-	/** An item's picture for its spawns, or null while the client loads it (asked once, as {@link #itemDisc}). */
-	private BufferedImage itemPicture(int itemId)
-	{
-		BufferedImage picture = itemPictures.get(itemId);
-		if (picture == null && itemDiscsAsked.add(~itemId))
-		{
-			net.runelite.client.util.AsyncBufferedImage item = itemManager.getImage(itemId);
-			item.onLoaded(() ->
-			{
-				if (started)
-				{
-					itemPictures.put(itemId, SpawnMarks.trim(item));
+					itemPictures.put(key, shape.apply(item));
 				}
 			});
 		}
