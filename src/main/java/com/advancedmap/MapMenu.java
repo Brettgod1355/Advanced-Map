@@ -483,50 +483,31 @@ final class MapMenu
 	/** The Welcome page's first lines: how far the building is, with a bar while it goes on. */
 	static void status(List<Line> out, Build build, Column column)
 	{
-		if (build.isUnopened())
+		int saved = Math.max(0, build.getSaved());
+		int left = build.getLeft();
+		boolean again = build.isAgain();
+		// built again, the floors still to do are among the saved: counted once, not on top
+		int built = again ? Math.max(0, saved - left) : saved;
+		int total = again ? Math.max(1, saved) : saved + left;
+		// each state's heading and sentence are a page of menu-pages.txt, the numbers filled in here
+		String page = build.isUnopened() ? "UNOPENED" : build.isHalted() ? "HALTED" : build.getSaved() < 0 ? "WAITING"
+			: left < 0 ? "COUNTING" : left > 0 ? again ? "REBUILDING" : "BUILDING"
+			: build.getFailed() == 0 ? "BUILT" : "BUILT_SOME";
+		for (String[] block : MapHelp.page(page))
 		{
-			heading(out, "The saved map could not be opened", column);
-			paragraph(out, "The client's log says why. Until it is put right, the map is drawn as you look around and"
-				+ " nothing is saved; a client restart tries again.", column);
-		}
-		else if (build.isHalted())
-		{
-			heading(out, "Building stopped", column);
-			paragraph(out, String.format(java.util.Locale.ROOT, "The game's map data could not be read: a game update"
-				+ " may have changed its format. What is saved (%,d regions and floors) still shows; nothing more is"
-				+ " built until Advanced Map is updated, which RuneLite does by itself.", Math.max(0, build.getSaved())),
-				column);
-		}
-		else if (build.getSaved() < 0)
-		{
-			heading(out, "Getting ready", column);
-			paragraph(out, "The map starts building a few seconds after the client starts.", column);
-		}
-		else if (build.getLeft() < 0)
-		{
-			heading(out, "Building the map", column);
-			paragraph(out, "Counting what is left to build...", column);
-		}
-		else if (build.getLeft() > 0)
-		{
-			// built again, the floors still to do are among the saved: counted once, not on top
-			boolean again = build.isAgain();
-			int built = again ? Math.max(0, build.getSaved() - build.getLeft()) : build.getSaved();
-			int total = again ? Math.max(1, build.getSaved()) : build.getSaved() + build.getLeft();
-			heading(out, String.format(java.util.Locale.ROOT, again ? "Rebuilding the map: %,d to go"
-				: "Building the map: %,d to go", build.getLeft()), column);
-			out.add(new Line("", false, (double) built / total));
-			paragraph(out, String.format(java.util.Locale.ROOT, again ? "%,d regions and floors built again of %,d,"
-				+ " after a game or plugin update. The map you have shows meanwhile." : "%,d regions and floors built of"
-				+ " %,d. You can play and use the map meanwhile.", built, total), column);
-		}
-		else
-		{
-			heading(out, "The map is built", column);
-			paragraph(out, String.format(java.util.Locale.ROOT, "All %,d regions and floors are saved on this"
-				+ " computer, for every character.", build.getSaved()) + (build.getFailed() == 0 ? "" : String.format(
-				java.util.Locale.ROOT, " %,d could not be built; the client's log says why.", build.getFailed())),
-				column);
+			String text = String.format(java.util.Locale.ROOT, block[1], saved, left, built, total, build.getFailed());
+			if (block[0].equals("#"))
+			{
+				heading(out, text, column);
+				if (page.endsWith("BUILDING"))
+				{
+					out.add(new Line("", false, (double) built / total));
+				}
+			}
+			else
+			{
+				paragraph(out, text, column);
+			}
 		}
 	}
 

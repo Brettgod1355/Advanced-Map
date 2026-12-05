@@ -162,3 +162,30 @@ Right-click a spot or an icon on the map and choose Report a problem here: a Git
 
 = REDRAW
 Building the map again deletes the map saved on this computer and builds every region again from the game's data. What this client has already shown stays on the map until it restarts; everything else is built again as you look around.
+# The Welcome page's first lines, one page for each state of the building (MapMenu.status): a heading and a
+# sentence, with the numbers as %1$,d (saved), %2$,d (left to build), %3$,d (built), %4$,d (of how many) and
+# %5$,d (could not be built). BUILDING and REBUILDING get the progress bar under their heading.
+= UNOPENED
+## The saved map could not be opened
+The client's log says why. Until it is put right, the map is drawn as you look around and nothing is saved; a client restart tries again.
+= HALTED
+## Building stopped
+The game's map data could not be read: a game update may have changed its format. What is saved (%1$,d regions and floors) still shows; nothing more is built until Advanced Map is updated, which RuneLite does by itself.
+= WAITING
+## Getting ready
+The map starts building a few seconds after the client starts.
+= COUNTING
+## Building the map
+Counting what is left to build...
+= BUILDING
+## Building the map: %2$,d to go
+%3$,d regions and floors built of %4$,d. You can play and use the map meanwhile.
+= REBUILDING
+## Rebuilding the map: %2$,d to go
+%3$,d regions and floors built again of %4$,d, after a game or plugin update. The map you have shows meanwhile.
+= BUILT
+## The map is built
+All %1$,d regions and floors are saved on this computer, for every character.
+= BUILT_SOME
+## The map is built
+All %1$,d regions and floors are saved on this computer, for every character. %5$,d could not be built; the client's log says why.
