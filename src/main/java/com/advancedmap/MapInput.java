@@ -5,6 +5,7 @@
  */
 package com.advancedmap;
 
+import static java.awt.event.KeyEvent.*;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Point;
@@ -55,7 +56,7 @@ class MapInput implements MouseListener, MouseWheelListener, KeyListener
 	/** The keys whose press went to the game: their repeats and release are the game's, even once a box is typed into. */
 	private final Set<Integer> pressedInGame = new HashSet<>();
 	/** The code of the last press seen: the typed event that follows a press has no code of its own. */
-	private int lastPressed = KeyEvent.VK_UNDEFINED;
+	private int lastPressed = VK_UNDEFINED;
 
 	/** The window's mouse position as the game's: the same point unless Stretched Mode stretches the game. */
 	private final UnaryOperator<Point> toGame;
@@ -406,19 +407,19 @@ class MapInput implements MouseListener, MouseWheelListener, KeyListener
 			return;
 		}
 		boolean typing = plugin.mapTakesInput() && plugin.typing() && !hasShortcutKey(e);
-		char remapped = typing ? remappedChar(e) : KeyEvent.CHAR_UNDEFINED;
-		if (remapped != KeyEvent.CHAR_UNDEFINED)
+		char remapped = typing ? remappedChar(e) : CHAR_UNDEFINED;
+		if (remapped != CHAR_UNDEFINED)
 		{
 			plugin.type(remapped);
 		}
 		// Escape is the map's while the mouse is on its box or something of it is open or typed into; else it is the
 		// game's (closing the bank beside a small map)
-		else if (plugin.mapTakesInput() && code == KeyEvent.VK_ESCAPE
+		else if (plugin.mapTakesInput() && code == VK_ESCAPE
 			&& (mouseOnBox() || plugin.typing() || plugin.sideListOpen() || plugin.selection() != null))
 		{
 			plugin.escape();
 		}
-		else if (typing && (code < KeyEvent.VK_F1 || code > KeyEvent.VK_F12))
+		else if (typing && (code < VK_F1 || code > VK_F12))
 		{
 			// typing in a search box: keep the keys from the game's chat; the F-keys still open the game's tabs, as
 			// they do while typing in the game's own chat
@@ -492,65 +493,65 @@ class MapInput implements MouseListener, MouseWheelListener, KeyListener
 	static char remappedChar(KeyEvent e)
 	{
 		int key = e.getExtendedKeyCode();
-		if (key == e.getKeyCode() || e.getKeyChar() != KeyEvent.CHAR_UNDEFINED)
+		if (key == e.getKeyCode() || e.getKeyChar() != CHAR_UNDEFINED)
 		{
-			return KeyEvent.CHAR_UNDEFINED;
+			return CHAR_UNDEFINED;
 		}
-		if (key >= KeyEvent.VK_A && key <= KeyEvent.VK_Z)
+		if (key >= VK_A && key <= VK_Z)
 		{
 			return e.isShiftDown() ? (char) key : Character.toLowerCase((char) key);
 		}
 		if (e.isShiftDown())
 		{
-			return KeyEvent.CHAR_UNDEFINED;
+			return CHAR_UNDEFINED;
 		}
 		switch (key)
 		{
-			case KeyEvent.VK_0: case KeyEvent.VK_1: case KeyEvent.VK_2: case KeyEvent.VK_3: case KeyEvent.VK_4:
-			case KeyEvent.VK_5: case KeyEvent.VK_6: case KeyEvent.VK_7: case KeyEvent.VK_8: case KeyEvent.VK_9:
-			case KeyEvent.VK_SPACE: case KeyEvent.VK_COMMA: case KeyEvent.VK_MINUS: case KeyEvent.VK_PERIOD:
-			case KeyEvent.VK_SLASH: case KeyEvent.VK_SEMICOLON: case KeyEvent.VK_EQUALS: case KeyEvent.VK_OPEN_BRACKET:
-			case KeyEvent.VK_BACK_SLASH: case KeyEvent.VK_CLOSE_BRACKET:
+			case VK_0: case VK_1: case VK_2: case VK_3: case VK_4:
+			case VK_5: case VK_6: case VK_7: case VK_8: case VK_9:
+			case VK_SPACE: case VK_COMMA: case VK_MINUS: case VK_PERIOD:
+			case VK_SLASH: case VK_SEMICOLON: case VK_EQUALS: case VK_OPEN_BRACKET:
+			case VK_BACK_SLASH: case VK_CLOSE_BRACKET:
 				// these codes are their own character
 				return (char) key;
-			case KeyEvent.VK_BACK_QUOTE:
+			case VK_BACK_QUOTE:
 				return '`';
-			case KeyEvent.VK_QUOTE:
+			case VK_QUOTE:
 				return '\'';
 			// the unshifted characters of other layouts' keys
-			case KeyEvent.VK_AMPERSAND:
+			case VK_AMPERSAND:
 				return '&';
-			case KeyEvent.VK_ASTERISK:
+			case VK_ASTERISK:
 				return '*';
-			case KeyEvent.VK_QUOTEDBL:
+			case VK_QUOTEDBL:
 				return '"';
-			case KeyEvent.VK_LESS:
+			case VK_LESS:
 				return '<';
-			case KeyEvent.VK_GREATER:
+			case VK_GREATER:
 				return '>';
-			case KeyEvent.VK_AT:
+			case VK_AT:
 				return '@';
-			case KeyEvent.VK_COLON:
+			case VK_COLON:
 				return ':';
-			case KeyEvent.VK_CIRCUMFLEX:
+			case VK_CIRCUMFLEX:
 				return '^';
-			case KeyEvent.VK_DOLLAR:
+			case VK_DOLLAR:
 				return '$';
-			case KeyEvent.VK_EXCLAMATION_MARK:
+			case VK_EXCLAMATION_MARK:
 				return '!';
-			case KeyEvent.VK_LEFT_PARENTHESIS:
+			case VK_LEFT_PARENTHESIS:
 				return '(';
-			case KeyEvent.VK_NUMBER_SIGN:
+			case VK_NUMBER_SIGN:
 				return '#';
-			case KeyEvent.VK_PLUS:
+			case VK_PLUS:
 				return '+';
-			case KeyEvent.VK_RIGHT_PARENTHESIS:
+			case VK_RIGHT_PARENTHESIS:
 				return ')';
-			case KeyEvent.VK_UNDERSCORE:
+			case VK_UNDERSCORE:
 				return '_';
 			default:
 				// a character with no key code of its own (an accented letter) is its code's low bits
-				return (key & 0xFF000000) == 0x01000000 ? (char) (key & 0xFFFF) : KeyEvent.CHAR_UNDEFINED;
+				return (key & 0xFF000000) == 0x01000000 ? (char) (key & 0xFFFF) : CHAR_UNDEFINED;
 		}
 	}
 

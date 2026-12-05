@@ -271,7 +271,7 @@ public class AdvancedMapPlugin extends Plugin
 		// would log that, with its stack, at every read of the settings (the CI audit, 2026-12-01)
 		if ("GPS".equals(configManager.getConfiguration(AdvancedMapConfig.GROUP, "routing")))
 		{
-			configManager.unsetConfiguration(AdvancedMapConfig.GROUP, "routing");
+			unset("routing");
 		}
 		settings = readSettings();
 		orbLeftClick = config.orbLeftClick();
@@ -391,7 +391,7 @@ public class AdvancedMapPlugin extends Plugin
 			// an earlier version kept it in the profile: moved here once, so this start counts as the update it is
 			lastVersion = config.lastVersion();
 			remembered.set(StateFile.LAST_VERSION, lastVersion);
-			configManager.unsetConfiguration(AdvancedMapConfig.GROUP, AdvancedMapConfig.LAST_VERSION);
+			unset(AdvancedMapConfig.LAST_VERSION);
 		}
 		WhatsNew.Start start = WhatsNew.start(lastVersion);
 		if (start.isUpdated())
@@ -1513,7 +1513,7 @@ public class AdvancedMapPlugin extends Plugin
 	/** Saves where the map's box over the game was moved or sized to ("x,y,width,height"). */
 	void saveGameBox(String bounds)
 	{
-		configManager.setConfiguration(AdvancedMapConfig.GROUP, AdvancedMapConfig.GAME_BOUNDS, bounds);
+		set(AdvancedMapConfig.GAME_BOUNDS, bounds);
 	}
 
 	/** The maximize button: the box fills the game view, or goes back to its own place and size. */
@@ -1523,7 +1523,7 @@ public class AdvancedMapPlugin extends Plugin
 		box.setMaximized(!box.isMaximized());
 		painter.setGameMaximized(box.isMaximized());
 		selection = null;
-		configManager.setConfiguration(AdvancedMapConfig.GROUP, AdvancedMapConfig.GAME_MAXIMIZED, box.isMaximized());
+		set(AdvancedMapConfig.GAME_MAXIMIZED, box.isMaximized());
 	}
 
 	/**
@@ -1687,7 +1687,7 @@ public class AdvancedMapPlugin extends Plugin
 				// the old list stays until every marker has its own file, so none is lost when a save fails
 				if (allSaved)
 				{
-					configManager.unsetConfiguration(AdvancedMapConfig.GROUP, AdvancedMapConfig.MARKERS);
+					unset(AdvancedMapConfig.MARKERS);
 				}
 			}
 			markerStore = store;
@@ -1719,9 +1719,9 @@ public class AdvancedMapPlugin extends Plugin
 		}
 		for (String key : old)
 		{
-			configManager.setConfiguration(AdvancedMapConfig.GROUP, AdvancedMapConfig.HIDDEN_PREFIX + key, true);
+			set(AdvancedMapConfig.HIDDEN_PREFIX + key, true);
 		}
-		configManager.unsetConfiguration(AdvancedMapConfig.GROUP, AdvancedMapConfig.HIDDEN_ICONS);
+		unset(AdvancedMapConfig.HIDDEN_ICONS);
 	}
 
 	/**
@@ -2101,6 +2101,18 @@ public class AdvancedMapPlugin extends Plugin
 		{
 			layers.put(MapSearch.rings(SEARCH_LAYER, icons.onIcons(rows), nearSpot));
 		}
+	}
+
+	/** Saves one of the plugin's own settings, as RuneLite writes a value of its kind. */
+	private void set(String key, Object value)
+	{
+		configManager.setConfiguration(AdvancedMapConfig.GROUP, key, value);
+	}
+
+	/** Clears one of the plugin's own settings. */
+	private void unset(String key)
+	{
+		configManager.unsetConfiguration(AdvancedMapConfig.GROUP, key);
 	}
 
 	/** Asks the chosen routing plugin for a route from the player to a tile. */
@@ -2843,7 +2855,7 @@ public class AdvancedMapPlugin extends Plugin
 		}
 		search.setSkipped(off);
 		search.searchAgain(searchIndex(), here());
-		configManager.setConfiguration(AdvancedMapConfig.GROUP, AdvancedMapConfig.SEARCH_SKIPPED,
+		set(AdvancedMapConfig.SEARCH_SKIPPED,
 			MapSearch.Scope.save(off));
 	}
 
@@ -3435,23 +3447,23 @@ public class AdvancedMapPlugin extends Plugin
 			case ALL_ON:
 				for (IconGroup group : IconGroup.values())
 				{
-					configManager.setConfiguration(AdvancedMapConfig.GROUP, group.key, true);
+					set(group.key, true);
 				}
-				configManager.setConfiguration(AdvancedMapConfig.GROUP, AdvancedMapConfig.HIDDEN_TYPES, "");
+				set(AdvancedMapConfig.HIDDEN_TYPES, "");
 				break;
 			case ALL_OFF:
 				for (IconGroup group : IconGroup.values())
 				{
-					configManager.setConfiguration(AdvancedMapConfig.GROUP, group.key, false);
+					set(group.key, false);
 				}
 				break;
 			case MULTI_COMBAT:
 				// the painter follows the setting's change, as it did from the settings panel
-				configManager.setConfiguration(AdvancedMapConfig.GROUP, AdvancedMapConfig.MULTI_COMBAT,
+				set(AdvancedMapConfig.MULTI_COMBAT,
 					!config.multiCombat());
 				break;
 			case SHOW_HIDDEN:
-				configManager.setConfiguration(AdvancedMapConfig.GROUP, AdvancedMapConfig.SHOW_HIDDEN,
+				set(AdvancedMapConfig.SHOW_HIDDEN,
 					!settings.isShowHidden());
 				break;
 			case MONSTERS:
@@ -3489,19 +3501,19 @@ public class AdvancedMapPlugin extends Plugin
 			{
 				hidden.removeIf(key -> MapSettings.groupOf(key) == group);
 			}
-			configManager.setConfiguration(AdvancedMapConfig.GROUP, group.key, on);
+			set(group.key, on);
 		}
 		else if (!settings.shows(group))
 		{
 			hidden.addAll(filters.keysOf(group));
 			hidden.remove(entry.getKey());
-			configManager.setConfiguration(AdvancedMapConfig.GROUP, group.key, true);
+			set(group.key, true);
 		}
 		else if (!hidden.remove(entry.getKey()))
 		{
 			hidden.add(entry.getKey());
 		}
-		configManager.setConfiguration(AdvancedMapConfig.GROUP, AdvancedMapConfig.HIDDEN_TYPES,
+		set(AdvancedMapConfig.HIDDEN_TYPES,
 			String.join(MapSettings.SEPARATOR, hidden));
 	}
 
@@ -3653,18 +3665,18 @@ public class AdvancedMapPlugin extends Plugin
 		String key = AdvancedMapConfig.HIDDEN_PREFIX + icon;
 		if (hide)
 		{
-			configManager.setConfiguration(AdvancedMapConfig.GROUP, key, true);
+			set(key, true);
 		}
 		else
 		{
-			configManager.unsetConfiguration(AdvancedMapConfig.GROUP, key);
+			unset(key);
 		}
 		// the settings are read again, and the Hidden icons list made again, by onConfigChanged for the change
 	}
 
 	private void setSwitch(String key, boolean on)
 	{
-		configManager.setConfiguration(AdvancedMapConfig.GROUP, key, on);
+		set(key, on);
 		settings = readSettings();
 	}
 
@@ -3966,7 +3978,7 @@ public class AdvancedMapPlugin extends Plugin
 	/** Moves the map from over the game into its own window, and keeps it there next time (the setting). */
 	void popOut()
 	{
-		configManager.setConfiguration(AdvancedMapConfig.GROUP, "popOut", true);
+		set("popOut", true);
 		// closed over the game first: the overlay and the window paint with one painter, never both at once. A
 		// paint of the overlay already under way on the client thread ends before the client thread runs this, and
 		// the window's first paint comes after that
@@ -3978,7 +3990,7 @@ public class AdvancedMapPlugin extends Plugin
 	/** Moves the map from its window back over the game, and keeps it there next time. Swing thread. */
 	void dock()
 	{
-		configManager.setConfiguration(AdvancedMapConfig.GROUP, "popOut", false);
+		set("popOut", false);
 		if (!inGame(gameState))
 		{
 			// on the login screen nothing is drawn over the game: the window stays, and the next opening in the game
@@ -4013,7 +4025,7 @@ public class AdvancedMapPlugin extends Plugin
 		if (window == null)
 		{
 			window = new MapWindow(this, painter, this::windowClosed, config.windowBounds(),
-				bounds -> configManager.setConfiguration(AdvancedMapConfig.GROUP, AdvancedMapConfig.WINDOW_BOUNDS, bounds));
+				bounds -> set(AdvancedMapConfig.WINDOW_BOUNDS, bounds));
 		}
 		window.setVisible(true);
 	}
