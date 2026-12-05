@@ -87,7 +87,7 @@ public class PrifddinasTest
 	/** A region with objects at local tiles: {id, x, y} each. */
 	private static Region region(int regionX, int regionY, int[]... objects)
 	{
-		Region region = new Region(regionX, regionY);
+		Region region = new Region(regionX << 8 | regionY);
 		LocationsDefinition locations = new LocationsDefinition();
 		List<Location> list = new ArrayList<>();
 		for (int[] object : objects)

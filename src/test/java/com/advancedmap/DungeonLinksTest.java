@@ -18,7 +18,7 @@ public class DungeonLinksTest
 	@Test
 	public void theEntrancesTheGameLeavesOutLeadIntoTheirDungeons()
 	{
-		Map<Integer, Integer> extra = DungeonLinks.extra();
+		Map<Integer, Integer> extra = DungeonLinks.withExtra(java.util.Collections.emptyMap());
 		assertEquals(72, extra.size());
 		// the same at Slepe, where the game's link names the floor above the ground
 		assertTrue(MapIcons.removed(MapSpot.icon(3725, 3356, 1, 0, IconGroup.MAP_LINK)));
@@ -76,7 +76,7 @@ public class DungeonLinksTest
 	{
 		// the owner, 2026-11-07, in game: the lair's tunnel (floor 3) down to the chamber, and the rope back up; each
 		// lands on the tile the player stood on after the climb (Black Box), the chamber's icon on its own landing
-		Map<Integer, Integer> extra = DungeonLinks.extra();
+		Map<Integer, Integer> extra = DungeonLinks.withExtra(java.util.Collections.emptyMap());
 		int lair = MapLinks.pack(3508, 9497, 2);
 		int chamber = MapLinks.pack(3508, 9493, 0);
 		assertEquals(chamber, MapLinks.destinationNear(extra, 3509, 9497, 2, RegionImages.LINK_REACH));

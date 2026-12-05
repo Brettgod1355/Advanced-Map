@@ -68,12 +68,6 @@ final class DungeonLinks
 		return java.util.Collections.unmodifiableSet(VARS);
 	}
 
-	/** The links the list adds. */
-	static Map<Integer, Integer> extra()
-	{
-		return EXTRA;
-	}
-
 	private static Map<Integer, Integer> read()
 	{
 		Map<Integer, Integer> out = new HashMap<>();

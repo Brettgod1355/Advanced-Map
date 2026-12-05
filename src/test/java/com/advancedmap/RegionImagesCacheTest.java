@@ -122,7 +122,7 @@ public class RegionImagesCacheTest
 			}
 			return regions.computeIfAbsent(regionX << 8 | regionY, id ->
 			{
-				Region region = new Region(regionX, regionY);
+				Region region = new Region(regionX << 8 | regionY);
 				region.loadTerrain(lowered ? LOWERED : upstairs ? UPSTAIRS : TERRAIN);
 				return region;
 			});

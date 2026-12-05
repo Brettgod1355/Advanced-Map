@@ -21,7 +21,7 @@ public class MapOverlayTest
 	private static final class OpenMap extends AdvancedMapPlugin
 	{
 		private final GameBox box = new GameBox(null, true);
-		private final MapViewport viewport = new MapViewport();
+		private final MapViewport viewport = new MapViewport(0, 0, 1 << 14, 1 << 14);
 		private final MapSettings settings = MapPainterTest.settings(RoutingPlugin.NONE);
 		/** How often the map was painted: each paint asks for the view once. */
 		private int paints;

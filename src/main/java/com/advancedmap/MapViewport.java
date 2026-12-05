@@ -99,11 +99,6 @@ final class MapViewport
 	private double zoom = 4;
 
 	/** A view free to move over the whole coordinate space. */
-	MapViewport()
-	{
-		this(0, 0, 1 << 14, 1 << 14);
-	}
-
 	/** A view kept within a world square (tiles, the max ends exclusive). */
 	MapViewport(int minX, int minY, int maxX, int maxY)
 	{

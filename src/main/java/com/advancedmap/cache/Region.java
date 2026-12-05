@@ -53,13 +53,6 @@ public class Region
 		this.baseY = (id & 0xFF) << 6;
 	}
 
-	public Region(int x, int y)
-	{
-		this.regionID = x << 8 | y;
-		this.baseX = x << 6;
-		this.baseY = y << 6;
-	}
-
 	/** A copy of another region, to change without changing it. */
 	public Region(Region other)
 	{

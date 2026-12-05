@@ -81,7 +81,7 @@ public class SavedMapFirstTest
 				throw new CacheNotReadyException();
 			}
 			reads.incrementAndGet();
-			return regions.computeIfAbsent(regionX << 8 | regionY, id -> new Region(regionX, regionY));
+			return regions.computeIfAbsent(regionX << 8 | regionY, id -> new Region(regionX << 8 | regionY));
 		}
 
 		@Override

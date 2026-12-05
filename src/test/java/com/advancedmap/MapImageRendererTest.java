@@ -60,7 +60,7 @@ public class MapImageRendererTest
 	{
 		/** How often the region's objects were asked for. */
 		int listed;
-		final Region region = flat(new Region(50, 50)
+		final Region region = flat(new Region(50 << 8 | 50)
 		{
 			@Override
 			public List<Location> getLocations()
@@ -85,7 +85,7 @@ public class MapImageRendererTest
 
 		Region beside(int regionX, int regionY)
 		{
-			return beside.computeIfAbsent(regionX << 8 | regionY, id -> flat(new Region(regionX, regionY)));
+			return beside.computeIfAbsent(regionX << 8 | regionY, id -> flat(new Region(regionX << 8 | regionY)));
 		}
 
 		@Override

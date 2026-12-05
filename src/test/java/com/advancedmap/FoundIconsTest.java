@@ -143,7 +143,7 @@ public class FoundIconsTest
 	/** A region near Lumbridge with objects at local tiles: {id, x, y} each. */
 	private static Region region(int[]... objects)
 	{
-		Region region = new Region(50, 50);
+		Region region = new Region(50 << 8 | 50);
 		LocationsDefinition locations = new LocationsDefinition();
 		List<Location> list = new ArrayList<>();
 		for (int[] object : objects)
@@ -223,7 +223,7 @@ public class FoundIconsTest
 	{
 		new MapSearch().load();
 		// Tempoross's boat, in a region with no icon of the game's
-		List<MapSpot> found = FoundIcons.find(new Region(3137 >> 6, 2840 >> 6), SOURCE, Collections.emptyList());
+		List<MapSpot> found = FoundIcons.find(new Region((3137 >> 6) << 8 | 2840 >> 6), SOURCE, Collections.emptyList());
 		assertEquals(1, found.size());
 		assertEquals("Tempoross", found.get(0).getDetail());
 		assertEquals("the star, not the training dummy", MINIGAME_AREA, found.get(0).getAreaId());
@@ -353,7 +353,7 @@ public class FoundIconsTest
 				{
 					return null;
 				}
-				Region region = new Region(regionX, regionY);
+				Region region = new Region(regionX << 8 | regionY);
 				LocationsDefinition locations = new LocationsDefinition();
 				locations.setLocations(Collections.singletonList(new Location(1, 10, 0, new Position(x & 63, y & 63, 0))));
 				region.loadLocations(locations);

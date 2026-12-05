@@ -48,7 +48,7 @@ public class MapSearchTest
 
 	private static List<String> names(String query)
 	{
-		return MapSearch.search(index, query).stream().map(MapSearch.Entry::getName).collect(Collectors.toList());
+		return MapSearch.search(index, query, null).stream().map(MapSearch.Entry::getName).collect(Collectors.toList());
 	}
 
 	@Test
@@ -58,10 +58,10 @@ public class MapSearchTest
 		assertEquals("Prifddinas Agility Course", names("prifddinas agility").get(0));
 		assertEquals("Seers' Village Rooftop Course", names("seers rooftop").get(0));
 		assertEquals("Ardougne Rooftop Course", names("ardougne rooftop").get(0));
-		MapSearch.Entry prif = MapSearch.search(index, "prifddinas agility course").get(0);
+		MapSearch.Entry prif = MapSearch.search(index, "prifddinas agility course", null).get(0);
 		assertEquals(MapSearch.Kind.AGILITY, prif.getKind());
 		assertEquals("Lvl 75 Agility", prif.getNote());
-		assertEquals("Lvl 1/45 Agility", MapSearch.search(index, "shayzien agility course").get(0).getNote());
+		assertEquals("Lvl 1/45 Agility", MapSearch.search(index, "shayzien agility course", null).get(0).getNote());
 		// "rooftop" finds all nine rooftop courses first
 		List<String> rooftops = names("rooftop");
 		assertTrue(rooftops.subList(0, 9).stream().allMatch(name -> name.endsWith("Rooftop Course")));
@@ -108,7 +108,7 @@ public class MapSearchTest
 	@Test
 	public void theDragonScimitarIsSoldAtDagasSmithy()
 	{
-		MapSearch.Entry scimitar = MapSearch.search(index, "dragon scimitar").get(0);
+		MapSearch.Entry scimitar = MapSearch.search(index, "dragon scimitar", null).get(0);
 		assertEquals(MapSearch.Kind.ITEM, scimitar.getKind());
 		assertTrue(scimitar.getShops().stream().anyMatch(shop -> shop.getName().startsWith("Daga's")));
 	}
@@ -116,11 +116,11 @@ public class MapSearchTest
 	@Test
 	public void placesShopsAndMonstersAreFound()
 	{
-		assertEquals(MapSearch.Kind.PLACE, MapSearch.search(index, "lumbridge").get(0).getKind());
-		assertTrue(MapSearch.search(index, "lumbridge general").stream()
+		assertEquals(MapSearch.Kind.PLACE, MapSearch.search(index, "lumbridge", null).get(0).getKind());
+		assertTrue(MapSearch.search(index, "lumbridge general", null).stream()
 			.anyMatch(e -> e.getKind() == MapSearch.Kind.SHOP && e.getName().equals("Lumbridge General Store")));
 		// places come first ("Goblin Cave"), then the monsters, the best named first
-		MapSearch.Entry goblin = MapSearch.search(index, "goblin").stream()
+		MapSearch.Entry goblin = MapSearch.search(index, "goblin", null).stream()
 			.filter(e -> e.getKind() == MapSearch.Kind.MONSTER).findFirst().orElse(null);
 		assertEquals("Goblin", goblin.getName());
 		assertEquals(MapSearch.Kind.MONSTER, goblin.getKind());
@@ -154,7 +154,7 @@ public class MapSearchTest
 	{
 		assertEquals("dagas scimitar smithy", MapSearch.normalize("Daga's Scimitar  Smithy"));
 		assertEquals("", MapSearch.normalize("  ' "));
-		assertTrue(MapSearch.search(index, "  ").isEmpty());
+		assertTrue(MapSearch.search(index, "  ", null).isEmpty());
 	}
 
 	@Test
@@ -224,7 +224,7 @@ public class MapSearchTest
 		// RuneLite's list says floor 0; the cave is on floor 2, U3 (owner, 2026-11-07: search should show U3)
 		try (java.io.InputStream in = MapSearch.class.getResourceAsStream("places.tsv"))
 		{
-			for (MapSearch.Entry place : MapSearch.parsePlaces(in))
+			for (MapSearch.Entry place : MapSearch.parsePlaces(in, new java.util.ArrayList<>()))
 			{
 				if (place.getName().equals("Tears of Guthix"))
 				{
@@ -241,7 +241,7 @@ public class MapSearchTest
 	{
 		String tsv = "D\tSmoke Dungeon\t3309\t2962\t0\nD\tSmoke Dungeon\t3206\t9379\t0\nG\tCastle Wars\t2440\t3090\t0\n";
 		List<MapSearch.Entry> places = MapSearch.parsePlaces(new ByteArrayInputStream(tsv.getBytes(
-			StandardCharsets.UTF_8)));
+			StandardCharsets.UTF_8)), new java.util.ArrayList<>());
 		assertEquals(2, places.size());
 		assertEquals(2, places.get(0).getPoints().size());
 		assertEquals(MapSearch.Kind.MINIGAME, places.get(1).getKind());
@@ -296,18 +296,18 @@ public class MapSearchTest
 	@Test
 	public void fairyRingsAreFoundByTheirCodes()
 	{
-		MapSearch.Entry cks = MapSearch.search(index, "cks").get(0);
+		MapSearch.Entry cks = MapSearch.search(index, "cks", null).get(0);
 		assertEquals(MapSearch.Kind.FAIRY_RING, cks.getKind());
 		assertEquals("Fairy ring CKS", cks.getName());
 		// every ring listed (the list scrolls)
-		assertTrue(MapSearch.search(index, "fairy ring").size() > 40);
+		assertTrue(MapSearch.search(index, "fairy ring", null).size() > 40);
 	}
 
 	@Test
 	public void fishingAndHunterSpotsAreFoundByWhatTheyCatch()
 	{
 		assertTrue(names("lobster").contains("Lobster fishing spots"));
-		MapSearch.Entry chins = MapSearch.search(index, "carnivorous chinchompa hunting").get(0);
+		MapSearch.Entry chins = MapSearch.search(index, "carnivorous chinchompa hunting", null).get(0);
 		assertEquals(MapSearch.Kind.HUNTER, chins.getKind());
 		assertEquals("Lvl 63 Hunter", chins.getNote());
 	}
@@ -413,7 +413,7 @@ public class MapSearchTest
 	@Test
 	public void resultsAreGroupedPlacesMonstersItemsThenTheRest()
 	{
-		List<MapSearch.Entry> found = MapSearch.search(index, "dragon");
+		List<MapSearch.Entry> found = MapSearch.search(index, "dragon", null);
 		int last = -1;
 		for (MapSearch.Entry e : found)
 		{
@@ -770,7 +770,7 @@ public class MapSearchTest
 				}
 			}
 		}
-		MapSearch.Entry zombie = MapSearch.search(index, "zombie tarn's lair").get(0);
+		MapSearch.Entry zombie = MapSearch.search(index, "zombie tarn's lair", null).get(0);
 		assertEquals("Zombie (Tarn's Lair)", zombie.getName());
 		String cut = MapSearch.note(zombie, metrics, MapSearch.WIDTH - 16);
 		assertTrue(cut, cut.startsWith("Lvl 40, 42") && cut.endsWith("..."));
@@ -827,19 +827,19 @@ public class MapSearchTest
 	public void coordinatesFindTheirTileAndItsRing()
 	{
 		// owner, 2026-11-14: paste coordinates from the bar or a reply and go there
-		List<MapSearch.Entry> found = MapSearch.search(Collections.emptyList(), "1872, 7103");
+		List<MapSearch.Entry> found = MapSearch.search(Collections.emptyList(), "1872, 7103", null);
 		assertEquals(1, found.size());
 		assertEquals(MapSearch.Kind.TILE, found.get(0).getKind());
 		assertEquals("1872, 7103", found.get(0).getName());
 		assertEquals(Collections.singletonList(new WorldPoint(1872, 7103, 0)), found.get(0).getPoints());
 		// with a floor, and as typed with spaces only
-		assertEquals(new WorldPoint(3205, 3209, 1), MapSearch.search(Collections.emptyList(), "3205 3209 1").get(0)
+		assertEquals(new WorldPoint(3205, 3209, 1), MapSearch.search(Collections.emptyList(), "3205 3209 1", null).get(0)
 			.getPoints().get(0));
-		assertEquals("3205, 3209, floor 1", MapSearch.search(Collections.emptyList(), "3205,3209,1").get(0).getName());
+		assertEquals("3205, 3209, floor 1", MapSearch.search(Collections.emptyList(), "3205,3209,1", null).get(0).getName());
 		// a tile inside Prifddinas as the game numbers it goes where the map draws the city (deep scan, 2026-11-15)
 		WorldPoint city = new WorldPoint(3263, 6065, 0);
 		assertFalse(city.equals(Prifddinas.toSurface(city)));
-		assertEquals(Prifddinas.toSurface(city), MapSearch.search(Collections.emptyList(), "3263 6065").get(0)
+		assertEquals(Prifddinas.toSurface(city), MapSearch.search(Collections.emptyList(), "3263 6065", null).get(0)
 			.getPoints().get(0));
 		// not coordinates: too short, out of the world, a fourth number, words
 		for (String no : new String[]{"300 20", "99999 3218", "3222 3218 4", "3222 3218 0 1", "rune 2000"})

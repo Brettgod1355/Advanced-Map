@@ -304,7 +304,7 @@ public class DungeonPreviewTest
 		List<MapSearch.Entry> places;
 		try (java.io.InputStream in = MapSearch.class.getResourceAsStream("places.tsv"))
 		{
-			places = MapSearch.parsePlaces(in);
+			places = MapSearch.parsePlaces(in, new java.util.ArrayList<>());
 		}
 		List<MapLabels.Label> brewery = Collections.singletonList(new MapLabels.Label(
 			Collections.singletonList("Brewery"), 2915, 10195, 0, Color.WHITE));

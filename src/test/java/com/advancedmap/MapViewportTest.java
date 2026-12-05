@@ -43,7 +43,7 @@ public class MapViewportTest
 	@Test
 	public void theCenteredTileIsInTheMiddleOfTheScreen()
 	{
-		MapViewport viewport = new MapViewport();
+		MapViewport viewport = new MapViewport(0, 0, 1 << 14, 1 << 14);
 		viewport.centerOn(3222, 3218);
 		viewport.setZoom(4);
 		MapViewport.View view = viewport.view(800, 600);
@@ -57,7 +57,7 @@ public class MapViewportTest
 	@Test
 	public void screenAndWorldConvertBothWays()
 	{
-		MapViewport viewport = new MapViewport();
+		MapViewport viewport = new MapViewport(0, 0, 1 << 14, 1 << 14);
 		viewport.centerOn(1000, 2000);
 		viewport.setZoom(2.5);
 		MapViewport.View view = viewport.view(1024, 768);
@@ -71,7 +71,7 @@ public class MapViewportTest
 	@Test
 	public void draggingMovesTheMapWithTheMouse()
 	{
-		MapViewport viewport = new MapViewport();
+		MapViewport viewport = new MapViewport(0, 0, 1 << 14, 1 << 14);
 		viewport.centerOn(3000, 3000);
 		viewport.setZoom(2);
 		MapViewport.View before = viewport.view(800, 600);
@@ -87,7 +87,7 @@ public class MapViewportTest
 	@Test
 	public void zoomKeepsThePointUnderTheMouseStill()
 	{
-		MapViewport viewport = new MapViewport();
+		MapViewport viewport = new MapViewport(0, 0, 1 << 14, 1 << 14);
 		viewport.centerOn(3200, 3200);
 		viewport.setZoom(1);
 		MapViewport.View before = viewport.view(800, 600);
@@ -103,7 +103,7 @@ public class MapViewportTest
 	@Test
 	public void zoomStaysWithinItsLimits()
 	{
-		MapViewport viewport = new MapViewport();
+		MapViewport viewport = new MapViewport(0, 0, 1 << 14, 1 << 14);
 		viewport.setZoom(1000);
 		assertEquals(MapViewport.MAX_ZOOM, viewport.view(1, 1).zoom, EPSILON);
 		viewport.zoomAt(1e-6, 0, 0, 1, 1);

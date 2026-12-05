@@ -275,7 +275,7 @@ public class MapPainterTest
 		MapPainter.Selection menu = new MapPainter.Selection(spot, true, 200, 150, new WorldPoint(3222, 3218, 0));
 		MapSettings settings = settings(RoutingPlugin.NONE);
 		Rectangle bounds = MapPainter.menuBounds(menu, MapPainter.menuTitle(menu, Progress.NONE,
-			settings.getFloorNumbers(), null), MapPainter.menuEntries(menu, settings), 800, 600);
+			settings.getFloorNumbers(), null), MapPainter.menuEntries(menu, settings, null), 800, 600);
 		Rectangle second = MapPainter.menuEntryBounds(bounds, 1);
 		Rectangle first = MapPainter.menuEntryBounds(bounds, 0);
 		BufferedImage image = new BufferedImage(800, 600, BufferedImage.TYPE_INT_RGB);
@@ -327,7 +327,7 @@ public class MapPainterTest
 		MapSettings settings = settings(RoutingPlugin.NONE);
 		// a tile's menu opened in the bottom left corner is pushed up to fit: its last entry is on the bar's strip
 		MapPainter.Selection corner = new MapPainter.Selection(null, true, 30, 585, new WorldPoint(3134, 3145, 0));
-		List<MapPainter.MenuEntry> entries = MapPainter.menuEntries(corner, settings);
+		List<MapPainter.MenuEntry> entries = MapPainter.menuEntries(corner, settings, null);
 		Rectangle last = MapPainter.menuEntryBounds(MapPainter.menuBounds(corner, MapPainter.menuTitle(corner,
 			Progress.NONE, settings.getFloorNumbers(), null), entries, 800, 600), entries.size() - 1);
 		assertEquals("the last entry reaches the bottom edge", 600, last.y + last.height);
@@ -338,7 +338,7 @@ public class MapPainterTest
 		// a menu opened on the notice shown while the whole map is first built
 		MapPainter.Selection top = new MapPainter.Selection(null, true, 100, 60, new WorldPoint(3134, 3145, 0));
 		Rectangle menu = MapPainter.menuBounds(top, MapPainter.menuTitle(top, Progress.NONE,
-			settings.getFloorNumbers(), null), MapPainter.menuEntries(top, settings), 800, 600);
+			settings.getFloorNumbers(), null), MapPainter.menuEntries(top, settings, null), 800, 600);
 		BufferedImage alone = paintMenu(painter, null, top);
 		painter.setToPrepare(() -> 1234, () -> false);
 		assertEquals("the notice over the menu", 0, textLost(alone, paintMenu(painter, null, top), menu));

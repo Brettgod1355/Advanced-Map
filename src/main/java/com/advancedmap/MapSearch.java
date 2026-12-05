@@ -458,11 +458,6 @@ final class MapSearch
 		return out;
 	}
 
-	static List<Entry> parsePlaces(InputStream in) throws IOException
-	{
-		return parsePlaces(in, new ArrayList<>());
-	}
-
 	/** How far from the game's minigame icon the minigame's listed spot may be, for the icon's name. */
 	static final int MINIGAME_REACH = 12;
 	private static volatile List<Entry> minigames = Collections.emptyList();
@@ -690,11 +685,6 @@ final class MapSearch
 			}
 			return out;
 		}
-	}
-
-	static List<Entry> search(List<Entry> entries, String query)
-	{
-		return search(entries, query, null);
 	}
 
 	/**

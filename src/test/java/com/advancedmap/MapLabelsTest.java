@@ -113,6 +113,6 @@ public class MapLabelsTest
 		// the search has it like any place name
 		MapSearch search = new MapSearch();
 		java.util.List<MapSearch.Entry> index = search.index(labels.all());
-		assertEquals("Evil Twin", MapSearch.search(index, "evil twin").get(0).getName());
+		assertEquals("Evil Twin", MapSearch.search(index, "evil twin", null).get(0).getName());
 	}
 }
