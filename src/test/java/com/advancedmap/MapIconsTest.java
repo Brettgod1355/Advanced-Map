@@ -198,14 +198,19 @@ public class MapIconsTest
 		assertEquals(port.size(), new java.util.HashSet<>(port).size());
 		// every landing listed is ringed on the map at once (owner, 2026-12-02: "these circles around each one
 		// instead of the small dot and have them all show at once"): one ring a row, as a search result's, no dots
-		MapLayer rings = MapSearch.rings("rings", port.subList(0, 10));
+		MapLayer rings = MapSearch.rings("rings", port.subList(0, 10), new WorldPoint(3000, 3300, 0));
 		assertEquals(10, rings.getLines().size());
-		assertTrue(rings.getMarkers().isEmpty());
+		// and the spot the list was asked for is marked, a diamond in the rings' color (owner, 2026-12-04: "some
+		// sort of symbol where we right click and choose" Nearby teleports)
+		assertEquals(1, rings.getMarkers().size());
+		assertEquals(new WorldPoint(3000, 3300, 0), rings.getMarkers().get(0).getPoint());
+		assertEquals(MapLayer.Shape.DIAMOND, rings.getMarkers().get(0).getShape());
+		assertEquals(rings.getLines().get(0).getColor(), rings.getMarkers().get(0).getColor());
 		assertEquals(MapSearch.ring("one", port.get(3).getPoint(), null).getLines().get(0).getPoints(),
 			rings.getLines().get(3).getPoints());
 		String plugin = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(
 			"src/main/java/com/advancedmap/AdvancedMapPlugin.java")), java.nio.charset.StandardCharsets.UTF_8);
-		assertTrue(plugin.contains("layers.put(MapSearch.rings(SEARCH_LAYER, icons.onIcons(rows)));"));
+		assertTrue(plugin.contains("layers.put(MapSearch.rings(SEARCH_LAYER, icons.onIcons(rows), nearSpot));"));
 		// a ring sits on the icon its landing belongs to (owner, 2026-12-02: "the circles aren't always centered
 		// around the teleport properly and the canoe circle is completely off circling nothing"): the Edgeville canoe
 		// lands at 3128, 3503, seven tiles from its station; fairy ring DKR's icon stands a tile off the ring; a

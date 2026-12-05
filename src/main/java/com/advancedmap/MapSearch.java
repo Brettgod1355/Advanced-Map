@@ -876,15 +876,20 @@ final class MapSearch
 			Collections.singletonList(new MapLayer.Marker(at, RING, MapLayer.Shape.CIRCLE, 6, name)));
 	}
 
-	/** A ring round each row's place, as {@link #ring}'s, without the dot in its middle. */
-	static MapLayer rings(String id, List<SideList.Row> rows)
+	/**
+	 * A ring round each row's place, as {@link #ring}'s, without the dot in its middle, and a diamond on the spot
+	 * the rows are near: the tile the list was asked for, which nothing showed once the menu had closed (owner,
+	 * 2026-12-04: "some sort of symbol where we right click and choose" Nearby teleports).
+	 */
+	static MapLayer rings(String id, List<SideList.Row> rows, WorldPoint spot)
 	{
 		List<MapLayer.Line> lines = new ArrayList<>();
 		for (SideList.Row row : rows)
 		{
 			lines.addAll(ring(id, row.getPoint(), null).getLines());
 		}
-		return new MapLayer(id, 90, lines, Collections.emptyList());
+		return new MapLayer(id, 90, lines,
+			Collections.singletonList(new MapLayer.Marker(spot, RING, MapLayer.Shape.DIAMOND, 10, null)));
 	}
 
 	private static final Color RING = new Color(0xFF, 0xD2, 0x3C);

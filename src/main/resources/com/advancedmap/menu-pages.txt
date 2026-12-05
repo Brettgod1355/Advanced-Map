@@ -48,7 +48,7 @@ Right-click one icon and choose Hide to hide just that one. "Show hidden icons" 
 Right-click anywhere, or on an icon, and choose "Route here" to have the Shortest Path plugin show the way. It needs that plugin installed.
 
 ## Nearby teleports
-Right-click anywhere and choose "Nearby teleports": the ten teleports and transports (fairy rings, spirit trees, charter ships and the rest) that land closest to that spot, nearest first, with how far each lands in a straight line ("60 direct"), and a ring round each one on the map. Click one to go to where it lands. With the Shortest Path plugin as "Route with", the landings it would walk to your spot from come first, nearest on foot first, with the tiles of that walk ("60 tiles") around walls and through doors and shortcuts; the rest follow on their straight line. A spell you cannot cast yet says what it needs.
+Right-click anywhere and choose "Nearby teleports": the ten teleports and transports (fairy rings, spirit trees, charter ships and the rest) that land closest to that spot, nearest first, with how far each lands in a straight line ("60 direct"), a ring round each one on the map, and a diamond on the spot you chose. Click one to go to where it lands. With the Shortest Path plugin as "Route with", the landings it would walk to your spot from come first, nearest on foot first, with the tiles of that walk ("60 tiles") around walls and through doors and shortcuts; the rest follow on their straight line. A spell you cannot cast yet says what it needs.
 
 ## Wilderness
 Zoomed in, red dashed lines show where the Wilderness passes level 20 and level 30, above which most teleports stop working.

@@ -2060,6 +2060,8 @@ public class AdvancedMapPlugin extends Plugin
 
 	/** The Nearby teleports list's rows, of which it shows the first ten; also that list's owner. Client thread. */
 	private List<SideList.Row> near = Collections.emptyList();
+	/** The spot those rows are near: where the list was asked for. */
+	private WorldPoint nearSpot;
 
 	/**
 	 * Lists the teleports and transports that land nearest a spot, nearest first in a straight line ("Nearby", not
@@ -2070,6 +2072,7 @@ public class AdvancedMapPlugin extends Plugin
 	private void nearby(WorldPoint spot)
 	{
 		near = new ArrayList<>(MapIcons.nearestTeleports(spot, settings, progress));
+		nearSpot = spot;
 		listNear();
 		if (settings.getRouting() == RoutingPlugin.SHORTEST_PATH)
 		{
@@ -2094,7 +2097,7 @@ public class AdvancedMapPlugin extends Plugin
 		MapMessages layers = messages;
 		if (layers != null)
 		{
-			layers.put(MapSearch.rings(SEARCH_LAYER, icons.onIcons(rows)));
+			layers.put(MapSearch.rings(SEARCH_LAYER, icons.onIcons(rows), nearSpot));
 		}
 	}
 
