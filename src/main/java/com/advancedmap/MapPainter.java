@@ -999,7 +999,7 @@ final class MapPainter
 		g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 		g.setColor(OUTLINE);
 		g.fillOval(at.x - 1, at.y - 1, at.width + 2, at.height + 2);
-		g.setColor(locked ? new Color(0x6E6E6E) : teleportColor(type));
+		g.setColor(new Color(locked ? 0x6E6E6E : type.rgb));
 		g.fillOval(at.x, at.y, at.width, at.height);
 		double cx = at.getCenterX();
 		double cy = at.getCenterY();
@@ -1020,27 +1020,6 @@ final class MapPainter
 		if (antialiasing != null)
 		{
 			g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, antialiasing);
-		}
-	}
-
-	static Color teleportColor(Teleport.Type type)
-	{
-		switch (type)
-		{
-			case NORMAL_MAGIC:
-				return new Color(0x3D7FE0);
-			case ANCIENT_MAGICKS:
-				return new Color(0x8E4FCF);
-			case LUNAR_MAGIC:
-				return new Color(0x7F9CC4);
-			case ARCEUUS_MAGIC:
-				return new Color(0x2F9E68);
-			case JEWELLERY:
-				return new Color(0xC8961E);
-			case SCROLL:
-				return new Color(0xB59B62);
-			default:
-				return new Color(0x1E9EA6);
 		}
 	}
 

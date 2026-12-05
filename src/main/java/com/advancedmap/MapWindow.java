@@ -51,26 +51,13 @@ final class MapWindow extends JFrame
 	 */
 	static Rectangle restoredBounds(String saved, List<Rectangle> screens)
 	{
-		if (saved == null || saved.isEmpty())
+		Rectangle bounds = GameBox.parse(saved);
+		if (bounds == null)
 		{
 			return null;
 		}
-		String[] parts = saved.split(",");
-		if (parts.length != 4)
-		{
-			return null;
-		}
-		Rectangle bounds;
-		try
-		{
-			bounds = new Rectangle(Integer.parseInt(parts[0].trim()), Integer.parseInt(parts[1].trim()),
-				Math.max(MIN_WIDTH, Integer.parseInt(parts[2].trim())),
-				Math.max(MIN_HEIGHT, Integer.parseInt(parts[3].trim())));
-		}
-		catch (NumberFormatException e)
-		{
-			return null;
-		}
+		bounds.width = Math.max(MIN_WIDTH, bounds.width);
+		bounds.height = Math.max(MIN_HEIGHT, bounds.height);
 		Rectangle grip = new Rectangle(bounds.x, bounds.y, bounds.width, GRIP_HEIGHT);
 		for (Rectangle screen : screens)
 		{
@@ -85,8 +72,7 @@ final class MapWindow extends JFrame
 
 	private void save(Consumer<String> saveBounds)
 	{
-		Rectangle at = getBounds();
-		saveBounds.accept(at.x + "," + at.y + "," + at.width + "," + at.height);
+		saveBounds.accept(GameBox.format(getBounds()));
 	}
 
 	/** The desktop's screens, where each one sits. */

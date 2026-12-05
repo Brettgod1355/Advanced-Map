@@ -36,17 +36,19 @@ final class Teleport
 	@RequiredArgsConstructor
 	enum Type
 	{
-		NORMAL_MAGIC("Standard spellbook"),
-		ANCIENT_MAGICKS("Ancient Magicks"),
-		LUNAR_MAGIC("Lunar spellbook"),
-		ARCEUUS_MAGIC("Arceuus spellbook"),
-		JEWELLERY("Jewelry"),
-		SCROLL("Teleport scroll"),
-		OTHER("Item or object"),
+		NORMAL_MAGIC("Standard spellbook", 0x3D7FE0),
+		ANCIENT_MAGICKS("Ancient Magicks", 0x8E4FCF),
+		LUNAR_MAGIC("Lunar spellbook", 0x7F9CC4),
+		ARCEUUS_MAGIC("Arceuus spellbook", 0x2F9E68),
+		JEWELLERY("Jewelry", 0xC8961E),
+		SCROLL("Teleport scroll", 0xB59B62),
+		OTHER("Item or object", 0x1E9EA6),
 		/** No teleport: a runecrafting altar's way in, which a row here gives its rune's picture, level and quest. */
-		ALTAR("Runecrafting altar");
+		ALTAR("Runecrafting altar", 0x1E9EA6);
 
 		final String label;
+		/** The colour of the kind's disc on the map, for a teleport with no picture of its own. */
+		final int rgb;
 
 		boolean isSpell()
 		{
