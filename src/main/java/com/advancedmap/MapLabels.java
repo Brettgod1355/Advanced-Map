@@ -50,7 +50,7 @@ final class MapLabels
 	 * The game's labels Advanced Map names otherwise, from {@code label-names.tsv}: x, y, the game's text, the name
 	 * instead ("Lower level" over the Motherlode Mine; owner, 2026-11-07). In a data file, so a rename costs no tokens.
 	 */
-	private static final List<Rename> RENAMES = renames();
+	private static final List<Rename> RENAMES = new ArrayList<>();
 
 	/** A row of the list, read once: where, the game's text, the lines instead. */
 	@Value
@@ -67,48 +67,32 @@ final class MapLabels
 	 * random event areas; owner, 2026-11-10). Drawn over the map like the game's, so they show while it builds and on
 	 * maps built before them, and found by the search with the others.
 	 */
-	private static final List<Label> ADDED = added();
+	private static final List<Label> ADDED = new ArrayList<>();
 
-	private static List<Rename> renames()
+	static
 	{
-		List<Rename> out = new ArrayList<>();
 		for (String[] row : DataFiles.rows("label-names.tsv"))
 		{
 			try
 			{
-				if (!row[2].trim().isEmpty())
+				int x = Integer.parseInt(row[0].trim());
+				int y = Integer.parseInt(row[1].trim());
+				String text = row[2].trim();
+				List<String> lines = Arrays.asList(row[3].trim().split("\\|"));
+				if (text.isEmpty())
 				{
-					out.add(new Rename(Integer.parseInt(row[0].trim()), Integer.parseInt(row[1].trim()), row[2].trim(),
-						Arrays.asList(row[3].trim().split("\\|"))));
+					ADDED.add(new Label(lines, x, y, PLACE, PLACE_COLOR));
+				}
+				else
+				{
+					RENAMES.add(new Rename(x, y, text, lines));
 				}
 			}
 			catch (RuntimeException e)
 			{
-				// a row that is no rename renames nothing: the other labels keep loading
+				// a row that is neither renames and adds nothing: the others keep loading
 			}
 		}
-		return out;
-	}
-
-	private static List<Label> added()
-	{
-		List<Label> out = new ArrayList<>();
-		for (String[] row : DataFiles.rows("label-names.tsv"))
-		{
-			try
-			{
-				if (row[2].trim().isEmpty())
-				{
-					out.add(new Label(Arrays.asList(row[3].trim().split("\\|")), Integer.parseInt(row[0].trim()),
-						Integer.parseInt(row[1].trim()), PLACE, PLACE_COLOR));
-				}
-			}
-			catch (RuntimeException e)
-			{
-				// a row that is no label adds nothing: the others still show
-			}
-		}
-		return out;
 	}
 
 	private volatile List<Label> labels = Collections.emptyList();

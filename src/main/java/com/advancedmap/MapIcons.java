@@ -863,12 +863,7 @@ final class MapIcons
 			{
 				lines.add(new Line(dock.getName(), PLAIN));
 				levelLine(lines, Skill.SAILING, dock.getLevel(), progress);
-				if (dock.getQuest() != null)
-				{
-					QuestState state = progress.state(dock.getQuest());
-					lines.add(new Line("Needs " + dock.getQuest().getName(),
-						!progress.isLoggedIn() ? PLAIN : state == QuestState.FINISHED ? GOOD : BAD));
-				}
+				questLine(lines, dock.getQuest(), progress);
 			}
 		}
 		lines.add(new Line(tile.getPlane() > 0 ? tile.getX() + ", " + tile.getY() + ", " + floors.name(tile.getPlane())
@@ -971,13 +966,7 @@ final class MapIcons
 			return;
 		}
 		levelLine(lines, altar ? Skill.RUNECRAFT : Skill.MAGIC, teleport.getMagicLevel(), progress);
-		Quest quest = requiredQuest(teleport);
-		if (quest != null)
-		{
-			QuestState state = progress.state(quest);
-			Color color = !progress.isLoggedIn() ? PLAIN : state == QuestState.FINISHED ? GOOD : BAD;
-			lines.add(new Line("Needs " + quest.getName(), color));
-		}
+		questLine(lines, requiredQuest(teleport), progress);
 	}
 
 	/**
@@ -1012,11 +1001,9 @@ final class MapIcons
 		{
 			levelLine(lines, Skill.SAILING, unlockable.sailing, progress);
 		}
-		if (unlockable.built && unlockable.quest != null)
+		if (unlockable.built)
 		{
-			QuestState state = progress.state(unlockable.quest);
-			Color color = !progress.isLoggedIn() ? PLAIN : state == QuestState.FINISHED ? GOOD : BAD;
-			lines.add(new Line("Needs " + unlockable.quest.getName(), color));
+			questLine(lines, unlockable.quest, progress);
 		}
 		if (unlockable.materials.length > 0)
 		{
@@ -1029,6 +1016,16 @@ final class MapIcons
 	}
 
 	/** "Needs 33 Agility (you have 20)", green when met, red when not, plain when logged out. */
+	/** "Needs" and the quest's name, when there is one: green once it is done, red until then, plain logged out. */
+	private static void questLine(List<Line> lines, Quest quest, Progress progress)
+	{
+		if (quest != null)
+		{
+			lines.add(new Line("Needs " + quest.getName(),
+				!progress.isLoggedIn() ? PLAIN : progress.state(quest) == QuestState.FINISHED ? GOOD : BAD));
+		}
+	}
+
 	private static void levelLine(List<Line> lines, Skill skill, int level, Progress progress)
 	{
 		if (!progress.isLoggedIn())
