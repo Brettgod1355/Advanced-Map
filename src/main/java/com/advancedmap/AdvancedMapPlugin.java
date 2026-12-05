@@ -2544,13 +2544,6 @@ public class AdvancedMapPlugin extends Plugin
 		return sideList.isOpen() || editor.isOpen() || pins.selected() != null || menu.isOpen();
 	}
 
-	/** True while the Filters list is open, so keys go to its search box. */
-	boolean filtersOpen()
-	{
-		MapFilters current = filters;
-		return current != null && current.isOpen();
-	}
-
 	/**
 	 * A left press while the Filters list is open: a box turns its group or kind on or off, "All on" and "All off" do
 	 * so for everything. A press elsewhere closes the list (the Filters button itself toggles it). True when the press
@@ -3270,7 +3263,7 @@ public class AdvancedMapPlugin extends Plugin
 	/** True while a search box has the keys: the search bar's, or the open Filters list's. */
 	boolean typing()
 	{
-		return editor.isOpen() || search.isFocused() || filtersOpen();
+		return editor.isOpen() || search.isFocused() || filters.isOpen();
 	}
 
 	/** A key typed while {@link #typing}: into the search bar, else the Filters list's search box. */
@@ -3291,7 +3284,8 @@ public class AdvancedMapPlugin extends Plugin
 		}
 		else
 		{
-			typeFilters(c);
+			// into the Filters list's search box
+			filters.type(c);
 		}
 	}
 
@@ -3315,7 +3309,7 @@ public class AdvancedMapPlugin extends Plugin
 		{
 			if (keyCode == KeyEvent.VK_BACK_SPACE)
 			{
-				backspaceFilters();
+				filters.backspace();
 			}
 			return;
 		}
@@ -3416,7 +3410,7 @@ public class AdvancedMapPlugin extends Plugin
 	private boolean pressFilters(int x, int y, int width, int height, boolean window)
 	{
 		MapFilters list = filters;
-		if (list == null || !list.isOpen())
+		if (!list.isOpen())
 		{
 			return false;
 		}
@@ -3554,7 +3548,7 @@ public class AdvancedMapPlugin extends Plugin
 		MapFilters list = filters;
 		java.awt.Rectangle button = MapPainter.buttons(width, height, window).get(MapPainter.Button.FILTERS);
 		MapFilters.Layout layout = MapFilters.layout(button, height);
-		if (list != null && list.isOpen() && layout.getPanel().contains(x, y))
+		if (list.isOpen() && layout.getPanel().contains(x, y))
 		{
 			list.scroll(notches, layout, list.entries(progress).size());
 			return true;
@@ -3563,25 +3557,6 @@ public class AdvancedMapPlugin extends Plugin
 		// zoom")
 		unring();
 		return false;
-	}
-
-	/** A key typed while the Filters list is open: into its search box. */
-	private void typeFilters(char c)
-	{
-		MapFilters list = filters;
-		if (list != null && !Character.isISOControl(c))
-		{
-			list.type(c);
-		}
-	}
-
-	private void backspaceFilters()
-	{
-		MapFilters list = filters;
-		if (list != null)
-		{
-			list.backspace();
-		}
 	}
 
 	private MapIcons.Shown iconAt(int x, int y, int width, int height)
