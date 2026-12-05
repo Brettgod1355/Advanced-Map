@@ -415,4 +415,25 @@ public class MapMenuTest
 		}
 		assertTrue(improve.toString(), improve.toString().contains("choose Report a problem here"));
 	}
+
+	@Test
+	public void noTwoPagesOfTheMenusTextShareAName() throws Exception
+	{
+		// 2026-12-04: the build status's page "BUILDING" replaced the Help page's of that name, read later in the file
+		java.util.List<String> names = new java.util.ArrayList<>();
+		try (java.io.InputStream in = MapHelp.class.getResourceAsStream("menu-pages.txt"))
+		{
+			for (String line : DataFiles.lines(in, "# "))
+			{
+				if (line.startsWith("= "))
+				{
+					names.add(line.substring(2));
+				}
+			}
+		}
+		assertEquals(names.toString(), new java.util.HashSet<>(names).size(), names.size());
+		// the Help page's second half is still what it was
+		assertEquals("Once, then almost instant", MapHelp.page("BUILDING").get(0)[1]);
+		assertEquals("Building the map: %2$,d to go", MapHelp.page("STATUS_BUILDING").get(0)[1]);
+	}
 }

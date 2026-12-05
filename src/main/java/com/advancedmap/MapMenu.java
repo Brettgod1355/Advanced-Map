@@ -493,7 +493,7 @@ final class MapMenu
 		String page = build.isUnopened() ? "UNOPENED" : build.isHalted() ? "HALTED" : build.getSaved() < 0 ? "WAITING"
 			: left < 0 ? "COUNTING" : left > 0 ? again ? "REBUILDING" : "BUILDING"
 			: build.getFailed() == 0 ? "BUILT" : "BUILT_SOME";
-		for (String[] block : MapHelp.page(page))
+		for (String[] block : MapHelp.page("STATUS_" + page))
 		{
 			String text = String.format(java.util.Locale.ROOT, block[1], saved, left, built, total, build.getFailed());
 			if (block[0].equals("#"))
