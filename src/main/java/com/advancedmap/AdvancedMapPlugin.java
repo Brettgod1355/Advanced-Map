@@ -450,7 +450,7 @@ public class AdvancedMapPlugin extends Plugin
 	{
 		started = false;
 		forgetClue();
-		boolean wasOpen = mapOpen || windowOpen;
+		boolean wasOpen = isOpen();
 		mapOpen = false;
 		windowOpen = false;
 		// RuneLite stops a plugin on the Swing thread: the window goes at once, so no click on it can reach the plugin
@@ -548,7 +548,7 @@ public class AdvancedMapPlugin extends Plugin
 		{
 			reads.service();
 		}
-		if (mapOpen || windowOpen)
+		if (isOpen())
 		{
 			WorldPoint before = player;
 			player = Prifddinas.toSurface(currentPlayerLocation());
@@ -564,7 +564,7 @@ public class AdvancedMapPlugin extends Plugin
 			windowScale = stretchedScale();
 		}
 		long now = System.currentTimeMillis();
-		if ((mapOpen || windowOpen) && now - extrasRead >= EXTRAS_MILLIS)
+		if (isOpen() && now - extrasRead >= EXTRAS_MILLIS)
 		{
 			extrasRead = now;
 			readExtras(now);
@@ -1210,7 +1210,7 @@ public class AdvancedMapPlugin extends Plugin
 				drawn.forget();
 			}
 		}
-		if ((mapOpen || windowOpen) && state == GameState.LOGGED_IN)
+		if (isOpen() && state == GameState.LOGGED_IN)
 		{
 			// a load just ended, or a login or hop: the account's levels and quests are read on the next tick, when the
 			// game has them (after a login they arrive a tick after this event), not at the refresh up to 3 s later
@@ -1261,12 +1261,12 @@ public class AdvancedMapPlugin extends Plugin
 		}
 		boolean due = progressDue;
 		progressDue = false;
-		if ((mapOpen || windowOpen) && (++ticks % PROGRESS_TICKS == 0 || due))
+		if (isOpen() && (++ticks % PROGRESS_TICKS == 0 || due))
 		{
 			readProgress();
 		}
 		MapMessages layers = messages;
-		if ((mapOpen || windowOpen) && ticks % ROUTE_TICKS == 0 && layers != null)
+		if (isOpen() && ticks % ROUTE_TICKS == 0 && layers != null)
 		{
 			askForRoute(layers);
 		}
@@ -2258,7 +2258,7 @@ public class AdvancedMapPlugin extends Plugin
 		{
 			if (creature.isMonster() && creature.getName().equals(mark.getName()))
 			{
-				showSpots(MapSearch.entry(creature), player != null ? player : center());
+				showSpots(MapSearch.entry(creature), here());
 				// Back: that area's list again, and the map on it again after a look at the others
 				back = () ->
 				{
@@ -2961,7 +2961,7 @@ public class AdvancedMapPlugin extends Plugin
 		search.setFocused(false);
 		selection = null;
 		showTransport(null);
-		WorldPoint from = player != null ? player : center();
+		WorldPoint from = here();
 		WorldPoint nearest = nearest(entry.getPoints(), from);
 		switch (entry.getKind())
 		{
@@ -3151,7 +3151,7 @@ public class AdvancedMapPlugin extends Plugin
 	/** The menu's "Your markers": every marker that shows, nearest first, where it is; a click goes there. */
 	void showMarkers()
 	{
-		WorldPoint from = player != null ? player : center();
+		WorldPoint from = here();
 		List<MapPins.Marker> markers = pins.shown();
 		markersFor = pins.filterAccount();
 		sideList.open("Your markers (" + markers.size() + "), nearest first", markerRows(markers, from, labelsNow()),
@@ -3185,7 +3185,7 @@ public class AdvancedMapPlugin extends Plugin
 	void showHiddenIcons()
 	{
 		Set<String> hidden = settings.getHidden();
-		WorldPoint from = player != null ? player : center();
+		WorldPoint from = here();
 		List<MapSpot> candidates = new ArrayList<>(icons.allSpots(progress));
 		candidates.addAll(MapIcons.teleports());
 		candidates.addAll(SpawnMarks.spots());
@@ -3737,7 +3737,7 @@ public class AdvancedMapPlugin extends Plugin
 			{
 				viewport.setZoom(zoom);
 			}
-			boolean wasOpen = mapOpen || windowOpen;
+			boolean wasOpen = isOpen();
 			boolean inWindow = opensInWindow(windowOpen, config.popOut(), inGame(client.getGameState()));
 			showIn(inWindow);
 			if (inWindow)
