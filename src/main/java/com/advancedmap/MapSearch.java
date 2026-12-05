@@ -1274,7 +1274,7 @@ final class MapSearch
 	/** A group's heading in the results: its name, small and quiet, with a line to the list's edge. */
 	private static void drawGroupHeading(Graphics2D g, String label, Rectangle list, int top, FontMetrics metrics)
 	{
-		int baseline = top + (HEADING_ROW + metrics.getAscent() - metrics.getDescent()) / 2 + 1;
+		int baseline = top + SideList.middle(metrics, HEADING_ROW) + 1;
 		g.setColor(HEADING);
 		g.drawString(label, list.x + PAD, baseline);
 		int lineX = list.x + PAD + metrics.stringWidth(label) + 6;
@@ -1290,10 +1290,7 @@ final class MapSearch
 	/** The "Search in" list: "Search everything", then a box to tick for each kind of result. */
 	private void drawScopes(Graphics2D g, Rectangle list, Point mouse, FontMetrics metrics)
 	{
-		g.setColor(PANEL);
-		g.fillRoundRect(list.x, list.y, list.width, list.height, 8, 8);
-		g.setColor(EDGE);
-		g.drawRoundRect(list.x, list.y, list.width - 1, list.height - 1, 8, 8);
+		MapMenu.panel(g, list);
 		Scope[] scopes = Scope.values();
 		int height = scopeRow(list);
 		Shape clip = g.getClip();
@@ -1306,7 +1303,7 @@ final class MapSearch
 				g.setColor(LIT);
 				g.fillRect(list.x + 2, y, list.width - 4, height);
 			}
-			int baseline = y + (height + metrics.getAscent() - metrics.getDescent()) / 2;
+			int baseline = y + SideList.middle(metrics, height);
 			if (row == 0)
 			{
 				// quiet while it would change nothing
@@ -1357,7 +1354,7 @@ final class MapSearch
 		g.setFont(FontManager.getRunescapeSmallFont());
 		FontMetrics metrics = g.getFontMetrics();
 		int textX = layout.getScopes().x + layout.getScopes().width + 6;
-		int baseline = box.y + (box.height + metrics.getAscent() - metrics.getDescent()) / 2;
+		int baseline = box.y + SideList.middle(metrics, box.height);
 		String text = query;
 		int room = layout.getClear().x - textX - 4;
 		if (text.isEmpty() && !focused)
@@ -1392,10 +1389,7 @@ final class MapSearch
 		}
 		else if (!shown.isEmpty())
 		{
-			g.setColor(PANEL);
-			g.fillRoundRect(list.x, list.y, list.width, list.height, 8, 8);
-			g.setColor(EDGE);
-			g.drawRoundRect(list.x, list.y, list.width - 1, list.height - 1, 8, 8);
+			MapMenu.panel(g, list);
 			int[] tops = rowTops(shown);
 			Shape clip = g.getClip();
 			g.clip(list);
@@ -1419,7 +1413,7 @@ final class MapSearch
 					g.setColor(LIT);
 					g.fillRect(list.x + 2, y, list.width - 4, ROW);
 				}
-				int rowBaseline = y + (ROW + metrics.getAscent() - metrics.getDescent()) / 2;
+				int rowBaseline = y + SideList.middle(metrics, ROW);
 				// a note that is drawn has left the name whole
 				String note = note(entry, metrics, list.width - PAD * 2);
 				g.setColor(QUIET);
@@ -1428,14 +1422,7 @@ final class MapSearch
 				g.drawString(SideList.fit(entry.getName(), metrics, list.width - PAD * 2), list.x + PAD, rowBaseline);
 			}
 			g.setClip(clip);
-			int content = contentHeight(shown);
-			if (content > list.height)
-			{
-				int thumb = Math.max(20, list.height * list.height / content);
-				int top = list.y + (list.height - thumb) * offset / Math.max(1, content - list.height);
-				g.setColor(new Color(255, 255, 255, 60));
-				g.fillRoundRect(list.x + list.width - 5, top, 3, thumb, 3, 3);
-			}
+			SideList.drawThumb(g, list, contentHeight(shown), offset, 3);
 		}
 		else if (focused && !text.isEmpty())
 		{
@@ -1448,7 +1435,7 @@ final class MapSearch
 			String nothing = off == 0 ? "Nothing found" : "Nothing found; " + off + (off == 1 ? " kind" : " kinds")
 				+ " of result off";
 			g.drawString(SideList.fit(nothing, metrics, list.width - PAD * 2), list.x + PAD, list.y + 2
-				+ (ROW + metrics.getAscent() - metrics.getDescent()) / 2);
+				+ SideList.middle(metrics, ROW));
 		}
 		if (antialiasing != null)
 		{

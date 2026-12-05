@@ -333,7 +333,7 @@ final class MapPainter
 		g.setColor(TIP_EDGE);
 		g.drawRoundRect(x, y, width - 1, height - 1, 6, 6);
 		g.setColor(TEXT);
-		g.drawString(text, x + 6, y + (height + metrics.getAscent() - metrics.getDescent()) / 2);
+		g.drawString(text, x + 6, y + SideList.middle(metrics, height));
 	}
 
 	/** A button's tip, as it is now: the Icons button's says whether it shows or hides them, and so on. */
@@ -1730,7 +1730,7 @@ final class MapPainter
 		drawPanel(g, menu);
 		g.setFont(FontManager.getRunescapeSmallFont());
 		FontMetrics metrics = g.getFontMetrics();
-		int baseline = (MENU_ROW + metrics.getAscent() - metrics.getDescent()) / 2;
+		int baseline = SideList.middle(metrics, MENU_ROW);
 		g.setColor(MapIcons.QUIET);
 		g.drawString(title, menu.x + PAD, menu.y + baseline);
 		for (int i = 0; i < entries.size(); i++)
@@ -2203,7 +2203,7 @@ final class MapPainter
 		}
 		g.setFont(FontManager.getRunescapeSmallFont());
 		FontMetrics metrics = g.getFontMetrics();
-		g.drawString("Filters", x + 18, button.y + (button.height + metrics.getAscent() - metrics.getDescent()) / 2);
+		g.drawString("Filters", x + 18, button.y + SideList.middle(metrics, button.height));
 	}
 
 	/** A button that is on or off: a box, ticked when on, before its name. */
@@ -2231,7 +2231,7 @@ final class MapPainter
 		}
 		g.setFont(FontManager.getRunescapeSmallFont());
 		FontMetrics metrics = g.getFontMetrics();
-		g.drawString(text, bx + box + 6, button.y + (button.height + metrics.getAscent() - metrics.getDescent()) / 2);
+		g.drawString(text, bx + box + 6, button.y + SideList.middle(metrics, button.height));
 	}
 
 	/** The find-me button: a round button with a location mark, dimmed while there is no player to find. */
@@ -2273,7 +2273,7 @@ final class MapPainter
 		FontMetrics metrics = g.getFontMetrics();
 		g.setColor(TEXT);
 		g.drawString(text, button.x + (button.width - metrics.stringWidth(text)) / 2,
-			button.y + (button.height + metrics.getAscent() - metrics.getDescent()) / 2);
+			button.y + SideList.middle(metrics, button.height));
 	}
 
 	/** The maximize button's square, or, while maximized, two overlapping squares to go back, as windows show. */

@@ -219,15 +219,12 @@ final class MarkerEditor
 	void draw(Graphics2D g, Layout layout, Point mouse)
 	{
 		Rectangle panel = layout.getPanel();
-		g.setColor(PANEL);
-		g.fillRoundRect(panel.x, panel.y, panel.width, panel.height, 8, 8);
-		g.setColor(EDGE);
-		g.drawRoundRect(panel.x, panel.y, panel.width - 1, panel.height - 1, 8, 8);
+		MapMenu.panel(g, panel);
 		g.setFont(FontManager.getRunescapeBoldFont());
 		FontMetrics bold = g.getFontMetrics();
 		g.setColor(TEXT);
 		g.drawString(editing == null ? "New marker" : "Edit marker", panel.x + PAD,
-			panel.y + (HEADER + bold.getAscent() - bold.getDescent()) / 2);
+			panel.y + SideList.middle(bold, HEADER));
 
 		g.setFont(FontManager.getRunescapeSmallFont());
 		FontMetrics metrics = g.getFontMetrics();
@@ -236,7 +233,7 @@ final class MarkerEditor
 		g.fillRoundRect(field.x, field.y, field.width, field.height, 6, 6);
 		g.setColor(FOCUS);
 		g.drawRoundRect(field.x, field.y, field.width - 1, field.height - 1, 6, 6);
-		int baseline = field.y + (field.height + metrics.getAscent() - metrics.getDescent()) / 2;
+		int baseline = field.y + SideList.middle(metrics, field.height);
 		if (name.isEmpty())
 		{
 			g.setColor(QUIET);
@@ -290,6 +287,6 @@ final class MarkerEditor
 		g.drawRoundRect(at.x, at.y, at.width - 1, at.height - 1, 6, 6);
 		g.setColor(enabled ? TEXT : QUIET);
 		g.drawString(text, at.x + (at.width - metrics.stringWidth(text)) / 2,
-			at.y + (at.height + metrics.getAscent() - metrics.getDescent()) / 2);
+			at.y + SideList.middle(metrics, at.height));
 	}
 }

@@ -610,7 +610,7 @@ final class MapMenu
 				g.fillRect(menu.x + 2, y, menu.width - 4, ROW);
 			}
 			g.setColor(MapFilters.TEXT);
-			g.drawString(entry.label, menu.x + PAD + 4, y + (ROW + metrics.getAscent() - metrics.getDescent()) / 2);
+			g.drawString(entry.label, menu.x + PAD + 4, y + SideList.middle(metrics, ROW));
 		}
 		MapFilters.drawButton(g, layout.getGithub(), "GitHub", metrics, mouse);
 		MapFilters.drawButton(g, layout.getDiscord(), "Discord", metrics, mouse);
@@ -625,7 +625,7 @@ final class MapMenu
 		g.setFont(FontManager.getRunescapeBoldFont());
 		FontMetrics bold = g.getFontMetrics();
 		g.setColor(MapFilters.TEXT);
-		g.drawString(shown.title, content.x + PAD, content.y + PAD + (ROW + bold.getAscent() - bold.getDescent()) / 2);
+		g.drawString(shown.title, content.x + PAD, content.y + PAD + SideList.middle(bold, ROW));
 		// the text, scrolled, between the title and the buttons
 		int top = textTop(content);
 		int bottom = top + textRoom(layout);
@@ -694,7 +694,8 @@ final class MapMenu
 		}
 	}
 
-	private static void panel(Graphics2D g, Rectangle box)
+	/** A panel's background and edge: the menu's, and every other panel's of the map. */
+	static void panel(Graphics2D g, Rectangle box)
 	{
 		g.setColor(MapFilters.PANEL);
 		g.fillRoundRect(box.x, box.y, box.width, box.height, 8, 8);

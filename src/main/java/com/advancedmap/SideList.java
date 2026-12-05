@@ -36,10 +36,8 @@ final class SideList
 	private static final int HEADER = 26;
 	private static final int CLOSE = 16;
 
-	private static final Color PANEL = new Color(0x10, 0x18, 0x22, 240);
-	private static final Color EDGE = new Color(0x5A5040);
-	private static final Color TEXT = new Color(0xE8E2D0);
 	private static final Color THUMB = new Color(255, 255, 255, 60);
+	private static final Color TEXT = new Color(0xE8E2D0);
 	private static final Color QUIET = new Color(0x8C8676);
 	private static final Color HOVER = new Color(255, 255, 255, 28);
 	/** For measuring text outside a frame, to wrap a row's lines before the list is drawn. */
@@ -406,20 +404,38 @@ final class SideList
 		g.drawLine(close.x + close.width - 5, close.y + 4, close.x + 4, close.y + close.height - 5);
 	}
 
+	/** Where a line of text's baseline goes, down from the top of a row this high, for the text to stand in its middle. */
+	static int middle(FontMetrics metrics, int height)
+	{
+		return (height + metrics.getAscent() - metrics.getDescent()) / 2;
+	}
+
+	/**
+	 * A scroll bar's thumb down a list's right edge, when what the list holds is taller than the list: this wide,
+	 * and as far in from the edge again less one.
+	 */
+	static void drawThumb(Graphics2D g, Rectangle list, int content, int offset, int width)
+	{
+		if (content > list.height)
+		{
+			int thumb = Math.max(20, list.height * list.height / content);
+			g.setColor(THUMB);
+			g.fillRoundRect(list.x + list.width - width * 2 + 1,
+				list.y + (list.height - thumb) * offset / Math.max(1, content - list.height), width, thumb, width, width);
+		}
+	}
+
 	void draw(Graphics2D g, Layout layout, Point mouse)
 	{
 		Content shown = content;
 		Rectangle panel = layout.getPanel();
-		g.setColor(PANEL);
-		g.fillRoundRect(panel.x, panel.y, panel.width, panel.height, 8, 8);
-		g.setColor(EDGE);
-		g.drawRoundRect(panel.x, panel.y, panel.width - 1, panel.height - 1, 8, 8);
+		MapMenu.panel(g, panel);
 
 		g.setFont(FontManager.getRunescapeBoldFont());
 		FontMetrics bold = g.getFontMetrics();
 		Rectangle close = layout.getClose();
 		g.setColor(TEXT);
-		int titleY = panel.y + (HEADER + bold.getAscent() - bold.getDescent()) / 2;
+		int titleY = panel.y + middle(bold, HEADER);
 		for (String line : shown.titleLines)
 		{
 			g.drawString(line, panel.x + PAD, titleY);
@@ -452,7 +468,7 @@ final class SideList
 					g.setColor(HOVER);
 					g.fillRect(list.x + 2, y, list.width - 4, height);
 				}
-				int baseline = y + (ROW + metrics.getAscent() - metrics.getDescent()) / 2;
+				int baseline = y + middle(metrics, ROW);
 				String note = row.getNote() == null ? "" : row.getNote();
 				g.setColor(TEXT);
 				int line = baseline;
@@ -478,14 +494,7 @@ final class SideList
 		}
 		g.setClip(clip);
 
-		int all = shown.height;
-		if (all > list.height)
-		{
-			int thumb = Math.max(20, list.height * list.height / all);
-			int top = list.y + (list.height - thumb) * offset(layout) / Math.max(1, all - list.height);
-			g.setColor(THUMB);
-			g.fillRoundRect(list.x + list.width - 5, top, 3, thumb, 3, 3);
-		}
+		drawThumb(g, list, shown.height, offset(layout), 3);
 		Rectangle footer = layout.getFooter();
 		if (footer != null)
 		{
@@ -506,7 +515,7 @@ final class SideList
 		java.awt.Font font = g.getFont();
 		g.setFont(FontManager.getRunescapeBoldFont());
 		FontMetrics bold = g.getFontMetrics();
-		int baseline = top + (ROW + bold.getAscent() - bold.getDescent()) / 2;
+		int baseline = top + middle(bold, ROW);
 		g.setColor(TEXT);
 		for (String line : lines.text)
 		{

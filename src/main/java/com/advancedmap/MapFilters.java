@@ -360,10 +360,7 @@ final class MapFilters
 	void draw(Graphics2D g, Layout layout, List<Entry> entries, MapSettings settings, MapIcons icons, Point mouse)
 	{
 		Rectangle panel = layout.getPanel();
-		g.setColor(PANEL);
-		g.fillRoundRect(panel.x, panel.y, panel.width, panel.height, 8, 8);
-		g.setColor(EDGE);
-		g.drawRoundRect(panel.x, panel.y, panel.width - 1, panel.height - 1, 8, 8);
+		MapMenu.panel(g, panel);
 
 		g.setFont(FontManager.getRunescapeSmallFont());
 		FontMetrics metrics = g.getFontMetrics();
@@ -384,7 +381,7 @@ final class MapFilters
 		g.fillRect(search.x, search.y, search.width, search.height);
 		g.setColor(EDGE);
 		g.drawRect(search.x, search.y, search.width - 1, search.height - 1);
-		int textY = search.y + (search.height + metrics.getAscent() - metrics.getDescent()) / 2;
+		int textY = search.y + SideList.middle(metrics, search.height);
 		String typed = this.search;
 		if (typed.isEmpty())
 		{
@@ -426,14 +423,7 @@ final class MapFilters
 		}
 		g.setClip(clip);
 
-		int content = entries.size() * ROW;
-		if (content > list.height)
-		{
-			int thumb = Math.max(20, list.height * list.height / content);
-			int top = list.y + (list.height - thumb) * offset / Math.max(1, content - list.height);
-			g.setColor(new Color(255, 255, 255, 60));
-			g.fillRoundRect(list.x + list.width - 7, top, 4, thumb, 4, 4);
-		}
+		SideList.drawThumb(g, list, entries.size() * ROW, offset, 4);
 	}
 
 	private static void drawEntry(Graphics2D g, Entry entry, int x, int y, MapSettings settings, MapIcons icons,
@@ -469,7 +459,7 @@ final class MapFilters
 		g.setFont(entry.isGroup() ? FontManager.getRunescapeBoldFont() : FontManager.getRunescapeSmallFont());
 		FontMetrics rowMetrics = g.getFontMetrics();
 		g.setColor(entry.isGroup() || groupOn ? TEXT : QUIET);
-		g.drawString(entry.getName(), textX, y + (ROW + rowMetrics.getAscent() - rowMetrics.getDescent()) / 2);
+		g.drawString(entry.getName(), textX, y + SideList.middle(rowMetrics, ROW));
 		g.setFont(metrics.getFont());
 	}
 
@@ -485,7 +475,7 @@ final class MapFilters
 			g.drawImage(image, textX + (15 - image.getWidth()) / 2, row.y + (ROW - image.getHeight()) / 2, null);
 		}
 		textX += 15 + 6;
-		int textY = row.y + (ROW + metrics.getAscent() - metrics.getDescent()) / 2;
+		int textY = row.y + SideList.middle(metrics, ROW);
 		String label = "Your Slayer task";
 		g.setColor(TEXT);
 		g.drawString(label, textX, textY);
@@ -502,7 +492,7 @@ final class MapFilters
 	{
 		drawBox(g, row.x, row.y + (ROW - BOX) / 2, on);
 		g.setColor(TEXT);
-		g.drawString(label, row.x + BOX + 8, row.y + (ROW + metrics.getAscent() - metrics.getDescent()) / 2);
+		g.drawString(label, row.x + BOX + 8, row.y + SideList.middle(metrics, ROW));
 	}
 
 	/** A tick box, green and ticked when on. */
@@ -526,6 +516,6 @@ final class MapFilters
 		g.fillRoundRect(button.x, button.y, button.width, button.height, 6, 6);
 		g.setColor(lit ? MapPainter.MENU_TEXT_LIT : TEXT);
 		g.drawString(text, button.x + (button.width - metrics.stringWidth(text)) / 2,
-			button.y + (button.height + metrics.getAscent() - metrics.getDescent()) / 2);
+			button.y + SideList.middle(metrics, button.height));
 	}
 }
