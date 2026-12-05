@@ -284,7 +284,7 @@ public interface AdvancedMapConfig extends Config
 	)
 	default ReadyRing farmingRing()
 	{
-		return ReadyRing.PULSE;
+		return ReadyRing.OFF;
 	}
 
 	@ConfigItem(

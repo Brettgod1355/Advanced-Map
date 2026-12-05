@@ -411,10 +411,9 @@ public class MapMenuTest
 			assertTrue(change, change.startsWith("> ")
 				? lines.stream().anyMatch(l -> l.startsWith("  ") && l.trim().equals(shown)) : lines.contains(shown));
 		}
-		assertTrue(WhatsNew.CHANGES.contains("> Settings to change this"));
-		int farming = lines.indexOf("- Farming patches that are ready get a pulsing ring at any zoom, and their icon stays"
-			+ " in view far out");
-		assertTrue(lines.toString(), farming >= 0 && lines.get(farming + 1).trim().equals("- Settings to change this")
+		assertTrue(WhatsNew.CHANGES.contains("> Settings to turn off or add a ring around them"));
+		int farming = lines.indexOf("- Farming patches that are ready keep their icon in view at any zoom");
+		assertTrue(lines.toString(), farming >= 0 && lines.get(farming + 1).trim().equals("- Settings to turn off or add a ring around them")
 			&& lines.get(farming + 1).startsWith("  "));
 		menu.setPage(MapMenu.Page.IMPROVE);
 		StringBuilder improve = new StringBuilder();

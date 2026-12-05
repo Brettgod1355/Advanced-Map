@@ -22,7 +22,7 @@ Right-click anywhere and choose "Add marker here": name it, pick a picture and a
 Zoomed in close, each area a monster lives in has one icon, and so has each item lying on the ground, drawn as its own picture. Point at a monster's icon for its name and level at the top right and dots on its spawns in that area; click it for its details there (stats, Slayer, every drop with its rate). Point at an item for how many spots it lies on and dots on them; click to keep them there. Under a clicked monster's list, "All spots" lists every place it lives, to click through, and "Back" returns; "Wiki" opens its page. Right-click either to hide it or open its wiki page. "Monsters" and "Ground items" at the top of the Filters list turn them off.
 
 ## Farming, multi-combat, Slayer
-A dot on each farming patch icon says how it is doing (from RuneLite's Time Tracking plugin); click it for each crop and when it is ready. A site with something ready to harvest has a ring round it however far out you zoom, and its farming icon stays in view there with its dot: point at it or click it as you would zoomed in. The settings' Farming section chooses the ring's color and whether it pulses, stays solid, switches between two colors or is off. "Multi-combat areas" at the top of the Filters list tints them red when zoomed in. "Your Slayer task" there marks every spawn of your task's monsters, with how many are left.
+A dot on each farming patch icon says how it is doing (from RuneLite's Time Tracking plugin); click it for each crop and when it is ready. A site with something ready to harvest keeps its farming icon in view however far out you zoom, with its dot: point at it or click it as you would zoomed in. The settings' Farming section can turn that off, or put a ring round it that pulses, stays solid or switches between two colors, in a color you choose. "Multi-combat areas" at the top of the Filters list tints them red when zoomed in. "Your Slayer task" there marks every spawn of your task's monsters, with how many are left.
 
 ## Surface and underground
 Click the floor's name between the two arrows at the top right ("G" on the ground, "U" underground) to switch between the two maps. Basements, caves and dungeons are on the underground map.
@@ -100,8 +100,8 @@ Game updates need nothing from you. The map, its place names and the game's own 
 # the version being run: its "- " lines are WhatsNew.CHANGES. A release of fixes only says so in a plain line and has
 # no "- " lines, so the page does not open by itself.
 ## Version 1.4 - 12/5/26
-- Farming patches that are ready get a pulsing ring at any zoom, and their icon stays in view far out
-- > Settings to change this
+- Farming patches that are ready keep their icon in view at any zoom
+- > Settings to turn off or add a ring around them
 - Right-click the map and choose Nearby teleports
 - Sidepanel icon removed - use map orb or hotkey instead
 - Hide other plugins' markers with right click on map
