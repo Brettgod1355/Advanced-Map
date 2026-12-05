@@ -188,9 +188,33 @@ final class MapIcons
 	/** The game's icon kinds and the map area of each one's picture, once read. */
 	@Setter
 	private volatile Map<Integer, Integer> kindAreas;
-	/** Each farming site's patches as last read; null while farming status is off. */
-	@Setter
-	private volatile Map<Farming.Site, List<Farming.Reading>> farming;
+	/** The farming icons of the sites with something ready, as last read; null while farming status is off. */
+	private volatile List<MapSpot> readyFarms;
+
+	/**
+	 * The farming sites' patches as just read (null with farming status off): the icons of the sites with
+	 * something ready are picked out here, once a reading, not on every far-out paint.
+	 */
+	void setFarming(Map<Farming.Site, List<Farming.Reading>> farms)
+	{
+		List<MapSpot> ready = null;
+		if (farms != null)
+		{
+			ready = new ArrayList<>();
+			for (List<MapSpot> spots : byRegion.values())
+			{
+				for (MapSpot spot : spots)
+				{
+					if (spot.getGroup() == IconGroup.FARMING
+						&& Farming.statusNear(spot.getX(), spot.getY(), farms) == Farming.Status.READY)
+					{
+						ready.add(spot);
+					}
+				}
+			}
+		}
+		readyFarms = ready;
+	}
 	/** The added icons, made once the kinds' names are known; null until then. */
 	private volatile List<MapSpot> added;
 
@@ -365,12 +389,23 @@ final class MapIcons
 	{
 		List<Shown> out = new ArrayList<>();
 		boolean far = view.zoom < ICON_ZOOM;
-		Map<Farming.Site, List<Farming.Reading>> farms = farming;
+		List<MapSpot> farms = readyFarms;
 		if (settings.isIconsOff() || far && (farms == null || !ready))
 		{
 			return out;
 		}
 		boolean everyFloor = plane == 0 && view.zoom < OWN_FLOOR_ZOOM;
+		if (far)
+		{
+			for (MapSpot spot : farms)
+			{
+				if (everyFloor || spot.getPlane() == plane)
+				{
+					add(out, spot, view, area, settings, progress);
+				}
+			}
+			return out;
+		}
 		// icons a little off screen can still reach into it; more so when drawn bigger
 		int margin = TELEPORT_SIZE * MapSettings.MAX_ICON_SCALE / 100;
 		int rx0 = (int) Math.floor(view.worldX(-margin) / 64);
@@ -386,20 +421,13 @@ final class MapIcons
 				{
 					for (MapSpot spot : spots)
 					{
-						// far out the cheap question first: the whole map's icons are asked it on every frame
-						if ((everyFloor || spot.getPlane() == plane)
-							&& (!far || spot.getGroup() == IconGroup.FARMING && Farming.statusNear(spot.getX(),
-							spot.getY(), farms) == Farming.Status.READY) && !markedNearby(spot, rx, ry))
+						if ((everyFloor || spot.getPlane() == plane) && !markedNearby(spot, rx, ry))
 						{
 							add(out, spot, view, area, settings, progress);
 						}
 					}
 				}
 			}
-		}
-		if (far)
-		{
-			return out;
 		}
 		for (MapSpot spot : TELEPORTS)
 		{

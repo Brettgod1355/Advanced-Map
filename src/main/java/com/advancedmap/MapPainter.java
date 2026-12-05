@@ -1552,6 +1552,18 @@ final class MapPainter
 	private static void drawReady(Graphics2D g, List<MapIcons.Shown> shown,
 		Map<Farming.Site, List<Farming.Reading>> farms, MapSettings settings)
 	{
+		List<Rectangle> ready = new ArrayList<>();
+		for (MapIcons.Shown icon : shown)
+		{
+			if (farmStatus(icon, farms) == Farming.Status.READY)
+			{
+				ready.add(icon.getBounds());
+			}
+		}
+		if (ready.isEmpty())
+		{
+			return;
+		}
 		long now = System.currentTimeMillis();
 		ReadyRing ring = settings.getReadyRing();
 		Color color = ring == ReadyRing.TWO_COLORS && now % 1500 < 750 ? settings.getReadyColor2()
@@ -1562,13 +1574,8 @@ final class MapPainter
 		Object antialiasing = g.getRenderingHint(RenderingHints.KEY_ANTIALIASING);
 		g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 		Stroke stroke = g.getStroke();
-		for (MapIcons.Shown icon : shown)
+		for (Rectangle at : ready)
 		{
-			if (farmStatus(icon, farms) != Farming.Status.READY)
-			{
-				continue;
-			}
-			Rectangle at = icon.getBounds();
 			// dark under the color, so it shows on grass as on a cave's floor
 			g.setStroke(PlayerMarker.stroke(4f));
 			g.setColor(under);

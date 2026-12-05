@@ -524,6 +524,8 @@ public class AdvancedMapPlugin extends Plugin
 		YourPlaces.forget();
 		SpawnMarks.forget();
 		yourPlaces = Collections.emptyList();
+		near = Collections.emptyList();
+		nearSpot = null;
 		// RuneLite keeps the plugin object while it is off: let go of pictures and other plugins' pins
 		itemPictures.clear();
 		itemPicturesAsked.clear();
