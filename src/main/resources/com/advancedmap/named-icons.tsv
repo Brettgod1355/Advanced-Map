@@ -65,3 +65,38 @@ Elkoy	2515	3159	0	Elkoy
 Sacrificial boat	2213	3057	0	Zul-Andra
 # the tunnel to the Royal Titans (owner, 2026-11-29; its icon comes with its row in transports.tsv)
 Royal Titans entrance	2949	9574	0	Royal_Titans
+# The salvaging spots: the game's map calls each only "Salvaging spot" (owner, 2026-12-05: "my map needs to say what
+# the salvage spot is and the lvl required"). Each icon's tile and the kind of shipwreck round it are the game's own;
+# the name is the salvage that wreck gives, as the game names the item and RuneLite's map the spot; the Sailing level
+# is the OSRS Wiki's Sailing/Level up table's (read 2026-12-05); the page is the wreck's.
+Small salvage	1590	3323	0	Small_shipwreck	Sailing 15
+Small salvage	3111	2948	0	Small_shipwreck	Sailing 15
+Fishy salvage	1904	3835	0	Fisherman's_shipwreck	Sailing 26
+Fishy salvage	2699	3047	0	Fisherman's_shipwreck	Sailing 26
+Fishy salvage	2783	3319	0	Fisherman's_shipwreck	Sailing 26
+Barracuda salvage	2143	3350	0	Barracuda_shipwreck	Sailing 35
+Barracuda salvage	2223	3444	0	Barracuda_shipwreck	Sailing 35
+Barracuda salvage	2448	3021	0	Barracuda_shipwreck	Sailing 35
+Barracuda salvage	2479	2823	0	Barracuda_shipwreck	Sailing 35
+Barracuda salvage	2997	2917	0	Barracuda_shipwreck	Sailing 35
+Barracuda salvage	3124	2808	0	Barracuda_shipwreck	Sailing 35
+Barracuda salvage	3167	6102	0	Barracuda_shipwreck	Sailing 35
+Barracuda salvage	3247	6196	0	Barracuda_shipwreck	Sailing 35
+Large salvage	1564	2679	0	Large_shipwreck	Sailing 53
+Large salvage	1887	2508	0	Large_shipwreck	Sailing 53
+Large salvage	2460	2144	0	Large_shipwreck	Sailing 53
+Large salvage	2846	4030	0	Large_shipwreck	Sailing 53
+Large salvage	3395	2138	0	Large_shipwreck	Sailing 53
+Plundered salvage	1827	2842	0	Pirate_shipwreck	Sailing 64
+Plundered salvage	2117	3655	0	Pirate_shipwreck	Sailing 64
+Plundered salvage	2194	3843	0	Pirate_shipwreck	Sailing 64
+Plundered salvage	2664	2544	0	Pirate_shipwreck	Sailing 64
+Martial salvage	1689	2399	0	Mercenary_shipwreck	Sailing 73
+Martial salvage	1748	2209	0	Mercenary_shipwreck	Sailing 73
+Martial salvage	2141	2212	0	Mercenary_shipwreck	Sailing 73
+Fremennik salvage	1770	4124	0	Fremennik_shipwreck	Sailing 80
+Fremennik salvage	2273	4129	0	Fremennik_shipwreck	Sailing 80
+Fremennik salvage	2592	4128	0	Fremennik_shipwreck	Sailing 80
+Opulent salvage	1070	2962	0	Merchant_shipwreck	Sailing 87
+Opulent salvage	1821	3989	0	Merchant_shipwreck	Sailing 87
+Opulent salvage	1889	2150	0	Merchant_shipwreck	Sailing 87

@@ -256,7 +256,7 @@ game facts are written in `unlockables.tsv` (read by `Unlockable.java`); no wiki
 plugin runs. Which chests and banks there are, and whether a player has built or opened one, come from the game.
 
 Three more data files hold game facts checked on the same wiki, under the same license and credit. In
-`src/main/resources/com/advancedmap/named-icons.tsv` (read 2026-10-31 to 2026-11-07), the names of icons the game's
+`src/main/resources/com/advancedmap/named-icons.tsv` (read 2026-10-31 to 2026-12-05), the names of icons the game's
 map gives only a kind, the wiki page each one opens, and what it needs (a skill level), with each icon's tile taken
 from the game's map. In `src/main/resources/com/advancedmap/shortcuts.tsv` (read 2026-11-07), which achievement diary
 an agility shortcut needs. In `src/main/resources/com/advancedmap/label-names.tsv` (read 2026-11-10), the tiles of

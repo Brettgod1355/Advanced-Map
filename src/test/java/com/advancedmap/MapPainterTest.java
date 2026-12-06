@@ -157,6 +157,15 @@ public class MapPainterTest
 		assertEquals("Gnome Restaurant", NamedIcons.at(1989, 5550, 1).getName());
 		assertEquals("Games Zone", NamedIcons.at(3847, 4945, 0).getName());
 		assertEquals("Games_Zone", NamedIcons.at(3847, 4945, 0).getWikiPage());
+		// a salvaging spot says what is salvaged there and the Sailing level (owner, 2026-12-05)
+		NamedIcons.Named salvage = NamedIcons.at(2273, 4129, 0);
+		assertEquals("Fremennik salvage", salvage.getName());
+		assertEquals("Fremennik_shipwreck", salvage.getWikiPage());
+		assertEquals(net.runelite.api.Skill.SAILING, salvage.getNeeds().get(0).getSkill());
+		assertEquals(80, salvage.getNeeds().get(0).getLevel());
+		assertEquals("Plundered salvage", NamedIcons.at(2194, 3843, 0).getName());
+		assertEquals(31, NamedIcons.all().stream().filter(n -> n.getName().endsWith(" salvage")
+			&& n.getNeeds().size() == 1 && n.getNeeds().get(0).getSkill() == net.runelite.api.Skill.SAILING).count());
 		MapSpot furnace = MapSpot.icon(2929, 10461, 0, 0, 1059);
 		MapPainter.Selection on = new MapPainter.Selection(furnace, true, 100, 100, new WorldPoint(2929, 10461, 0));
 		List<MapPainter.MenuEntry> entries = MapPainter.menuEntries(on, settings(RoutingPlugin.NONE));
