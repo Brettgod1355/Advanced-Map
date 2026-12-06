@@ -97,11 +97,10 @@ public class PrifddinasTest
 		assertEquals(new WorldPoint(2752, 9856, 0), Prifddinas.toSurface(new WorldPoint(1280, 1224, 0)));
 		assertEquals(new WorldPoint(2815, 9911, 0), Prifddinas.toSurface(new WorldPoint(1343, 1279, 0)));
 		assertEquals(new WorldPoint(1310, 1253, 0), Prifddinas.toCity(new WorldPoint(2782, 9885, 0)));
-		// the row of tiles south of the hub in its region, and the arenas, are not on the map: left as they are
+		// the row of tiles south of the hub in its region is not on the map: left as it is (the arenas have a
+		// test of their own)
 		WorldPoint south = new WorldPoint(1310, 1223, 0);
 		assertSame(south, Prifddinas.toSurface(south));
-		WorldPoint arena = new WorldPoint(1240, 1250, 0);
-		assertSame(arena, Prifddinas.toSurface(arena));
 		// the Elemental Workshop, where the game's own map has the hub, is not the hub's
 		WorldPoint workshop = new WorldPoint(2710, 9890, 0);
 		assertSame(workshop, Prifddinas.toCity(workshop));
@@ -119,7 +118,7 @@ public class PrifddinasTest
 		// what the region had there goes, what it has north of the hub (its top row of zones) stays
 		Region shown = region(43, 154, new int[]{7, 5, 5}, new int[]{8, 5, 60});
 		Region lair = region(20, 19, new int[]{100, 30, 29}, new int[]{200, 30, 4}, new int[]{300, 63, 63});
-		Region merged = Prifddinas.withLair(shown, lair);
+		Region merged = Prifddinas.withLair(shown, lair, 7);
 		List<String> objects = new ArrayList<>();
 		for (Location location : merged.getLocations())
 		{
@@ -129,12 +128,57 @@ public class PrifddinasTest
 		assertEquals(java.util.Arrays.asList("100@" + (2752 + 30) + "," + (9856 + 21), "300@" + (2752 + 63) + "," + (9856 + 55),
 			"8@" + (2752 + 5) + "," + (9856 + 60)), objects);
 		assertEquals(2, shown.getLocations().size());
-		assertSame(shown, Prifddinas.withLair(shown, null));
+		assertSame(shown, Prifddinas.withLair(shown, null, 7));
 
 		// the door's link into the hub lands where the hub is drawn
 		int door = MapLinks.pack(2873, 9847, 0);
 		Map<Integer, Integer> links = Prifddinas.moveLinks(Collections.singletonMap(door, MapLinks.pack(1310, 1237, 0)));
 		assertEquals(Integer.valueOf(MapLinks.pack(2782, 9869, 0)), links.get(door));
+	}
+
+	/**
+	 * Owner, 2026-12-06: "can we add the three arenas?", "would this allow it so the player location would be shown
+	 * on the map?". The three are one room three times, so one is drawn, north of the hub.
+	 */
+	@Test
+	public void oneOfCerberussArenasIsDrawnNorthOfTheHubAndStandsForAllThree()
+	{
+		// the same tile of the west, the north and the east arena is one tile of the drawn one
+		WorldPoint drawn = new WorldPoint(2752 + 23, 9920 + 41, 0);
+		assertEquals(drawn, Prifddinas.toSurface(new WorldPoint(19 * 64 + 23, 19 * 64 + 41, 0)));
+		assertEquals(drawn, Prifddinas.toSurface(new WorldPoint(20 * 64 + 23, 20 * 64 + 41, 0)));
+		assertEquals(drawn, Prifddinas.toSurface(new WorldPoint(21 * 64 + 23, 19 * 64 + 41, 0)));
+		// and reads as the north arena's
+		assertEquals(new WorldPoint(20 * 64 + 23, 20 * 64 + 41, 0), Prifddinas.toCity(drawn));
+		// each arena's corners, the hub beside them untouched by the arenas' moves
+		assertEquals(new WorldPoint(2752, 9920, 0), Prifddinas.toSurface(new WorldPoint(1216, 1216, 0)));
+		assertEquals(new WorldPoint(2815, 9983, 0), Prifddinas.toSurface(new WorldPoint(1407, 1279, 0)));
+		assertEquals(new WorldPoint(2782, 9885, 0), Prifddinas.toSurface(new WorldPoint(1310, 1253, 0)));
+		// the hub's bottom row of zones is in no arena and stays off the map; so do the lair's empty corners
+		WorldPoint south = new WorldPoint(1310, 1220, 0);
+		assertSame(south, Prifddinas.toSurface(south));
+		WorldPoint corner = new WorldPoint(1230, 1290, 0);
+		assertSame(corner, Prifddinas.toSurface(corner));
+		// the drawn arena lies straight north of the drawn hub, in region 43, 155
+		assertEquals(43 << 8 | 155, Prifddinas.ARENA);
+		assertEquals(Prifddinas.LAIR_DRAWN.x >> 6, Prifddinas.ARENA >> 8);
+		assertEquals((Prifddinas.LAIR_DRAWN.y >> 6) + 1, Prifddinas.ARENA & 0xFF);
+		assertFalse(Prifddinas.takesLair(43, 155));
+
+		// the region is the whole arena, object for object at its own tiles
+		Region arena = region(20, 20, new int[]{100, 23, 9}, new int[]{200, 0, 0}, new int[]{300, 63, 63});
+		Region made = Prifddinas.withLair(new Region(Prifddinas.ARENA), arena, 8);
+		assertEquals(Prifddinas.ARENA, made.getRegionID());
+		List<String> objects = new ArrayList<>();
+		for (Location location : made.getLocations())
+		{
+			objects.add(location.getId() + "@" + location.getPosition().getX() + "," + location.getPosition().getY());
+		}
+		Collections.sort(objects);
+		assertEquals(java.util.Arrays.asList("100@" + (2752 + 23) + "," + (9920 + 9), "200@2752,9920", "300@2815,9983"),
+			objects);
+		// no arena read yet: an empty region, not none
+		assertTrue(Prifddinas.withLair(new Region(Prifddinas.ARENA), null, 8).getLocations().isEmpty());
 	}
 
 	/** A region with objects at local tiles: {id, x, y} each. */

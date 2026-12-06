@@ -112,7 +112,8 @@ class ClientMapSource implements MapSource
 
 	/**
 	 * A region as the map draws it: Prifddinas's copy left out, the surface regions at its walls with the city in
-	 * them, and Cerberus's Lair's hub in the region it is shown in ({@link Prifddinas}).
+	 * them, Cerberus's Lair's hub in the region it is shown in, and one of its arenas as the region north of that,
+	 * which the game does not have ({@link Prifddinas}).
 	 */
 	@Override
 	public Region region(int regionX, int regionY)
@@ -121,19 +122,23 @@ class ClientMapSource implements MapSource
 		{
 			return null;
 		}
-		Region region = loaded(regionX, regionY);
+		int id = regionX << 8 | regionY;
+		Region region = id == Prifddinas.ARENA ? new Region(id) : loaded(regionX, regionY);
 		boolean lair = Prifddinas.takesLair(regionX, regionY);
-		if (region == null || !lair && !Prifddinas.takesCity(regionX, regionY))
+		if (region == null || id != Prifddinas.ARENA && !lair && !Prifddinas.takesCity(regionX, regionY))
 		{
 			return region;
 		}
-		Region merged = withCity.get(region.getRegionID());
+		Region merged = withCity.get(id);
 		if (merged == null)
 		{
-			merged = lair ? Prifddinas.withLair(region, loaded(20, 19))
+			merged = id == Prifddinas.ARENA ? Prifddinas.withLair(region, loaded(20, 20), 8)
+				: lair ? Prifddinas.withLair(region, loaded(20, 19), 7)
 				: Prifddinas.merge(region, loaded(regionX + (Prifddinas.SHIFT_X >> 6),
 				regionY + (Prifddinas.SHIFT_Y >> 6)));
-			withCity.put(region.getRegionID(), merged);
+			withCity.put(id, merged);
+			// the arena's region is the game's north arena, for the pictures' fingerprints
+			regionCrcs.putIfAbsent(id, regionCrcs.getOrDefault(20 << 8 | 20, 0L));
 		}
 		return merged;
 	}
@@ -614,7 +619,8 @@ class ClientMapSource implements MapSource
 				{
 					for (int ry = area.minRegionY; ry <= area.maxRegionY; ry++)
 					{
-						if (maps.getFileIds(rx << 8 | ry) != null && !Prifddinas.isCopyRegion(rx, ry))
+						if (maps.getFileIds(rx << 8 | ry) != null && !Prifddinas.isCopyRegion(rx, ry)
+							|| (rx << 8 | ry) == Prifddinas.ARENA)
 						{
 							out.add(rx << 8 | ry);
 						}

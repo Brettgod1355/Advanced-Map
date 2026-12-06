@@ -48,6 +48,12 @@ final class Prifddinas
 	 */
 	static final Rectangle LAIR = new Rectangle(1280, 1224, 64, 56);
 	static final Rectangle LAIR_DRAWN = new Rectangle(2752, 9856, 64, 56);
+	/**
+	 * The lair's three arenas (regions 19, 19 west, 20, 20 north and 21, 19 east) are one room three times, at the same
+	 * tiles of each region. One is drawn, the north one, straight north of the hub, in this region, which the game
+	 * does not have; a tile of any of the three is the same tile of it (owner, 2026-12-06).
+	 */
+	static final int ARENA = 43 << 8 | 155;
 
 	private Prifddinas()
 	{
@@ -71,26 +77,35 @@ final class Prifddinas
 		return LAIR_DRAWN.contains(regionX << 6, regionY << 6);
 	}
 
-	/** The region the lair's hub is drawn in with the hub in it; the region itself when the hub is missing. */
-	static Region withLair(Region shown, Region lair)
+	/**
+	 * A region with the top {@code rows} rows of zones of one of the lair's in it, from its south edge up: 7 for the
+	 * hub, which starts a zone up in its own region, 8 for a whole arena. The region itself when the lair's is missing.
+	 */
+	static Region withLair(Region shown, Region lair, int rows)
 	{
 		if (lair == null)
 		{
 			return shown;
 		}
 		Region merged = new Region(shown);
-		for (int zone = 0; zone < 56; zone++)
+		for (int zone = 0; zone < 8 * rows; zone++)
 		{
-			// the hub starts a zone up in its own region
-			merged.takeZone(lair, zone / 7, zone % 7, zone % 7 + 1);
+			merged.takeZone(lair, zone / rows, zone % rows, zone % rows + 8 - rows);
 		}
 		return merged;
 	}
 
-	/** The surface tile of a tile in the copy, the drawn tile of one in the lair's hub; any other as it is. */
+	/**
+	 * The surface tile of a tile in the copy, the drawn tile of one in the lair's hub or in one of its three arenas;
+	 * any other as it is.
+	 */
 	static WorldPoint toSurface(WorldPoint point)
 	{
-		return moved(moved(point, COPY, -SHIFT_X, -SHIFT_Y), LAIR, 1472, 8632);
+		point = moved(moved(point, COPY, -SHIFT_X, -SHIFT_Y), LAIR, 1472, 8632);
+		// the arenas' regions: 19, 19 west, 20, 20 north, 21, 19 east
+		int region = point == null ? 0 : point.getRegionID();
+		return region == 4883 || region == 5140 || region == 5395
+			? new WorldPoint(2752 + point.getRegionX(), 9920 + point.getRegionY(), point.getPlane()) : point;
 	}
 
 	/** A tile inside the rectangle moved that far; any other tile, and null, as it is. */
@@ -101,12 +116,14 @@ final class Prifddinas
 	}
 
 	/**
-	 * The tile in the copy of a surface tile inside the walls, where a player in the city stands, and the hub's own
-	 * tile of one it is drawn on; any other as it is.
+	 * The tile in the copy of a surface tile inside the walls, where a player in the city stands; the hub's own
+	 * tile of one it is drawn on, and the north arena's of one the arena is drawn on; any other as it is.
 	 */
 	static WorldPoint toCity(WorldPoint point)
 	{
-		return moved(moved(point, INSIDE, SHIFT_X, SHIFT_Y), LAIR_DRAWN, -1472, -8632);
+		point = moved(moved(point, INSIDE, SHIFT_X, SHIFT_Y), LAIR_DRAWN, -1472, -8632);
+		return point != null && point.getRegionID() == ARENA
+			? new WorldPoint(point.getX() - 1472, point.getY() - 8640, point.getPlane()) : point;
 	}
 
 	/** The game's map links with their tiles in the copy moved to the surface, at both ends. */
