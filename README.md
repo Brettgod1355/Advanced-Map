@@ -3,24 +3,35 @@
 [![Plugin Hub installs](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fbrettgod1355.github.io%2Fhub-installs%2Fdata%2Fbadges.json&query=%24.counts%5B%27advanced-map%27%5D&label=installs&color=dc8a00)](https://brettgod1355.github.io/hub-installs/)
 
 **A world map for RuneLite that shows the whole world at once, zooms in to a single tile, and finds anything on it.**
-Drawn on your computer from the game's own data. Nothing is downloaded and nothing is sent anywhere.
 
-https://github.com/user-attachments/assets/2a3dc75f-3ba1-441e-9a9d-544f67a2bc8a
+<!-- ANIMATION: the whole world zooming in to one tile in Prifddinas. 14 seconds, loops; a click opens the tour. -->
+[<img src="docs/images/tour.webp" alt="Zooming from the whole world in to a single tile" width="100%">](https://www.youtube.com/watch?v=_sWqHCQ0dEQ)
+
+[▶ Watch the full tour on YouTube](https://www.youtube.com/watch?v=_sWqHCQ0dEQ)
 
 Install **Advanced Map** from RuneLite's Plugin Hub, then press **Ctrl+M** or click the **world map orb**.
 
-<details>
-<summary><b>Good to know: first install + game updates</b></summary>
+## A map that builds and updates itself
 
-- **The first time.** From the moment the client starts, the map builds the regions it has not saved yet in the
-  background, nearest you first, using spare processor time: a few minutes for the whole world, once per
-  computer, shared by every account and profile. Until then places not built yet are blank or blurry, and the map
-  says "Building the map... N to go" at the top left; the Welcome page in its menu shows the same count. Once
-  built, the map loads within a second, and a region is built again only when a game update changes it: as you
-  look at it, or all of them in the background after an update that changes the whole map's look.
-- **After a game update**, new and changed areas, buildings and the game's own map icons show at once, since they
-  are drawn from your client. New shops, monsters and their drops show in the search once the plugin is updated, and
-  a brand-new quest's started or finished state once RuneLite knows the quest.
+Advanced Map does not ship a picture of the world. It draws one on your computer from the game data your client
+already has, and keeps it current by itself.
+
+- **Builds itself.** The first time, it draws the whole world in the background while you play, nearest you
+  first, using spare processor time. A few minutes, once per computer, shared by every account and profile.
+- **Checks for changes.** It compares what it has saved with the game's current data, place by place.
+- **Updates itself.** When Jagex changes the world (a new island, a moved wall, a new icon), the changed places
+  are redrawn: as you look at them, or all of them in the background after an update that changes the whole
+  map's look. No plugin update needed, and nothing for you to do.
+- **Then stays fast.** Once built, the map opens within a second.
+- **Nothing downloaded, nothing sent.** It all comes from your own client.
+
+<details>
+<summary><b>Good to know: while it builds, plugin updates, memory</b></summary>
+
+- **While it builds.** Places not built yet are blank or blurry, and the map says "Building the map... N to go"
+  at the top left; the Welcome page in its menu shows the same count.
+- **What needs a plugin update.** New shops, monsters and their drops show in the search once the plugin is
+  updated, and a brand-new quest's started or finished state once RuneLite knows the quest.
 - **Memory.** While the map is open it keeps the pictures it has drawn at hand, so moving back over them is
   instant; closing it lets go of all but the smallest ones (about 32 MB at most), which a reopening needs first.
 - **Key Remapping**: with RuneLite's Key Remapping plugin on, the letters it remaps are still typed into the search,
