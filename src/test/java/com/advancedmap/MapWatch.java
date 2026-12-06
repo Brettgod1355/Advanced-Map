@@ -312,7 +312,9 @@ final class MapWatch
 	/**
 	 * A jump judged against the map. {@code used} is the object or NPC the player used just before (null: a spell,
 	 * an item, a death, which are no ways on the map and are never findings). By a dungeon icon: the icon must lead
-	 * where the player arrived. Anywhere else: the map must know a way from there to there ({@code known}).
+	 * where the player arrived, unless the map knows another way from there to there (the Wizards' Tower's basement:
+	 * its portal to the Temple of the Eye is three tiles from the ladder's icon, which leads up the tower; owner's
+	 * trip, 2026-12-06). Anywhere else: the map must know a way from there to there ({@code known}).
 	 */
 	static String[] jump(WorldPoint from, WorldPoint to, String used, MapSpot icon, WorldPoint iconLeads,
 		boolean known)
@@ -329,7 +331,7 @@ final class MapWatch
 			{
 				return known ? null : finding("link-missing", at, "the icon leads nowhere on the map; " + went);
 			}
-			return near(iconLeads, to, ARRIVE) ? null
+			return known || near(iconLeads, to, ARRIVE) ? null
 				: finding("link-wrong", at, "the map says it leads to " + tile(iconLeads) + "; " + went);
 		}
 		return known ? null : finding("transport-unlisted", used + " in " + cell(from), went);

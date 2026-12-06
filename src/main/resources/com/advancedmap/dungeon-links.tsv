@@ -90,3 +90,8 @@
 2779	9901	0	2775	9931	0	Game cache 2778: the hub's north winch, to the arena	Cerberus
 2800	9886	0	2775	9931	0	Game cache 2778: the hub's east winch, to the arena	Cerberus
 2775	9929	0	2779	9900	0	Game cache 2778: the arena's portcullis, back to the hub	Key Master
+# The portal between the Wizards' Tower's basement and the Temple of the Eye, both ways (owner, 2026-12-06: "add
+# just the portal links", after the map watch found both trips unlisted). Each from tile is the game's own
+# Transportation icon beside the portal (game cache 2778); each to tile is where the owner arrived in game.
+3104	9572	0	3615	9470	0	Game cache 2778 and in game, 2026-12-06: the portal in the Wizards' Tower's basement (object 43841 at 3104, 9574), to the Temple of the Eye	Temple of the Eye
+3615	9469	0	3104	9573	0	Game cache 2778 and in game, 2026-12-06: the Temple of the Eye's portal (object 43692 at 3613, 9468), back to the Wizards' Tower's basement	Wizards' Tower

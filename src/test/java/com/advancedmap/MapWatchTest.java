@@ -79,6 +79,9 @@ public class MapWatchTest
 		assertNull(MapWatch.jump(LUMBRIDGE, CELLAR, used, TRAPDOOR, null, true));
 		String[] wrong = MapWatch.jump(LUMBRIDGE, CELLAR, used, TRAPDOOR, new WorldPoint(2900, 9800, 0), false);
 		assertEquals("link-wrong", wrong[0]);
+		// an icon nearby that leads elsewhere is no finding when the map knows a way to where the player arrived:
+		// the ladder's icon by the Wizards' Tower's basement's portal (owner's trip, 2026-12-06)
+		assertNull(MapWatch.jump(LUMBRIDGE, CELLAR, used, TRAPDOOR, new WorldPoint(2900, 9800, 0), true));
 		assertTrue(wrong[2], wrong[2].contains("leads to 2900, 9800, 0"));
 		// away from any dungeon icon: the map must know the way
 		assertNull(MapWatch.jump(LUMBRIDGE, CELLAR, used, null, null, true));

@@ -19,7 +19,7 @@ public class DungeonLinksTest
 	public void theEntrancesTheGameLeavesOutLeadIntoTheirDungeons()
 	{
 		Map<Integer, Integer> extra = DungeonLinks.withExtra(java.util.Collections.emptyMap());
-		assertEquals(78, extra.size());
+		assertEquals(80, extra.size());
 		// the same at Slepe, where the game's link names the floor above the ground
 		assertTrue(MapIcons.removed(MapSpot.icon(3725, 3356, 1, 0, IconGroup.MAP_LINK)));
 		assertEquals(MapLinks.pack(3726, 9756, 1), MapLinks.destinationNear(extra, 3725, 3356, 0,
@@ -106,6 +106,21 @@ public class DungeonLinksTest
 		MapSpot teleport = MapSpot.teleport(Teleport.named("KEY_MASTER_SCROLL"));
 		assertEquals(new net.runelite.api.coords.WorldPoint(2782, 9882, 0), teleport.point());
 		assertTrue(Prifddinas.LAIR_DRAWN.contains(teleport.getX(), teleport.getY()));
+	}
+
+	/** Owner, 2026-12-06: "add just the portal links", the two trips the map watch found unlisted while he played. */
+	@Test
+	public void theWizardsTowersBasementAndTheTempleOfTheEyeLinkBothWaysByTheirPortal()
+	{
+		Map<Integer, Integer> extra = DungeonLinks.withExtra(java.util.Collections.emptyMap());
+		// from the game's Transportation icon beside each portal, to where the owner arrived
+		assertEquals(MapLinks.pack(3615, 9470, 0), MapLinks.destinationNear(extra, 3104, 9572, 0, RegionImages.LINK_REACH));
+		assertEquals("Temple of the Eye", DungeonLinks.name(3104, 9572, 0));
+		assertEquals(MapLinks.pack(3104, 9573, 0), MapLinks.destinationNear(extra, 3615, 9469, 0, RegionImages.LINK_REACH));
+		assertEquals("Wizards' Tower", DungeonLinks.name(3615, 9469, 0));
+		// the ladder up the tower, three tiles from the basement's portal, is out of the portal's link's reach and it
+		// of the ladder's: an icon at either leads its own way
+		assertEquals(-1, MapLinks.destinationNear(extra, 3103, 9576, 0, RegionImages.LINK_REACH));
 	}
 
 	@Test
