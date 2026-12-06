@@ -33,6 +33,8 @@ final class SailingDocks
 		Quest quest;
 		/** Whether part of that quest is enough: how far is not known. */
 		boolean part;
+		/** Another need, in words ("Raft or skiff only"); empty when none. */
+		String note;
 		/** Its docking icon's tile, for a dock the labels alone would not place right (Ardougne has none); else 0. */
 		int x;
 		int y;
@@ -107,11 +109,11 @@ final class SailingDocks
 		List<Dock> out = new ArrayList<>();
 		for (String[] f : DataFiles.rows(in))
 		{
-			boolean tile = f.length > 4;
+			boolean tile = f.length > 5;
 			String quest = f.length > 2 ? f[2] : "";
 			boolean part = quest.startsWith("Part of ");
 			out.add(new Dock(f[0], Integer.parseInt(f[1]), quest(part ? quest.substring(8) : quest), part,
-				tile ? Integer.parseInt(f[3]) : 0, tile ? Integer.parseInt(f[4]) : 0));
+				f.length > 3 ? f[3] : "", tile ? Integer.parseInt(f[4]) : 0, tile ? Integer.parseInt(f[5]) : 0));
 		}
 		return Collections.unmodifiableList(out);
 	}

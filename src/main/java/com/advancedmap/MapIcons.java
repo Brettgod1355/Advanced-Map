@@ -915,6 +915,10 @@ final class MapIcons
 				lines.add(new Line(dock.getName(), PLAIN));
 				levelLine(lines, Skill.SAILING, dock.getLevel(), progress);
 				questLine(lines, dock.getQuest(), dock.isPart(), progress);
+				if (!dock.getNote().isEmpty())
+				{
+					lines.add(new Line(dock.getNote(), PLAIN));
+				}
 			}
 		}
 		lines.add(new Line(tile.getPlane() > 0 ? tile.getX() + ", " + tile.getY() + ", " + floors.name(tile.getPlane())

@@ -42,7 +42,7 @@ public class SailingDocksTest
 			assertEquals(dock.getName(), dock.getQuest() == null, !Arrays.asList("Civitas illa Fortis", "Corsair Cove",
 				"Sunset Coast", "The Summer Shore", "The Little Pearl", "Aldarin", "Rellekka", "Etceteria", "Port Tyras",
 				"Jatizso", "Neitiznot", "Prifddinas", "Waterbirth Island", "Piscatoris", "Lunar Isle", "Weiss", "Red Rock",
-				"The Graveyard")
+				"The Graveyard", "Vatrachos Island", "Minotaurs' Rest", "Wyrmscraig Cavern")
 				.contains(dock.getName()));
 		}
 	}
@@ -116,6 +116,62 @@ public class SailingDocksTest
 		assertEquals(MapIcons.PLAIN, lines.get(0).getColor());
 		MapIcons.questLine(lines, null, true, Progress.NONE);
 		assertEquals(1, lines.size());
+	}
+
+	private static SailingDocks.Dock dock(String name)
+	{
+		return SailingDocks.all().stream().filter(d -> d.getName().equals(name)).findFirst().orElse(null);
+	}
+
+	@Test
+	public void everyDockSaysWhatTheWikisMooringPointPageSays()
+	{
+		// owner, 2026-12-05: "do all the fixes including the ones that would need code"
+		assertEquals(Quest.THE_FREMENNIK_ISLES, dock("Jatizso").getQuest());
+		assertEquals(Quest.THE_FREMENNIK_ISLES, dock("Neitiznot").getQuest());
+		assertEquals(Quest.THE_FREMENNIK_TRIALS, dock("Rellekka").getQuest());
+		assertEquals(Quest.CHILDREN_OF_THE_SUN, dock("Vatrachos Island").getQuest());
+		assertEquals(Quest.CHILDREN_OF_THE_SUN, dock("Minotaurs' Rest").getQuest());
+		assertEquals(Quest.TROUBLED_TORTUGANS, dock("The Summer Shore").getQuest());
+		assertTrue(dock("The Summer Shore").isPart());
+		assertTrue(dock("The Little Pearl").isPart());
+		assertEquals("Fallen From Grace", dock("Wyrmscraig Cavern").getQuest().getName());
+		assertTrue(dock("Wyrmscraig Cavern").isPart());
+		assertEquals("Raft or skiff only", dock("Wyrmscraig Cavern").getNote());
+		for (String name : new String[]{"Land's End", "Hosidius", "Port Piscarilius"})
+		{
+			assertEquals(name, "Must have visited Kourend", dock(name).getNote());
+		}
+		for (String name : new String[]{"Civitas illa Fortis", "Sunset Coast", "Aldarin"})
+		{
+			assertEquals(name, "Must have visited Varlamore", dock(name).getNote());
+			assertEquals(name, Quest.CHILDREN_OF_THE_SUN, dock(name).getQuest());
+			assertFalse(name, dock(name).isPart());
+		}
+		assertEquals("No prohibited items", dock("Entrana").getNote());
+		assertEquals(8, SailingDocks.all().stream().filter(d -> !d.getNote().isEmpty()).count());
+		// a tile stays a tile with the note before it, and a row with neither has neither
+		assertEquals(1727, dock("Hosidius").getX());
+		assertEquals(1453, dock("Aldarin").getX());
+		assertEquals(2672, dock("Ardougne").getX());
+		assertEquals("", dock("Ardougne").getNote());
+		assertEquals(0, dock("Land's End").getX());
+		assertEquals(0, dock("Port Sarim").getX());
+
+		// the box of Hosidius's docking icon: its level, then the note, plainly
+		SailingDocks.place(Collections.singletonList(label(1700, 3500, "Elsewhere")));
+		Progress kinds = new Progress(false, new int[Skill.values().length], Collections.emptyMap(),
+			Collections.emptyMap(), Collections.singletonMap(7, MapIcons.DOCKING_POINT), Collections.emptyMap());
+		List<MapIcons.Line> lines = MapIcons.info(MapSpot.icon(1727, 3452, 0, 0, 7), kinds, false,
+			FloorNumbers.GROUND_IS_FIRST);
+		SailingDocks.place(Collections.emptyList());
+		List<String> texts = new ArrayList<>();
+		lines.forEach(l -> texts.add(l.getText()));
+		int at = texts.indexOf("Hosidius");
+		assertTrue(texts.toString(), at >= 0);
+		assertEquals("Needs 5 Sailing", texts.get(at + 1));
+		assertEquals("Must have visited Kourend", texts.get(at + 2));
+		assertEquals(MapIcons.PLAIN, lines.get(at + 2).getColor());
 	}
 
 	private static MapIcons.Line line(Quest quest, boolean part, QuestState state)

@@ -7,32 +7,36 @@
 # and Wyrmscraig Cavern are not in the wiki's table: their names and levels are the game's own dock table's, as is Port
 # Piscarilius's spelling. The Graveyard, a dock since November 2026, and the quests of it and of Red Rock are from the
 # same table as read 2026-12-05; its tile is the one the map gives its docking icon. A quest after "Part of " need
-# only be part done: the table says "partial completion" and not how far.
-# name, Sailing level, quest (empty when none), then the tile's x and y where it has one
+# only be part done: the table says "partial completion" and not how far. The wiki's Mooring point page
+# (oldschool.runescape.wiki/w/Mooring_point, read 2026-12-05) is followed where it says more or other than the
+# table: The Fremennik Isles for Jatizso and Neitiznot, Children of the Sun for Vatrachos Island and Minotaurs'
+# Rest, part of Troubled Tortugans and of Fallen From Grace, and the needs that are no quest, in its words cut short.
+# name, Sailing level, quest (empty when none), another need in words (empty when none), then the tile's x and y
+# where it has one
 Port Sarim	1	
 The Pandemonium	1	
-Land's End	5	
-Hosidius	5		1727	3452
+Land's End	5		Must have visited Kourend
+Hosidius	5		Must have visited Kourend	1727	3452
 Musa Point	10	
-Port Piscarilius	15	
+Port Piscarilius	15		Must have visited Kourend
 Rimmington	18	
 Catherby	20	
 Brimhaven	25	
-Ardougne	28		2672	3265
+Ardougne	28			2672	3265
 Port Khazard	30	
 Witchaven	34	
-Entrana	36	
-Civitas illa Fortis	38	Children of the Sun
+Entrana	36		No prohibited items
+Civitas illa Fortis	38	Children of the Sun	Must have visited Varlamore
 Corsair Cove	40	The Corsair Curse
 Dognose Island	40	
 Cairn Isle	42	
 Chinchompa Island	42	
-Sunset Coast	44	Children of the Sun
-The Summer Shore	45	Troubled Tortugans
-The Little Pearl	45	Troubled Tortugans
-Remote Island	45		2972	2603
-Vatrachos Island	46	
-Aldarin	46	Children of the Sun	1453	2970
+Sunset Coast	44	Children of the Sun	Must have visited Varlamore
+The Summer Shore	45	Part of Troubled Tortugans
+The Little Pearl	45	Part of Troubled Tortugans
+Remote Island	45			2972	2603
+Vatrachos Island	46	Children of the Sun
+Aldarin	46	Children of the Sun	Must have visited Varlamore	1453	2970
 The Onyx Crest	47	
 Ruins of Unkah	48	
 Shimmering Atoll	49	
@@ -41,24 +45,24 @@ Port Roberts	50
 Anglers' Retreat	51	
 Red Rock	52	Part of The Red Reef
 Last Light	52	
-Minotaurs' Rest	54	
-Isle of Souls	55		2283	2823
+Minotaurs' Rest	54	Children of the Sun
+Isle of Souls	55			2283	2823
 Isle of Bones	56	
 Laguna Aurorae	58	
 Charred Island	60	
 Tear of the Soul	61	
 Rellekka	62	The Fremennik Trials
 Wyrmscraig	62	
-Wyrmscraig Cavern	62	
+Wyrmscraig Cavern	62	Part of Fallen From Grace	Raft or skiff only
 Wintumber Island	63	
 The Crown Jewel	64	
-The Graveyard	65	Part of The Graveyard	2755	3969
+The Graveyard	65	Part of The Graveyard		2755	3969
 Etceteria	65	Royal Trouble
 Port Tyras	66	Regicide
 Lledrith Island	66	
 Deepfin Point	67	
-Jatizso	68	The Fremennik Trials
-Neitiznot	68	The Fremennik Trials
+Jatizso	68	The Fremennik Isles
+Neitiznot	68	The Fremennik Isles
 Rainbow's End	69	
 Prifddinas	70	Song of the Elves
 Sunbleak Island	72	
