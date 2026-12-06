@@ -387,6 +387,8 @@ final class MapPreparer
 				}
 			}
 			listed = true;
+			log.debug("{} floors to build of {} regions, stamp {}", todo.size(), regions.size(),
+				Long.toHexString(stamp));
 			sortedFor = -1;
 		}
 		WorldPoint around = focus.get();

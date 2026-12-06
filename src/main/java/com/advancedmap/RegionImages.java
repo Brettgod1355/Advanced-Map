@@ -706,6 +706,7 @@ class RegionImages
 			if (savedHash == null || savedHash != hash)
 			{
 				// drawn again from the game's data while the old picture stays on screen, then swapped in
+				log.debug("region {} floor {} drawn again: its game data changed", region(key), plane(key));
 				Level level = images.get(Level.FULL).containsKey(key) ? Level.FULL
 					: images.get(Level.HALF).containsKey(key) ? Level.HALF : Level.SMALL;
 				Drawn fresh = drawChecked(key, level);
