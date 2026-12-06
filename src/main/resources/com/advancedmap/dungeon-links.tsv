@@ -80,3 +80,13 @@
 2805	9590	3	2809	3194	0	The game's own links, read from the cache 2026-12-01: the way up to 2809, 3194 in Brimhaven, on the floor the link from there lands on; the game's link for it starts on the ground floor, whose icon removed-icons.tsv leaves out
 2881	5311	2	2918	3746	0	The game's own links, read from the cache 2026-12-01: the way up to 2918, 3746 on Trollheim, on the floor the link from there lands on; the game's link for it starts on the ground floor, whose icon removed-icons.tsv leaves out
 3725	3356	0	3726	9756	1	The game's own links, read from the cache 2026-12-01: Slepe's way down to 3726, 9756, 1, from the ground, where the link from below lands; the game's link for it starts a floor up, whose icon removed-icons.tsv leaves out
+# Cerberus's Lair (owner, 2026-12-06: "add links from the dungeon to the key master area and from the key master
+# area to the bosses lair"). The lair is drawn beside Taverley Dungeon (Prifddinas.LAIR_DRAWN, Prifddinas.ARENA): the
+# tiles here are the drawn ones of the game's own objects. One arena is drawn for the three, so each winch leads
+# to it and its portcullis leads back to the north winch.
+2874	9847	0	2782	9869	0	Game cache 2778: the cave at the Key Master's door in Taverley Dungeon (the game's Dungeon icon), to the cave mouths in the lair's hub	Cerberus's Lair
+2782	9868	0	2874	9847	0	Game cache 2778: the hub's cave mouths, back to the door	Taverley Dungeon
+2763	9886	0	2775	9931	0	Game cache 2778: the hub's west winch, to the arena	Cerberus
+2779	9901	0	2775	9931	0	Game cache 2778: the hub's north winch, to the arena	Cerberus
+2800	9886	0	2775	9931	0	Game cache 2778: the hub's east winch, to the arena	Cerberus
+2775	9929	0	2779	9900	0	Game cache 2778: the arena's portcullis, back to the hub	Key Master

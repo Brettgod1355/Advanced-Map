@@ -19,7 +19,7 @@ public class DungeonLinksTest
 	public void theEntrancesTheGameLeavesOutLeadIntoTheirDungeons()
 	{
 		Map<Integer, Integer> extra = DungeonLinks.withExtra(java.util.Collections.emptyMap());
-		assertEquals(72, extra.size());
+		assertEquals(78, extra.size());
 		// the same at Slepe, where the game's link names the floor above the ground
 		assertTrue(MapIcons.removed(MapSpot.icon(3725, 3356, 1, 0, IconGroup.MAP_LINK)));
 		assertEquals(MapLinks.pack(3726, 9756, 1), MapLinks.destinationNear(extra, 3725, 3356, 0,
@@ -69,6 +69,43 @@ public class DungeonLinksTest
 			assertTrue(MapArea.of(MapLinks.y(link.getKey())) == MapArea.UNDERGROUND
 				|| MapArea.of(MapLinks.y(link.getValue())) == MapArea.UNDERGROUND);
 		}
+	}
+
+	/**
+	 * Owner, 2026-12-06: "can you add links from the dungeon to the key master area and from the key master area to
+	 * the bosses lair? Also add key master teleport", "and move cerb monster icon into his lair".
+	 */
+	@Test
+	public void cerberussLairIsLinkedFromTheDoorToTheHubToTheArenaAndBack()
+	{
+		Map<Integer, Integer> extra = DungeonLinks.withExtra(java.util.Collections.emptyMap());
+		// the game's dungeon icon at the Key Master's door leads into the hub, by its cave mouths, and they lead back
+		int inHub = MapLinks.destinationNear(extra, 2874, 9847, 0, RegionImages.LINK_REACH);
+		assertEquals(MapLinks.pack(2782, 9869, 0), inHub);
+		assertTrue(Prifddinas.LAIR_DRAWN.contains(MapLinks.x(inHub), MapLinks.y(inHub)));
+		assertEquals("Cerberus's Lair", DungeonLinks.name(2874, 9847, 0));
+		assertEquals(MapLinks.pack(2874, 9847, 0), MapLinks.destinationNear(extra, 2782, 9868, 0, RegionImages.LINK_REACH));
+		assertEquals("Taverley Dungeon", DungeonLinks.name(2782, 9868, 0));
+		// the three winches, where the map draws them, each lead into the one arena that is drawn; its gate leads back
+		for (int[] winch : new int[][]{{1291, 1254}, {1307, 1269}, {1328, 1254}})
+		{
+			net.runelite.api.coords.WorldPoint drawn = Prifddinas.toSurface(
+				new net.runelite.api.coords.WorldPoint(winch[0], winch[1], 0));
+			int inArena = MapLinks.destinationNear(extra, drawn.getX(), drawn.getY(), 0, RegionImages.LINK_REACH);
+			assertEquals(MapLinks.pack(2775, 9931, 0), inArena);
+			assertEquals(Prifddinas.ARENA, MapLinks.x(inArena) >> 6 << 8 | MapLinks.y(inArena) >> 6);
+			assertEquals("Cerberus", DungeonLinks.name(drawn.getX(), drawn.getY(), 0));
+		}
+		// the arena's portcullis (23, 9 in its region), drawn, back to the hub
+		net.runelite.api.coords.WorldPoint gate = Prifddinas.toSurface(
+			new net.runelite.api.coords.WorldPoint(20 * 64 + 23, 20 * 64 + 9, 0));
+		int back = MapLinks.destinationNear(extra, gate.getX(), gate.getY(), 0, RegionImages.LINK_REACH);
+		assertTrue(Prifddinas.LAIR_DRAWN.contains(MapLinks.x(back), MapLinks.y(back)));
+		assertEquals("Key Master", DungeonLinks.name(gate.getX(), gate.getY(), 0));
+		// the Key Master teleport lands in the hub the map draws, beside the Key Master (1310, 1253)
+		MapSpot teleport = MapSpot.teleport(Teleport.named("KEY_MASTER_SCROLL"));
+		assertEquals(new net.runelite.api.coords.WorldPoint(2782, 9882, 0), teleport.point());
+		assertTrue(Prifddinas.LAIR_DRAWN.contains(teleport.getX(), teleport.getY()));
 	}
 
 	@Test

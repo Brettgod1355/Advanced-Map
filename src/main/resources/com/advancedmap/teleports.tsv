@@ -182,7 +182,9 @@ PEST_CONTROL_SCROLL	SCROLL	Pest Control Teleport		0	2657	2660	0	scroll_teleport_
 PISCATORIS_SCROLL	SCROLL	Piscatoris Teleport		0	2339	3648	0	scroll_teleport_icon.png
 TAI_BWO_WANNAI_SCROLL	SCROLL	Tai Bwo Wannai Teleport		0	2788	3066	0	scroll_teleport_icon.png
 ZULANDRA_SCROLL	SCROLL	Zul-Andra Teleport		0	2197	3056	0	scroll_teleport_icon.png
-KEY_MASTER_SCROLL	SCROLL	Key Master Teleport		0	2686	9882	0	scroll_teleport_icon.png
+# RuneLite's list has the Key Master teleport at 2686, 9882, where the game's own map shows Cerberus's Lair's hub;
+# here it is on the hub's own tile for that spot, which the map moves into the hub it draws (owner, 2026-12-06).
+KEY_MASTER_SCROLL	SCROLL	Key Master Teleport		0	1310	1250	0	scroll_teleport_icon.png
 REVENANT_CAVE_SCROLL	SCROLL	Revenant Cave Teleport		0	3127	3833	0	scroll_teleport_icon.png
 WATSON_SCROLL	SCROLL	Watson Teleport		0	1645	3579	0	scroll_teleport_icon.png
 SPIDER_CAVE_SCROLL	SCROLL	Spider cave teleport		0	3658	3403	0	scroll_teleport_icon.png

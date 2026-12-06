@@ -47,7 +47,8 @@ public class SpawnsTest
 		assertTrue("spawns off both maps: " + off, off.isEmpty());
 		Spawns.Creature cerberus = Spawns.all().stream().filter(c -> c.getName().equals("Cerberus")).findFirst().orElse(null);
 		assertEquals(1, cerberus.getTiles().size());
-		assertEquals(new WorldPoint(2873, 9848, 0), cerberus.getTiles().get(0));
+		// in the arena the map draws north of its lair's hub (owner, 2026-12-06), not at the Key Master's door
+		assertEquals(new WorldPoint(2774, 9954, 0), cerberus.getTiles().get(0));
 	}
 
 	@Test
