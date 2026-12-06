@@ -914,7 +914,7 @@ final class MapIcons
 			{
 				lines.add(new Line(dock.getName(), PLAIN));
 				levelLine(lines, Skill.SAILING, dock.getLevel(), progress);
-				questLine(lines, dock.getQuest(), progress);
+				questLine(lines, dock.getQuest(), dock.isPart(), progress);
 			}
 		}
 		lines.add(new Line(tile.getPlane() > 0 ? tile.getX() + ", " + tile.getY() + ", " + floors.name(tile.getPlane())
@@ -1017,7 +1017,7 @@ final class MapIcons
 			return;
 		}
 		levelLine(lines, altar ? Skill.RUNECRAFT : Skill.MAGIC, teleport.getMagicLevel(), progress);
-		questLine(lines, requiredQuest(teleport), progress);
+		questLine(lines, requiredQuest(teleport), false, progress);
 	}
 
 	/**
@@ -1054,7 +1054,7 @@ final class MapIcons
 		}
 		if (unlockable.built)
 		{
-			questLine(lines, unlockable.quest, progress);
+			questLine(lines, unlockable.quest, false, progress);
 		}
 		if (unlockable.materials.length > 0)
 		{
@@ -1068,12 +1068,15 @@ final class MapIcons
 
 	/** "Needs 33 Agility (you have 20)", green when met, red when not, plain when logged out. */
 	/** "Needs" and the quest's name, when there is one: green once it is done, red until then, plain logged out. */
-	private static void questLine(List<Line> lines, Quest quest, Progress progress)
+	/** A quest that is needed; with {@code part}, one under way is told plainly: how far it must be is not known. */
+	static void questLine(List<Line> lines, Quest quest, boolean part, Progress progress)
 	{
 		if (quest != null)
 		{
-			lines.add(new Line("Needs " + quest.getName(),
-				!progress.isLoggedIn() ? PLAIN : progress.state(quest) == QuestState.FINISHED ? GOOD : BAD));
+			QuestState state = progress.isLoggedIn() ? progress.state(quest) : null;
+			lines.add(new Line(part ? "Needs part of " + quest.getName() : "Needs " + quest.getName(),
+				state == null || part && state == QuestState.IN_PROGRESS ? PLAIN
+					: state == QuestState.FINISHED ? GOOD : BAD));
 		}
 	}
 

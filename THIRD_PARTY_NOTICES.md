@@ -298,8 +298,9 @@ in the plugin's own words; only rewards and requirements the page names.
 
 `src/main/resources/com/advancedmap/sailing-docks.tsv` (where a boat can dock, the Sailing level and quest it needs) is
 adapted from the same wiki under the same license: the "Dock at" lines of its "Sailing/Level up table" page (read on
-2026-10-31). Changes: each place's name, level and quest only, one row per place; Port Piscarilius spelled as the game
-spells it; the four docks the page leaves out (Red Rock, Last Light, Remote Island, Wyrmscraig Cavern) added with the
+2026-10-31, and on 2026-12-05 for The Graveyard and Red Rock's quest). Changes: each place's name, level and quest
+only, one row per place; Port Piscarilius spelled as the game spells it; the four docks the page left out on the
+first day (Red Rock, Last Light, Remote Island, Wyrmscraig Cavern) added with the
 names and levels of the game's own dock table; and, for a dock the game's map labels do not lead to, the tile of the
 game's docking icon. The last row of
 `src/main/resources/com/advancedmap/transport-points.tsv`, the group ironmen's portal from Lumbridge to the Node, takes

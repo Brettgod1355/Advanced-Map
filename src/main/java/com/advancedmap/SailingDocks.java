@@ -31,6 +31,8 @@ final class SailingDocks
 		int level;
 		/** The quest it also needs, or null. */
 		Quest quest;
+		/** Whether part of that quest is enough: how far is not known. */
+		boolean part;
 		/** Its docking icon's tile, for a dock the labels alone would not place right (Ardougne has none); else 0. */
 		int x;
 		int y;
@@ -106,7 +108,9 @@ final class SailingDocks
 		for (String[] f : DataFiles.rows(in))
 		{
 			boolean tile = f.length > 4;
-			out.add(new Dock(f[0], Integer.parseInt(f[1]), f.length > 2 ? quest(f[2]) : null,
+			String quest = f.length > 2 ? f[2] : "";
+			boolean part = quest.startsWith("Part of ");
+			out.add(new Dock(f[0], Integer.parseInt(f[1]), quest(part ? quest.substring(8) : quest), part,
 				tile ? Integer.parseInt(f[3]) : 0, tile ? Integer.parseInt(f[4]) : 0));
 		}
 		return Collections.unmodifiableList(out);

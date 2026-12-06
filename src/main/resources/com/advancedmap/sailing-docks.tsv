@@ -5,7 +5,10 @@
 # lies nearer its icon than its own) also has its docking icon's tile, from the game's own data; so has Hosidius, whose
 # dock lies 157 tiles from the town's label, for the pin of a boat moored there. Red Rock, Last Light, Remote Island
 # and Wyrmscraig Cavern are not in the wiki's table: their names and levels are the game's own dock table's, as is Port
-# Piscarilius's spelling. name, Sailing level, quest (empty when none), then the tile's x and y where it has one
+# Piscarilius's spelling. The Graveyard, a dock since November 2026, and the quests of it and of Red Rock are from the
+# same table as read 2026-12-05; its tile is the one the map gives its docking icon. A quest after "Part of " need
+# only be part done: the table says "partial completion" and not how far.
+# name, Sailing level, quest (empty when none), then the tile's x and y where it has one
 Port Sarim	1	
 The Pandemonium	1	
 Land's End	5	
@@ -36,7 +39,7 @@ Shimmering Atoll	49
 Void Knights' Outpost	50	
 Port Roberts	50	
 Anglers' Retreat	51	
-Red Rock	52	
+Red Rock	52	Part of The Red Reef
 Last Light	52	
 Minotaurs' Rest	54	
 Isle of Souls	55		2283	2823
@@ -49,6 +52,7 @@ Wyrmscraig	62
 Wyrmscraig Cavern	62	
 Wintumber Island	63	
 The Crown Jewel	64	
+The Graveyard	65	Part of The Graveyard	2755	3969
 Etceteria	65	Royal Trouble
 Port Tyras	66	Regicide
 Lledrith Island	66	

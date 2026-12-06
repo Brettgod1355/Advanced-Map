@@ -72,7 +72,7 @@ public class YourPlacesTest
 				docks.add(new int[]{Integer.parseInt(row[1]), Integer.parseInt(row[2]), 0});
 			}
 		}
-		assertEquals(61, icons.size());
+		assertEquals(62, icons.size());
 		StringBuilder wrong = new StringBuilder();
 		for (String[] icon : icons)
 		{

@@ -1,6 +1,7 @@
 # The game's map labels that carry the name of one of its 61 docks (L, x, y, text) and its docking point icons, each
 # with the dock it belongs to and the Sailing level the game's dock table gives that dock (I, x, y, dock, level).
-# Read from the game cache, revision 2746 (2026-10-20). For SailingDocksTest and YourPlacesTest.
+# Read from the game cache, revision 2746 (2026-10-20); the last icon, The Graveyard's, a dock since November 2026,
+# is the tile the map shows for it (owner's picture, 2026-12-05). For SailingDocksTest and YourPlacesTest.
 L	3047	3221	Port Sarim
 L	2779	3174	Brimhaven
 L	2850	3379	Entrana
@@ -122,3 +123,4 @@ I	1955	4056	Brittle Isle	81
 I	3062	2639	Dognose Island	40
 I	3070	2986	The Pandemonium	1
 I	3051	3192	Port Sarim	1
+I	2755	3969	The Graveyard	65

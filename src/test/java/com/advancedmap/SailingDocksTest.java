@@ -9,12 +9,17 @@ import java.awt.Color;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.EnumMap;
 import java.util.List;
 import net.runelite.api.Quest;
+import net.runelite.api.QuestState;
+import net.runelite.api.Skill;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 
 public class SailingDocksTest
 {
@@ -26,7 +31,7 @@ public class SailingDocksTest
 	@Test
 	public void everyDockHasItsLevelAndQuest()
 	{
-		assertEquals(61, SailingDocks.all().size());
+		assertEquals(62, SailingDocks.all().size());
 		SailingDocks.Dock corsairCove = SailingDocks.all().stream().filter(d -> d.getName().equals("Corsair Cove"))
 			.findFirst().orElse(null);
 		assertEquals(40, corsairCove.getLevel());
@@ -36,7 +41,8 @@ public class SailingDocksTest
 		{
 			assertEquals(dock.getName(), dock.getQuest() == null, !Arrays.asList("Civitas illa Fortis", "Corsair Cove",
 				"Sunset Coast", "The Summer Shore", "The Little Pearl", "Aldarin", "Rellekka", "Etceteria", "Port Tyras",
-				"Jatizso", "Neitiznot", "Prifddinas", "Waterbirth Island", "Piscatoris", "Lunar Isle", "Weiss")
+				"Jatizso", "Neitiznot", "Prifddinas", "Waterbirth Island", "Piscatoris", "Lunar Isle", "Weiss", "Red Rock",
+				"The Graveyard")
 				.contains(dock.getName()));
 		}
 	}
@@ -59,7 +65,7 @@ public class SailingDocksTest
 				icons.add(row);
 			}
 		}
-		assertEquals(61, icons.size());
+		assertEquals(62, icons.size());
 		SailingDocks.place(labels);
 		StringBuilder wrong = new StringBuilder();
 		for (String[] icon : icons)
@@ -74,6 +80,52 @@ public class SailingDocksTest
 		}
 		SailingDocks.place(Collections.emptyList());
 		assertEquals("", wrong.toString());
+	}
+
+	@Test
+	public void aDockThatNeedsPartOfAQuestSaysSo()
+	{
+		// The Graveyard's dock opens part way through its quest (owner, 2026-12-05): the wiki does not say how far
+		SailingDocks.Dock graveyard = SailingDocks.all().stream().filter(d -> d.getName().equals("The Graveyard"))
+			.findFirst().orElse(null);
+		assertEquals(65, graveyard.getLevel());
+		assertEquals("The Graveyard", graveyard.getQuest().getName());
+		assertTrue(graveyard.isPart());
+		SailingDocks.Dock redRock = SailingDocks.all().stream().filter(d -> d.getName().equals("Red Rock"))
+			.findFirst().orElse(null);
+		assertEquals(Quest.THE_RED_REEF, redRock.getQuest());
+		assertTrue(redRock.isPart());
+		SailingDocks.Dock weiss = SailingDocks.all().stream().filter(d -> d.getName().equals("Weiss"))
+			.findFirst().orElse(null);
+		assertEquals(Quest.MAKING_FRIENDS_WITH_MY_ARM, weiss.getQuest());
+		assertFalse(weiss.isPart());
+
+		Quest quest = graveyard.getQuest();
+		assertEquals("Needs part of The Graveyard", line(quest, true, QuestState.NOT_STARTED).getText());
+		assertEquals(MapIcons.BAD, line(quest, true, QuestState.NOT_STARTED).getColor());
+		assertEquals("under way: enough or not, the map cannot tell", MapIcons.PLAIN,
+			line(quest, true, QuestState.IN_PROGRESS).getColor());
+		assertEquals(MapIcons.GOOD, line(quest, true, QuestState.FINISHED).getColor());
+		// a whole quest as before
+		assertEquals("Needs The Graveyard", line(quest, false, QuestState.IN_PROGRESS).getText());
+		assertEquals(MapIcons.BAD, line(quest, false, QuestState.IN_PROGRESS).getColor());
+		assertEquals(MapIcons.GOOD, line(quest, false, QuestState.FINISHED).getColor());
+		// logged out nothing is known
+		List<MapIcons.Line> lines = new ArrayList<>();
+		MapIcons.questLine(lines, quest, true, Progress.NONE);
+		assertEquals(MapIcons.PLAIN, lines.get(0).getColor());
+		MapIcons.questLine(lines, null, true, Progress.NONE);
+		assertEquals(1, lines.size());
+	}
+
+	private static MapIcons.Line line(Quest quest, boolean part, QuestState state)
+	{
+		EnumMap<Quest, QuestState> states = new EnumMap<>(Quest.class);
+		states.put(quest, state);
+		List<MapIcons.Line> lines = new ArrayList<>();
+		MapIcons.questLine(lines, quest, part, new Progress(true, new int[Skill.values().length], states,
+			Collections.emptyMap(), Collections.emptyMap(), Collections.emptyMap()));
+		return lines.get(0);
 	}
 
 	@Test
