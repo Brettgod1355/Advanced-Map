@@ -591,7 +591,10 @@ class ClientMapSource implements MapSource
 		return icons.getOrDefault(category, -1);
 	}
 
-	/** Every region the game has on either map, by region id. One wait for the client thread. */
+	/**
+	 * Every region the game has on either map, by region id; Prifddinas's copy left out, which is drawn on the
+	 * surface and has no picture of its own to build. One wait for the client thread.
+	 */
 	@Override
 	public List<Integer> regionIds()
 	{
@@ -609,7 +612,7 @@ class ClientMapSource implements MapSource
 				{
 					for (int ry = area.minRegionY; ry <= area.maxRegionY; ry++)
 					{
-						if (maps.getFileIds(rx << 8 | ry) != null)
+						if (maps.getFileIds(rx << 8 | ry) != null && !Prifddinas.isCopyRegion(rx, ry))
 						{
 							out.add(rx << 8 | ry);
 						}
