@@ -364,3 +364,8 @@ G	Games Zone	3847	4945	0
 # Not in RuneLite's list: the way into Keldagrim by the Grand Exchange, whose preview read "Brewery" (the label
 # nearest where it leads; owner, 2026-11-07: "This should be called Keldagrim")
 D	Keldagrim	3140	3504	0
+# The Barracuda Trials, at the game's Barracuda Trial icons (owner, 2026-12-05): the OSRS Wiki lists them as a
+# minigame; a row here lets the search find each by its name. Their icons are named in named-icons.tsv.
+G	The Tempor Tantrum	3034	2929	0
+G	The Jubbly Jive	2439	3030	0
+G	The Gwenith Glide	2253	3459	0

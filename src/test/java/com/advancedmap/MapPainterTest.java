@@ -164,6 +164,23 @@ public class MapPainterTest
 		assertEquals(net.runelite.api.Skill.SAILING, salvage.getNeeds().get(0).getSkill());
 		assertEquals(80, salvage.getNeeds().get(0).getLevel());
 		assertEquals("Plundered salvage", NamedIcons.at(2194, 3843, 0).getName());
+		// each Barracuda Trial has its name, its page and its level (owner, 2026-12-05), and a list on the right
+		NamedIcons.Named glide = NamedIcons.at(2253, 3459, 0);
+		assertEquals("The Gwenith Glide", glide.getName());
+		assertEquals("The_Gwenith_Glide", glide.getWikiPage());
+		assertEquals(72, glide.getNeeds().get(0).getLevel());
+		assertEquals("The Tempor Tantrum", NamedIcons.at(3034, 2929, 0).getName());
+		assertEquals(30, NamedIcons.at(3034, 2929, 0).getNeeds().get(0).getLevel());
+		assertEquals("The Jubbly Jive", NamedIcons.at(2439, 3030, 0).getName());
+		assertEquals(55, NamedIcons.at(2439, 3030, 0).getNeeds().get(0).getLevel());
+		List<String> glideNotes = new java.util.ArrayList<>();
+		MapIcons.notes(MapSpot.icon(2253, 3459, 0, 1049, 2387), Progress.NONE).forEach(r -> glideNotes.add(r.getText()));
+		assertTrue(glideNotes.toString(), glideNotes.contains("Needs Regicide"));
+		assertTrue(glideNotes.contains("Swordfish: Serrated key"));
+		assertEquals(9, glideNotes.size());
+		assertEquals(8, MapIcons.notes(MapSpot.icon(3034, 2929, 0, 1049, 2387), Progress.NONE).size());
+		assertEquals(MonsterInfo.WIKI + "The_Jubbly_Jive",
+			MapIcons.wikiUrl(MapSpot.icon(2439, 3030, 0, 1049, 2387), Progress.NONE));
 		assertEquals(31, NamedIcons.all().stream().filter(n -> n.getName().endsWith(" salvage")
 			&& n.getNeeds().size() == 1 && n.getNeeds().get(0).getSkill() == net.runelite.api.Skill.SAILING).count());
 		MapSpot furnace = MapSpot.icon(2929, 10461, 0, 0, 1059);

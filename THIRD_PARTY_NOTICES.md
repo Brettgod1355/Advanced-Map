@@ -293,7 +293,8 @@ one RuneLite's list has left out.
 
 `src/main/resources/com/advancedmap/icon-notes.tsv` (what each minigame is, what it needs and its main rewards, shown
 in the minigame's info box) is written for this plugin from the facts on each minigame's page on the same wiki
-(read on 2026-11-07 and 2026-11-29), and is shared under the same license. Changes: a few short lines a minigame,
+(read on 2026-11-07 and 2026-11-29, and on 2026-12-05 for the three Barracuda Trials), and is shared under the same
+license. Changes: a few short lines a minigame,
 in the plugin's own words; only rewards and requirements the page names.
 
 `src/main/resources/com/advancedmap/sailing-docks.tsv` (where a boat can dock, the Sailing level and quest it needs) is

@@ -100,3 +100,9 @@ Fremennik salvage	2592	4128	0	Fremennik_shipwreck	Sailing 80
 Opulent salvage	1070	2962	0	Merchant_shipwreck	Sailing 87
 Opulent salvage	1821	3989	0	Merchant_shipwreck	Sailing 87
 Opulent salvage	1889	2150	0	Merchant_shipwreck	Sailing 87
+# The Barracuda Trials: the game's map calls each only "Barracuda Trial" (owner, 2026-12-05: "can we also name the
+# barracuda trials properly", "and a wiki page to each trial"; each tile is the one his map showed for the icon,
+# with the trial's wiki page beside it). The Sailing level is each page's.
+The Tempor Tantrum	3034	2929	0	The_Tempor_Tantrum	Sailing 30
+The Jubbly Jive	2439	3030	0	The_Jubbly_Jive	Sailing 55
+The Gwenith Glide	2253	3459	0	The_Gwenith_Glide	Sailing 72
