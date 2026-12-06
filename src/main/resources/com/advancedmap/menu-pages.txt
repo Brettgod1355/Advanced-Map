@@ -99,7 +99,7 @@ Game updates need nothing from you. The map, its place names and the game's own 
 # review ("TBD" until the owner says it is ready to go), then one change a line, no full stops. The first section is
 # the version being run: its "- " lines are WhatsNew.CHANGES. A release of fixes only says so in a plain line and has
 # no "- " lines, so the page does not open by itself.
-## Version 1.5 - TBD
+## Version 1.5 - 12/6/26
 - Salvaging spots are named for their salvage, with the Sailing level
 - Barracuda Trials are named, with their Sailing level, rewards and a Wiki button
 - The Graveyard's dock on the map is named properly
