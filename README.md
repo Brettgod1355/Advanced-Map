@@ -4,7 +4,7 @@
 
 **A world map for RuneLite that shows the whole world at once, zooms in to a single tile, and finds anything on it.**
 
-<!-- ANIMATION: the whole world zooming in to one tile in Prifddinas. 14 seconds, loops; a click opens the tour. -->
+<!-- ANIMATION: the whole world zooming in to Prifddinas, the search box empty. 9 seconds, loops; a click opens the tour. -->
 [<img src="docs/images/tour.webp" alt="Zooming from the whole world in to a single tile" width="100%">](https://www.youtube.com/watch?v=_sWqHCQ0dEQ)
 
 [▶ Watch the full tour on YouTube](https://www.youtube.com/watch?v=_sWqHCQ0dEQ)
