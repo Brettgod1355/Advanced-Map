@@ -28,11 +28,12 @@ public class RareTreesTest
 	@Test
 	public void theListIsComplete() throws IOException
 	{
-		// 183 tiles of 21 kinds in RuneLite's list at the pinned release
+		// 183 tiles of 21 kinds in RuneLite's list at the pinned release, and the three trees at Lumbridge's new
+		// rare trees icon from the OSRS Wiki (2026-12-06)
 		try (InputStream in = RareTrees.class.getResourceAsStream("rare-trees.tsv"))
 		{
 			List<RareTrees.Tree> trees = RareTrees.parse(in);
-			assertEquals(183, trees.size());
+			assertEquals(186, trees.size());
 			assertEquals(21, trees.stream().map(RareTrees.Tree::getName).distinct().count());
 		}
 	}

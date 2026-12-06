@@ -2,6 +2,7 @@
 # placed by its page's {{Map}} (map bucket), else its owner's. CC BY-NC-SA 3.0, see THIRD_PARTY_NOTICES.md. Records:
 #   S name x y plane owner [floor really on, when the map has no ground on it there]   a shop
 #   I item price currency stock  an item the shop above sells
+# Added 2026-12-06: Bea's Hunting Gear (infobox_shop and storeline read that day), at the game's Hunter shop icon.
 S	Aaron's Archery Appendages	2670	3435	0	Armour salesman
 I	Leather body	21	Coins	10
 I	Hardleather body	170	Coins	10
@@ -688,6 +689,19 @@ I	Earth rune pack	430	Coins	50
 I	Mind rune pack	330	Coins	35
 I	Chaos rune pack	9950	Coins	35
 I	Body rune	3	Coins	100
+S	Bea's Hunting Gear	3315	3378	0	Farmer Bea
+I	Butterfly jar	1	Coins	100
+I	Magic box	780	Coins	30
+I	Noose wand	5	Coins	50
+I	Bird snare	6	Coins	50
+I	Box trap	41	Coins	25
+I	Teasing stick	65	Coins	5
+I	Unlit torch	5	Coins	20
+I	Rabbit snare	19	Coins	10
+I	Net trap (item)	41	Coins	25
+I	Bird snare pack	656	Coins	3
+I	Box trap pack	4160	Coins	3
+I	Magic imp box pack	78000	Coins	3
 S	Bedabin Village Bartering	3172	3028	0	Bedabin Nomad
 I	Waterskin(4)	36	Coins	5
 I	Waterskin(0)	18	Coins	5

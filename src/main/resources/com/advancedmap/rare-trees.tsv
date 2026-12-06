@@ -183,3 +183,9 @@ Redwood tree	90	1569	3483	0
 Rosewood tree	92	2152	3540	0
 Rosewood tree	92	2136	3546	0
 Rosewood tree	92	2149	3557	0
+# Added from the OSRS Wiki's spawn table (Bucket locline, read 2026-12-06; CC BY-NC-SA 3.0, see
+# THIRD_PARTY_NOTICES.md): the trees at the Rare trees icon the game put in Lumbridge in November 2026 (3230, 3245),
+# which RuneLite's list does not have (1.13.9). Levels as the rows above.
+Yew tree	60	3230	3245	0
+Willow tree	30	3233	3244	0
+Willow tree	30	3235	3237	0

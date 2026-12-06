@@ -109,7 +109,8 @@ license above under "Copyright (c) 2020, dekvall <https://github.com/dekvall>".
 The trees at each rare trees icon in `src/main/resources/com/advancedmap/rare-trees.tsv` (183 tiles, as "Yew tree",
 Woodcutting 60) are transcribed from the same plugin's `RareTreeLocation.java` at the same release: each tree's name,
 level and tiles, nothing else. That file carries the license above under "Copyright (c) 2018, Spedwards
-<https://github.com/Spedwards>".
+<https://github.com/Spedwards>". Its last three rows (the trees at the rare trees icon in Lumbridge) are from the
+Old School RuneScape Wiki's `locline` table, read on 2026-12-06, under the wiki's license below.
 
 The names of the transport icons in `src/main/resources/com/advancedmap/transport-points.tsv` (207 icons, as
 "Minecart to Keldagrim", and where 77 of them go) are transcribed from the same plugin's
@@ -269,7 +270,9 @@ tiles, page names and needs kept; no wiki text or image is included.
 stock) and `src/main/resources/com/advancedmap/spawns.tsv` (where monsters, NPCs and items lying on the ground are,
 and monsters' combat levels) are adapted from the [Old School RuneScape Wiki](https://oldschool.runescape.wiki/)'s
 structured data (its Bucket tables `infobox_shop`, `storeline`, `map`, `locline`, `infobox_monster` and
-`infobox_npc`, read on 2026-10-27, and the item names of `infobox_item`, read on 2026-10-30, to tell items' spawns
+`infobox_npc`, read on 2026-10-27, with `locline` read again on 2026-12-06 for the spawns the wiki added, moved or
+renamed since and `infobox_shop` and `storeline` for one new shop; and the item names of `infobox_item`, read on
+2026-10-30, to tell items' spawns
 in `locline` from scenery's; and, read on 2026-11-01, the Slayer masters, skill masters, tutors and quest-starting
 NPCs of its categories and `quest` table, placed at the map in each one's page infobox). The wiki's content is
 licensed under
@@ -287,7 +290,7 @@ Nothing is fetched from the wiki while the plugin runs.
 
 `src/main/resources/com/advancedmap/hunter-wiki.tsv` (hunter areas RuneLite's list leaves out, each with its creature
 and Hunter level) is adapted from the same wiki under the same license: tiles from its Bucket table `locline` (read
-on 2026-10-27), and the crab trapping levels from its "Red crab (Hunter)", "Blue crab (Hunter)" and "Rainbow crab
+on 2026-10-27, and on 2026-12-06 for five rows at the game's new hunter icons), and the crab trapping levels from its "Red crab (Hunter)", "Blue crab (Hunter)" and "Rainbow crab
 (Hunter)" pages (read on 2026-10-30). Changes: each area's tiles reduced to their middle; areas within 25 tiles of
 one RuneLite's list has left out.
 

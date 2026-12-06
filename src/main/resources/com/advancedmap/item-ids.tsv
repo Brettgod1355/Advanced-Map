@@ -2,6 +2,8 @@
 # the game cache (rev 2746) by the notes' research/gen/ItemIds.java: the item of that name with the
 # Wiki's "(...)" dropped, the lowest id that is not a noted or placeholder copy; else the name without a
 # plural "s", else its lowest dose. Edit a row to pick another picture; an item missing here is drawn as a dot.
+# 2026-12-06: the three shortswords (the wiki's new names for the swords) and five new ground items, ids from the
+# game cache 2778 by the same tool.
 # name, item id
 Address form	11680
 Ahab's beer	6561
@@ -71,7 +73,7 @@ Bronze pickaxe	1265
 Bronze scimitar	1321
 Bronze spear	1237
 Bronze sq shield	1173
-Bronze sword	1277
+Bronze shortsword	1277
 Bucket	1925
 Bucket of milk	1927
 Bucket of sand	1783
@@ -125,6 +127,7 @@ Dark fishing bait	11940
 Dead sea slug	9683
 Death rune	560
 Deed	22426
+Dew-covered branch	34795
 Diary (Witch's House)	2408
 Doogle leaves	1573
 Door key (Witch's House)	2409
@@ -158,6 +161,7 @@ Flax	1779
 Fly fishing rod	309
 Forlorn boot	6663
 Fossilised skull (tortugan)	31253
+Fresh leaves	34793
 Garlic	1550
 Glassblowing book	11656
 Glassblowing pipe	1785
@@ -198,7 +202,7 @@ Iron pickaxe	1267
 Iron platebody	1115
 Iron scimitar	1323
 Iron spit	7225
-Iron sword	1279
+Iron shortsword	1279
 Iron warhammer	1335
 Jangerberries	247
 Jug	1935
@@ -276,6 +280,7 @@ Pot	1931
 Pot of flour	1933
 Potato	1942
 Potato cactus	3138
+Potatoes	5420
 Premade blurb' sp.	2028
 Premade choc s'dy	2030
 Pungent pot	1812
@@ -320,6 +325,7 @@ Slate tablet	28818
 Sled	4083
 Sliced mushrooms	7080
 Small fishing net	303
+Small fishing net (Evil Bob)	303
 Smashed glass	733
 Smelly journal	20798
 Snape grass	231
@@ -341,12 +347,13 @@ Steel platebody	1119
 Steel platelegs	1069
 Steel scimitar	1325
 Steel spear	1241
-Steel sword	1281
+Steel shortsword	1281
 Stick (item)	4179
 Stone ball	3109
 Stone tablet (The Curse of Arrav)	699
 Strange implement	4619
 Strawberry	5504
+Strong sticks	34799
 Sun-shine	29421
 Sunbeam ale	29409
 Superantipoison	181
