@@ -84,6 +84,59 @@ public class PrifddinasTest
 		assertEquals(Integer.valueOf(library), moved.get(MapLinks.pack(2240, 3348, 0)));
 	}
 
+	/**
+	 * Owner, 2026-12-06: "so cerb lair isn't on the map anywhere?", "put it beside taverley dungeon like the game
+	 * does", and of the empty region east of the game's place for it, which holds the Elemental Workshop: "Yes, the
+	 * empty region".
+	 */
+	@Test
+	public void cerberussLairsHubIsDrawnWestOfTheKeyMastersDoor()
+	{
+		// the Key Master (1310, 1253) and the hub's corners, on the tiles they are drawn on, and back
+		assertEquals(new WorldPoint(2782, 9885, 0), Prifddinas.toSurface(new WorldPoint(1310, 1253, 0)));
+		assertEquals(new WorldPoint(2752, 9856, 0), Prifddinas.toSurface(new WorldPoint(1280, 1224, 0)));
+		assertEquals(new WorldPoint(2815, 9911, 0), Prifddinas.toSurface(new WorldPoint(1343, 1279, 0)));
+		assertEquals(new WorldPoint(1310, 1253, 0), Prifddinas.toCity(new WorldPoint(2782, 9885, 0)));
+		// the row of tiles south of the hub in its region, and the arenas, are not on the map: left as they are
+		WorldPoint south = new WorldPoint(1310, 1223, 0);
+		assertSame(south, Prifddinas.toSurface(south));
+		WorldPoint arena = new WorldPoint(1240, 1250, 0);
+		assertSame(arena, Prifddinas.toSurface(arena));
+		// the Elemental Workshop, where the game's own map has the hub, is not the hub's
+		WorldPoint workshop = new WorldPoint(2710, 9890, 0);
+		assertSame(workshop, Prifddinas.toCity(workshop));
+		assertTrue(Prifddinas.takesLair(43, 154));
+		assertFalse(Prifddinas.takesLair(42, 154));
+		assertFalse(Prifddinas.takesLair(43, 153));
+		// the tiles it is drawn on are the hub's own, 1472 east and 8632 north
+		assertEquals(1472, Prifddinas.LAIR_DRAWN.x - Prifddinas.LAIR.x);
+		assertEquals(8632, Prifddinas.LAIR_DRAWN.y - Prifddinas.LAIR.y);
+		assertEquals(Prifddinas.LAIR.getSize(), Prifddinas.LAIR_DRAWN.getSize());
+		assertEquals(20, Prifddinas.LAIR.x >> 6);
+		assertEquals(19, Prifddinas.LAIR.y >> 6);
+
+		// the region it is drawn in takes the hub's objects, a zone lower than they lie in the lair's own region;
+		// what the region had there goes, what it has north of the hub (its top row of zones) stays
+		Region shown = region(43, 154, new int[]{7, 5, 5}, new int[]{8, 5, 60});
+		Region lair = region(20, 19, new int[]{100, 30, 29}, new int[]{200, 30, 4}, new int[]{300, 63, 63});
+		Region merged = Prifddinas.withLair(shown, lair);
+		List<String> objects = new ArrayList<>();
+		for (Location location : merged.getLocations())
+		{
+			objects.add(location.getId() + "@" + location.getPosition().getX() + "," + location.getPosition().getY());
+		}
+		Collections.sort(objects);
+		assertEquals(java.util.Arrays.asList("100@" + (2752 + 30) + "," + (9856 + 21), "300@" + (2752 + 63) + "," + (9856 + 55),
+			"8@" + (2752 + 5) + "," + (9856 + 60)), objects);
+		assertEquals(2, shown.getLocations().size());
+		assertSame(shown, Prifddinas.withLair(shown, null));
+
+		// the door's link into the hub lands where the hub is drawn
+		int door = MapLinks.pack(2873, 9847, 0);
+		Map<Integer, Integer> links = Prifddinas.moveLinks(Collections.singletonMap(door, MapLinks.pack(1310, 1237, 0)));
+		assertEquals(Integer.valueOf(MapLinks.pack(2782, 9869, 0)), links.get(door));
+	}
+
 	/** A region with objects at local tiles: {id, x, y} each. */
 	private static Region region(int regionX, int regionY, int[]... objects)
 	{

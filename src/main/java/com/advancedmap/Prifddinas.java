@@ -39,6 +39,15 @@ final class Prifddinas
 	static final Rectangle INSIDE = new Rectangle(2176, 3264, 128, 128);
 	/** The surface tiles that take the copy's zones where they differ: inside the walls, the walls and gates. */
 	static final Rectangle DRAWN = new Rectangle(2168, 3256, 144, 144);
+	/**
+	 * Cerberus's Lair lies far south-west of both maps. Its hub (the Key Master's crossroads, all the game's own map
+	 * shows of it) is drawn like the city: in the empty region west of the Key Master's door, with what is placed in
+	 * it moved there. The game's map has it a region further west, where the world has the Elemental Workshop
+	 * (owner, 2026-12-06). The hub's tiles in the lair's region 20, 19, and the tiles it is drawn on, 1472 east and
+	 * 8632 north of them.
+	 */
+	static final Rectangle LAIR = new Rectangle(1280, 1224, 64, 56);
+	static final Rectangle LAIR_DRAWN = new Rectangle(2752, 9856, 64, 56);
 
 	private Prifddinas()
 	{
@@ -56,24 +65,48 @@ final class Prifddinas
 		return DRAWN.intersects(regionX << 6, regionY << 6, 64, 64);
 	}
 
-	/** The surface tile of a tile in the copy; any other tile as it is. Null stays null. */
-	static WorldPoint toSurface(WorldPoint point)
+	/** True for the region the lair's hub is drawn in. */
+	static boolean takesLair(int regionX, int regionY)
 	{
-		if (point == null || !COPY.contains(point.getX(), point.getY()))
-		{
-			return point;
-		}
-		return new WorldPoint(point.getX() - SHIFT_X, point.getY() - SHIFT_Y, point.getPlane());
+		return LAIR_DRAWN.contains(regionX << 6, regionY << 6);
 	}
 
-	/** The tile in the copy of a surface tile inside the walls, where a player in the city stands; any other as it is. */
+	/** The region the lair's hub is drawn in with the hub in it; the region itself when the hub is missing. */
+	static Region withLair(Region shown, Region lair)
+	{
+		if (lair == null)
+		{
+			return shown;
+		}
+		Region merged = new Region(shown);
+		for (int zone = 0; zone < 56; zone++)
+		{
+			// the hub starts a zone up in its own region
+			merged.takeZone(lair, zone / 7, zone % 7, zone % 7 + 1);
+		}
+		return merged;
+	}
+
+	/** The surface tile of a tile in the copy, the drawn tile of one in the lair's hub; any other as it is. */
+	static WorldPoint toSurface(WorldPoint point)
+	{
+		return moved(moved(point, COPY, -SHIFT_X, -SHIFT_Y), LAIR, 1472, 8632);
+	}
+
+	/** A tile inside the rectangle moved that far; any other tile, and null, as it is. */
+	private static WorldPoint moved(WorldPoint point, Rectangle in, int dx, int dy)
+	{
+		return point != null && in.contains(point.getX(), point.getY())
+			? new WorldPoint(point.getX() + dx, point.getY() + dy, point.getPlane()) : point;
+	}
+
+	/**
+	 * The tile in the copy of a surface tile inside the walls, where a player in the city stands, and the hub's own
+	 * tile of one it is drawn on; any other as it is.
+	 */
 	static WorldPoint toCity(WorldPoint point)
 	{
-		if (point == null || !INSIDE.contains(point.getX(), point.getY()))
-		{
-			return point;
-		}
-		return new WorldPoint(point.getX() + SHIFT_X, point.getY() + SHIFT_Y, point.getPlane());
+		return moved(moved(point, INSIDE, SHIFT_X, SHIFT_Y), LAIR_DRAWN, -1472, -8632);
 	}
 
 	/** The game's map links with their tiles in the copy moved to the surface, at both ends. */
@@ -86,9 +119,8 @@ final class Prifddinas
 
 	private static int moved(int packed)
 	{
-		int x = MapLinks.x(packed);
-		int y = MapLinks.y(packed);
-		return COPY.contains(x, y) ? MapLinks.pack(x - SHIFT_X, y - SHIFT_Y, MapLinks.plane(packed)) : packed;
+		WorldPoint to = toSurface(new WorldPoint(MapLinks.x(packed), MapLinks.y(packed), MapLinks.plane(packed)));
+		return MapLinks.pack(to.getX(), to.getY(), to.getPlane());
 	}
 
 	/**
@@ -114,7 +146,7 @@ final class Prifddinas
 					{
 						merged = new Region(surface);
 					}
-					merged.takeZone(copy, zoneX, zoneY);
+					merged.takeZone(copy, zoneX, zoneY, zoneY);
 				}
 			}
 		}

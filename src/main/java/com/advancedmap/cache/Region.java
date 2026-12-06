@@ -75,32 +75,34 @@ public class Region
 	 * Takes an 8x8 zone, on every floor, from another region: its ground at the same local tiles, and its objects in
 	 * place of this region's there, moved to this region's tiles.
 	 */
-	public void takeZone(Region from, int zoneX, int zoneY)
+	public void takeZone(Region from, int zoneX, int zoneY, int fromZoneY)
 	{
 		int x0 = zoneX * 8;
 		int y0 = zoneY * 8;
+		// how far north of this zone the one taken lies in its own region
+		int up = (fromZoneY - zoneY) * 8;
 		for (int z = 0; z < Z; z++)
 		{
 			for (int x = x0; x < x0 + 8; x++)
 			{
 				for (int y = y0; y < y0 + 8; y++)
 				{
-					tileSettings[z][x][y] = from.tileSettings[z][x][y];
-					overlayIds[z][x][y] = from.overlayIds[z][x][y];
-					overlayPaths[z][x][y] = from.overlayPaths[z][x][y];
-					overlayRotations[z][x][y] = from.overlayRotations[z][x][y];
-					underlayIds[z][x][y] = from.underlayIds[z][x][y];
+					tileSettings[z][x][y] = from.tileSettings[z][x][y + up];
+					overlayIds[z][x][y] = from.overlayIds[z][x][y + up];
+					overlayPaths[z][x][y] = from.overlayPaths[z][x][y + up];
+					overlayRotations[z][x][y] = from.overlayRotations[z][x][y + up];
+					underlayIds[z][x][y] = from.underlayIds[z][x][y + up];
 				}
 			}
 		}
 		locations.removeIf(loc -> inZone(loc, baseX, baseY, x0, y0));
 		for (Location loc : from.locations)
 		{
-			if (inZone(loc, from.baseX, from.baseY, x0, y0))
+			if (inZone(loc, from.baseX, from.baseY, x0, y0 + up))
 			{
 				Position at = loc.getPosition();
 				locations.add(new Location(loc.getId(), loc.getType(), loc.getOrientation(),
-					new Position(at.getX() - from.baseX + baseX, at.getY() - from.baseY + baseY, at.getZ())));
+					new Position(at.getX() - from.baseX + baseX, at.getY() - from.baseY + baseY - up, at.getZ())));
 			}
 		}
 	}

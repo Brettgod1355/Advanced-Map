@@ -111,8 +111,8 @@ class ClientMapSource implements MapSource
 	private static final long LINKS_RETRY_NANOS = 5_000_000_000L;
 
 	/**
-	 * A region as the map draws it: Prifddinas's copy left out, and the surface regions at its walls with the city in
-	 * them ({@link Prifddinas}).
+	 * A region as the map draws it: Prifddinas's copy left out, the surface regions at its walls with the city in
+	 * them, and Cerberus's Lair's hub in the region it is shown in ({@link Prifddinas}).
 	 */
 	@Override
 	public Region region(int regionX, int regionY)
@@ -122,14 +122,16 @@ class ClientMapSource implements MapSource
 			return null;
 		}
 		Region region = loaded(regionX, regionY);
-		if (region == null || !Prifddinas.takesCity(regionX, regionY))
+		boolean lair = Prifddinas.takesLair(regionX, regionY);
+		if (region == null || !lair && !Prifddinas.takesCity(regionX, regionY))
 		{
 			return region;
 		}
 		Region merged = withCity.get(region.getRegionID());
 		if (merged == null)
 		{
-			merged = Prifddinas.merge(region, loaded(regionX + (Prifddinas.SHIFT_X >> 6),
+			merged = lair ? Prifddinas.withLair(region, loaded(20, 19))
+				: Prifddinas.merge(region, loaded(regionX + (Prifddinas.SHIFT_X >> 6),
 				regionY + (Prifddinas.SHIFT_Y >> 6)));
 			withCity.put(region.getRegionID(), merged);
 		}
@@ -652,6 +654,11 @@ class ClientMapSource implements MapSource
 						| regionY + dy + (Prifddinas.SHIFT_Y >> 6));
 					update(crc, data, copyCrc == null ? -1 : copyCrc);
 				}
+				if (near != null && Prifddinas.takesLair(regionX + dx, regionY + dy))
+				{
+					// and with the lair's hub in it
+					update(crc, data, regionCrcs.getOrDefault(20 << 8 | 19, -1L));
+				}
 				if (near != null)
 				{
 					for (Location location : near.getLocations())
@@ -777,7 +784,9 @@ class ClientMapSource implements MapSource
 					{
 						continue;
 					}
-					labels.add(new MapLabels.Label(Arrays.asList(area.name.split("<br>")), element.getX(), element.getY(),
+					// a name in Cerberus's Lair's hub goes where the hub is drawn
+					WorldPoint at = Prifddinas.toSurface(new WorldPoint(element.getX(), element.getY(), 0));
+					labels.add(new MapLabels.Label(Arrays.asList(area.name.split("<br>")), at.getX(), at.getY(),
 						area.textScale, new Color(area.textColor)));
 				}
 			}
