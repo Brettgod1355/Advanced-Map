@@ -61,6 +61,9 @@ public class HubRulesTest
 			"no manipulation of the client window (Hub wiki)"},
 		{"\\bclientUI\\b(?!;|\\.requestFocus\\(\\);)", "ClientUI only for requestFocus() (reviewer, plugin-hub#17431)"},
 		{"KeyboardFocusManager", "KeyboardFocusManager is not allowed (reviewer, plugin-hub#17279)"},
+		{"com\\.sun\\.jna", "JNA is not allowed (Hub wiki, 2026-10-05)"},
+		{"\\bDesktop\\.getDesktop\\(", "Desktop is not allowed, also through a wildcard import; use LinkBrowser.browse (Hub wiki, 2026-10-05)"},
+		{"\\.setCanSendPackets\\(", "a script that sends packets acts for the player and forces manual review (Hub wiki, 2026-10-05)"},
 		{"addAWTEventListener", "JVM-wide input hooks are not allowed; use KeyManager (shared rules)"},
 		{"System\\.(out|err)\\.", "system i/o, use a logger instead (review bot, plugin-hub#17265)"},
 		{"System\\.getenv\\(", "environment access is not allowed (Hub review list)"},
@@ -256,6 +259,10 @@ public class HubRulesTest
 		assertEquals(2, violations("class X { void f() { Toolkit.getDefaultToolkit().addAWTEventListener(null, 0); } }")
 			.size());
 		assertEquals(1, violations("class X { Object s = Toolkit.getDefaultToolkit().getScreenSize(); }").size());
+		// the Hub wiki's list as of 2026-12-09
+		assertEquals(1, violations("import com.sun.jna.Native;\nclass X {}").size());
+		assertEquals(1, violations("class X { Object d = Desktop.getDesktop(); }").size());
+		assertEquals(1, violations("class X { void f() { b.setCanSendPackets(true); } }").size());
 		// ...and ignores the same words in comments and strings.
 		assertTrue(violations("// Thread.sleep( is forbidden\nclass X { String s = \"new Gson(\"; }").isEmpty());
 		// two slashes inside a string are no comment: the code from there to the file's next string is still read
