@@ -104,6 +104,7 @@ Fixed: the lowest underground floor no longer shows icons from the floors above 
 Your own marker is see-through on floors you are not on
 Fixed: 46 dungeon exit icons stood in empty space or on the wrong floor
 Fixed: the teleports to the Corporeal Beast, Slepe's dungeon and Wyrmscraig Cavern are in their dungeons
+Fixed: the True Blood Altar's icon is at the altar's crypt
 ## Version 1.5 - 12/6/26
 - Salvaging spots are named for their salvage, with the Sailing level
 - Barracuda Trials are named, with their Sailing level, rewards and a Wiki button

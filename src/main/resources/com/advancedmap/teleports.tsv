@@ -263,7 +263,8 @@ MINIGAME_TZHAAR_FIGHT_PIT	OTHER	Minigame teleport	TzHaar Fight Pit	0	2399	5177	0
 # and picture (in teleports/, from the same release). The quests are the OSRS Wiki's, read 2026-12-04 from
 # each altar's page ("Level 27 Runecraft and completion of the Lost City quest is required"). The Mind
 # Altar's key ends in _RUINS: MIND_ALTAR is the Arceuus spell's. The Ourania Altar is not in RuneLite's list
-# and has no rune of its own: left out.
+# and has no rune of its own: left out. The True Blood Altar is at the owner's tile (2026-12-13), by the raised coffin
+# in its crypt: RuneLite's, 3625, 9717, is where the game's own world map draws the place.
 # key, ALTAR, name, (empty), Runecraft level, x, y, plane, icon, quest
 AIR_ALTAR	ALTAR	Air Altar		1	2985	3293	0	air_altar_icon.png	
 MIND_ALTAR_RUINS	ALTAR	Mind Altar		2	2982	3514	0	mind_altar_icon.png	
@@ -278,6 +279,6 @@ NATURE_ALTAR	ALTAR	Nature Altar		44	2869	3019	0	nature_altar_icon.png
 LAW_ALTAR	ALTAR	Law Altar		54	2858	3381	0	law_altar_icon.png	TROLL_STRONGHOLD
 DEATH_ALTAR	ALTAR	Death Altar		65	1860	4639	0	death_altar_icon.png	MOURNINGS_END_PART_II
 BLOOD_ALTAR	ALTAR	Blood Altar		77	1716	3827	0	blood_altar_icon.png	
-TRUE_BLOOD_ALTAR	ALTAR	True Blood Altar		77	3625	9717	0	blood_altar_icon.png	SINS_OF_THE_FATHER
+TRUE_BLOOD_ALTAR	ALTAR	True Blood Altar		77	3557	9768	0	blood_altar_icon.png	SINS_OF_THE_FATHER
 SOUL_ALTAR	ALTAR	Soul Altar		90	1814	3856	0	soul_altar_icon.png	
 WRATH_ALTAR	ALTAR	Wrath Altar		95	2446	2825	0	wrath_altar_icon.png	DRAGON_SLAYER_II

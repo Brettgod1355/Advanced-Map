@@ -98,6 +98,8 @@ public class TeleportTest
 		assertEquals(net.runelite.api.Quest.TROLL_STRONGHOLD, Teleport.named("LAW_ALTAR").getQuest());
 		assertEquals(net.runelite.api.Quest.MOURNINGS_END_PART_II, Teleport.named("DEATH_ALTAR").getQuest());
 		assertEquals(net.runelite.api.Quest.SINS_OF_THE_FATHER, Teleport.named("TRUE_BLOOD_ALTAR").getQuest());
+		// the owner's tile, in its crypt (2026-12-13)
+		assertEquals(new WorldPoint(3557, 9768, 0), Teleport.named("TRUE_BLOOD_ALTAR").getLocation());
 		assertEquals(net.runelite.api.Quest.DRAGON_SLAYER_II, Teleport.named("WRATH_ALTAR").getQuest());
 		assertNull(Teleport.named("BLOOD_ALTAR").getQuest());
 		// Kourend's Blood Altar and the true one share the blood rune
