@@ -411,13 +411,18 @@ public class MapMenuTest
 			assertTrue(change, change.startsWith("> ")
 				? lines.stream().anyMatch(l -> l.startsWith("  ") && l.trim().equals(shown)) : lines.contains(shown));
 		}
-		// the version being run's own list is the page's first, as the owner wrote it (2026-12-06, for 1.5)
-		assertEquals(java.util.Arrays.asList("Salvaging spots are named for their salvage, with the Sailing level",
+		// a release of fixes only has no list of its own, so the page does not open by itself (1.5.1)
+		assertTrue(WhatsNew.CHANGES.isEmpty());
+		// 1.5's list is on the page under it, as the owner wrote it (2026-12-06)
+		for (String change : java.util.Arrays.asList("Salvaging spots are named for their salvage, with the Sailing level",
 			"Barracuda Trials are named, with their Sailing level, rewards and a Wiki button",
 			"The Graveyard's dock on the map is named properly",
 			"Docks say everything they need: quests, part of a quest, \"Raft or skiff only\"",
 			"New ground items, moved monster spots and Lumbridge's new rare trees, from the wiki as of 12/6/26",
-			"Added Cerberus's Lair"), WhatsNew.CHANGES);
+			"Added Cerberus's Lair"))
+		{
+			assertTrue(change, lines.contains("- " + change));
+		}
 		// 1.4's list is still on the page under it, its indented line set in
 		int farming = lines.indexOf("- Farming patches that are ready keep their icon in view at any zoom");
 		assertTrue(lines.toString(), farming >= 0 && lines.get(farming + 1).trim().equals("- Settings to turn off or add a ring around them")

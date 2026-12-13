@@ -597,6 +597,13 @@ public class MapIconsTest
 		assertTrue(has(icons.visible(out, MapArea.SURFACE, 0, on, Progress.NONE), bank));
 		assertTrue(has(icons.visible(out, MapArea.SURFACE, 2, on, Progress.NONE), bank));
 		assertFalse(has(icons.visible(out, MapArea.SURFACE, 1, on, Progress.NONE), bank));
+		// underground each floor shows its own at any zoom: the door of the Underground Pass's lower level, one floor up
+		// over an empty ground floor, stood on nothing there (issue 9; owner, 2026-12-13)
+		MapSpot door = MapSpot.icon(2174, 4725, 1, 0, IconGroup.DUNGEON);
+		icons.addRegion(2174 >> 6 << 8 | 4725 >> 6, Collections.singletonList(door));
+		MapViewport.View pass = new MapViewport.View(2174, 4725, MapIcons.OWN_FLOOR_ZOOM - 0.5, 800, 600);
+		assertFalse(has(icons.visible(pass, MapArea.UNDERGROUND, 0, on, Progress.NONE), door));
+		assertTrue(has(icons.visible(pass, MapArea.UNDERGROUND, 1, on, Progress.NONE), door));
 		MapViewport.View in = new MapViewport.View(3208, 3220, MapIcons.OWN_FLOOR_ZOOM, 800, 600);
 		assertFalse(has(icons.visible(in, MapArea.SURFACE, 0, on, Progress.NONE), bank));
 		assertTrue(has(icons.visible(in, MapArea.SURFACE, 2, on, Progress.NONE), bank));

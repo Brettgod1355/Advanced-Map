@@ -371,7 +371,9 @@ final class MapIcons
 	/**
 	 * The icons to draw on a view of a floor, bottom first, with their looks: those of the groups turned on, minus
 	 * hidden ones (shown faded instead while {@code showHidden}) and finished quests when the player hides them. A
-	 * floor shows its own icons; the ground also the floors' above while zoomed out past {@link #OWN_FLOOR_ZOOM}. None
+	 * floor shows its own icons; the ground on the surface also the floors' above while zoomed out past
+	 * {@link #OWN_FLOOR_ZOOM}. Not underground, where the ground can be empty under a whole dungeon, and the icons on
+	 * it made that look like a missing map (the Underground Pass; issue 9, owner, 2026-12-13). None
 	 * with icons turned off; zoomed out past {@link #ICON_ZOOM}, only the farming icons of the sites with something
 	 * ready, when the settings keep those in view.
 	 */
@@ -394,7 +396,7 @@ final class MapIcons
 		{
 			return out;
 		}
-		boolean everyFloor = plane == 0 && view.zoom < OWN_FLOOR_ZOOM;
+		boolean everyFloor = plane == 0 && area == MapArea.SURFACE && view.zoom < OWN_FLOOR_ZOOM;
 		if (far)
 		{
 			for (MapSpot spot : farms)
