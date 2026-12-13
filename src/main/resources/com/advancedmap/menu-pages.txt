@@ -102,7 +102,7 @@ Game updates need nothing from you. The map, its place names and the game's own 
 ## Version 1.5.1 - TBD
 Fixed: the lowest underground floor no longer shows icons from the floors above it
 Your own marker is see-through on floors you are not on
-Fixed: 46 dungeon exit icons stood in empty space or on the wrong floor
+Fixed: 45 dungeon exit icons were missing or in the wrong place
 Fixed: the teleports to the Corporeal Beast, Slepe's dungeon and Wyrmscraig Cavern are in their dungeons
 Fixed: the True Blood Altar's icon is at the altar's crypt
 ## Version 1.5 - 12/6/26
