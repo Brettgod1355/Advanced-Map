@@ -544,7 +544,15 @@ final class MapPainter
 			drawLayer(g, view, area, spawnDots, -1);
 		}
 		MapPins.draw(g, pinsShown, view.zoom, settings.getHidden());
+		// see-through on a floor the player is not on: in full on an empty floor it read as a map gone missing around
+		// them, and left out they would be nowhere on the ground while upstairs (issue 9; owner, 2026-12-13)
+		java.awt.Composite solid = g.getComposite();
+		if (player != null && player.getPlane() != plane)
+		{
+			g.setComposite(SpawnMarks.FADED);
+		}
 		drawPlayer(g, view, area, player, settings);
+		g.setComposite(solid);
 		drawPlayerArrow(g, view, area, player, playerArrow, settings.getPlayerColor(), window);
 		MapPins.Pin pin = pins.selected();
 		if (pin != null)

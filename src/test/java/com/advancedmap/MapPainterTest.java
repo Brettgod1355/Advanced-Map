@@ -903,6 +903,40 @@ public class MapPainterTest
 		assertTrue(differences(restOn(off, view, on), restOn(hover, view, on), corner) > 500);
 	}
 
+	/** Owner, 2026-12-13, issue 9: "should it be showing the player icon on every floor?", "Yes, fade it". */
+	@Test
+	public void thePlayersMarkerIsSeeThroughOnAFloorTheyAreNotOn()
+	{
+		// open sea: no teleport's or icon's own blue beside it
+		WorldPoint upstairs = new WorldPoint(3500, 2500, 1);
+		int own = bluest(upstairs, 1);
+		int ground = bluest(upstairs, 0);
+		int none = bluest(null, 0);
+		assertEquals("its own floor: the color as set", 255, own);
+		assertTrue("another floor: there, but fainter: " + ground + ", without them " + none, ground > none + 40 && ground < own - 80);
+	}
+
+	/** The bluest pixel around the middle of a map drawn on a floor, the player's marker being blue there. */
+	private static int bluest(WorldPoint player, int plane)
+	{
+		BufferedImage image = new BufferedImage(800, 600, BufferedImage.TYPE_INT_ARGB);
+		Graphics2D g = image.createGraphics();
+		blankPainter(new MapIcons()).paint(g,
+			new MapViewport.View(3500.5, 2500.5, 4, 800, 600), MapArea.SURFACE, plane, player, null, true,
+			settings(RoutingPlugin.NONE), Progress.NONE, null);
+		g.dispose();
+		int most = 0;
+		for (int x = 385; x < 416; x++)
+		{
+			for (int y = 285; y < 316; y++)
+			{
+				Color at = new Color(image.getRGB(x, y));
+				most = at.getRed() < 60 && at.getGreen() < 60 ? Math.max(most, at.getBlue()) : most;
+			}
+		}
+		return most;
+	}
+
 	@Test
 	public void theArrowToThePlayerSitsAtTheEdgeTowardThemOnlyWhenTheyAreOutOfView()
 	{

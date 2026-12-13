@@ -101,6 +101,7 @@ Game updates need nothing from you. The map, its place names and the game's own 
 # no "- " lines, so the page does not open by itself.
 ## Version 1.5.1 - TBD
 Fixed: the lowest underground floor no longer shows icons from the floors above it
+Your own marker is see-through on floors you are not on
 ## Version 1.5 - 12/6/26
 - Salvaging spots are named for their salvage, with the Sailing level
 - Barracuda Trials are named, with their Sailing level, rewards and a Wiki button
