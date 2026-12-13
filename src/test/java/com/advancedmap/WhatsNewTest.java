@@ -59,8 +59,7 @@ public class WhatsNewTest
 		assertTrue(headings.contains("Version 1.1 - 11/8/26"));
 		assertTrue(headings.contains("Version 1.0 - 10/31/26"));
 		// only the running version's lines count as its changes: an older version's are history
-		// a release of fixes only (three numbers, 1.5.1) says so in a plain line and has none; any other has some
-		assertEquals(WhatsNew.VERSION, WhatsNew.VERSION.split("\\.").length > 2, WhatsNew.CHANGES.isEmpty());
+		assertFalse(WhatsNew.CHANGES.isEmpty());
 		assertFalse(WhatsNew.CHANGES.contains("Hover over a shop to see what it sells"));
 	}
 

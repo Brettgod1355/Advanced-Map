@@ -411,8 +411,12 @@ public class MapMenuTest
 			assertTrue(change, change.startsWith("> ")
 				? lines.stream().anyMatch(l -> l.startsWith("  ") && l.trim().equals(shown)) : lines.contains(shown));
 		}
-		// a release of fixes only has no list of its own, so the page does not open by itself (1.5.1)
-		assertTrue(WhatsNew.CHANGES.isEmpty());
+		// the version being run's own list is the page's first (1.5.1)
+		assertEquals(java.util.Arrays.asList("Your own marker is dim on floors you are not on",
+			"Underground, each floor shows only its own icons",
+			"45 dungeon exit icons added or moved to the right place",
+			"The Corporeal Beast, Slepe and Wyrmscraig Cavern teleports are in the right place",
+			"The True Blood Altar is in the right place"), WhatsNew.CHANGES);
 		// 1.5's list is on the page under it, as the owner wrote it (2026-12-06)
 		for (String change : java.util.Arrays.asList("Salvaging spots are named for their salvage, with the Sailing level",
 			"Barracuda Trials are named, with their Sailing level, rewards and a Wiki button",

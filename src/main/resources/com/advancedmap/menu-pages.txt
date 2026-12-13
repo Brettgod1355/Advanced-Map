@@ -97,14 +97,14 @@ Game updates need nothing from you. The map, its place names and the game's own 
 = WHATS_NEW
 # Every version, newest first (owner, 2026-11-08): "## Version x.y - M/D/YY", the day it went to the Plugin Hub for
 # review ("TBD" until the owner says it is ready to go), then one change a line, no full stops. The first section is
-# the version being run: its "- " lines are WhatsNew.CHANGES. A release of fixes only says so in a plain line and has
-# no "- " lines, so the page does not open by itself.
+# the version being run: its "- " lines are WhatsNew.CHANGES, and with any the page opens once by itself. A release of
+# fixes has its "- " lines like any other (owner, 2026-12-13: "the same formatting as we used in the past").
 ## Version 1.5.1 - TBD
-Fixed: the lowest underground floor no longer shows icons from the floors above it
-Your own marker is see-through on floors you are not on
-Fixed: 45 dungeon exit icons were missing or in the wrong place
-Fixed: the teleports to the Corporeal Beast, Slepe's dungeon and Wyrmscraig Cavern are in their dungeons
-Fixed: the True Blood Altar's icon is at the altar's crypt
+- Your own marker is dim on floors you are not on
+- Underground, each floor shows only its own icons
+- 45 dungeon exit icons added or moved to the right place
+- The Corporeal Beast, Slepe and Wyrmscraig Cavern teleports are in the right place
+- The True Blood Altar is in the right place
 ## Version 1.5 - 12/6/26
 - Salvaging spots are named for their salvage, with the Sailing level
 - Barracuda Trials are named, with their Sailing level, rewards and a Wiki button
