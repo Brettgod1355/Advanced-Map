@@ -131,6 +131,11 @@ public class DungeonLinksTest
 		assertEquals(MapLinks.pack(3719, 3307, 0), MapLinks.destinationNear(extra, 3732, 9683, 0, RegionImages.LINK_REACH));
 		assertTrue(MapIcons.removed(MapSpot.icon(3716, 9707, 0, 0, IconGroup.MAP_LINK)));
 		assertFalse(MapIcons.removed(MapSpot.icon(3732, 9683, 0, 0, IconGroup.MAP_LINK)));
+		// the Stronghold of Security's two with no ladder are left out, its ladders' stay
+		assertTrue(MapIcons.removed(MapSpot.icon(1957, 4952, 0, 0, IconGroup.MAP_LINK)));
+		assertTrue(MapIcons.removed(MapSpot.icon(1998, 4927, 0, 0, IconGroup.MAP_LINK)));
+		assertFalse(MapIcons.removed(MapSpot.icon(1859, 5243, 0, 0, IconGroup.MAP_LINK)));
+		assertFalse(MapIcons.removed(MapSpot.icon(1913, 5226, 0, 0, IconGroup.MAP_LINK)));
 		// the Giants' Foundry's, at its door; and no way up is both moved and left out
 		assertTrue(MapIcons.removed(MapSpot.icon(3454, 9577, 0, 0, IconGroup.MAP_LINK)));
 		assertEquals(MapLinks.pack(3361, 3150, 0), MapLinks.destinationNear(extra, 3366, 11482, 0, RegionImages.LINK_REACH));
