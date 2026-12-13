@@ -50,7 +50,7 @@ BARBARIAN_ASSAULT	JEWELLERY	Games Necklace	Barbarian Assault	0	2520	3571	0	games
 BURTHORPE_GAMES_ROOM	JEWELLERY	Games Necklace	Burthorpe Games Room	0	2898	3554	0	games_necklace_teleport_icon.png
 # RuneLite's list has floor 0; the cave it lands in is on floor 2 (owner in game, 2026-11-07: "needs to be on u3")
 TEARS_OF_GUTHIX	JEWELLERY	Games Necklace	Tears of Guthix	0	3245	9500	2	games_necklace_teleport_icon.png
-CORPOREAL_BEAST	JEWELLERY	Games Necklace	Corporeal Beast	0	2967	4384	0	games_necklace_teleport_icon.png
+CORPOREAL_BEAST	JEWELLERY	Games Necklace	Corporeal Beast	0	2967	4384	2	games_necklace_teleport_icon.png
 WINTERTODT_CAMP	JEWELLERY	Games Necklace	Wintertodt Camp	0	1624	3938	0	games_necklace_teleport_icon.png
 EMIRS_ARENA	JEWELLERY	Ring of Dueling	Emir's Arena	0	3315	3235	0	ring_of_dueling_teleport_icon.png
 FEROX_ENCLAVE	JEWELLERY	Ring of Dueling	Ferox Enclave	0	3151	3636	0	ring_of_dueling_teleport_icon.png
@@ -80,7 +80,7 @@ FREMENNIK_SLAYER_DUNGEON_OUTSIDE	JEWELLERY	Slayer Ring	Fremennik Slayer Dungeon 
 TARNS_LAIR	JEWELLERY	Slayer Ring	Tarn's Lair	0	3187	4601	0	slayer_ring_teleport_icon.png
 STRONGHOLD_SLAYER_CAVE	JEWELLERY	Slayer Ring	Stronghold Slayer Cave	0	2433	3421	0	slayer_ring_teleport_icon.png
 DARK_BEASTS	JEWELLERY	Slayer Ring	Dark Beasts	0	2028	4638	0	slayer_ring_teleport_icon.png
-WYRMSCRAIG_CAVERN	JEWELLERY	Slayer Ring	Wyrmscraig Cavern	0	2773	8633	0	slayer_ring_teleport_icon.png
+WYRMSCRAIG_CAVERN	JEWELLERY	Slayer Ring	Wyrmscraig Cavern	0	2581	8633	0	slayer_ring_teleport_icon.png
 WYRMSCRAIG_CAVERN_OUTSIDE	JEWELLERY	Slayer Ring	Wyrmscraig Cavern (inside)	0	2533	2206	0	slayer_ring_teleport_icon.png
 DIGSITE	JEWELLERY	Digsite Pendant	Digsite	0	3339	3445	0	digsite_pendant_teleport_icon.png
 HOUSE_ON_THE_HILL	JEWELLERY	Digsite Pendant	House on the Hill	0	3763	3869	0	digsite_pendant_teleport_icon.png
@@ -137,7 +137,7 @@ TELEPORT_CRYSTAL_LLETYA	OTHER	Teleport crystal	Lletya	0	2330	3172	0	teleport_cry
 TELEPORT_CRYSTAL_PRIFDDINAS	OTHER	Teleport crystal	Prifddinas	0	3264	6065	0	teleport_crystal_icon.png
 DRAKANS_MEDALLION_VER_SINHAZA	OTHER	Drakan's medallion	Ver Sinhaza	0	3649	3230	0	drakans_medallion_teleport_icon.png
 DRAKANS_MEDALLION_DARKMEYER	OTHER	Drakan's medallion	Darkmeyer	0	3592	3337	0	drakans_medallion_teleport_icon.png
-DRAKANS_MEDALLION_SLEPE	OTHER	Drakan's medallion	Slepe	0	3808	9700	0	drakans_medallion_teleport_icon.png
+DRAKANS_MEDALLION_SLEPE	OTHER	Drakan's medallion	Slepe	0	3808	9700	1	drakans_medallion_teleport_icon.png
 DRAKANS_MEDALLION_CASTLE_DRAKAN	OTHER	Drakan's medallion	Castle Drakan	0	3557	3358	0	drakans_medallion_teleport_icon.png
 RING_OF_THE_ELEMENTS_AIR	OTHER	Ring of the elements	Air Altar	0	2981	3276	0	ring_of_the_elements_teleport_icon.png
 RING_OF_THE_ELEMENTS_WATER	OTHER	Ring of the elements	Water Altar	0	3166	3158	0	ring_of_the_elements_teleport_icon.png

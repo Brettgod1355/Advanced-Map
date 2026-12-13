@@ -158,7 +158,8 @@ public class TeleportTest
 		assertEquals(new WorldPoint(3213, 3424, 0), varrock.getLocation());
 		assertEquals("tVARROCK", MapSpot.teleport(varrock).getKey());
 		Teleport wyrmscraig = Teleport.named("WYRMSCRAIG_CAVERN");
-		assertEquals(new WorldPoint(2773, 8633, 0), wyrmscraig.getLocation());
+		// RuneLite's list has it where the game's own world map draws the cave, 192 tiles east of it (2026-12-13)
+		assertEquals(new WorldPoint(2581, 8633, 0), wyrmscraig.getLocation());
 		assertEquals("Slayer Ring: Wyrmscraig Cavern", wyrmscraig.title());
 		assertEquals("Wilderness crabs teleport", Teleport.named("WILDERNESS_CRABS_TELEPORT").title());
 		assertEquals(1, Teleport.named("ACHIEVEMENT_CAPE_KALEB_PARAMAYA").getLocation().getPlane());

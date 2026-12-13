@@ -95,3 +95,54 @@
 # Transportation icon beside the portal (game cache 2778); each to tile is where the owner arrived in game.
 3104	9572	0	3615	9470	0	Game cache 2778 and in game, 2026-12-06: the portal in the Wizards' Tower's basement (object 43841 at 3104, 9574), to the Temple of the Eye	Temple of the Eye
 3615	9469	0	3104	9573	0	Game cache 2778 and in game, 2026-12-06: the Temple of the Eye's portal (object 43692 at 3613, 9468), back to the Wizards' Tower's basement	Wizards' Tower
+# The way up out of the cellar of a house in Slepe, at its ladder (object 32644 at 3733, 9683), where the game's link
+# down from 3719, 3307 lands: the game's link up is elsewhere (removed-icons.tsv; owner, 2026-12-13).
+3732	9683	0	3719	3307	0	The game's own links, read from the cache 2026-12-13: back up to the house in Slepe
+# Ways up the game's links name elsewhere (removed-icons.tsv), each from the tile the game's way down beside its surface
+# end lands on, where its ladder, rope or cave is (game cache of 2026-11-28; owner, 2026-12-13, of the Giants'
+# Foundry's: "this icon should be in the giants foundry inside circle area").
+1933	9520	0	1967	3095	0	The game's own link from 1997, 9712
+3808	10193	3	3816	3808	0	The game's own link from 3903, 10225
+2963	4382	2	3203	3681	0	The game's own link from 3286, 10076
+1245	9528	0	1290	3134	0	The game's own link from 1309, 9528
+1296	9768	0	1296	3374	0	The game's own link from 1360, 9704
+1325	9766	0	1325	3364	0	The game's own link from 1389, 9702
+2684	8876	0	2637	2416	0	The game's own link from 2748, 8812
+3682	9962	0	3681	3498	0	The game's own link from 3722, 9866
+2074	10089	0	2075	3688	0	The game's own link from 2074, 10025
+2219	8730	0	2220	2331	0	The game's own link from 2219, 8986
+2772	10162	0	2731	3713	0	The game's own link from 2828, 10116
+2837	10089	2	2839	3690	0	The game's own link from 2965, 10153
+3237	8882	0	3235	2418	0	The game's own link from 3237, 8818
+3066	10159	3	3017	3739	0	The game's own link from 3017, 10133
+2831	10077	2	2831	3677	0	The game's own link from 2959, 10141
+1378	9454	0	1378	3054	0	The game's own link from 1378, 9430
+2799	10136	0	2796	3718	0	The game's own link from 2856, 10087
+2906	9968	0	2833	3542	0	The game's own link from 2842, 10000
+1435	10078	2	1433	3670	0	The game's own link from 1371, 10078
+3490	9632	0	3489	3231	0	The game's own link from 3490, 9591
+2169	9308	0	2309	2919	0	The game's own link from 2297, 9244
+1483	9950	3	1483	3549	0	The game's own link from 1451, 10078
+3366	11482	0	3361	3150	0	The game's own link from 3454, 9577
+3305	9497	0	3320	3122	0	The game's own link from 3369, 9497
+1314	10063	0	1314	3663	0	The game's own link from 1314, 10015
+1292	10057	0	1292	3657	0	The game's own link from 1292, 10009
+2330	10352	2	2142	3944	0	The game's own link from 2138, 10352
+1330	10069	0	1330	3669	0	The game's own link from 1330, 10021
+1813	10145	0	1813	3745	0	The game's own link from 1877, 10145
+1242	10081	0	1232	3729	0	The game's own link from 1178, 10064
+1312	10086	0	1312	3686	0	The game's own link from 1312, 10038
+1941	9451	0	2131	2994	0	The game's own link from 2133, 9323
+2534	9294	0	2526	2894	0	The game's own link from 2038, 9078
+3493	9726	0	3485	3321	0	The game's own link from 3493, 9702
+2563	8630	0	2529	2206	0	The game's own link from 2755, 8630
+1432	9913	0	1420	3588	0	The game's own link from 1432, 9849
+2564	8606	0	2563	2203	0	The game's own link from 2756, 8606
+2962	9651	0	3018	3232	0	The game's own link from 3026, 9651
+2577	8657	0	2541	2213	0	The game's own link from 2769, 8657
+3359	9129	0	3358	2711	0	The game's own link from 3359, 9257
+2539	4712	0	3090	3956	0	The game's own link from 3115, 10352
+1503	4643	0	3046	2980	0	The game's own link from 3087, 9387
+# Two ways up the game's links have a floor above the one their cave is drawn on (removed-icons.tsv; 2026-12-13).
+1558	9449	0	1558	3049	0	The game's own link from 1558, 9449, 1
+3596	10292	0	3678	3854	0	The game's own link from 3596, 10292, 1

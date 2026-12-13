@@ -19,7 +19,7 @@ public class DungeonLinksTest
 	public void theEntrancesTheGameLeavesOutLeadIntoTheirDungeons()
 	{
 		Map<Integer, Integer> extra = DungeonLinks.withExtra(java.util.Collections.emptyMap());
-		assertEquals(80, extra.size());
+		assertEquals(125, extra.size());
 		// the same at Slepe, where the game's link names the floor above the ground
 		assertTrue(MapIcons.removed(MapSpot.icon(3725, 3356, 1, 0, IconGroup.MAP_LINK)));
 		assertEquals(MapLinks.pack(3726, 9756, 1), MapLinks.destinationNear(extra, 3725, 3356, 0,
@@ -121,6 +121,27 @@ public class DungeonLinksTest
 		// the ladder up the tower, three tiles from the basement's portal, is out of the portal's link's reach and it
 		// of the ladder's: an icon at either leads its own way
 		assertEquals(-1, MapLinks.destinationNear(extra, 3103, 9576, 0, RegionImages.LINK_REACH));
+	}
+
+	/** Owner, 2026-12-13: "drakens medallion should be on u2, that shortcut icon should be in the circles spot". */
+	@Test
+	public void theSlepeCellarsWayUpIsAtItsLadderAndTheTeleportsToDungeonsAreOnTheirFloors()
+	{
+		Map<Integer, Integer> extra = DungeonLinks.withExtra(java.util.Collections.emptyMap());
+		assertEquals(MapLinks.pack(3719, 3307, 0), MapLinks.destinationNear(extra, 3732, 9683, 0, RegionImages.LINK_REACH));
+		assertTrue(MapIcons.removed(MapSpot.icon(3716, 9707, 0, 0, IconGroup.MAP_LINK)));
+		assertFalse(MapIcons.removed(MapSpot.icon(3732, 9683, 0, 0, IconGroup.MAP_LINK)));
+		// the Giants' Foundry's, at its door; and no way up is both moved and left out
+		assertTrue(MapIcons.removed(MapSpot.icon(3454, 9577, 0, 0, IconGroup.MAP_LINK)));
+		assertEquals(MapLinks.pack(3361, 3150, 0), MapLinks.destinationNear(extra, 3366, 11482, 0, RegionImages.LINK_REACH));
+		for (int from : extra.keySet())
+		{
+			assertFalse(MapLinks.x(from) + ", " + MapLinks.y(from), MapIcons.removed(MapSpot.icon(MapLinks.x(from),
+				MapLinks.y(from), MapLinks.plane(from), 0, IconGroup.MAP_LINK)));
+		}
+		assertEquals(2581, MapSpot.teleport(Teleport.named("WYRMSCRAIG_CAVERN")).getX());
+		assertEquals(1, MapSpot.teleport(Teleport.named("DRAKANS_MEDALLION_SLEPE")).getPlane());
+		assertEquals(2, MapSpot.teleport(Teleport.named("CORPOREAL_BEAST")).getPlane());
 	}
 
 	@Test

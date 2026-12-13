@@ -16,3 +16,51 @@
 2805	9590	0	The link icon of the way up to 2809, 3194 in Brimhaven (the game's link 2805, 9590 to 2809, 3194, which names the ground floor; the game's link from there lands three floors up, 2805, 9590, 3); drawn on that floor by a row of dungeon-links.tsv (the sweep of 2026-12-01)
 2881	5311	0	The link icon of the way up to 2918, 3746 on Trollheim (the game's link 2881, 5311 to 2918, 3746, which names the ground floor; the game's link from there lands two floors up, 2881, 5311, 2); drawn on that floor by a row of dungeon-links.tsv (the sweep of 2026-12-01)
 3725	3356	1	The link icon a floor above Slepe's trapdoor (the game's link 3725, 3356, 1 to 3726, 9756, 1, which names the floor above the ground; the game's link from below lands on the ground, 3725, 3356, 0); the way down is on the ground by a row of dungeon-links.tsv (the sweep of 2026-12-01)
+3716	9707	0	The link icon of the way up out of the cellar of a house in Slepe (the game's link 3716, 9707 to 3719, 3307, the spot where the game's own world map draws the cellar, off everything on this one); drawn at the cellar's ladder by a row of dungeon-links.tsv (owner, 2026-12-13)
+# Ways up whose link the game names where its own world map draws the dungeon, not where the dungeon is (owner,
+# 2026-12-13): each is drawn at the dungeon's own way out by a row of dungeon-links.tsv.
+1997	9712	0	The way up to 1967, 3095
+3903	10225	0	The way up to 3816, 3808
+3286	10076	0	The way up to 3203, 3681
+1309	9528	0	The way up to 1290, 3134
+1360	9704	0	The way up to 1296, 3374
+1389	9702	0	The way up to 1325, 3364
+2748	8812	0	The way up to 2637, 2416
+3722	9866	0	The way up to 3681, 3498
+2074	10025	0	The way up to 2075, 3688
+2219	8986	0	The way up to 2220, 2331
+2828	10116	0	The way up to 2731, 3713
+2965	10153	0	The way up to 2839, 3690
+3237	8818	0	The way up to 3235, 2418
+3017	10133	0	The way up to 3017, 3739
+2959	10141	0	The way up to 2831, 3677
+1378	9430	0	The way up to 1378, 3054
+2856	10087	0	The way up to 2796, 3718
+2842	10000	0	The way up to 2833, 3542
+1371	10078	0	The way up to 1433, 3670
+3490	9591	0	The way up to 3489, 3231
+2297	9244	0	The way up to 2309, 2919
+1451	10078	0	The way up to 1483, 3549
+3454	9577	0	The way up to 3361, 3150
+3195	9510	0	The way up to 3227, 3108
+3369	9497	0	The way up to 3320, 3122
+1314	10015	0	The way up to 1314, 3663
+1292	10009	0	The way up to 1292, 3657
+2138	10352	0	The way up to 2142, 3944
+1330	10021	0	The way up to 1330, 3669
+1877	10145	0	The way up to 1813, 3745
+1178	10064	0	The way up to 1232, 3729
+1312	10038	0	The way up to 1312, 3686
+2133	9323	0	The way up to 2131, 2994
+2038	9078	1	The way up to 2526, 2894
+3493	9702	0	The way up to 3485, 3321
+2755	8630	0	The way up to 2529, 2206
+1432	9849	0	The way up to 1420, 3588
+2756	8606	0	The way up to 2563, 2203
+3026	9651	0	The way up to 3018, 3232
+2769	8657	0	The way up to 2541, 2213
+3359	9257	0	The way up to 3358, 2711
+3115	10352	0	The way up to 3090, 3956
+3087	9387	0	The way up to 3046, 2980
+1558	9449	1	The way up to 1558, 3049, a floor above the one its cave is drawn on
+3596	10292	1	The way up to 3678, 3854, a floor above the one its cave is drawn on
