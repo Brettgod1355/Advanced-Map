@@ -195,7 +195,8 @@ Where the game's map only says what kind of place it is, this one says what is t
 fishing spot's catch, a hunter area's creature and Hunter level, a rare tree's kind, and each minigame's name.
 
 - **Quests** you haven't started wear a blue "!" when you have everything they need, and a red mark when not. The box
-  at the top right lists the levels, quest points and quests, green or red, with a Wiki button under it.
+  at the top right lists the levels, quest points and quests, green or red, then the levels recommended besides, green
+  or yellow, with a Wiki button under it.
 - Agility shortcuts and teleport spells you can't use yet are grayed out with a red mark, and finished quests are
   left out (both can be turned off).
 - Banks the game's map leaves out get an icon too (the Culinaromancer's Chest in Lumbridge Castle's cellar, the

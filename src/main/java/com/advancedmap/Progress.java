@@ -55,7 +55,9 @@ class Progress
 		Map<String, Integer> levels;
 		/** The quests to have done first. */
 		List<Quest> quests;
-		/** Whether the player has all of it; false logged out. */
+		/** What is recommended besides, as {@link #levels}. */
+		Map<String, Integer> recommended;
+		/** Whether the player has all it needs; false logged out. */
 		boolean ready;
 	}
 
@@ -183,17 +185,12 @@ class Progress
 				continue;
 			}
 			Quest quest = byRow.get(row);
-			Map<String, Integer> needs = new LinkedHashMap<>();
-			int[] stats = tuples(client, row, DBTableID.Quest.COL_REQUIREMENT_STATS);
-			for (int i = 0; i + 1 < stats.length; i += 2)
-			{
-				if (stats[i] >= 0 && stats[i] < Skill.values().length)
-				{
-					needs.put(Skill.values()[stats[i]].getName(), stats[i + 1]);
-				}
-			}
+			Map<String, Integer> needs = levels(client, row, DBTableID.Quest.COL_REQUIREMENT_STATS,
+				DBTableID.Quest.COL_REQUIREMENT_COMBAT);
 			needs.put(QUEST_POINTS, number(field(client, row, DBTableID.Quest.COL_REQUIREMENT_QUESTPOINTS)));
-			needs.put(COMBAT, number(field(client, row, DBTableID.Quest.COL_REQUIREMENT_COMBAT)));
+			Map<String, Integer> recommended = levels(client, row, DBTableID.Quest.COL_RECOMMENDED_STATS,
+				DBTableID.Quest.COL_RECOMMENDED_COMBAT);
+			correct(name + "*", recommended, Collections.emptyList());
 			List<Quest> first = new ArrayList<>();
 			for (int other : tuples(client, row, DBTableID.Quest.COL_REQUIREMENT_QUESTS))
 			{
@@ -204,9 +201,25 @@ class Progress
 				number(field(client, row, DBTableID.Quest.COL_DIFFICULTY)),
 				number(field(client, row, DBTableID.Quest.COL_LENGTH)),
 				number(field(client, row, DBTableID.Quest.COL_MEMBERS)) == 1,
-				needs, first, now.hasAll(needs, first)));
+				needs, first, recommended, now.hasAll(needs, first)));
 		}
 		return now;
+	}
+
+	/** The skills and combat level two of the table's columns have for a quest. */
+	private static Map<String, Integer> levels(Client client, int row, int skills, int combat)
+	{
+		Map<String, Integer> out = new LinkedHashMap<>();
+		out.put(COMBAT, number(field(client, row, combat)));
+		int[] stats = tuples(client, row, skills);
+		for (int i = 0; i + 1 < stats.length; i += 2)
+		{
+			if (stats[i] >= 0 && stats[i] < Skill.values().length)
+			{
+				out.put(Skill.values()[stats[i]].getName(), stats[i + 1]);
+			}
+		}
+		return out;
 	}
 
 	/** Puts right what the game's table has otherwise than the wiki, and drops what is not needed at all. */

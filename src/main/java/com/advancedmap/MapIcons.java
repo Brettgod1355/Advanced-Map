@@ -79,6 +79,8 @@ final class MapIcons
 
 	static final Color GOOD = new Color(0x7FD36B);
 	static final Color BAD = new Color(0xFF6B5B);
+	/** A quest under way, or a recommended level not reached: worth knowing, stopping nobody. */
+	static final Color PART = new Color(0xFFD75E);
 	static final Color PLAIN = new Color(0xE8E2D0);
 	static final Color QUIET = new Color(0xA8A090);
 
@@ -998,7 +1000,7 @@ final class MapIcons
 		}
 		else if (quest.getState() == QuestState.IN_PROGRESS)
 		{
-			lines.add(new Line("In progress", new Color(0xFFD75E)));
+			lines.add(new Line("In progress", PART));
 		}
 		else if (quest.getState() == QuestState.NOT_STARTED)
 		{
@@ -1026,23 +1028,30 @@ final class MapIcons
 	/** A quest's box on the right: how it stands, then what it needs, green or red, until it is done. */
 	private static void questRows(List<SideList.Row> rows, Progress.QuestInfo quest, Progress progress)
 	{
-		List<Line> lines = new ArrayList<>();
-		questInfo(lines, quest);
-		int about = lines.size();
+		List<Line> about = new ArrayList<>();
+		questInfo(about, quest);
+		addRows(rows, null, about);
 		if (quest.getState() != QuestState.FINISHED)
 		{
-			quest.getLevels().forEach((need, level) -> levelLine(lines, need, level, progress.have(need), progress));
-			quest.getQuests().forEach(other -> questLine(lines, other, false, progress));
+			List<Line> needs = new ArrayList<>();
+			quest.getLevels().forEach((need, level) -> levelLine(needs, need, level, progress.have(need), progress));
+			quest.getQuests().forEach(other -> questLine(needs, other, false, progress));
+			addRows(rows, "Needs", needs);
+			List<Line> better = new ArrayList<>();
+			quest.getRecommended().forEach((need, level) -> levelLine(better, need, level, progress.have(need), progress));
+			better.replaceAll(line -> line.getColor() == BAD ? new Line(line.getText(), PART) : line);
+			addRows(rows, "Recommended", better);
 		}
-		for (int i = 0; i < lines.size(); i++)
+	}
+
+	private static void addRows(List<SideList.Row> rows, String heading, List<Line> lines)
+	{
+		if (heading != null && !lines.isEmpty())
 		{
-			if (i == about)
-			{
-				rows.add(SideList.Row.heading("Needs"));
-			}
-			Line line = lines.get(i);
-			rows.add(new SideList.Row(line.getText().replaceFirst("^Needs ", ""), null, null, line.getColor(), null, null));
+			rows.add(SideList.Row.heading(heading));
 		}
+		lines.forEach(line -> rows.add(new SideList.Row(line.getText().replaceFirst("^Needs ", ""), null, null,
+			line.getColor(), null, null)));
 	}
 
 	private static void teleportInfo(List<Line> lines, Teleport teleport, Progress progress)

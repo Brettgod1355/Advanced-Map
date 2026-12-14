@@ -51,7 +51,7 @@ public class MapIconsTest
 		}
 		Map<Integer, Progress.QuestInfo> quests = new HashMap<>();
 		quests.put(QUEST_ICON, new Progress.QuestInfo("Cook's Assistant", cooksAssistant, 0, 0, false,
-			Collections.emptyMap(), Collections.emptyList(), true));
+			Collections.emptyMap(), Collections.emptyList(), Collections.emptyMap(), true));
 		return new Progress(true, levels, states, quests, Collections.singletonMap(IconGroup.QUEST, "Quest"),
 			Collections.emptyMap());
 	}
@@ -284,7 +284,7 @@ public class MapIconsTest
 		needs.put(Progress.QUEST_POINTS, 32);
 		needs.put(Progress.COMBAT, 85);
 		Progress.QuestInfo info = new Progress.QuestInfo("Some quest", state, 0, 0, false, needs,
-			Arrays.asList(Quest.COOKS_ASSISTANT, Quest.PRIEST_IN_PERIL), false);
+			Arrays.asList(Quest.COOKS_ASSISTANT, Quest.PRIEST_IN_PERIL), Collections.singletonMap("Ranged", 40), false);
 		Progress levels = progress(25, 10, QuestState.NOT_STARTED);
 		Map<Quest, QuestState> states = new EnumMap<>(levels.getQuestStates());
 		states.put(Quest.COOKS_ASSISTANT, QuestState.FINISHED);
@@ -305,7 +305,7 @@ public class MapIconsTest
 		List<SideList.Row> lines = questBox(QuestState.NOT_STARTED, true);
 		assertEquals("Not started|Novice, very short, free to play|Needs|33 Magic (you have 10)"
 			+ "|20 Agility (you have 25)|32 quest points (you have 32)|85 combat"
-			+ "|Cook's Assistant|Priest in Peril", text(lines));
+			+ "|Cook's Assistant|Priest in Peril|Recommended|40 Ranged (you have 0)", text(lines));
 		assertEquals(MapIcons.BAD, lines.get(3).getSubColor());
 		assertEquals(MapIcons.GOOD, lines.get(4).getSubColor());
 		assertEquals(MapIcons.GOOD, lines.get(5).getSubColor());
@@ -325,7 +325,7 @@ public class MapIconsTest
 		assertEquals(MapIcons.Look.READY, MapIcons.look(quest, shown, able));
 		Progress.QuestInfo info = able.getQuestsByIcon().get(QUEST_ICON);
 		Progress unable = new Progress(true, able.getLevels(), able.getQuestStates(), Collections.singletonMap(QUEST_ICON,
-			new Progress.QuestInfo(info.getName(), info.getState(), 0, 0, false, info.getLevels(), info.getQuests(), false)),
+			new Progress.QuestInfo(info.getName(), info.getState(), 0, 0, false, info.getLevels(), info.getQuests(), Collections.emptyMap(), false)),
 			Collections.emptyMap(), Collections.emptyMap());
 		assertEquals(MapIcons.Look.NOT_READY, MapIcons.look(quest, shown, unable));
 		// what decides it: every level and every quest done, and nothing while logged out
@@ -344,7 +344,7 @@ public class MapIconsTest
 		for (QuestState state : new QuestState[]{QuestState.NOT_STARTED, QuestState.FINISHED})
 		{
 			Progress.QuestInfo info = new Progress.QuestInfo("Recipe for Disaster", state, 0, 0, true,
-				Collections.singletonMap("Cooking", 10), Collections.singletonList(Quest.COOKS_ASSISTANT), false);
+				Collections.singletonMap("Cooking", 10), Collections.singletonList(Quest.COOKS_ASSISTANT), Collections.emptyMap(), false);
 			String box = text(MapIcons.notes(MapSpot.icon(3208, 3214, 0, QUEST_ICON, IconGroup.QUEST), new Progress(true,
 				player.getLevels(), player.getQuestStates(), Collections.singletonMap(QUEST_ICON, info),
 				Collections.emptyMap(), Collections.emptyMap())));
@@ -381,7 +381,8 @@ public class MapIconsTest
 		for (String[] row : DataFiles.rows("quest-needs.tsv"))
 		{
 			assertEquals(row[0], 3, row.length);
-			assertTrue(row[0], quests.contains(row[0]));
+			// "*" after the name: what is recommended
+			assertTrue(row[0], quests.contains(row[0].replaceFirst("\\*$", "")));
 			assertTrue(row[1], known.contains(row[1]));
 		}
 	}

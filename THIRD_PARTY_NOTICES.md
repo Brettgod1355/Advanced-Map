@@ -327,8 +327,8 @@ monsters drop, the other rare ones, then the rest most common first. The Wiki bu
 wiki page in the browser; nothing is fetched.
 
 `src/main/resources/com/advancedmap/quest-needs.tsv` (what 11 quests need where the game's own quest table and the wiki
-differ), and the quests' rows of `icon-notes.tsv`, are adapted from the same wiki's Bucket table `quest`, read on
-2026-12-14, under the same license and credit.
+differ, and the levels recommended for 38), and the quests' rows of `icon-notes.tsv`, are adapted from the same wiki's
+Bucket table `quest` and its quest pages, read on 2026-12-14, under the same license and credit.
 
 ## Behavior references (no code copied)
 
