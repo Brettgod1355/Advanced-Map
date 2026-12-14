@@ -104,6 +104,8 @@ Game updates need nothing from you. The map, its place names and the game's own 
 - Quests have a box at the top right listing everything they need, with a Wiki button
 - > Recommended levels too, yellow when you don't have them
 - Fixed the wrong levels on some quests
+- Fixed some quests and minigames showing a shop instead of their own box
+- Fixed shops showing 10,000,000,000 gp for items they only buy
 ## Version 1.5.1 - 12/13/26
 - Your own marker is dim on floors you are not on
 - Fixed icons from other floors showing on the lowest underground floor

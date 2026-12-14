@@ -415,7 +415,9 @@ public class MapMenuTest
 		assertEquals(java.util.Arrays.asList("Quest icons have a blue ! when you have everything the quest needs, a red mark when you don't",
 			"Quests have a box at the top right listing everything they need, with a Wiki button",
 			"> Recommended levels too, yellow when you don't have them",
-			"Fixed the wrong levels on some quests"), WhatsNew.CHANGES);
+			"Fixed the wrong levels on some quests",
+			"Fixed some quests and minigames showing a shop instead of their own box",
+			"Fixed shops showing 10,000,000,000 gp for items they only buy"), WhatsNew.CHANGES);
 		// 1.5.1's list is on the page under it
 		for (String change : java.util.Arrays.asList("Your own marker is dim on floors you are not on",
 			"Fixed icons from other floors showing on the lowest underground floor",
