@@ -1051,6 +1051,11 @@ final class MapPainter
 		}
 	}
 
+	private static final Color LOCKED_BADGE = new Color(0xE0342A);
+	private static final Color READY_BADGE = new Color(0x2F7BE0);
+	private static final Color DONE_BADGE = new Color(0x3FA34D);
+	private static final Color STARTED_BADGE = new Color(0xF2C230);
+
 	/**
 	 * A small mark at an icon's lower right: red no-entry for locked or a quest not to be done yet, a green tick for
 	 * done, yellow for started, a blue "!" for a quest the player has everything for.
@@ -1073,27 +1078,27 @@ final class MapPainter
 		{
 			case LOCKED:
 			case NOT_READY:
-				g.setColor(new Color(0xE0342A));
+				g.setColor(LOCKED_BADGE);
 				g.fillOval(x, y, size, size);
 				g.setColor(Color.WHITE);
 				g.fillRect(x + 2, y + size / 2 - 1, size - 4, 2);
 				break;
 			case READY:
-				g.setColor(new Color(0x2F7BE0));
+				g.setColor(READY_BADGE);
 				g.fillOval(x, y, size, size);
 				g.setColor(Color.WHITE);
 				g.fillRect(x + size / 2 - 1, y + 1, 2, 4);
 				g.fillRect(x + size / 2 - 1, y + 6, 2, 2);
 				break;
 			case DONE:
-				g.setColor(new Color(0x3FA34D));
+				g.setColor(DONE_BADGE);
 				g.fillOval(x, y, size, size);
 				g.setColor(Color.WHITE);
 				g.setStroke(new BasicStroke(1.5f));
 				g.drawPolyline(new int[]{x + 2, x + 4, x + 7}, new int[]{y + 5, y + 7, y + 2}, 3);
 				break;
 			default:
-				g.setColor(new Color(0xF2C230));
+				g.setColor(STARTED_BADGE);
 				g.fillOval(x, y, size, size);
 				break;
 		}

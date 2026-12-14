@@ -1348,7 +1348,7 @@ public class AdvancedMapPlugin extends Plugin
 			Set<Integer> vars = new HashSet<>(current == null ? Collections.emptySet() : current.watchedVars());
 			vars.addAll(Shortcuts.needVars());
 			vars.addAll(DungeonLinks.needVars());
-			progress = Progress.read(client, vars);
+			progress = Progress.read(client, vars, progress);
 			// on the Swing thread, where clicks open and close the list
 			SwingUtilities.invokeLater(() -> MapIcons.renewQuest(sideList, progress));
 			touched();

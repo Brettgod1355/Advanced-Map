@@ -15,6 +15,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.IntFunction;
 import lombok.Value;
+import lombok.With;
 import net.runelite.api.Client;
 import net.runelite.api.EnumComposition;
 import net.runelite.api.GameState;
@@ -48,6 +49,7 @@ class Progress
 	static class QuestInfo
 	{
 		String name;
+		@With
 		QuestState state;
 		int difficulty;
 		int length;
@@ -59,6 +61,7 @@ class Progress
 		/** What is recommended besides, as {@link #levels}. */
 		Map<String, Integer> recommended;
 		/** Whether the player has all it needs; false logged out. */
+		@With
 		boolean ready;
 	}
 
@@ -121,8 +124,11 @@ class Progress
 		return value == null ? -1 : value;
 	}
 
-	/** Reads it all, with the variables of the unlocks found so far. Client thread. */
-	static Progress read(Client client, Collection<Integer> watched)
+	/**
+	 * Reads it all, with the variables of the unlocks found so far. What a quest needs does not change while the game
+	 * runs: it is taken from the {@code last} reading when that has it. Client thread.
+	 */
+	static Progress read(Client client, Collection<Integer> watched, Progress last)
 	{
 		Map<Integer, String> names = new HashMap<>();
 		EnumComposition categories = client.getEnum(CATEGORY_NAMES);
@@ -180,31 +186,48 @@ class Progress
 				continue;
 			}
 			Object icon = field(client, row, DBTableID.Quest.COL_MAPELEMENT);
-			Object name = field(client, row, DBTableID.Quest.COL_DISPLAYNAME);
-			if (!(icon instanceof Integer) || !(name instanceof String))
+			if (!(icon instanceof Integer))
 			{
 				continue;
 			}
-			Quest quest = byRow.get(row);
-			Map<String, Integer> needs = levels(client, row, DBTableID.Quest.COL_REQUIREMENT_STATS,
-				DBTableID.Quest.COL_REQUIREMENT_COMBAT);
-			needs.put(QUEST_POINTS, number(field(client, row, DBTableID.Quest.COL_REQUIREMENT_QUESTPOINTS)));
-			Map<String, Integer> recommended = levels(client, row, DBTableID.Quest.COL_RECOMMENDED_STATS,
-				DBTableID.Quest.COL_RECOMMENDED_COMBAT);
-			correct(name + "*", recommended, Collections.emptyList());
-			List<Quest> first = new ArrayList<>();
-			for (Object other : part(client, row, DBTableID.Quest.COL_REQUIREMENT_QUESTS, 0))
+			QuestInfo info = last.questsByIcon.get(icon);
+			if (info == null)
 			{
-				first.add(byRow.get(number(other)));
+				info = quest(client, row, byRow);
 			}
-			correct((String) name, needs, first);
-			byIcon.put((Integer) icon, new QuestInfo((String) name, quest == null ? null : states.get(quest),
-				number(field(client, row, DBTableID.Quest.COL_DIFFICULTY)),
-				number(field(client, row, DBTableID.Quest.COL_LENGTH)),
-				number(field(client, row, DBTableID.Quest.COL_MEMBERS)) == 1,
-				needs, first, recommended, now.hasAll(needs, first)));
+			if (info != null)
+			{
+				Quest quest = byRow.get(row);
+				byIcon.put((Integer) icon, info.withState(quest == null ? null : states.get(quest))
+					.withReady(now.hasAll(info.levels, info.quests)));
+			}
 		}
 		return now;
+	}
+
+	/** A quest as the game's table and the corrections have it, the player aside; null for a row without a name. */
+	private static QuestInfo quest(Client client, int row, Map<Integer, Quest> byRow)
+	{
+		Object name = field(client, row, DBTableID.Quest.COL_DISPLAYNAME);
+		if (!(name instanceof String))
+		{
+			return null;
+		}
+		Map<String, Integer> needs = levels(client, row, DBTableID.Quest.COL_REQUIREMENT_STATS,
+			DBTableID.Quest.COL_REQUIREMENT_COMBAT);
+		needs.put(QUEST_POINTS, number(field(client, row, DBTableID.Quest.COL_REQUIREMENT_QUESTPOINTS)));
+		Map<String, Integer> recommended = levels(client, row, DBTableID.Quest.COL_RECOMMENDED_STATS,
+			DBTableID.Quest.COL_RECOMMENDED_COMBAT);
+		correct(name + "*", recommended, Collections.emptyList());
+		List<Quest> first = new ArrayList<>();
+		for (Object other : part(client, row, DBTableID.Quest.COL_REQUIREMENT_QUESTS, 0))
+		{
+			first.add(byRow.get(number(other)));
+		}
+		correct((String) name, needs, first);
+		return new QuestInfo((String) name, null, number(field(client, row, DBTableID.Quest.COL_DIFFICULTY)),
+			number(field(client, row, DBTableID.Quest.COL_LENGTH)),
+			number(field(client, row, DBTableID.Quest.COL_MEMBERS)) == 1, needs, first, recommended, false);
 	}
 
 	/** The skills and combat level two of the table's columns have for a quest. */
@@ -225,12 +248,13 @@ class Progress
 			out.put(COMBAT, combat);
 		}
 		Object[] skills = pairs.apply(0);
+		Object[] levels = skills.length == 0 ? skills : pairs.apply(1);
 		for (int i = 0; i < skills.length; i++)
 		{
 			int skill = number(skills[i]);
 			if (skill >= 0 && skill < Skill.values().length)
 			{
-				out.put(Skill.values()[skill].getName(), number(pairs.apply(1)[i]));
+				out.put(Skill.values()[skill].getName(), number(levels[i]));
 			}
 		}
 		return out;
