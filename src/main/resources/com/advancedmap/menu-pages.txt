@@ -99,7 +99,7 @@ Game updates need nothing from you. The map, its place names and the game's own 
 # review ("TBD" until the owner says it is ready to go), then one change a line, no full stops. The first section is
 # the version being run: its "- " lines are WhatsNew.CHANGES, and with any the page opens once by itself. A release of
 # fixes has its "- " lines like any other (owner, 2026-12-13: "the same formatting as we used in the past").
-## Version 1.6 - TBD
+## Version 1.6 - 12/14/26
 - Quest icons have a blue ! when you have everything the quest needs, a red mark when you don't
 - Quests have a box at the top right listing everything they need, with a Wiki button
 - > Recommended levels too, yellow when you don't have them
