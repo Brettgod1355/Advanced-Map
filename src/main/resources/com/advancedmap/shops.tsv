@@ -1,7 +1,8 @@
 # Shops and what they sell, from the OSRS Wiki's infobox_shop and storeline buckets (2026-10-27); each
 # placed by its page's {{Map}} (map bucket), else its owner's. CC BY-NC-SA 3.0, see THIRD_PARTY_NOTICES.md. Records:
 #   S name x y plane owner [floor really on, when the map has no ground on it there]   a shop
-#   I item price currency stock  an item the shop above sells
+#   I item price currency stock  an item the shop above sells; "Buys only" for one it only buys (the wiki's price
+#     for it, 10000000000, stands for "Not sold"), no price where the wiki gives none
 # Added 2026-12-06: Bea's Hunting Gear (infobox_shop and storeline read that day), at the game's Hunter shop icon.
 S	Aaron's Archery Appendages	2670	3435	0	Armour salesman
 I	Leather body	21	Coins	10
@@ -321,7 +322,7 @@ I	Mithril full helm	1430	Coins	4
 I	Adamant full helm	3520	Coins	3
 I	Rune full helm	35200	Coins	1
 S	Anwen	3280	6095	0	Anwen
-I	Silk	10000000000	Coins	N/A
+I	Silk	Buys only		N/A
 S	Arcuani's Archery Supplies	1210	3096	0	Arcuani
 I	Shortbow	50	Coins	4
 I	Longbow	80	Coins	4
@@ -628,9 +629,9 @@ I	Hammer	1	Coins	5
 I	Bronze pickaxe	1	Coins	5
 I	Bronze axe	14	Coins	10
 S	Baraek	3217	3435	0	Baraek
-I	Fur	10000000000	Coins	N/A
+I	Fur	Buys only		N/A
 I	Bear fur	20	Coins	N/A
-I	Grey wolf fur	10000000000	Coins	N/A
+I	Grey wolf fur	Buys only		N/A
 S	Bardur	1850	4392	1	Bardur
 I	Fremennik shield	150000	Coins	1
 S	Barkers' Haberdashery	3500	3506	0	Barker
@@ -1008,9 +1009,9 @@ I	Mushroom potato	1	Points	∞
 I	Shark	1	Points	∞
 I	Sea turtle	2	Points	∞
 I	Manta ray	2	Points	∞
-I	Message (Theatre of Blood)	10000000000	Points	∞
-I	Onion	10000000000	Points	∞
-I	Bandages (Theatre of Blood)	10000000000	Points	∞
+I	Message (Theatre of Blood)		Points	∞
+I	Onion		Points	∞
+I	Bandages (Theatre of Blood)		Points	∞
 S	Chet	3297	8863	1	Chet
 I	Plant cure	40	Coins	∞
 I	Compost	20	Coins	∞
@@ -1020,10 +1021,10 @@ I	Watering can	8	Coins	∞
 I	Gardening trowel	12	Coins	∞
 I	Seed dibber	6	Coins	∞
 S	Civilian	2468	3304	0	Civilian
-I	Cat	10000000000	death runes	
-I	Overgrown cat	10000000000	death runes	
-I	Wily cat	10000000000	death runes	
-I	Lazy cat	10000000000	death runes	
+I	Cat	Buys only		
+I	Overgrown cat	Buys only		
+I	Wily cat	Buys only		
+I	Lazy cat	Buys only		
 S	Cobado's Groceries	1702	3115	0	Cobado
 I	Cooking apple	1	Coins	20
 I	Pineapple	2	Coins	15
@@ -2262,7 +2263,7 @@ I	Knife	6	Coins	5
 I	Spice	230	Coins	20
 I	Garlic	3	Coins	10
 S	Fortunato	3085	3252	0	Fortunato
-I	Empty wine bottle	10000000000	Coins	N/A
+I	Empty wine bottle	Buys only		N/A
 S	Fossil Island General Store	3726	3817	0	Shop keeper (Fossil Island)
 I	Pot	1	Coins	5
 I	Jug	1	Coins	2
@@ -2295,7 +2296,7 @@ I	Raw bass	40	Coins	50
 I	Raw swordfish	80	Coins	50
 I	Raw shark	170	Coins	25
 S	Franklin Caranos	2343	3666	0	Franklin Caranos
-I	Iron sheet	10000000000	Coins	N/A
+I	Iron sheet	Buys only		N/A
 S	Fremennik Fish Monger	2647	3676	0	Fish monger
 I	Small fishing net	6	Coins	5
 I	Fishing rod	6	Coins	5
@@ -2356,7 +2357,7 @@ I	Pestle and mortar	4	Coins	3
 I	Eye of newt	3	Coins	50
 I	Eye of newt pack	300	Coins	20
 S	Fritz the Glassblower	2832	3351	0	Fritz the Glassblower
-I	Molten glass	10000000000	Coins	N/A
+I	Molten glass	Buys only		N/A
 S	Frizzy Skernip	3057	3259	0	Frizzy Skernip
 I	Plant cure	40	Coins	∞
 I	Compost	20	Coins	∞
@@ -2873,7 +2874,7 @@ I	Iron platelegs	280	Coins	1
 I	Studded body	850	Coins	1
 I	Studded chaps	750	Coins	1
 S	Hudo	2449	3510	0	Hudo	1
-I	Giant frog legs	10000000000	Coins	N/A
+I	Giant frog legs	Buys only		N/A
 S	Huito's Herbal Supplies	1437	9553	1	Huito
 I	Pestle and mortar	4	Coins	5
 I	Vial	2	Coins	100
@@ -3668,7 +3669,7 @@ I	Earth rune pack	430	Coins	5
 I	Mind rune pack	330	Coins	4
 I	Chaos rune pack	9950	Coins	3
 S	Lunderwin	2476	4467	0	Lunderwin
-I	Cabbage	10000000000	Coins	N/A
+I	Cabbage	Buys only		N/A
 S	Lyra	3600	3524	0	Lyra
 I	Plant cure	40	Coins	∞
 I	Compost	20	Coins	∞
@@ -3867,14 +3868,14 @@ S	Mixology Rewards	1395	9312	0	Supervisor Lalo
 I	Apprentice potion pack	145	Coins	∞
 I	Adept potion pack	200	Coins	∞
 I	Expert potion pack	400	Coins	∞
-I	Prescription goggles	10000000000	Coins	∞
-I	Alchemist labcoat	10000000000	Coins	∞
-I	Alchemist pants	10000000000	Coins	∞
+I	Prescription goggles		Coins	∞
+I	Alchemist labcoat		Coins	∞
+I	Alchemist pants		Coins	∞
 I	Alchemist gloves	390	Coins	∞
-I	Reagent pouch	10000000000	Coins	∞
-I	Potion storage	10000000000	Coins	∞
+I	Reagent pouch		Coins	∞
+I	Potion storage		Coins	∞
 I	Chugging barrel (disassembled)	1000	Coins	∞
-I	Alchemist's amulet	10000000000	Coins	∞
+I	Alchemist's amulet		Coins	∞
 I	Aldarium	100	Coins	∞
 S	Moon Clan Fine Clothes	2105	3908	0	Rimae Sirsalis
 I	Moonclan helm	1000	Coins	9
@@ -4939,7 +4940,7 @@ I	Egg	5	Coins	10
 I	Potato	1	Coins	10
 I	Cabbage	1	Coins	10
 S	Silk merchant	2657	3302	0	Silk merchant
-I	Silk	10000000000	Coins	N/A
+I	Silk	Buys only		N/A
 S	Silk trader	3298	3202	0	Silk trader
 I	Silk	2	Coins	∞
 S	Silver Cog Silver Stall	2888	10196	0	Gulldamar
@@ -5542,7 +5543,7 @@ I	Vyrewatch top	650	Coins	10
 I	Vyrewatch legs	650	Coins	10
 I	Vyrewatch shoes	650	Coins	10
 S	Tree (Draynor guard)	3086	3242	0	Tree (Draynor guard)
-I	Stew	10000000000	Coins	N/A
+I	Stew	Buys only		N/A
 S	Treznor	3229	3459	0	Treznor
 I	Plant cure	40	Coins	∞
 I	Compost	20	Coins	∞
@@ -5552,11 +5553,11 @@ I	Watering can	8	Coins	∞
 I	Gardening trowel	12	Coins	∞
 I	Seed dibber	6	Coins	∞
 S	Trufitus	2810	3086	0	Trufitus
-I	Snake weed	10000000000	Coins	N/A
-I	Ardrigal	10000000000	Coins	N/A
-I	Sito foil	10000000000	Coins	N/A
-I	Volencia moss	10000000000	Coins	N/A
-I	Rogue's purse	10000000000	Coins	N/A
+I	Snake weed	Buys only		N/A
+I	Ardrigal	Buys only		N/A
+I	Sito foil	Buys only		N/A
+I	Volencia moss	Buys only		N/A
+I	Rogue's purse	Buys only		N/A
 S	Turgok	2712	5303	0	Turgok
 I	Green gloop soup	10	Coins	∞
 S	Tutab's Magical Market	2758	2770	0	Tutab
@@ -6079,14 +6080,14 @@ S	Yadech Strongarm	2855	3553	1	Yadech Strongarm
 I	Strength cape	99000	Coins	∞
 I	Strength cape(t)	99000	Coins	∞
 S	Yanni Salika	2836	2984	0	Yanni Salika
-I	Tattered scroll	10000000000	Coins	N/A
-I	Crumpled scroll	10000000000	Coins	N/A
-I	Bervirius notes	10000000000	Coins	N/A
+I	Tattered scroll	Buys only		N/A
+I	Crumpled scroll	Buys only		N/A
+I	Bervirius notes	Buys only		N/A
 I	Bone key (Shilo Village)	100	Coins	∞
-I	Stone-plaque	10000000000	Coins	N/A
-I	Locating crystal	10000000000	Coins	N/A
+I	Stone-plaque	Buys only		N/A
+I	Locating crystal	Buys only		N/A
 I	Beads of the Dead	1200	Coins	∞
-I	Black prism	10000000000	Coins	N/A
+I	Black prism	Buys only		N/A
 I	Steel key ring	500	Coins	∞
 S	Yarnio's Baked Goods	1443	9559	1	Yarnio
 I	Bread	12	Coins	15
@@ -6158,7 +6159,7 @@ I	Hammer	1	Coins	5
 I	Newcomer map	1	Coins	5
 I	Security book	2	Coins	5
 S	Zavistic Rarve	2591	3088	0	Zavistic Rarve
-I	Black prism	10000000000	Coins	N/A
+I	Black prism	Buys only		N/A
 S	Zeke's Superior Scimitars	3288	3190	0	Zeke
 I	Bronze scimitar	32	Coins	5
 I	Iron scimitar	112	Coins	3

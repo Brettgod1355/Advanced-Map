@@ -2221,7 +2221,8 @@ public class AdvancedMapPlugin extends Plugin
 		else if (icon != null)
 		{
 			Shops.Shop shop = Shops.of(icon.getSpot());
-			if (shop != null)
+			// a quest's or minigame's own box first, which lists the shop on its tile
+			if (shop != null && MapIcons.notes(icon.getSpot(), progress).isEmpty())
 			{
 				showShop(shop);
 			}

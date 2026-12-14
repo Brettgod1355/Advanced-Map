@@ -972,6 +972,12 @@ final class MapIcons
 				}
 			}
 		}
+		Shops.Shop shop = rows.isEmpty() ? null : Shops.of(spot);
+		if (shop != null)
+		{
+			// the keeper of a shop gives the quest: the box is the quest's, the shop one click on (owner, 2026-12-14)
+			rows.add(new SideList.Row("Also here: " + shop.getName(), "", null, null, shop.getPoint(), shop));
+		}
 		return rows;
 	}
 

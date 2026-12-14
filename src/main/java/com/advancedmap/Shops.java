@@ -45,7 +45,7 @@ final class Shops
 			}
 			catch (NumberFormatException e)
 			{
-				return price.isEmpty() ? "" : price + " " + currency;
+				return price.isEmpty() ? "" : (price + " " + currency).trim();
 			}
 		}
 	}

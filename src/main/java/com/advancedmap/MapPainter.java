@@ -1212,14 +1212,14 @@ final class MapPainter
 			}
 			Shops.Shop shop = shopAt;
 			List<SideList.Row> notes = notesAt;
-			if (shop != null)
-			{
-				drawClickPreview(g, view, window, shop, shop::getName, () -> SideList.shopRows(shop), false);
-			}
-			else if (!notes.isEmpty())
+			if (!notes.isEmpty())
 			{
 				// a minigame: what it is, needs and gives, with its Wiki button as a click keeps it
 				drawClickPreview(g, view, window, spot, () -> MapIcons.name(spot, progress), () -> notes, true);
+			}
+			else if (shop != null)
+			{
+				drawClickPreview(g, view, window, shop, shop::getName, () -> SideList.shopRows(shop), false);
 			}
 		}
 	}

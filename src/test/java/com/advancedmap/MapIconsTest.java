@@ -388,6 +388,50 @@ public class MapIconsTest
 	}
 
 	@Test
+	public void aQuestGivenByAShopkeeperShowsTheQuestAndTheShopUnderIt() throws Exception
+	{
+		// owner, 2026-12-14, with a picture: Jungle Potion's icon stands on Trufitus's tile and showed only his shop,
+		// its prices 10,000,000,000 gp, the wiki's way to say an item is not sold
+		Shops.load();
+		MapSpot quest = MapSpot.icon(2810, 3086, 0, QUEST_ICON, IconGroup.QUEST);
+		Shops.Shop trufitus = Shops.of(quest);
+		assertEquals("Trufitus", trufitus.getName());
+		List<SideList.Row> rows = MapIcons.notes(quest, needing(10));
+		assertTrue(text(rows), text(rows).startsWith("Not started|"));
+		SideList.Row last = rows.get(rows.size() - 1);
+		assertEquals("Also here: Trufitus", last.getText());
+		assertEquals(trufitus, last.getTarget());
+		// pointed at, the same
+		MapIcons icons = new MapIcons();
+		icons.addSprite(QUEST_ICON, com.advancedmap.cache.MapSprite.of(15, 15, 0, 0, 1, 1, new int[]{0xFFFFFF}));
+		icons.addRegion(2810 >> 6 << 8 | 3086 >> 6, Collections.singletonList(quest));
+		MapPainter painter = MapPainterTest.blankPainter(icons);
+		painter.setInfoOnHover(true);
+		MapViewport.View view = new MapViewport.View(2810, 3086, 8, 800, 600);
+		java.awt.image.BufferedImage image = new java.awt.image.BufferedImage(800, 600, 1);
+		java.awt.Point on = new java.awt.Point((int) view.screenX(2810.5), (int) view.screenY(3086.5));
+		for (int i = 0; i < 2; i++)
+		{
+			java.awt.Graphics2D g = image.createGraphics();
+			painter.paint(g, view, MapArea.SURFACE, 0, null, on, true, settings(Collections.emptySet(), false, false, false),
+				needing(10), null);
+			g.dispose();
+			Thread.sleep(i == 0 ? MapPainter.HOVER_NANOS / 1_000_000 + 50 : 0);
+		}
+		assertEquals("Some quest", painter.clickPreview.title());
+		// an icon with no box of its own still stands for the shop, and no price is the wiki's placeholder
+		assertTrue(MapIcons.notes(MapSpot.icon(2810, 3086, 0, 0, 99999), Progress.NONE).isEmpty());
+		assertEquals("Buys only", trufitus.getItems().get(0).priceText());
+		for (Shops.Shop shop : Shops.all())
+		{
+			for (Shops.Item item : shop.getItems())
+			{
+				assertFalse(shop.getName() + ": " + item.getName(), item.priceText().contains("10,000,000,000"));
+			}
+		}
+	}
+
+	@Test
 	public void aQuestNotStartedIsMarkedForWhetherThePlayerHasAllItNeeds()
 	{
 		MapSpot quest = MapSpot.icon(3208, 3214, 0, QUEST_ICON, IconGroup.QUEST);
