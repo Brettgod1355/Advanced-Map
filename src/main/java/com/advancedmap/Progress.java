@@ -54,19 +54,26 @@ class Progress
 		int difficulty;
 		int length;
 		boolean members;
-		/** What it needs: a skill's name, {@link #QUEST_POINTS} or {@link #COMBAT}, and the level. */
+		/** What starting it needs: a skill's name, {@link #QUEST_POINTS} or {@link #COMBAT}, and the level. */
 		Map<String, Integer> levels;
 		/** The quests to have done first. */
 		List<Quest> quests;
+		/** What only finishing it needs, as {@link #levels}. */
+		Map<String, Integer> toFinish;
 		/** What is recommended besides, as {@link #levels}. */
 		Map<String, Integer> recommended;
-		/** Whether the player has all it needs; false logged out. */
+		/** Whether the player has all that starting it needs; false logged out. */
 		@With
 		boolean ready;
+		/** Whether they have all that finishing it needs too, each of its parts included. */
+		@With
+		boolean finishable;
 	}
 
 	static final String QUEST_POINTS = "quest points";
 	static final String COMBAT = "combat";
+	/** Between a quest's name and its part's. */
+	static final String PART = " - ";
 	/** Where {@link #vars} has the player's quest points and combat level. */
 	static final int POINTS_VAR = -VarPlayerID.QP - 1;
 	static final int COMBAT_VAR = VarbitID.COMBATLEVEL_TRANSMIT;
@@ -107,11 +114,18 @@ class Progress
 			&& quests.stream().allMatch(quest -> quest == null || state(quest) == QuestState.FINISHED);
 	}
 
-	/** Whether {@link #have} knows a need by this name. */
-	static boolean isLevel(String need)
+	/** The parts of a quest the game has as quests of their own (Recipe for Disaster's), in its order. */
+	List<QuestInfo> parts(QuestInfo quest)
 	{
-		return QUEST_POINTS.equals(need) || COMBAT.equals(need)
-			|| java.util.Arrays.stream(Skill.values()).anyMatch(skill -> skill.getName().equals(need));
+		return questsByIcon.keySet().stream().filter(key -> key < 0).sorted(Collections.reverseOrder())
+			.map(questsByIcon::get).filter(part -> part.name.startsWith(quest.name + PART))
+			.collect(java.util.stream.Collectors.toList());
+	}
+
+	private boolean canFinish(QuestInfo quest)
+	{
+		return quest.ready && hasAll(quest.toFinish, Collections.emptyList()) && parts(quest).stream()
+			.allMatch(part -> part.ready || part.state == QuestState.FINISHED);
 	}
 
 	QuestState state(Quest quest)
@@ -205,6 +219,7 @@ class Progress
 					.withReady(now.hasAll(info.levels, info.quests)));
 			}
 		}
+		byIcon.replaceAll((icon, info) -> info.withFinishable(now.canFinish(info)));
 		return now;
 	}
 
@@ -228,9 +243,18 @@ class Progress
 			first.add(byRow.get(number(other)));
 		}
 		correct((String) name, needs, first);
+		if (field(client, row, DBTableID.Quest.COL_PARENT_QUEST) != null)
+		{
+			// a part does not name the parts before it
+			String whole = ((String) name).substring(0, ((String) name).lastIndexOf(PART) + PART.length());
+			first.removeIf(other -> other != null && other.getName().startsWith(whole));
+		}
+		Map<String, Integer> toFinish = new LinkedHashMap<>();
+		correct(name + "+", toFinish, Collections.emptyList());
+		needs.entrySet().removeAll(toFinish.entrySet());
 		return new QuestInfo((String) name, null, number(field(client, row, DBTableID.Quest.COL_DIFFICULTY)),
 			number(field(client, row, DBTableID.Quest.COL_LENGTH)),
-			number(field(client, row, DBTableID.Quest.COL_MEMBERS)) == 1, needs, first, recommended, false);
+			number(field(client, row, DBTableID.Quest.COL_MEMBERS)) == 1, needs, first, toFinish, recommended, false, false);
 	}
 
 	/** The skills and combat level two of the table's columns have for a quest. */

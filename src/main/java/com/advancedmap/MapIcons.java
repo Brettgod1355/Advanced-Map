@@ -49,8 +49,9 @@ final class MapIcons
 		NORMAL,
 		/** An agility shortcut above the player's level, or a teleport spell they can't cast yet. */
 		LOCKED,
-		/** A quest not started: the player has what it needs, or not. */
+		/** A quest not started: the player has all it needs, only what starting it needs, or not even that. */
 		READY,
+		STARTABLE,
 		NOT_READY,
 		/** A quest the player has started. */
 		STARTED,
@@ -551,7 +552,7 @@ final class MapIcons
 		}
 		if (quest != null && settings.isMarkLocked() && progress.isLoggedIn())
 		{
-			return quest.isReady() ? Look.READY : Look.NOT_READY;
+			return quest.isFinishable() ? Look.READY : quest.isReady() ? Look.STARTABLE : Look.NOT_READY;
 		}
 		if (settings.isMarkLocked() && progress.isLoggedIn() && isLocked(spot, progress))
 		{
@@ -967,25 +968,23 @@ final class MapIcons
 		}
 		if (quest != null && quest.getState() != QuestState.FINISHED)
 		{
-			// the parts of a quest the game has as quests of their own, in its order (Recipe for Disaster's)
-			String parts = name + " - ";
-			progress.getQuestsByIcon().keySet().stream().filter(key -> key < 0).sorted(java.util.Comparator.reverseOrder())
-				.map(progress.getQuestsByIcon()::get).filter(part -> part.getName().startsWith(parts)).forEach(part ->
-				{
-					rows.add(SideList.Row.heading(part.getName().substring(parts.length())));
-					needRows(rows, null, part, parts, progress);
-				});
+			progress.parts(quest).forEach(part ->
+			{
+				rows.add(SideList.Row.heading(part.getName().substring(name.length() + Progress.PART.length())));
+				needRows(rows, null, part, progress);
+			});
 		}
 		Shops.Shop shop = rows.isEmpty() ? null : Shops.of(spot);
 		if (shop != null)
 		{
 			// the keeper of a shop gives the quest: the box is the quest's, the shop one click on (owner, 2026-12-14)
-			rows.add(new SideList.Row("Also here: " + shop.getName(), "", null, null, shop.getPoint(), shop));
+			rows.add(SideList.Row.heading("Also here"));
+			rows.add(new SideList.Row(shop.getName(), "", null, null, shop.getPoint(), shop));
 		}
 		return rows;
 	}
 
-	/** What {@code icon-notes.tsv} has under a name; a quest's levels and quests in the player's green or red. */
+	/** What {@code icon-notes.tsv} has under a name; a quest needed in part in the player's green or red. */
 	private static void noteRows(List<SideList.Row> rows, String name, boolean quest, Progress progress)
 	{
 		for (String[] row : NOTES)
@@ -995,16 +994,10 @@ final class MapIcons
 				for (String note : row[1].split(";"))
 				{
 					List<Line> line = new ArrayList<>();
-					boolean part = note.startsWith("Part of ");
-					String what = note.replaceFirst("^(Part of|\\d+) ", "");
-					if (quest && !part && !what.equals(note) && Progress.isLevel(what))
+					if (quest)
 					{
-						levelLine(line, what, Integer.parseInt(note.substring(0, note.indexOf(' '))), progress.have(what), progress);
-					}
-					else if (quest)
-					{
-						java.util.Arrays.stream(Quest.values()).filter(other -> other.getName().equals(what))
-							.forEach(other -> questLine(line, other, part, progress));
+						java.util.Arrays.stream(Quest.values()).filter(other -> note.equals("Part of " + other.getName()))
+							.forEach(other -> questLine(line, other, true, progress));
 					}
 					addRows(rows, null, line);
 					if (line.isEmpty())
@@ -1017,9 +1010,8 @@ final class MapIcons
 		}
 	}
 
-	/** Under a heading, what a quest needs, green or red, but its own parts ({@code parts}); done or under way first. */
-	private static void needRows(List<SideList.Row> rows, String heading, Progress.QuestInfo quest, String parts,
-		Progress progress)
+	/** Under a heading, what starting a quest needs, green or red; for a part of one, done or under way first. */
+	private static void needRows(List<SideList.Row> rows, String heading, Progress.QuestInfo quest, Progress progress)
 	{
 		List<Line> needs = new ArrayList<>();
 		if (heading == null && quest.getState() == QuestState.FINISHED)
@@ -1033,8 +1025,7 @@ final class MapIcons
 				needs.add(new Line("In progress", PART));
 			}
 			quest.getLevels().forEach((need, level) -> levelLine(needs, need, level, progress.have(need), progress));
-			quest.getQuests().stream().filter(other -> parts == null || other == null || !other.getName().startsWith(parts))
-				.forEach(other -> questLine(needs, other, false, progress));
+			quest.getQuests().forEach(other -> questLine(needs, other, false, progress));
 		}
 		addRows(rows, heading, needs);
 		if (heading == null && quest.getState() != QuestState.FINISHED)
@@ -1122,7 +1113,10 @@ final class MapIcons
 		addRows(rows, null, about);
 		if (quest.getState() != QuestState.FINISHED)
 		{
-			needRows(rows, "Needs", quest, null, progress);
+			needRows(rows, "Needs", quest, progress);
+			List<Line> finish = new ArrayList<>();
+			quest.getToFinish().forEach((need, level) -> levelLine(finish, need, level, progress.have(need), progress));
+			addRows(rows, "To finish", finish);
 			List<Line> better = new ArrayList<>();
 			quest.getRecommended().forEach((need, level) -> levelLine(better, need, level, progress.have(need), progress));
 			better.replaceAll(line -> line.getColor() == BAD ? new Line(line.getText(), PART) : line);

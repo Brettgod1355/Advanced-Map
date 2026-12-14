@@ -413,7 +413,9 @@ public class MapMenuTest
 		}
 		// the version being run's own list is the page's first (1.6.1)
 		assertEquals(java.util.Arrays.asList("Recipe for Disaster's box has a section for each part of the quest",
-			"> What each part needs is green or red, like other quests"), WhatsNew.CHANGES);
+			"> What each part needs is green or red, like other quests",
+			"Levels you only need to finish a quest, not to start it, are listed apart",
+			"> Quest icons have an orange ! when you can start the quest but not finish it"), WhatsNew.CHANGES);
 		// 1.6's list is on the page under it
 		for (String change : java.util.Arrays.asList("Quest icons have a blue ! when you have everything the quest needs, a red mark when you don't",
 			"Quests have a box at the top right listing everything they need, with a Wiki button",

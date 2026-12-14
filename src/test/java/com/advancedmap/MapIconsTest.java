@@ -51,7 +51,7 @@ public class MapIconsTest
 		}
 		Map<Integer, Progress.QuestInfo> quests = new HashMap<>();
 		quests.put(QUEST_ICON, new Progress.QuestInfo("Cook's Assistant", cooksAssistant, 0, 0, false,
-			Collections.emptyMap(), Collections.emptyList(), Collections.emptyMap(), true));
+			Collections.emptyMap(), Collections.emptyList(), Collections.emptyMap(), Collections.emptyMap(), true, true));
 		return new Progress(true, levels, states, quests, Collections.singletonMap(IconGroup.QUEST, "Quest"),
 			Collections.emptyMap());
 	}
@@ -284,7 +284,8 @@ public class MapIconsTest
 		needs.put(Progress.QUEST_POINTS, 32);
 		needs.put(Progress.COMBAT, 85);
 		Progress.QuestInfo info = new Progress.QuestInfo("Some quest", state, 0, 0, false, needs,
-			Arrays.asList(Quest.COOKS_ASSISTANT, Quest.PRIEST_IN_PERIL), Collections.singletonMap("Ranged", 40), false);
+			Arrays.asList(Quest.COOKS_ASSISTANT, Quest.PRIEST_IN_PERIL), Collections.singletonMap("Farming", 49),
+			Collections.singletonMap("Ranged", 40), false, false);
 		Progress levels = progress(25, 10, QuestState.NOT_STARTED);
 		Map<Quest, QuestState> states = new EnumMap<>(levels.getQuestStates());
 		states.put(Quest.COOKS_ASSISTANT, QuestState.FINISHED);
@@ -305,7 +306,7 @@ public class MapIconsTest
 		List<SideList.Row> lines = questBox(QuestState.NOT_STARTED, true);
 		assertEquals("Not started|Novice, very short, free to play|Needs|33 Magic (you have 10)"
 			+ "|20 Agility (you have 25)|32 quest points (you have 32)|85 combat"
-			+ "|Cook's Assistant|Priest in Peril|Recommended|40 Ranged (you have 0)", text(lines));
+			+ "|Cook's Assistant|Priest in Peril|To finish|49 Farming (you have 0)|Recommended|40 Ranged (you have 0)", text(lines));
 		assertEquals(MapIcons.BAD, lines.get(3).getSubColor());
 		assertEquals(MapIcons.GOOD, lines.get(4).getSubColor());
 		assertEquals(MapIcons.GOOD, lines.get(5).getSubColor());
@@ -341,7 +342,7 @@ public class MapIconsTest
 		Progress player = progress(1, magic, QuestState.NOT_STARTED);
 		return new Progress(true, player.getLevels(), player.getQuestStates(), Collections.singletonMap(QUEST_ICON,
 			new Progress.QuestInfo("Some quest", QuestState.NOT_STARTED, 0, 0, false, Collections.singletonMap("Magic", 33),
-				Collections.emptyList(), Collections.emptyMap(), magic >= 33)), Collections.emptyMap(), Collections.emptyMap());
+				Collections.emptyList(), Collections.emptyMap(), Collections.emptyMap(), magic >= 33, magic >= 33)), Collections.emptyMap(), Collections.emptyMap());
 	}
 
 	@Test
@@ -399,7 +400,8 @@ public class MapIconsTest
 		List<SideList.Row> rows = MapIcons.notes(quest, needing(10));
 		assertTrue(text(rows), text(rows).startsWith("Not started|"));
 		SideList.Row last = rows.get(rows.size() - 1);
-		assertEquals("Also here: Trufitus", last.getText());
+		assertEquals("Trufitus", last.getText());
+		assertEquals("Also here", rows.get(rows.size() - 2).getText());
 		assertEquals(trufitus, last.getTarget());
 		// pointed at, the same
 		MapIcons icons = new MapIcons();
@@ -440,9 +442,13 @@ public class MapIconsTest
 		assertEquals(MapIcons.Look.READY, MapIcons.look(quest, shown, able));
 		Progress.QuestInfo info = able.getQuestsByIcon().get(QUEST_ICON);
 		Progress unable = new Progress(true, able.getLevels(), able.getQuestStates(), Collections.singletonMap(QUEST_ICON,
-			new Progress.QuestInfo(info.getName(), info.getState(), 0, 0, false, info.getLevels(), info.getQuests(), Collections.emptyMap(), false)),
+			new Progress.QuestInfo(info.getName(), info.getState(), 0, 0, false, info.getLevels(), info.getQuests(), Collections.emptyMap(), Collections.emptyMap(), false, false)),
 			Collections.emptyMap(), Collections.emptyMap());
 		assertEquals(MapIcons.Look.NOT_READY, MapIcons.look(quest, shown, unable));
+		// owner, 2026-12-14, of Fairytale II, whose levels are not needed to start it: "Yes, build it"
+		Progress starts = new Progress(true, able.getLevels(), able.getQuestStates(),
+			Collections.singletonMap(QUEST_ICON, info.withFinishable(false)), Collections.emptyMap(), Collections.emptyMap());
+		assertEquals(MapIcons.Look.STARTABLE, MapIcons.look(quest, shown, starts));
 		// what decides it: every level and every quest done, and nothing while logged out
 		Map<String, Integer> needs = Collections.singletonMap("Agility", 20);
 		List<Quest> first = Collections.singletonList(Quest.COOKS_ASSISTANT);
@@ -464,7 +470,7 @@ public class MapIconsTest
 			Map<Integer, Progress.QuestInfo> quests = new HashMap<>();
 			quests.put(QUEST_ICON, part("Recipe for Disaster", state, "Cooking", 10, Quest.COOKS_ASSISTANT));
 			quests.put(-2310, part("Recipe for Disaster - Pirate Pete", QuestState.IN_PROGRESS, "Cooking", 31,
-				Quest.RECIPE_FOR_DISASTER__ANOTHER_COOKS_QUEST));
+				null));
 			quests.put(-2307, part("Recipe for Disaster - Another Cook's Quest", QuestState.FINISHED, "Cooking", 10,
 				Quest.COOKS_ASSISTANT));
 			quests.put(-2314, part("Recipe for Disaster - Sir Amik Varze", QuestState.NOT_STARTED, "Agility", 48,
@@ -473,7 +479,7 @@ public class MapIconsTest
 				new Progress(true, player.getLevels(), states, quests, Collections.emptyMap(), Collections.emptyMap()));
 			String box = text(rows);
 			assertEquals(box, state == QuestState.IN_PROGRESS,
-				box.contains("|Needs|10 Cooking (you have 0)|Cook's Assistant|To finish|70 Cooking (you have 0)|59 Magic (you"));
+				box.contains("|Needs|10 Cooking (you have 0)|Cook's Assistant|To finish|59 Magic (you have 60)|Another"));
 			// in the game's order, whatever the map's; done ones only say so, and no part names another
 			assertEquals(box, state == QuestState.IN_PROGRESS, box.endsWith("|Another Cook's Quest|Completed|Pirate Pete"
 				+ "|In progress|31 Cooking (you have 0)|Sir Amik Varze|48 Agility (you have 50)|Cook's Assistant"
@@ -485,7 +491,7 @@ public class MapIconsTest
 				{
 					assertEquals(row.getText(), MapIcons.GOOD, row.getSubColor());
 				}
-				else if (row.getText().startsWith("70 Cooking") || row.getText().startsWith("Part of"))
+				else if (row.getText().startsWith("31 Cooking") || row.getText().startsWith("Part of"))
 				{
 					assertEquals(row.getText(), MapIcons.BAD, row.getSubColor());
 				}
@@ -496,7 +502,8 @@ public class MapIconsTest
 	private static Progress.QuestInfo part(String name, QuestState state, String need, int level, Quest first)
 	{
 		return new Progress.QuestInfo(name, state, 0, 0, true, Collections.singletonMap(need, level),
-			Collections.singletonList(first), Collections.emptyMap(), false);
+			Collections.singletonList(first), name.equals("Recipe for Disaster") ? Collections.singletonMap("Magic", 59)
+				: Collections.emptyMap(), Collections.emptyMap(), false, false);
 	}
 
 	@Test
@@ -527,8 +534,8 @@ public class MapIconsTest
 		for (String[] row : DataFiles.rows("quest-needs.tsv"))
 		{
 			assertEquals(row[0], 3, row.length);
-			// "*" after the name: what is recommended
-			assertTrue(row[0], quests.contains(row[0].replaceFirst("\\*$", "")));
+			// "*" after the name: what is recommended; "+": what only finishing it needs
+			assertTrue(row[0], quests.contains(row[0].replaceFirst("[*+]$", "")));
 			assertTrue(row[1], known.contains(row[1]));
 		}
 	}

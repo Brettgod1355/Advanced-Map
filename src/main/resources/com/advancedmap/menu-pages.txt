@@ -102,6 +102,8 @@ Game updates need nothing from you. The map, its place names and the game's own 
 ## Version 1.6.1 - TBD
 - Recipe for Disaster's box has a section for each part of the quest
 - > What each part needs is green or red, like other quests
+- Levels you only need to finish a quest, not to start it, are listed apart
+- > Quest icons have an orange ! when you can start the quest but not finish it
 ## Version 1.6 - 12/14/26
 - Quest icons have a blue ! when you have everything the quest needs, a red mark when you don't
 - Quests have a box at the top right listing everything they need, with a Wiki button

@@ -29,6 +29,142 @@ Recipe for Disaster - King Awowogei	LOST_CITY	0
 Recipe for Disaster - Culinaromancer	quest points	175
 Recipe for Disaster - Culinaromancer	DESERT_TREASURE_I	1
 Recipe for Disaster - Culinaromancer	HORROR_FROM_THE_DEEP	1
+# What only finishing the quest needs, with a "+" after its name: the levels the wiki's quest requirements mark "not
+# required to start", 2026-12-14, and for Recipe for Disaster those for all its parts.
+Between a Rock...+	Smithing	50
+Between a Rock...+	Mining	40
+Between a Rock...+	Defence	30
+Big Chompy Bird Hunting+	Ranged	30
+Big Chompy Bird Hunting+	Cooking	30
+Big Chompy Bird Hunting+	Fletching	5
+Creature of Fenkenstrain+	Thieving	25
+Creature of Fenkenstrain+	Crafting	20
+Death to the Dorgeshuun+	Thieving	23
+Death to the Dorgeshuun+	Agility	23
+Desert Treasure I+	Thieving	53
+Desert Treasure I+	Firemaking	50
+Desert Treasure I+	Slayer	10
+Devious Minds+	Smithing	65
+The Dig Site+	Thieving	25
+The Dig Site+	Herblore	10
+The Dig Site+	Agility	10
+Elemental Workshop I+	Mining	20
+Elemental Workshop I+	Smithing	20
+Elemental Workshop I+	Crafting	20
+Enakhra's Lament+	Crafting	50
+Enakhra's Lament+	Firemaking	45
+Enakhra's Lament+	Prayer	43
+Enakhra's Lament+	Magic	39
+The Eyes of Glouphrie+	Magic	46
+Fairytale II - Cure a Queen+	Herblore	57
+Fairytale II - Cure a Queen+	Farming	49
+Fairytale II - Cure a Queen+	Thieving	40
+Family Crest+	Magic	59
+Family Crest+	Mining	40
+Family Crest+	Smithing	40
+Family Crest+	Crafting	40
+Forgettable Tale...+	Cooking	22
+Forgettable Tale...+	Farming	17
+The Fremennik Exiles+	Mining	60
+The Fremennik Isles+	Construction	20
+Ghosts Ahoy+	Agility	25
+Ghosts Ahoy+	Cooking	20
+The Giant Dwarf+	Magic	33
+The Giant Dwarf+	Firemaking	16
+The Giant Dwarf+	Thieving	14
+The Giant Dwarf+	Crafting	12
+The Golem+	Thieving	25
+The Golem+	Crafting	20
+The Grand Tree+	Agility	25
+Grim Tales+	Woodcutting	71
+Grim Tales+	Agility	59
+Grim Tales+	Thieving	58
+Grim Tales+	Herblore	52
+Grim Tales+	Farming	45
+Haunted Mine+	Crafting	35
+Heroes' Quest+	Cooking	53
+Heroes' Quest+	Fishing	53
+Heroes' Quest+	Mining	50
+Heroes' Quest+	Herblore	25
+Holy Grail+	Attack	20
+Horror from the Deep+	Agility	35
+Jungle Potion+	Herblore	3
+The Knight's Sword+	Mining	10
+Legends' Quest+	Magic	56
+Legends' Quest+	Mining	52
+Legends' Quest+	Woodcutting	50
+Legends' Quest+	Thieving	50
+Legends' Quest+	Strength	50
+Legends' Quest+	Smithing	50
+Legends' Quest+	Agility	50
+Legends' Quest+	Crafting	50
+Legends' Quest+	Herblore	45
+Legends' Quest+	Prayer	42
+Lost City+	Woodcutting	36
+Lost City+	Crafting	31
+Making Friends with My Arm+	Mining	72
+Making Friends with My Arm+	Agility	68
+Mountain Daughter+	Agility	20
+Olaf's Quest+	Woodcutting	50
+Olaf's Quest+	Firemaking	40
+Rag and Bone Man II+	Slayer	40
+Rag and Bone Man II+	Defence	20
+Regicide+	Agility	56
+Royal Trouble+	Agility	40
+Royal Trouble+	Slayer	40
+Rum Deal+	Fishing	50
+Rum Deal+	Prayer	47
+Rum Deal+	Crafting	42
+Rum Deal+	Farming	40
+Scorpion Catcher+	Prayer	31
+Sea Slug+	Firemaking	30
+Shades of Mort'ton+	Crafting	20
+Shades of Mort'ton+	Herblore	15
+Shades of Mort'ton+	Firemaking	5
+Shadow of the Storm+	Crafting	30
+Shilo Village+	Agility	32
+Shilo Village+	Crafting	20
+Spirits of the Elid+	Thieving	37
+Spirits of the Elid+	Mining	37
+Spirits of the Elid+	Ranged	37
+Spirits of the Elid+	Magic	33
+Swan Song+	Magic	66
+Swan Song+	Cooking	62
+Swan Song+	Fishing	62
+Swan Song+	Smithing	45
+Swan Song+	Firemaking	42
+Swan Song+	Crafting	40
+Tai Bwo Wannai Trio+	Cooking	30
+Tai Bwo Wannai Trio+	Agility	15
+Tai Bwo Wannai Trio+	Fishing	5
+Tears of Guthix+	Firemaking	49
+Tears of Guthix+	Crafting	20
+Tears of Guthix+	Mining	20
+Temple of Ikov+	Thieving	42
+Temple of Ikov+	Ranged	40
+The Tourist Trap+	Smithing	20
+The Tourist Trap+	Fletching	10
+Tribal Totem+	Thieving	21
+Troll Stronghold+	Agility	15
+Watchtower+	Mining	40
+Watchtower+	Agility	25
+Watchtower+	Thieving	15
+Watchtower+	Herblore	14
+Watchtower+	Magic	14
+Recipe for Disaster+	Cooking	70
+Recipe for Disaster+	Magic	59
+Recipe for Disaster+	Fishing	53
+Recipe for Disaster+	Thieving	53
+Recipe for Disaster+	Firemaking	50
+Recipe for Disaster+	Mining	50
+Recipe for Disaster+	Agility	48
+Recipe for Disaster+	Crafting	40
+Recipe for Disaster+	Ranged	40
+Recipe for Disaster+	Smithing	40
+Recipe for Disaster+	Woodcutting	36
+Recipe for Disaster+	Herblore	25
+Recipe for Disaster+	Fletching	10
+Recipe for Disaster+	quest points	175
 # What is recommended besides, with a "*" after the quest's name: added to the game's own list, or in its place, from
 # the wiki's quest pages, 2026-12-14. Levels that help in the quest itself; a diary task's or a way there's is left out.
 A Kingdom Divided*	Prayer	43
