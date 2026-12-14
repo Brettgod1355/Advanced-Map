@@ -1,6 +1,6 @@
 # Advanced Map
 
-[![Plugin Hub installs](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fbrettgod1355.github.io%2Fhub-installs%2Fdata%2Fbadges.json&query=%24.counts%5B%27advanced-map%27%5D&label=installs&color=dc8a00)](https://brettgod1355.github.io/hub-installs/)
+[![Plugin Hub installs](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fbrettgod1355.github.io%2Fhub-installs%2Fdata%2Fbadges.json&query=%24.counts%5B%27advanced-map%27%5D&label=installs&color=dc8a00)](https://runelite.net/plugin-hub/show/advanced-map)
 
 **A world map for RuneLite that shows the whole world at once, zooms in to a single tile, and finds anything on it.**
 
