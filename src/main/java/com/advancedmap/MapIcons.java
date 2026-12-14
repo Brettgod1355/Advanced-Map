@@ -992,6 +992,27 @@ final class MapIcons
 			+ java.net.URLEncoder.encode(search, java.nio.charset.StandardCharsets.UTF_8);
 	}
 
+	/** Opens an icon's box on the right, with its Wiki button under it (owner, 2026-11-29), when it has one. */
+	static void openNotes(SideList list, MapSpot spot, Progress progress)
+	{
+		List<SideList.Row> notes = notes(spot, progress);
+		if (!notes.isEmpty())
+		{
+			list.open(name(spot, progress), notes, spot, null, new SideList.Row("Wiki", null, null, null, null,
+				new MonsterInfo.WikiPage(wikiUrl(spot, progress))));
+		}
+	}
+
+	/** A quest's box a click opened says what the player has now: made again when their levels and quests are read. */
+	static void renewQuest(SideList list, Progress progress)
+	{
+		Object owner = list.owner();
+		if (owner instanceof MapSpot && quest((MapSpot) owner, progress) != null)
+		{
+			openNotes(list, (MapSpot) owner, progress);
+		}
+	}
+
 	private static void questInfo(List<Line> lines, Progress.QuestInfo quest)
 	{
 		if (quest.getState() == QuestState.FINISHED)

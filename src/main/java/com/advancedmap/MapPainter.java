@@ -178,6 +178,8 @@ final class MapPainter
 	private Shops.Shop shopAt;
 	/** What the list says of the icon under the mouse, looked up once per icon as its shop is. */
 	private List<SideList.Row> notesAt;
+	/** The player's levels and quests {@link #notesAt} was made with: a quest's box tells them, so it goes with them. */
+	private Progress notesFor;
 	private final MapSearch search;
 	/** The map's menu, drawn while open; null in a painter without one (the harness). */
 	@Setter
@@ -1195,9 +1197,11 @@ final class MapPainter
 		}
 		else
 		{
-			if (!spot.equals(shopSpot) || spot.getPlane() != shopSpot.getPlane())
+			if (!spot.equals(shopSpot) || spot.getPlane() != shopSpot.getPlane() || progress != notesFor)
 			{
 				shopSpot = spot;
+				notesFor = progress;
+				previewed = null;
 				shopAt = Shops.of(spot);
 				notesAt = MapIcons.notes(spot, progress);
 			}

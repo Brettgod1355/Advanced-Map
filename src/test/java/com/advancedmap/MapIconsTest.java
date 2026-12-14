@@ -336,6 +336,57 @@ public class MapIconsTest
 		assertEquals("{combat=85}", pairs(85).toString());
 	}
 
+	private static Progress needing(int magic)
+	{
+		Progress player = progress(1, magic, QuestState.NOT_STARTED);
+		return new Progress(true, player.getLevels(), player.getQuestStates(), Collections.singletonMap(QUEST_ICON,
+			new Progress.QuestInfo("Some quest", QuestState.NOT_STARTED, 0, 0, false, Collections.singletonMap("Magic", 33),
+				Collections.emptyList(), Collections.emptyMap(), magic >= 33)), Collections.emptyMap(), Collections.emptyMap());
+	}
+
+	@Test
+	public void aQuestsBoxSaysTheLevelsThePlayerHasNow() throws Exception
+	{
+		// found by the pull request's audit, 2026-12-14: a box made once kept the levels from before a level-up, and
+		// the last account's after a switch
+		MapSpot quest = MapSpot.icon(3250, 3290, 0, QUEST_ICON, IconGroup.QUEST);
+		// opened by a click
+		SideList list = new SideList();
+		MapIcons.openNotes(list, quest, needing(10));
+		assertTrue(text(list.rows()).contains("33 Magic (you have 10)"));
+		MapIcons.renewQuest(list, needing(40));
+		assertTrue(text(list.rows()).contains("33 Magic (you have 40)"));
+		// a closed one stays closed
+		list.close();
+		MapIcons.renewQuest(list, needing(40));
+		assertFalse(list.isOpen());
+		// and pointed at, the mouse still on the icon; the first paint before the account was read
+		MapIcons icons = new MapIcons();
+		icons.addSprite(QUEST_ICON, com.advancedmap.cache.MapSprite.of(15, 15, 0, 0, 1, 1, new int[]{0xFFFFFF}));
+		icons.addRegion(3250 >> 6 << 8 | 3290 >> 6, Collections.singletonList(quest));
+		MapPainter painter = MapPainterTest.blankPainter(icons);
+		painter.setInfoOnHover(true);
+		MapViewport.View view = new MapViewport.View(3250, 3290, 8, 800, 600);
+		MapSettings shown = settings(Collections.emptySet(), false, false, false);
+		java.awt.Rectangle at = icons.visible(view, MapArea.SURFACE, 0, shown, needing(10)).stream()
+			.filter(icon -> icon.getSpot().equals(quest)).findFirst().get().getBounds();
+		java.awt.image.BufferedImage image = new java.awt.image.BufferedImage(800, 600, 1);
+		Progress[] reads = {Progress.NONE, Progress.NONE, needing(10), needing(40)};
+		String[] said = new String[reads.length];
+		for (int i = 0; i < reads.length; i++)
+		{
+			java.awt.Graphics2D g = image.createGraphics();
+			painter.paint(g, view, MapArea.SURFACE, 0, null, new java.awt.Point((int) at.getCenterX(), (int) at.getCenterY()),
+				true, shown, reads[i], null);
+			g.dispose();
+			said[i] = text(painter.clickPreview.rows());
+			Thread.sleep(i == 0 ? MapPainter.HOVER_NANOS / 1_000_000 + 50 : 0);
+		}
+		assertEquals("", said[1]);
+		assertTrue(said[2], said[2].contains("33 Magic (you have 10)"));
+		assertTrue(said[3], said[3].contains("33 Magic (you have 40)"));
+	}
+
 	@Test
 	public void aQuestNotStartedIsMarkedForWhetherThePlayerHasAllItNeeds()
 	{
@@ -478,7 +529,7 @@ public class MapIconsTest
 		// bottom of it"), and pointing at the icon shows it the same
 		String plugin = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(
 			"src/main/java/com/advancedmap/AdvancedMapPlugin.java")), java.nio.charset.StandardCharsets.UTF_8);
-		assertTrue(plugin.contains("new MonsterInfo.WikiPage(MapIcons.wikiUrl(icon.getSpot(), progress))"));
+		assertTrue(plugin.contains("MapIcons.openNotes(sideList, icon.getSpot(), progress);"));
 		String painter = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(
 			"src/main/java/com/advancedmap/MapPainter.java")), java.nio.charset.StandardCharsets.UTF_8);
 		assertTrue(painter.contains("() -> MapIcons.name(spot, progress), () -> notes, true);"));
