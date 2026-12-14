@@ -13,6 +13,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.IntFunction;
 import lombok.Value;
 import net.runelite.api.Client;
 import net.runelite.api.EnumComposition;
@@ -192,9 +193,9 @@ class Progress
 				DBTableID.Quest.COL_RECOMMENDED_COMBAT);
 			correct(name + "*", recommended, Collections.emptyList());
 			List<Quest> first = new ArrayList<>();
-			for (int other : tuples(client, row, DBTableID.Quest.COL_REQUIREMENT_QUESTS))
+			for (Object other : part(client, row, DBTableID.Quest.COL_REQUIREMENT_QUESTS, 0))
 			{
-				first.add(byRow.get(other));
+				first.add(byRow.get(number(other)));
 			}
 			correct((String) name, needs, first);
 			byIcon.put((Integer) icon, new QuestInfo((String) name, quest == null ? null : states.get(quest),
@@ -209,14 +210,27 @@ class Progress
 	/** The skills and combat level two of the table's columns have for a quest. */
 	private static Map<String, Integer> levels(Client client, int row, int skills, int combat)
 	{
+		return levels(number(field(client, row, combat)), part -> part(client, row, skills, part));
+	}
+
+	/**
+	 * A combat level and a column of (skill, level) pairs, whose part 0 is every pair's skill and part 1 every pair's
+	 * level. The table says combat 3, everyone's lowest, for a quest with none: that is left out.
+	 */
+	static Map<String, Integer> levels(int combat, IntFunction<Object[]> pairs)
+	{
 		Map<String, Integer> out = new LinkedHashMap<>();
-		out.put(COMBAT, number(field(client, row, combat)));
-		int[] stats = tuples(client, row, skills);
-		for (int i = 0; i + 1 < stats.length; i += 2)
+		if (combat > 3)
 		{
-			if (stats[i] >= 0 && stats[i] < Skill.values().length)
+			out.put(COMBAT, combat);
+		}
+		Object[] skills = pairs.apply(0);
+		for (int i = 0; i < skills.length; i++)
+		{
+			int skill = number(skills[i]);
+			if (skill >= 0 && skill < Skill.values().length)
 			{
-				out.put(Skill.values()[stats[i]].getName(), stats[i + 1]);
+				out.put(Skill.values()[skill].getName(), number(pairs.apply(1)[i]));
 			}
 		}
 		return out;
@@ -247,8 +261,8 @@ class Progress
 
 	private static Object field(Client client, int row, int column)
 	{
-		Object[] values = client.getDBTableField(row, column, 0);
-		return values == null || values.length == 0 ? null : values[0];
+		Object[] values = part(client, row, column, 0);
+		return values.length == 0 ? null : values[0];
 	}
 
 	private static int number(Object value)
@@ -256,33 +270,10 @@ class Progress
 		return value instanceof Integer ? (Integer) value : -1;
 	}
 
-	/** Every number in every tuple of a column: a column can hold several (skill, level) pairs. */
-	private static int[] tuples(Client client, int row, int column)
+	/** One part of every entry a column has: its entries can have several parts, as a (skill, level) pair has two. */
+	private static Object[] part(Client client, int row, int column, int part)
 	{
-		List<Integer> out = new ArrayList<>();
-		for (int tuple = 0; tuple < 64; tuple++)
-		{
-			Object[] values;
-			try
-			{
-				values = client.getDBTableField(row, column, tuple);
-			}
-			catch (RuntimeException e)
-			{
-				break;
-			}
-			if (values == null || values.length == 0)
-			{
-				break;
-			}
-			for (Object value : values)
-			{
-				if (value instanceof Integer)
-				{
-					out.add((Integer) value);
-				}
-			}
-		}
-		return out.stream().mapToInt(Integer::intValue).toArray();
+		Object[] values = client.getDBTableField(row, column, part);
+		return values == null ? new Object[0] : values;
 	}
 }

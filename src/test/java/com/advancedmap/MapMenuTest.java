@@ -415,6 +415,7 @@ public class MapMenuTest
 		assertEquals(java.util.Arrays.asList("Quest icons have a blue ! when you have everything the quest needs, a red mark when you don't",
 			"Quests have a box at the top right listing everything they need, with a Wiki button",
 			"> Recommended levels too, yellow when you don't have them",
+			"Fixed the wrong levels on quests that need more than one skill",
 			"Fixed the levels 8 quests ask for, to match the wiki"), WhatsNew.CHANGES);
 		// 1.5.1's list is on the page under it
 		for (String change : java.util.Arrays.asList("Your own marker is dim on floors you are not on",

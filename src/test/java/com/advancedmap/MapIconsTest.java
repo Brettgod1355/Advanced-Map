@@ -316,6 +316,26 @@ public class MapIconsTest
 		assertTrue(text(questBox(null, false)).contains("|33 Magic|20 Agility|32 quest points|"));
 	}
 
+	/** A column of (skill, level) pairs as the game gives it: part 0 is every pair's skill, part 1 every pair's level. */
+	private static Map<String, Integer> pairs(int combat, Integer... pairs)
+	{
+		return Progress.levels(combat, part -> java.util.stream.IntStream.range(0, pairs.length)
+			.filter(i -> i % 2 == part).mapToObj(i -> pairs[i]).toArray());
+	}
+
+	@Test
+	public void aQuestOfSeveralSkillsHasEachSkillsOwnLevel()
+	{
+		// Family Crest as the game's table has it. Read pair by pair it said 14 Magic and 12 Smithing (through 1.5.1)
+		Map<String, Integer> crest = pairs(3, 6, 59, 14, 40, 13, 40, 12, 40);
+		assertEquals("{Magic=59, Mining=40, Smithing=40, Crafting=40}", crest.toString());
+		// an odd number of skills, one skill, none; combat 3 is the table's "none"
+		assertEquals("{combat=50, Mining=50, Defence=30, Smithing=40}", pairs(50, 14, 50, 1, 30, 13, 40).toString());
+		assertEquals("{Agility=25}", pairs(3, 16, 25).toString());
+		assertEquals("{}", pairs(3).toString());
+		assertEquals("{combat=85}", pairs(85).toString());
+	}
+
 	@Test
 	public void aQuestNotStartedIsMarkedForWhetherThePlayerHasAllItNeeds()
 	{
