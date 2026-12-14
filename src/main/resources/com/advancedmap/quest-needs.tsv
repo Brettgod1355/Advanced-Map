@@ -1,0 +1,43 @@
+# What a quest needs where the game's own quest table and the wiki differ: the quest, what it needs, the level.
+# The rest is read from the game as it runs. 0 takes a need of the game's away. A name in capitals is another quest,
+# as RuneLite's Quest names it: 1 adds it, 0 takes it away. From the wiki's quest pages, 2026-12-14.
+In Aid of the Myreque	Agility	25
+Jungle Potion	Herblore	3
+Roving Elves	Agility	56
+Tai Bwo Wannai Trio	Firemaking	0
+The Fremennik Exiles	Mining	60
+The Fremennik Isles	Agility	0
+The Fremennik Trials	Crafting	0
+The Fremennik Trials	Woodcutting	0
+The Fremennik Trials	Fletching	0
+The Great Brain Robbery	Crafting	16
+The Great Brain Robbery	RECIPE_FOR_DISASTER__PIRATE_PETE	1
+While Guthix Sleeps	Firemaking	49
+Client of Kourend	X_MARKS_THE_SPOT	1
+Song of the Elves	DRUIDIC_RITUAL	1
+Rag and Bone Man II	HORROR_FROM_THE_DEEP	0
+Recipe for Disaster	Cooking	70
+Recipe for Disaster	Magic	59
+Recipe for Disaster	Fishing	53
+Recipe for Disaster	Thieving	53
+Recipe for Disaster	Firemaking	50
+Recipe for Disaster	Mining	50
+Recipe for Disaster	Agility	48
+Recipe for Disaster	Crafting	40
+Recipe for Disaster	Ranged	40
+Recipe for Disaster	Smithing	40
+Recipe for Disaster	Woodcutting	36
+Recipe for Disaster	Herblore	25
+Recipe for Disaster	Fletching	10
+Recipe for Disaster	quest points	175
+Recipe for Disaster	FISHING_CONTEST	1
+Recipe for Disaster	GOBLIN_DIPLOMACY	1
+Recipe for Disaster	BIG_CHOMPY_BIRD_HUNTING	1
+Recipe for Disaster	MURDER_MYSTERY	1
+Recipe for Disaster	NATURE_SPIRIT	1
+Recipe for Disaster	WITCHS_HOUSE	1
+Recipe for Disaster	GERTRUDES_CAT	1
+Recipe for Disaster	SHADOW_OF_THE_STORM	1
+Recipe for Disaster	MONKEY_MADNESS_I	1
+Recipe for Disaster	HORROR_FROM_THE_DEEP	1
+Recipe for Disaster	DESERT_TREASURE_I	1

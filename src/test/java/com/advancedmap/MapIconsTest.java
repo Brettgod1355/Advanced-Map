@@ -5,6 +5,7 @@
  */
 package com.advancedmap;
 
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.EnumSet;
@@ -49,7 +50,8 @@ public class MapIconsTest
 			states.put(quest, QuestState.NOT_STARTED);
 		}
 		Map<Integer, Progress.QuestInfo> quests = new HashMap<>();
-		quests.put(QUEST_ICON, new Progress.QuestInfo("Cook's Assistant", cooksAssistant, 0, 0, false, new int[0]));
+		quests.put(QUEST_ICON, new Progress.QuestInfo("Cook's Assistant", cooksAssistant, 0, 0, false,
+			Collections.emptyMap(), Collections.emptyList()));
 		return new Progress(true, levels, states, quests, Collections.singletonMap(IconGroup.QUEST, "Quest"),
 			Collections.emptyMap());
 	}
@@ -272,6 +274,79 @@ public class MapIconsTest
 		assertEquals(MapIcons.Look.STARTED, MapIcons.look(quest, settings(Collections.emptySet(), true, false, false),
 			progress(1, 1, QuestState.IN_PROGRESS)));
 		assertEquals("Cook's Assistant", MapIcons.name(quest, done));
+	}
+
+	private static List<MapIcons.Line> questHover(QuestState state, boolean loggedIn)
+	{
+		Map<String, Integer> needs = new java.util.LinkedHashMap<>();
+		needs.put("Magic", 33);
+		needs.put("Agility", 20);
+		needs.put(Progress.QUEST_POINTS, 32);
+		needs.put(Progress.COMBAT, 85);
+		Progress.QuestInfo info = new Progress.QuestInfo("Some quest", state, 0, 0, false, needs,
+			Arrays.asList(Quest.COOKS_ASSISTANT, Quest.PRIEST_IN_PERIL));
+		Progress levels = progress(25, 10, QuestState.NOT_STARTED);
+		Map<Quest, QuestState> states = new EnumMap<>(levels.getQuestStates());
+		states.put(Quest.COOKS_ASSISTANT, QuestState.FINISHED);
+		return MapIcons.info(MapSpot.icon(3208, 3214, 0, QUEST_ICON, IconGroup.QUEST), new Progress(loggedIn,
+			levels.getLevels(), states, Collections.singletonMap(QUEST_ICON, info), Collections.emptyMap(),
+			Collections.singletonMap(Progress.POINTS_VAR, 32)), false, FloorNumbers.GROUND_IS_FIRST);
+	}
+
+	private static String text(List<MapIcons.Line> lines)
+	{
+		return lines.stream().map(MapIcons.Line::getText).collect(java.util.stream.Collectors.joining("|"));
+	}
+
+	@Test
+	public void aQuestSaysTheLevelsPointsAndQuestsItNeedsUntilItIsDone()
+	{
+		// asked for in the Discord, 2026-12-14: the needs on a quest's hover did not line up with the wiki's
+		List<MapIcons.Line> lines = questHover(QuestState.NOT_STARTED, true);
+		assertEquals("Not started|Novice, very short, free to play|Needs 33 Magic (you have 10)"
+			+ "|Needs 20 Agility (you have 25)|Needs 32 quest points (you have 32)|Needs 85 combat"
+			+ "|Needs Cook's Assistant|Needs Priest in Peril|3208, 3214", text(lines));
+		assertEquals(MapIcons.BAD, lines.get(2).getColor());
+		assertEquals(MapIcons.GOOD, lines.get(3).getColor());
+		assertEquals(MapIcons.GOOD, lines.get(4).getColor());
+		assertEquals(MapIcons.GOOD, lines.get(6).getColor());
+		assertEquals(MapIcons.BAD, lines.get(7).getColor());
+		assertEquals("Completed|Novice, very short, free to play|3208, 3214",
+			text(questHover(QuestState.FINISHED, true)));
+		assertTrue(text(questHover(null, false)).contains("|Needs 33 Magic|Needs 20 Agility|Needs 32 quest points|"));
+	}
+
+	@Test
+	public void whereTheGameAndTheWikiDifferAQuestsNeedsAreTheWikis()
+	{
+		Map<String, Integer> needs = new HashMap<>();
+		needs.put("Crafting", 40);
+		needs.put("Woodcutting", 40);
+		needs.put("Fletching", 25);
+		needs.put(Progress.QUEST_POINTS, -1);
+		Progress.correct("The Fremennik Trials", needs, new java.util.ArrayList<>());
+		assertEquals(Collections.emptyMap(), needs);
+		List<Quest> first = new java.util.ArrayList<>(Arrays.asList(Quest.RAG_AND_BONE_MAN_I, Quest.HORROR_FROM_THE_DEEP));
+		Progress.correct("Rag and Bone Man II", needs, first);
+		assertEquals(Collections.singletonList(Quest.RAG_AND_BONE_MAN_I), first);
+		// every row names a quest, and a skill, the quest points or another quest
+		Set<String> known = new java.util.HashSet<>(Arrays.asList(Progress.QUEST_POINTS, Progress.COMBAT));
+		for (Skill skill : Skill.values())
+		{
+			known.add(skill.getName());
+		}
+		Set<String> quests = new java.util.HashSet<>();
+		for (Quest quest : Quest.values())
+		{
+			known.add(quest.name());
+			quests.add(quest.getName());
+		}
+		for (String[] row : DataFiles.rows("quest-needs.tsv"))
+		{
+			assertEquals(row[0], 3, row.length);
+			assertTrue(row[0], quests.contains(row[0]));
+			assertTrue(row[1], known.contains(row[1]));
+		}
 	}
 
 	@Test

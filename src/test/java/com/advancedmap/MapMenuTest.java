@@ -411,12 +411,18 @@ public class MapMenuTest
 			assertTrue(change, change.startsWith("> ")
 				? lines.stream().anyMatch(l -> l.startsWith("  ") && l.trim().equals(shown)) : lines.contains(shown));
 		}
-		// the version being run's own list is the page's first (1.5.1)
-		assertEquals(java.util.Arrays.asList("Your own marker is dim on floors you are not on",
+		// the version being run's own list is the page's first (1.6)
+		assertEquals(java.util.Arrays.asList("Hover a quest to see everything it needs: levels, quest points, combat level and other quests",
+			"Fixed the levels 10 quests ask for, to match the wiki"), WhatsNew.CHANGES);
+		// 1.5.1's list is on the page under it
+		for (String change : java.util.Arrays.asList("Your own marker is dim on floors you are not on",
 			"Fixed icons from other floors showing on the lowest underground floor",
 			"Fixed 45 dungeon exit icons that were missing or in the wrong place",
 			"Fixed the Corporeal Beast, Slepe and Wyrmscraig Cavern teleports being in the wrong place",
-			"Fixed the True Blood Altar being in the wrong place"), WhatsNew.CHANGES);
+			"Fixed the True Blood Altar being in the wrong place"))
+		{
+			assertTrue(change, lines.contains("- " + change));
+		}
 		// 1.5's list is on the page under it, as the owner wrote it (2026-12-06)
 		for (String change : java.util.Arrays.asList("Salvaging spots are named for their salvage, with the Sailing level",
 			"Barracuda Trials are named, with their Sailing level, rewards and a Wiki button",

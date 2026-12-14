@@ -326,6 +326,9 @@ and the monsters' pages, read 2026-11-30), and the drops put in an order of Adva
 monsters drop, the other rare ones, then the rest most common first. The Wiki button under a monster's list opens its
 wiki page in the browser; nothing is fetched.
 
+`src/main/resources/com/advancedmap/quest-needs.tsv` (what 13 quests need where the game's own quest table and the wiki
+differ) is adapted from the same wiki's Bucket table `quest`, read on 2026-12-14, under the same license and credit.
+
 ## Behavior references (no code copied)
 
 - Where each map link leads (a dungeon's entrance to the dungeon and back) is read at runtime from the game's own

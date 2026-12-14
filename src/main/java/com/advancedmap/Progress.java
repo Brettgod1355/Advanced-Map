@@ -10,16 +10,20 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import lombok.Value;
 import net.runelite.api.Client;
 import net.runelite.api.EnumComposition;
 import net.runelite.api.GameState;
+import net.runelite.api.Player;
 import net.runelite.api.Quest;
 import net.runelite.api.QuestState;
 import net.runelite.api.Skill;
 import net.runelite.api.gameval.DBTableID;
+import net.runelite.api.gameval.VarPlayerID;
+import net.runelite.api.gameval.VarbitID;
 
 /**
  * What the map needs to know about the player and the game's own names, read on the client thread and kept as an
@@ -47,9 +51,19 @@ class Progress
 		int difficulty;
 		int length;
 		boolean members;
-		/** Pairs of skill (in {@link Skill} order) and level. */
-		int[] requiredStats;
+		/** What it needs: a skill's name, {@link #QUEST_POINTS} or {@link #COMBAT}, and the level. */
+		Map<String, Integer> levels;
+		/** The quests to have done first. */
+		List<Quest> quests;
 	}
+
+	static final String QUEST_POINTS = "quest points";
+	static final String COMBAT = "combat";
+	/** Where {@link #vars} has the player's quest points and combat level. */
+	static final int POINTS_VAR = -VarPlayerID.QP - 1;
+	static final int COMBAT_VAR = VarbitID.COMBATLEVEL_TRANSMIT;
+	/** A quest's needs where the game's table and the wiki differ: the quest, the need, the level. */
+	private static final List<String[]> CORRECTIONS = DataFiles.rows("quest-needs.tsv");
 
 	boolean loggedIn;
 	/** Levels by {@link Skill} ordinal, boosts included (shortcuts and spells can be boosted). */
@@ -64,6 +78,19 @@ class Progress
 	int level(Skill skill)
 	{
 		return levels[skill.ordinal()];
+	}
+
+	/** The player's level of one of a quest's needs, or -1 when not read. */
+	int have(String need)
+	{
+		for (Skill skill : Skill.values())
+		{
+			if (skill.getName().equals(need))
+			{
+				return level(skill);
+			}
+		}
+		return value(QUEST_POINTS.equals(need) ? POINTS_VAR : COMBAT_VAR);
 	}
 
 	QuestState state(Quest quest)
@@ -112,6 +139,12 @@ class Progress
 					// a variable this game version does not have: its unlock stays unknown
 				}
 			}
+			vars.put(POINTS_VAR, client.getVarpValue(VarPlayerID.QP));
+			Player me = client.getLocalPlayer();
+			if (me != null)
+			{
+				vars.put(COMBAT_VAR, me.getCombatLevel());
+			}
 			for (Skill skill : Skill.values())
 			{
 				levels[skill.ordinal()] = client.getBoostedSkillLevel(skill);
@@ -141,13 +174,53 @@ class Progress
 				continue;
 			}
 			Quest quest = byRow.get(row);
+			Map<String, Integer> needs = new LinkedHashMap<>();
+			int[] stats = tuples(client, row, DBTableID.Quest.COL_REQUIREMENT_STATS);
+			for (int i = 0; i + 1 < stats.length; i += 2)
+			{
+				if (stats[i] >= 0 && stats[i] < Skill.values().length)
+				{
+					needs.put(Skill.values()[stats[i]].getName(), stats[i + 1]);
+				}
+			}
+			needs.put(QUEST_POINTS, number(field(client, row, DBTableID.Quest.COL_REQUIREMENT_QUESTPOINTS)));
+			needs.put(COMBAT, number(field(client, row, DBTableID.Quest.COL_REQUIREMENT_COMBAT)));
+			List<Quest> first = new ArrayList<>();
+			for (int other : tuples(client, row, DBTableID.Quest.COL_REQUIREMENT_QUESTS))
+			{
+				first.add(byRow.get(other));
+			}
+			correct((String) name, needs, first);
 			byIcon.put((Integer) icon, new QuestInfo((String) name, quest == null ? null : states.get(quest),
 				number(field(client, row, DBTableID.Quest.COL_DIFFICULTY)),
 				number(field(client, row, DBTableID.Quest.COL_LENGTH)),
 				number(field(client, row, DBTableID.Quest.COL_MEMBERS)) == 1,
-				tuples(client, row, DBTableID.Quest.COL_REQUIREMENT_STATS)));
+				needs, first));
 		}
 		return new Progress(loggedIn, levels, states, byIcon, names, vars);
+	}
+
+	/** Puts right what the game's table has otherwise than the wiki, and drops what is not needed at all. */
+	static void correct(String quest, Map<String, Integer> levels, List<Quest> quests)
+	{
+		for (String[] row : CORRECTIONS)
+		{
+			int level = row[0].equals(quest) ? Integer.parseInt(row[2]) : -1;
+			if (level >= 0 && row[1].equals(row[1].toUpperCase()))
+			{
+				Quest other = Quest.valueOf(row[1]);
+				quests.remove(other);
+				if (level > 0)
+				{
+					quests.add(other);
+				}
+			}
+			else if (level >= 0)
+			{
+				levels.put(row[1], level);
+			}
+		}
+		levels.values().removeIf(level -> level <= 0);
 	}
 
 	private static Object field(Client client, int row, int column)

@@ -1004,13 +1004,10 @@ final class MapIcons
 		}
 		about.append(about.length() > 0 ? ", " : "").append(quest.isMembers() ? "members" : "free to play");
 		lines.add(new Line(about.toString(), QUIET));
-		int[] stats = quest.getRequiredStats();
-		for (int i = 0; i + 1 < stats.length; i += 2)
+		if (quest.getState() != QuestState.FINISHED)
 		{
-			if (stats[i] >= 0 && stats[i] < Skill.values().length)
-			{
-				levelLine(lines, Skill.values()[stats[i]], stats[i + 1], progress);
-			}
+			quest.getLevels().forEach((need, level) -> levelLine(lines, need, level, progress.have(need), progress));
+			quest.getQuests().forEach(other -> questLine(lines, other, false, progress));
 		}
 	}
 
@@ -1088,14 +1085,14 @@ final class MapIcons
 
 	private static void levelLine(List<Line> lines, Skill skill, int level, Progress progress)
 	{
-		if (!progress.isLoggedIn())
-		{
-			lines.add(new Line("Needs " + level + " " + skill.getName(), PLAIN));
-			return;
-		}
-		int have = progress.level(skill);
-		lines.add(new Line("Needs " + level + " " + skill.getName() + " (you have " + have + ")",
-			have >= level ? GOOD : BAD));
+		levelLine(lines, skill.getName(), level, progress.level(skill), progress);
+	}
+
+	private static void levelLine(List<Line> lines, String what, int level, int have, Progress progress)
+	{
+		String needs = "Needs " + level + " " + what;
+		lines.add(!progress.isLoggedIn() || have < 0 ? new Line(needs, PLAIN)
+			: new Line(needs + " (you have " + have + ")", have >= level ? GOOD : BAD));
 	}
 
 	static BufferedImage toImage(MapSprite sprite)
