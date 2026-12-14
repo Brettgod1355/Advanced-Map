@@ -1049,10 +1049,13 @@ final class MapPainter
 		}
 	}
 
-	/** A small mark at an icon's lower right: red no-entry for locked, a green tick for done, yellow for started. */
+	/**
+	 * A small mark at an icon's lower right: red no-entry for locked or a quest not to be done yet, a green tick for
+	 * done, yellow for started, a blue "!" for a quest the player has everything for.
+	 */
 	private static void drawBadge(Graphics2D g, Rectangle at, MapIcons.Look look)
 	{
-		if (look != MapIcons.Look.LOCKED && look != MapIcons.Look.DONE && look != MapIcons.Look.STARTED)
+		if (look == MapIcons.Look.NORMAL || look == MapIcons.Look.HIDDEN)
 		{
 			return;
 		}
@@ -1067,10 +1070,18 @@ final class MapPainter
 		switch (look)
 		{
 			case LOCKED:
+			case NOT_READY:
 				g.setColor(new Color(0xE0342A));
 				g.fillOval(x, y, size, size);
 				g.setColor(Color.WHITE);
 				g.fillRect(x + 2, y + size / 2 - 1, size - 4, 2);
+				break;
+			case READY:
+				g.setColor(new Color(0x2F7BE0));
+				g.fillOval(x, y, size, size);
+				g.setColor(Color.WHITE);
+				g.fillRect(x + size / 2 - 1, y + 1, 2, 4);
+				g.fillRect(x + size / 2 - 1, y + 6, 2, 2);
 				break;
 			case DONE:
 				g.setColor(new Color(0x3FA34D));

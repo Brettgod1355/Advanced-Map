@@ -100,8 +100,9 @@ Game updates need nothing from you. The map, its place names and the game's own 
 # the version being run: its "- " lines are WhatsNew.CHANGES, and with any the page opens once by itself. A release of
 # fixes has its "- " lines like any other (owner, 2026-12-13: "the same formatting as we used in the past").
 ## Version 1.6 - TBD
-- Hover a quest to see everything it needs: levels, quest points, combat level and other quests
-- Fixed the levels 10 quests ask for, to match the wiki
+- Quest icons have a blue ! when you have everything the quest needs, a red mark when you don't
+- Quests have a box at the top right listing everything they need, with a Wiki button
+- Fixed the levels 8 quests ask for, to match the wiki
 ## Version 1.5.1 - 12/13/26
 - Your own marker is dim on floors you are not on
 - Fixed icons from other floors showing on the lowest underground floor

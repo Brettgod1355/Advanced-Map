@@ -167,6 +167,7 @@ final class MonsterInfo
 		{
 			wrapped.addAll(SideList.wrap(line, LINE_WIDTH));
 		}
-		return new SideList.Row(text, null, wrapped.isEmpty() ? null : String.join("; ", wrapped), color, null, null);
+		return new SideList.Row(text, null, wrapped.isEmpty() ? null : String.join("; ", wrapped),
+			wrapped.isEmpty() ? null : color, null, null);
 	}
 }

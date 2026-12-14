@@ -51,7 +51,7 @@ public class MapIconsTest
 		}
 		Map<Integer, Progress.QuestInfo> quests = new HashMap<>();
 		quests.put(QUEST_ICON, new Progress.QuestInfo("Cook's Assistant", cooksAssistant, 0, 0, false,
-			Collections.emptyMap(), Collections.emptyList()));
+			Collections.emptyMap(), Collections.emptyList(), true));
 		return new Progress(true, levels, states, quests, Collections.singletonMap(IconGroup.QUEST, "Quest"),
 			Collections.emptyMap());
 	}
@@ -276,7 +276,7 @@ public class MapIconsTest
 		assertEquals("Cook's Assistant", MapIcons.name(quest, done));
 	}
 
-	private static List<MapIcons.Line> questHover(QuestState state, boolean loggedIn)
+	private static List<SideList.Row> questBox(QuestState state, boolean loggedIn)
 	{
 		Map<String, Integer> needs = new java.util.LinkedHashMap<>();
 		needs.put("Magic", 33);
@@ -284,36 +284,73 @@ public class MapIconsTest
 		needs.put(Progress.QUEST_POINTS, 32);
 		needs.put(Progress.COMBAT, 85);
 		Progress.QuestInfo info = new Progress.QuestInfo("Some quest", state, 0, 0, false, needs,
-			Arrays.asList(Quest.COOKS_ASSISTANT, Quest.PRIEST_IN_PERIL));
+			Arrays.asList(Quest.COOKS_ASSISTANT, Quest.PRIEST_IN_PERIL), false);
 		Progress levels = progress(25, 10, QuestState.NOT_STARTED);
 		Map<Quest, QuestState> states = new EnumMap<>(levels.getQuestStates());
 		states.put(Quest.COOKS_ASSISTANT, QuestState.FINISHED);
-		return MapIcons.info(MapSpot.icon(3208, 3214, 0, QUEST_ICON, IconGroup.QUEST), new Progress(loggedIn,
+		return MapIcons.notes(MapSpot.icon(3208, 3214, 0, QUEST_ICON, IconGroup.QUEST), new Progress(loggedIn,
 			levels.getLevels(), states, Collections.singletonMap(QUEST_ICON, info), Collections.emptyMap(),
-			Collections.singletonMap(Progress.POINTS_VAR, 32)), false, FloorNumbers.GROUND_IS_FIRST);
+			Collections.singletonMap(Progress.POINTS_VAR, 32)));
 	}
 
-	private static String text(List<MapIcons.Line> lines)
+	private static String text(List<SideList.Row> lines)
 	{
-		return lines.stream().map(MapIcons.Line::getText).collect(java.util.stream.Collectors.joining("|"));
+		return lines.stream().map(SideList.Row::getText).collect(java.util.stream.Collectors.joining("|"));
 	}
 
 	@Test
 	public void aQuestSaysTheLevelsPointsAndQuestsItNeedsUntilItIsDone()
 	{
 		// asked for in the Discord, 2026-12-14: the needs on a quest's hover did not line up with the wiki's
-		List<MapIcons.Line> lines = questHover(QuestState.NOT_STARTED, true);
-		assertEquals("Not started|Novice, very short, free to play|Needs 33 Magic (you have 10)"
-			+ "|Needs 20 Agility (you have 25)|Needs 32 quest points (you have 32)|Needs 85 combat"
-			+ "|Needs Cook's Assistant|Needs Priest in Peril|3208, 3214", text(lines));
-		assertEquals(MapIcons.BAD, lines.get(2).getColor());
-		assertEquals(MapIcons.GOOD, lines.get(3).getColor());
-		assertEquals(MapIcons.GOOD, lines.get(4).getColor());
-		assertEquals(MapIcons.GOOD, lines.get(6).getColor());
-		assertEquals(MapIcons.BAD, lines.get(7).getColor());
-		assertEquals("Completed|Novice, very short, free to play|3208, 3214",
-			text(questHover(QuestState.FINISHED, true)));
-		assertTrue(text(questHover(null, false)).contains("|Needs 33 Magic|Needs 20 Agility|Needs 32 quest points|"));
+		List<SideList.Row> lines = questBox(QuestState.NOT_STARTED, true);
+		assertEquals("Not started|Novice, very short, free to play|Needs|33 Magic (you have 10)"
+			+ "|20 Agility (you have 25)|32 quest points (you have 32)|85 combat"
+			+ "|Cook's Assistant|Priest in Peril", text(lines));
+		assertEquals(MapIcons.BAD, lines.get(3).getSubColor());
+		assertEquals(MapIcons.GOOD, lines.get(4).getSubColor());
+		assertEquals(MapIcons.GOOD, lines.get(5).getSubColor());
+		assertEquals(MapIcons.GOOD, lines.get(7).getSubColor());
+		assertEquals(MapIcons.BAD, lines.get(8).getSubColor());
+		assertEquals("Completed|Novice, very short, free to play",
+			text(questBox(QuestState.FINISHED, true)));
+		assertTrue(text(questBox(null, false)).contains("|33 Magic|20 Agility|32 quest points|"));
+	}
+
+	@Test
+	public void aQuestNotStartedIsMarkedForWhetherThePlayerHasAllItNeeds()
+	{
+		MapSpot quest = MapSpot.icon(3208, 3214, 0, QUEST_ICON, IconGroup.QUEST);
+		MapSettings shown = settings(Collections.emptySet(), false, false, false);
+		Progress able = progress(1, 1, QuestState.NOT_STARTED);
+		assertEquals(MapIcons.Look.READY, MapIcons.look(quest, shown, able));
+		Progress.QuestInfo info = able.getQuestsByIcon().get(QUEST_ICON);
+		Progress unable = new Progress(true, able.getLevels(), able.getQuestStates(), Collections.singletonMap(QUEST_ICON,
+			new Progress.QuestInfo(info.getName(), info.getState(), 0, 0, false, info.getLevels(), info.getQuests(), false)),
+			Collections.emptyMap(), Collections.emptyMap());
+		assertEquals(MapIcons.Look.NOT_READY, MapIcons.look(quest, shown, unable));
+		// what decides it: every level and every quest done, and nothing while logged out
+		Map<String, Integer> needs = Collections.singletonMap("Agility", 20);
+		List<Quest> first = Collections.singletonList(Quest.COOKS_ASSISTANT);
+		assertTrue(progress(20, 1, QuestState.NOT_STARTED).hasAll(needs, Collections.emptyList()));
+		assertFalse(progress(19, 1, QuestState.NOT_STARTED).hasAll(needs, Collections.emptyList()));
+		assertFalse(progress(20, 1, QuestState.NOT_STARTED).hasAll(needs, first));
+		assertFalse(Progress.NONE.hasAll(Collections.emptyMap(), Collections.emptyList()));
+	}
+
+	@Test
+	public void recipeForDisasterSaysWhatStartingNeedsAndWhatFinishingDoes()
+	{
+		Progress player = progress(1, 1, QuestState.NOT_STARTED);
+		for (QuestState state : new QuestState[]{QuestState.NOT_STARTED, QuestState.FINISHED})
+		{
+			Progress.QuestInfo info = new Progress.QuestInfo("Recipe for Disaster", state, 0, 0, true,
+				Collections.singletonMap("Cooking", 10), Collections.singletonList(Quest.COOKS_ASSISTANT), false);
+			String box = text(MapIcons.notes(MapSpot.icon(3208, 3214, 0, QUEST_ICON, IconGroup.QUEST), new Progress(true,
+				player.getLevels(), player.getQuestStates(), Collections.singletonMap(QUEST_ICON, info),
+				Collections.emptyMap(), Collections.emptyMap())));
+			assertEquals(box, state == QuestState.NOT_STARTED,
+				box.contains("|Needs|10 Cooking (you have 0)|Cook's Assistant|To finish|70 Cooking|"));
+		}
 	}
 
 	@Test
@@ -425,11 +462,16 @@ public class MapIconsTest
 			"src/main/java/com/advancedmap/MapPainter.java")), java.nio.charset.StandardCharsets.UTF_8);
 		assertTrue(painter.contains("() -> MapIcons.name(spot, progress), () -> notes, true);"));
 		// the table itself: a name and its rows in every row (the list reads both without asking), and every name
-		// one the map gives a minigame
+		// one the map gives a minigame, or a quest's
 		java.util.Set<String> minigames = new java.util.HashSet<>();
 		for (String[] place : DataFiles.rows("places.tsv"))
 		{
 			minigames.add(place[1]);
+		}
+		// or a quest's, which adds to what the game's own table says it needs
+		for (Quest quest : Quest.values())
+		{
+			minigames.add(quest.getName());
 		}
 		List<String[]> notes = DataFiles.rows("icon-notes.tsv");
 		assertFalse(notes.isEmpty());

@@ -49,6 +49,9 @@ final class MapIcons
 		NORMAL,
 		/** An agility shortcut above the player's level, or a teleport spell they can't cast yet. */
 		LOCKED,
+		/** A quest not started: the player has what it needs, or not. */
+		READY,
+		NOT_READY,
 		/** A quest the player has started. */
 		STARTED,
 		/** A quest the player has finished. */
@@ -535,8 +538,7 @@ final class MapIcons
 				return Look.LOCKED;
 			}
 		}
-		Progress.QuestInfo quest = spot.getCategory() == IconGroup.QUEST ? progress.getQuestsByIcon().get(spot.getAreaId())
-			: null;
+		Progress.QuestInfo quest = quest(spot, progress);
 		if (quest != null && quest.getState() == QuestState.FINISHED)
 		{
 			return settings.isHideCompletedQuests() ? null : Look.DONE;
@@ -544,6 +546,10 @@ final class MapIcons
 		if (quest != null && quest.getState() == QuestState.IN_PROGRESS)
 		{
 			return Look.STARTED;
+		}
+		if (quest != null && settings.isMarkLocked() && progress.isLoggedIn())
+		{
+			return quest.isReady() ? Look.READY : Look.NOT_READY;
 		}
 		if (settings.isMarkLocked() && progress.isLoggedIn() && isLocked(spot, progress))
 		{
@@ -573,7 +579,8 @@ final class MapIcons
 				WorldPoint to = spot.point();
 				rows.add(new SideList.Row(name(spot, progress), to.distanceTo2D(from) + " direct",
 					look(spot, settings, progress) != Look.LOCKED ? null : "Needs " + spot.getTeleport().getMagicLevel()
-						+ " Magic" + (quest == null ? "" : "; " + quest.getName()), BAD, to, null));
+						+ " Magic" + (quest == null ? "" : "; " + quest.getName()),
+					look(spot, settings, progress) != Look.LOCKED ? null : BAD, to, null));
 			}
 		}
 		// and where a fairy ring, a spirit tree, a ship or any other transport lands (owner, 2026-11-29)
@@ -822,11 +829,10 @@ final class MapIcons
 	static List<Line> info(MapSpot spot, Progress progress, boolean hidden, FloorNumbers floors)
 	{
 		List<Line> lines = new ArrayList<>();
-		Progress.QuestInfo quest = spot.getCategory() == IconGroup.QUEST ? progress.getQuestsByIcon().get(spot.getAreaId())
-			: null;
+		Progress.QuestInfo quest = quest(spot, progress);
 		if (quest != null)
 		{
-			questInfo(lines, quest, progress);
+			questInfo(lines, quest);
 		}
 		else if (spot.getShortcut() != null)
 		{
@@ -948,9 +954,14 @@ final class MapIcons
 	{
 		List<SideList.Row> rows = new ArrayList<>();
 		String name = name(spot, progress);
+		Progress.QuestInfo quest = quest(spot, progress);
+		if (quest != null)
+		{
+			questRows(rows, quest, progress);
+		}
 		for (String[] row : NOTES)
 		{
-			if (row[0].equals(name))
+			if (row[0].equals(name) && (quest == null || quest.getState() != QuestState.FINISHED))
 			{
 				for (String note : row[1].split(";"))
 				{
@@ -979,7 +990,7 @@ final class MapIcons
 			+ java.net.URLEncoder.encode(search, java.nio.charset.StandardCharsets.UTF_8);
 	}
 
-	private static void questInfo(List<Line> lines, Progress.QuestInfo quest, Progress progress)
+	private static void questInfo(List<Line> lines, Progress.QuestInfo quest)
 	{
 		if (quest.getState() == QuestState.FINISHED)
 		{
@@ -1004,10 +1015,33 @@ final class MapIcons
 		}
 		about.append(about.length() > 0 ? ", " : "").append(quest.isMembers() ? "members" : "free to play");
 		lines.add(new Line(about.toString(), QUIET));
+	}
+
+	/** The quest an icon starts, or null. */
+	static Progress.QuestInfo quest(MapSpot spot, Progress progress)
+	{
+		return spot.getCategory() == IconGroup.QUEST ? progress.getQuestsByIcon().get(spot.getAreaId()) : null;
+	}
+
+	/** A quest's box on the right: how it stands, then what it needs, green or red, until it is done. */
+	private static void questRows(List<SideList.Row> rows, Progress.QuestInfo quest, Progress progress)
+	{
+		List<Line> lines = new ArrayList<>();
+		questInfo(lines, quest);
+		int about = lines.size();
 		if (quest.getState() != QuestState.FINISHED)
 		{
 			quest.getLevels().forEach((need, level) -> levelLine(lines, need, level, progress.have(need), progress));
 			quest.getQuests().forEach(other -> questLine(lines, other, false, progress));
+		}
+		for (int i = 0; i < lines.size(); i++)
+		{
+			if (i == about)
+			{
+				rows.add(SideList.Row.heading("Needs"));
+			}
+			Line line = lines.get(i);
+			rows.add(new SideList.Row(line.getText().replaceFirst("^Needs ", ""), null, null, line.getColor(), null, null));
 		}
 	}
 

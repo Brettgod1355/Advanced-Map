@@ -412,8 +412,9 @@ public class MapMenuTest
 				? lines.stream().anyMatch(l -> l.startsWith("  ") && l.trim().equals(shown)) : lines.contains(shown));
 		}
 		// the version being run's own list is the page's first (1.6)
-		assertEquals(java.util.Arrays.asList("Hover a quest to see everything it needs: levels, quest points, combat level and other quests",
-			"Fixed the levels 10 quests ask for, to match the wiki"), WhatsNew.CHANGES);
+		assertEquals(java.util.Arrays.asList("Quest icons have a blue ! when you have everything the quest needs, a red mark when you don't",
+			"Quests have a box at the top right listing everything they need, with a Wiki button",
+			"Fixed the levels 8 quests ask for, to match the wiki"), WhatsNew.CHANGES);
 		// 1.5.1's list is on the page under it
 		for (String change : java.util.Arrays.asList("Your own marker is dim on floors you are not on",
 			"Fixed icons from other floors showing on the lowest underground floor",

@@ -55,6 +55,8 @@ class Progress
 		Map<String, Integer> levels;
 		/** The quests to have done first. */
 		List<Quest> quests;
+		/** Whether the player has all of it; false logged out. */
+		boolean ready;
 	}
 
 	static final String QUEST_POINTS = "quest points";
@@ -91,6 +93,12 @@ class Progress
 			}
 		}
 		return value(QUEST_POINTS.equals(need) ? POINTS_VAR : COMBAT_VAR);
+	}
+
+	boolean hasAll(Map<String, Integer> needs, List<Quest> quests)
+	{
+		return loggedIn && needs.entrySet().stream().allMatch(need -> have(need.getKey()) >= need.getValue())
+			&& quests.stream().allMatch(quest -> quest == null || state(quest) == QuestState.FINISHED);
 	}
 
 	QuestState state(Quest quest)
@@ -160,6 +168,7 @@ class Progress
 			byRow.put(quest.getId(), quest);
 		}
 		Map<Integer, QuestInfo> byIcon = new HashMap<>();
+		Progress now = new Progress(loggedIn, levels, states, byIcon, names, vars);
 		for (int row : client.getDBTableRows(DBTableID.Quest.ID))
 		{
 			if (field(client, row, DBTableID.Quest.COL_PARENT_QUEST) != null)
@@ -195,9 +204,9 @@ class Progress
 				number(field(client, row, DBTableID.Quest.COL_DIFFICULTY)),
 				number(field(client, row, DBTableID.Quest.COL_LENGTH)),
 				number(field(client, row, DBTableID.Quest.COL_MEMBERS)) == 1,
-				needs, first));
+				needs, first, now.hasAll(needs, first)));
 		}
-		return new Progress(loggedIn, levels, states, byIcon, names, vars);
+		return now;
 	}
 
 	/** Puts right what the game's table has otherwise than the wiki, and drops what is not needed at all. */

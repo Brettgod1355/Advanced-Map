@@ -509,7 +509,8 @@ public interface AdvancedMapConfig extends Config
 		keyName = "markLocked",
 		name = "Mark what you can't use yet",
 		description = "Show agility shortcuts above your Agility level, teleport spells you can't cast yet, and banks"
-			+ " you haven't built or unlocked yet, grayed out with a red mark.",
+			+ " you haven't built or unlocked yet, grayed out with a red mark. Quests you haven't started get a"
+			+ " blue ! when you have all they need, the red mark when not.",
 		section = ICONS,
 		position = 18
 	)

@@ -473,7 +473,8 @@ final class SideList
 				}
 				int baseline = y + middle(metrics, ROW);
 				String note = row.getNote() == null ? "" : row.getNote();
-				g.setColor(TEXT);
+				// a row of one line can have a color of its own: what a quest needs, met or not
+				g.setColor(row.getSub() == null && row.getSubColor() != null ? row.getSubColor() : TEXT);
 				int line = baseline;
 				for (String text : lines.text)
 				{
