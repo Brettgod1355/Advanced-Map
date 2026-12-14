@@ -453,19 +453,50 @@ public class MapIconsTest
 	}
 
 	@Test
-	public void recipeForDisasterSaysWhatStartingNeedsAndWhatFinishingDoes()
+	public void recipeForDisasterSaysWhatEachOfItsPartsNeedsGreenOrRed()
 	{
-		Progress player = progress(1, 1, QuestState.NOT_STARTED);
-		for (QuestState state : new QuestState[]{QuestState.NOT_STARTED, QuestState.FINISHED})
+		// owner, 2026-12-14: "can we make it so the requirements to finish are red/green", "subsections for each part"
+		Progress player = progress(50, 60, QuestState.NOT_STARTED);
+		Map<Quest, QuestState> states = new EnumMap<>(player.getQuestStates());
+		states.put(Quest.COOKS_ASSISTANT, QuestState.FINISHED);
+		for (QuestState state : new QuestState[]{QuestState.IN_PROGRESS, QuestState.FINISHED})
 		{
-			Progress.QuestInfo info = new Progress.QuestInfo("Recipe for Disaster", state, 0, 0, true,
-				Collections.singletonMap("Cooking", 10), Collections.singletonList(Quest.COOKS_ASSISTANT), Collections.emptyMap(), false);
-			String box = text(MapIcons.notes(MapSpot.icon(3208, 3214, 0, QUEST_ICON, IconGroup.QUEST), new Progress(true,
-				player.getLevels(), player.getQuestStates(), Collections.singletonMap(QUEST_ICON, info),
-				Collections.emptyMap(), Collections.emptyMap())));
-			assertEquals(box, state == QuestState.NOT_STARTED,
-				box.contains("|Needs|10 Cooking (you have 0)|Cook's Assistant|To finish|70 Cooking|"));
+			Map<Integer, Progress.QuestInfo> quests = new HashMap<>();
+			quests.put(QUEST_ICON, part("Recipe for Disaster", state, "Cooking", 10, Quest.COOKS_ASSISTANT));
+			quests.put(-2310, part("Recipe for Disaster - Pirate Pete", QuestState.IN_PROGRESS, "Cooking", 31,
+				Quest.RECIPE_FOR_DISASTER__ANOTHER_COOKS_QUEST));
+			quests.put(-2307, part("Recipe for Disaster - Another Cook's Quest", QuestState.FINISHED, "Cooking", 10,
+				Quest.COOKS_ASSISTANT));
+			quests.put(-2314, part("Recipe for Disaster - Sir Amik Varze", QuestState.NOT_STARTED, "Agility", 48,
+				Quest.COOKS_ASSISTANT));
+			List<SideList.Row> rows = MapIcons.notes(MapSpot.icon(3208, 3214, 0, QUEST_ICON, IconGroup.QUEST),
+				new Progress(true, player.getLevels(), states, quests, Collections.emptyMap(), Collections.emptyMap()));
+			String box = text(rows);
+			assertEquals(box, state == QuestState.IN_PROGRESS,
+				box.contains("|Needs|10 Cooking (you have 0)|Cook's Assistant|To finish|70 Cooking (you have 0)|59 Magic (you"));
+			// in the game's order, whatever the map's; done ones only say so, and no part names another
+			assertEquals(box, state == QuestState.IN_PROGRESS, box.endsWith("|Another Cook's Quest|Completed|Pirate Pete"
+				+ "|In progress|31 Cooking (you have 0)|Sir Amik Varze|48 Agility (you have 50)|Cook's Assistant"
+				+ "|Part of Legends' Quest"));
+			assertEquals(state == QuestState.IN_PROGRESS, rows.stream().anyMatch(SideList.Row::isHeading));
+			for (SideList.Row row : rows)
+			{
+				if (row.getText().startsWith("59 Magic") || row.getText().startsWith("48 Agility"))
+				{
+					assertEquals(row.getText(), MapIcons.GOOD, row.getSubColor());
+				}
+				else if (row.getText().startsWith("70 Cooking") || row.getText().startsWith("Part of"))
+				{
+					assertEquals(row.getText(), MapIcons.BAD, row.getSubColor());
+				}
+			}
 		}
+	}
+
+	private static Progress.QuestInfo part(String name, QuestState state, String need, int level, Quest first)
+	{
+		return new Progress.QuestInfo(name, state, 0, 0, true, Collections.singletonMap(need, level),
+			Collections.singletonList(first), Collections.emptyMap(), false);
 	}
 
 	@Test

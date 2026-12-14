@@ -77,7 +77,7 @@ class Progress
 	/** Levels by {@link Skill} ordinal, boosts included (shortcuts and spells can be boosted). */
 	int[] levels;
 	Map<Quest, QuestState> questStates;
-	/** Quests by the map area of their start icon. */
+	/** Quests by the map area of their start icon; the parts of one (Recipe for Disaster's) by their table row, below 0. */
 	Map<Integer, QuestInfo> questsByIcon;
 	Map<Integer, String> categoryNames;
 	/** The player's values of the variables the map's unlocks read ({@link Unlock#getVariable()}). */
@@ -105,6 +105,13 @@ class Progress
 	{
 		return loggedIn && needs.entrySet().stream().allMatch(need -> have(need.getKey()) >= need.getValue())
 			&& quests.stream().allMatch(quest -> quest == null || state(quest) == QuestState.FINISHED);
+	}
+
+	/** Whether {@link #have} knows a need by this name. */
+	static boolean isLevel(String need)
+	{
+		return QUEST_POINTS.equals(need) || COMBAT.equals(need)
+			|| java.util.Arrays.stream(Skill.values()).anyMatch(skill -> skill.getName().equals(need));
 	}
 
 	QuestState state(Quest quest)
@@ -180,12 +187,8 @@ class Progress
 		Progress now = new Progress(loggedIn, levels, states, byIcon, names, vars);
 		for (int row : client.getDBTableRows(DBTableID.Quest.ID))
 		{
-			if (field(client, row, DBTableID.Quest.COL_PARENT_QUEST) != null)
-			{
-				// a part of a bigger quest, sharing its start icon
-				continue;
-			}
-			Object icon = field(client, row, DBTableID.Quest.COL_MAPELEMENT);
+			Object icon = field(client, row, DBTableID.Quest.COL_PARENT_QUEST) != null ? (Object) (-row)
+				: field(client, row, DBTableID.Quest.COL_MAPELEMENT);
 			if (!(icon instanceof Integer))
 			{
 				continue;

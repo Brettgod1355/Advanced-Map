@@ -961,16 +961,20 @@ final class MapIcons
 		{
 			questRows(rows, quest, progress);
 		}
-		for (String[] row : NOTES)
+		if (quest == null || quest.getState() != QuestState.FINISHED)
 		{
-			if (row[0].equals(name) && (quest == null || quest.getState() != QuestState.FINISHED))
-			{
-				for (String note : row[1].split(";"))
+			noteRows(rows, name, quest != null, progress);
+		}
+		if (quest != null && quest.getState() != QuestState.FINISHED)
+		{
+			// the parts of a quest the game has as quests of their own, in its order (Recipe for Disaster's)
+			String parts = name + " - ";
+			progress.getQuestsByIcon().keySet().stream().filter(key -> key < 0).sorted(java.util.Comparator.reverseOrder())
+				.map(progress.getQuestsByIcon()::get).filter(part -> part.getName().startsWith(parts)).forEach(part ->
 				{
-					rows.add(note.startsWith("#") ? SideList.Row.heading(note.substring(1))
-						: new SideList.Row(note, null, null, null, null, null));
-				}
-			}
+					rows.add(SideList.Row.heading(part.getName().substring(parts.length())));
+					needRows(rows, null, part, parts, progress);
+				});
 		}
 		Shops.Shop shop = rows.isEmpty() ? null : Shops.of(spot);
 		if (shop != null)
@@ -979,6 +983,64 @@ final class MapIcons
 			rows.add(new SideList.Row("Also here: " + shop.getName(), "", null, null, shop.getPoint(), shop));
 		}
 		return rows;
+	}
+
+	/** What {@code icon-notes.tsv} has under a name; a quest's levels and quests in the player's green or red. */
+	private static void noteRows(List<SideList.Row> rows, String name, boolean quest, Progress progress)
+	{
+		for (String[] row : NOTES)
+		{
+			if (row[0].equals(name))
+			{
+				for (String note : row[1].split(";"))
+				{
+					List<Line> line = new ArrayList<>();
+					boolean part = note.startsWith("Part of ");
+					String what = note.replaceFirst("^(Part of|\\d+) ", "");
+					if (quest && !part && !what.equals(note) && Progress.isLevel(what))
+					{
+						levelLine(line, what, Integer.parseInt(note.substring(0, note.indexOf(' '))), progress.have(what), progress);
+					}
+					else if (quest)
+					{
+						java.util.Arrays.stream(Quest.values()).filter(other -> other.getName().equals(what))
+							.forEach(other -> questLine(line, other, part, progress));
+					}
+					addRows(rows, null, line);
+					if (line.isEmpty())
+					{
+						rows.add(note.startsWith("#") ? SideList.Row.heading(note.substring(1))
+							: new SideList.Row(note, null, null, null, null, null));
+					}
+				}
+			}
+		}
+	}
+
+	/** Under a heading, what a quest needs, green or red, but its own parts ({@code parts}); done or under way first. */
+	private static void needRows(List<SideList.Row> rows, String heading, Progress.QuestInfo quest, String parts,
+		Progress progress)
+	{
+		List<Line> needs = new ArrayList<>();
+		if (heading == null && quest.getState() == QuestState.FINISHED)
+		{
+			needs.add(new Line("Completed", GOOD));
+		}
+		else
+		{
+			if (heading == null && quest.getState() == QuestState.IN_PROGRESS)
+			{
+				needs.add(new Line("In progress", PART));
+			}
+			quest.getLevels().forEach((need, level) -> levelLine(needs, need, level, progress.have(need), progress));
+			quest.getQuests().stream().filter(other -> parts == null || other == null || !other.getName().startsWith(parts))
+				.forEach(other -> questLine(needs, other, false, progress));
+		}
+		addRows(rows, heading, needs);
+		if (heading == null && quest.getState() != QuestState.FINISHED)
+		{
+			noteRows(rows, quest.getName(), true, progress);
+		}
 	}
 
 	static String wikiUrl(MapSpot spot, Progress progress)
@@ -1060,10 +1122,7 @@ final class MapIcons
 		addRows(rows, null, about);
 		if (quest.getState() != QuestState.FINISHED)
 		{
-			List<Line> needs = new ArrayList<>();
-			quest.getLevels().forEach((need, level) -> levelLine(needs, need, level, progress.have(need), progress));
-			quest.getQuests().forEach(other -> questLine(needs, other, false, progress));
-			addRows(rows, "Needs", needs);
+			needRows(rows, "Needs", quest, null, progress);
 			List<Line> better = new ArrayList<>();
 			quest.getRecommended().forEach((need, level) -> levelLine(better, need, level, progress.have(need), progress));
 			better.replaceAll(line -> line.getColor() == BAD ? new Line(line.getText(), PART) : line);
@@ -1077,7 +1136,7 @@ final class MapIcons
 		{
 			rows.add(SideList.Row.heading(heading));
 		}
-		lines.forEach(line -> rows.add(new SideList.Row(line.getText().replaceFirst("^Needs ", ""), null, null,
+		lines.forEach(line -> rows.add(new SideList.Row(line.getText().replaceFirst("^Needs ", "").replaceFirst("^part", "Part"), null, null,
 			line.getColor(), null, null)));
 	}
 

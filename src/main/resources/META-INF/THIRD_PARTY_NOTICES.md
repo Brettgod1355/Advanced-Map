@@ -326,8 +326,8 @@ and the monsters' pages, read 2026-11-30), and the drops put in an order of Adva
 monsters drop, the other rare ones, then the rest most common first. The Wiki button under a monster's list opens its
 wiki page in the browser; nothing is fetched.
 
-`src/main/resources/com/advancedmap/quest-needs.tsv` (what 11 quests need where the game's own quest table and the wiki
-differ, and the levels recommended for 38), and the quests' rows of `icon-notes.tsv`, are adapted from the same wiki's
+`src/main/resources/com/advancedmap/quest-needs.tsv` (what 11 quests and 4 parts of Recipe for Disaster need where the
+game's own quest table and the wiki differ, and the levels recommended for 38), and the quests' rows of `icon-notes.tsv`, are adapted from the same wiki's
 Bucket table `quest` and its quest pages, read on 2026-12-14, under the same license and credit.
 
 ## Behavior references (no code copied)
