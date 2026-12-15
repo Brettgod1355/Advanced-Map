@@ -49,9 +49,8 @@ final class MapIcons
 		NORMAL,
 		/** An agility shortcut above the player's level, or a teleport spell they can't cast yet. */
 		LOCKED,
-		/** A quest not started: the player has all it needs, only what starting it needs, or not even that. */
+		/** A quest not started: the player has what starting it needs, or not. */
 		READY,
-		STARTABLE,
 		NOT_READY,
 		/** A quest the player has started. */
 		STARTED,
@@ -552,7 +551,7 @@ final class MapIcons
 		}
 		if (quest != null && settings.isMarkLocked() && progress.isLoggedIn())
 		{
-			return quest.isFinishable() ? Look.READY : quest.isReady() ? Look.STARTABLE : Look.NOT_READY;
+			return quest.isReady() ? Look.READY : Look.NOT_READY;
 		}
 		if (settings.isMarkLocked() && progress.isLoggedIn() && isLocked(spot, progress))
 		{

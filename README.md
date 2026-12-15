@@ -194,10 +194,9 @@ A shortcut or a rope that needs an achievement diary says which one, green once 
 Where the game's map only says what kind of place it is, this one says what is there: a mining site's rocks, a
 fishing spot's catch, a hunter area's creature and Hunter level, a rare tree's kind, and each minigame's name.
 
-- **Quests** you haven't started wear a blue "!" when you have everything they need, an orange one when you can
-  start but not finish them, and a red mark when you can't start. The box
-  at the top right lists the levels, quest points and quests, green or red, then the levels recommended besides, green
-  or yellow, with a Wiki button under it.
+- **Quests** you haven't started wear a blue "!" when you can start them, and a red mark when you can't. The box at the
+  top right lists what starting one needs, then what only finishing it needs, green or red, and the levels recommended
+  besides, green or yellow, with a Wiki button under it.
 - Agility shortcuts and teleport spells you can't use yet are grayed out with a red mark, and finished quests are
   left out (both can be turned off).
 - Banks the game's map leaves out get an icon too (the Culinaromancer's Chest in Lumbridge Castle's cellar, the

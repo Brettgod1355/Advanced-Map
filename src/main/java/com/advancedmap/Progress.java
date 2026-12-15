@@ -65,9 +65,6 @@ class Progress
 		/** Whether the player has all that starting it needs; false logged out. */
 		@With
 		boolean ready;
-		/** Whether they have all that finishing it needs too, each of its parts included. */
-		@With
-		boolean finishable;
 	}
 
 	static final String QUEST_POINTS = "quest points";
@@ -120,12 +117,6 @@ class Progress
 		return questsByIcon.keySet().stream().filter(key -> key < 0).sorted(Collections.reverseOrder())
 			.map(questsByIcon::get).filter(part -> part.name.startsWith(quest.name + PART))
 			.collect(java.util.stream.Collectors.toList());
-	}
-
-	private boolean canFinish(QuestInfo quest)
-	{
-		return quest.ready && hasAll(quest.toFinish, Collections.emptyList()) && parts(quest).stream()
-			.allMatch(part -> part.ready || part.state == QuestState.FINISHED);
 	}
 
 	QuestState state(Quest quest)
@@ -219,7 +210,6 @@ class Progress
 					.withReady(now.hasAll(info.levels, info.quests)));
 			}
 		}
-		byIcon.replaceAll((icon, info) -> info.withFinishable(now.canFinish(info)));
 		return now;
 	}
 
@@ -254,7 +244,7 @@ class Progress
 		needs.entrySet().removeAll(toFinish.entrySet());
 		return new QuestInfo((String) name, null, number(field(client, row, DBTableID.Quest.COL_DIFFICULTY)),
 			number(field(client, row, DBTableID.Quest.COL_LENGTH)),
-			number(field(client, row, DBTableID.Quest.COL_MEMBERS)) == 1, needs, first, toFinish, recommended, false, false);
+			number(field(client, row, DBTableID.Quest.COL_MEMBERS)) == 1, needs, first, toFinish, recommended, false);
 	}
 
 	/** The skills and combat level two of the table's columns have for a quest. */

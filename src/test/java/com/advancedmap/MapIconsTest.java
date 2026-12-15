@@ -51,7 +51,7 @@ public class MapIconsTest
 		}
 		Map<Integer, Progress.QuestInfo> quests = new HashMap<>();
 		quests.put(QUEST_ICON, new Progress.QuestInfo("Cook's Assistant", cooksAssistant, 0, 0, false,
-			Collections.emptyMap(), Collections.emptyList(), Collections.emptyMap(), Collections.emptyMap(), true, true));
+			Collections.emptyMap(), Collections.emptyList(), Collections.emptyMap(), Collections.emptyMap(), true));
 		return new Progress(true, levels, states, quests, Collections.singletonMap(IconGroup.QUEST, "Quest"),
 			Collections.emptyMap());
 	}
@@ -285,7 +285,7 @@ public class MapIconsTest
 		needs.put(Progress.COMBAT, 85);
 		Progress.QuestInfo info = new Progress.QuestInfo("Some quest", state, 0, 0, false, needs,
 			Arrays.asList(Quest.COOKS_ASSISTANT, Quest.PRIEST_IN_PERIL), Collections.singletonMap("Farming", 49),
-			Collections.singletonMap("Ranged", 40), false, false);
+			Collections.singletonMap("Ranged", 40), false);
 		Progress levels = progress(25, 10, QuestState.NOT_STARTED);
 		Map<Quest, QuestState> states = new EnumMap<>(levels.getQuestStates());
 		states.put(Quest.COOKS_ASSISTANT, QuestState.FINISHED);
@@ -342,7 +342,7 @@ public class MapIconsTest
 		Progress player = progress(1, magic, QuestState.NOT_STARTED);
 		return new Progress(true, player.getLevels(), player.getQuestStates(), Collections.singletonMap(QUEST_ICON,
 			new Progress.QuestInfo("Some quest", QuestState.NOT_STARTED, 0, 0, false, Collections.singletonMap("Magic", 33),
-				Collections.emptyList(), Collections.emptyMap(), Collections.emptyMap(), magic >= 33, magic >= 33)), Collections.emptyMap(), Collections.emptyMap());
+				Collections.emptyList(), Collections.emptyMap(), Collections.emptyMap(), magic >= 33)), Collections.emptyMap(), Collections.emptyMap());
 	}
 
 	@Test
@@ -442,13 +442,9 @@ public class MapIconsTest
 		assertEquals(MapIcons.Look.READY, MapIcons.look(quest, shown, able));
 		Progress.QuestInfo info = able.getQuestsByIcon().get(QUEST_ICON);
 		Progress unable = new Progress(true, able.getLevels(), able.getQuestStates(), Collections.singletonMap(QUEST_ICON,
-			new Progress.QuestInfo(info.getName(), info.getState(), 0, 0, false, info.getLevels(), info.getQuests(), Collections.emptyMap(), Collections.emptyMap(), false, false)),
+			new Progress.QuestInfo(info.getName(), info.getState(), 0, 0, false, info.getLevels(), info.getQuests(), Collections.emptyMap(), Collections.emptyMap(), false)),
 			Collections.emptyMap(), Collections.emptyMap());
 		assertEquals(MapIcons.Look.NOT_READY, MapIcons.look(quest, shown, unable));
-		// owner, 2026-12-14, of Fairytale II, whose levels are not needed to start it: "Yes, build it"
-		Progress starts = new Progress(true, able.getLevels(), able.getQuestStates(),
-			Collections.singletonMap(QUEST_ICON, info.withFinishable(false)), Collections.emptyMap(), Collections.emptyMap());
-		assertEquals(MapIcons.Look.STARTABLE, MapIcons.look(quest, shown, starts));
 		// what decides it: every level and every quest done, and nothing while logged out
 		Map<String, Integer> needs = Collections.singletonMap("Agility", 20);
 		List<Quest> first = Collections.singletonList(Quest.COOKS_ASSISTANT);
@@ -503,7 +499,7 @@ public class MapIconsTest
 	{
 		return new Progress.QuestInfo(name, state, 0, 0, true, Collections.singletonMap(need, level),
 			Collections.singletonList(first), name.equals("Recipe for Disaster") ? Collections.singletonMap("Magic", 59)
-				: Collections.emptyMap(), Collections.emptyMap(), false, false);
+				: Collections.emptyMap(), Collections.emptyMap(), false);
 	}
 
 	@Test

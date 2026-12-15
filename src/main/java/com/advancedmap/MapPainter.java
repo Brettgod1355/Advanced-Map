@@ -1053,14 +1053,12 @@ final class MapPainter
 
 	private static final Color LOCKED_BADGE = new Color(0xE0342A);
 	private static final Color READY_BADGE = new Color(0x2F7BE0);
-	private static final Color STARTABLE_BADGE = new Color(0xF07F1E);
 	private static final Color DONE_BADGE = new Color(0x3FA34D);
 	private static final Color STARTED_BADGE = new Color(0xF2C230);
 
 	/**
 	 * A small mark at an icon's lower right: red no-entry for locked or a quest not to be done yet, a green tick for
-	 * done, yellow for started, a blue "!" for a quest the player has everything for, an orange one for a quest they can
-	 * start but not finish.
+	 * done, yellow for started, a blue "!" for a quest the player can start.
 	 */
 	private static void drawBadge(Graphics2D g, Rectangle at, MapIcons.Look look)
 	{
@@ -1086,8 +1084,7 @@ final class MapPainter
 				g.fillRect(x + 2, y + size / 2 - 1, size - 4, 2);
 				break;
 			case READY:
-			case STARTABLE:
-				g.setColor(look == MapIcons.Look.READY ? READY_BADGE : STARTABLE_BADGE);
+				g.setColor(READY_BADGE);
 				g.fillOval(x, y, size, size);
 				g.setColor(Color.WHITE);
 				g.fillRect(x + size / 2 - 1, y + 1, 2, 4);
