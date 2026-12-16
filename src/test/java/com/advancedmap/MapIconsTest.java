@@ -434,6 +434,20 @@ public class MapIconsTest
 	}
 
 	@Test
+	public void aHolidayEventsIconIsNotTheShopBesideIt()
+	{
+		// owner, 2026-12-16, with a picture: the Christmas event's icon in Varrock showed Nevet's Events Reward Shop
+		Shops.load();
+		MapSpot event = MapSpot.icon(3209, 3435, 0, 1, 1119);
+		assertEquals("Events Reward Shop", Shops.of(event).getName());
+		Progress names = new Progress(false, new int[Skill.values().length], Collections.emptyMap(), Collections.emptyMap(),
+			Collections.singletonMap(1119, "Holiday event"), Collections.emptyMap());
+		assertEquals("A holiday event is on here, for a limited time|Also here|Events Reward Shop",
+			text(MapIcons.notes(event, names)));
+		assertTrue(MapIcons.wikiUrl(event, names).endsWith("search=Holiday+event"));
+	}
+
+	@Test
 	public void aQuestNotStartedIsMarkedForWhetherThePlayerHasAllItNeeds()
 	{
 		MapSpot quest = MapSpot.icon(3208, 3214, 0, QUEST_ICON, IconGroup.QUEST);
@@ -618,6 +632,7 @@ public class MapIconsTest
 		{
 			minigames.add(place[1]);
 		}
+		minigames.add("Holiday event");
 		// or a quest's, which adds to what the game's own table says it needs
 		for (Quest quest : Quest.values())
 		{
