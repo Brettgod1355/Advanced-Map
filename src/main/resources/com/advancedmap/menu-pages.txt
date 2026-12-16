@@ -99,7 +99,7 @@ Game updates need nothing from you. The map, its place names and the game's own 
 # review ("TBD" until the owner says it is ready to go), then one change a line, no full stops. The first section is
 # the version being run: its "- " lines are WhatsNew.CHANGES, and with any the page opens once by itself. A release of
 # fixes has its "- " lines like any other (owner, 2026-12-13: "the same formatting as we used in the past").
-## Version 1.6.1 - TBD
+## Version 1.6.1 - 12/16/26
 - Recipe for Disaster's box has a section for each part of the quest
 - > What each part needs is green or red, like other quests
 - Levels you only need to finish a quest, not to start it, are listed apart
