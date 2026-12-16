@@ -416,6 +416,7 @@ public class MapMenuTest
 			"> What each part needs is green or red, like other quests",
 			"Levels you only need to finish a quest, not to start it, are listed apart",
 			"> The blue ! on a quest now means you can start it, even if you can't finish it yet",
+			"Added 35 more Grain spots",
 			"Fixed the holiday event icon in Varrock showing a shop"), WhatsNew.CHANGES);
 		// 1.6's list is on the page under it
 		for (String change : java.util.Arrays.asList("Quest icons have a blue ! when you have everything the quest needs, a red mark when you don't",
